@@ -61,7 +61,16 @@ def _hull_ring_lonlat(lon, lat):
         ring = list(zip(lon.tolist(), lat.tolist()))
         return ring + ring[:1]
     pts = np.column_stack([lon, lat])
-    hull = ConvexHull(pts)
+    try:
+        hull = ConvexHull(pts)
+    except Exception:
+        # collinear / duplicate points (e.g. marks down a one-pixel-wide slide):
+        # joggle them into a thin hull, or fall back to the points themselves
+        try:
+            hull = ConvexHull(pts, qhull_options="QJ")
+        except Exception:
+            ring = list(zip(lon.tolist(), lat.tolist()))
+            return ring + ring[:1]
     ring = pts[hull.vertices]
     ring = np.vstack([ring, ring[0]])            # close the ring
     return ring.tolist()

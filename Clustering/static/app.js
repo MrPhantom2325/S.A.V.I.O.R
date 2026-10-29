@@ -314,7 +314,7 @@
         (z.rescue && z.rescue.rank1 + z.rescue.rank2
           ? `<span class="rescue" title="UAV: buildings/vehicles needing rescue">` +
             `${z.rescue.rank1 + z.rescue.rank2}</span> ` : "") + `${nm}</td>` +
-        `<td>${(z.severity_score ?? 0).toFixed(3)}</td>` +
+        `<td>${(z.severity_score ?? 0).toFixed(2)}</td>` +
         `<td>${z.n_marks}</td>` +
         `<td>${peak}</td>` +
         `<td class="evac">${evac}</td>`;
