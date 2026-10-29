@@ -24,6 +24,13 @@
           {% endfor %}
         </optgroup>
         {% endif %}
+        {% if ls_scenes %}
+        <optgroup label="Detected by the landslide model">
+          {% for c in ls_scenes %}
+          <option value="{{ c.key }}" {{ 'selected' if c.key == default_city }}>{{ c.name }}</option>
+          {% endfor %}
+        </optgroup>
+        {% endif %}
       </select>
     </div>
 
@@ -54,7 +61,7 @@
       <table>
         <thead>
           <tr><th>Tier</th><th>Zone</th><th>Score</th><th>Marks</th>
-              <th>Max&nbsp;cm</th><th>Evac</th></tr>
+              <th title="flood: deepest water (cm) &middot; landslide: impact 0-100">Peak</th><th>Evac</th></tr>
         </thead>
         <tbody id="zone-rows"></tbody>
       </table>
@@ -72,7 +79,7 @@
         <input type="range" id="min_samples" min="4" max="25" step="1" value="8">
       </div>
       <div class="control">
-        <label>Depth weight vs density <span id="depth_weight-v"></span></label>
+        <label title="flood zones: water depth &middot; landslide zones: impact">Severity weight vs density <span id="depth_weight-v"></span></label>
         <input type="range" id="depth_weight" min="0" max="1" step="0.05" value="0.65">
       </div>
       <div class="control" id="seed-control">
@@ -86,9 +93,10 @@
       <div class="toggles">
         <label><input type="checkbox" id="t-zones" checked> Severity zones</label>
         <label><input type="checkbox" id="t-routes" checked> Evacuation routes</label>
-        <label><input type="checkbox" id="t-marks" checked> Flood marks</label>
+        <label><input type="checkbox" id="t-marks" checked> Hazard marks</label>
         <label><input type="checkbox" id="t-noise" checked> Noise marks</label>
         <label id="t-extent-label" hidden><input type="checkbox" id="t-extent" checked> Model flood extent</label>
+        <label id="t-landslides-label" hidden><input type="checkbox" id="t-landslides" checked> Landslides (model)</label>
       </div>
     </div>
   </aside>
@@ -99,12 +107,20 @@
     <div class="row"><span class="sw" style="background:#d7301f"></span> High</div>
     <div class="row"><span class="sw" style="background:#fc8d59"></span> Moderate</div>
     <div class="row"><span class="sw" style="background:#fdcc8a"></span> Low</div>
-    <h4 style="margin-top:8px">Flood depth</h4>
-    <div class="grad"></div>
-    <div class="grad-lab"><span>shallow</span><span>&gt;3&nbsp;m</span></div>
+    <div id="legend-flood">
+      <h4 style="margin-top:8px">Flood depth</h4>
+      <div class="grad"></div>
+      <div class="grad-lab"><span>shallow</span><span>&gt;3&nbsp;m</span></div>
+    </div>
+    <div id="legend-landslide" hidden>
+      <h4 style="margin-top:8px">Landslide (model)</h4>
+      <div class="row"><span class="sw ls-sw"></span> mapped slide</div>
+      <div class="row"><span class="sw ls-cut-sw"></span> slide cutting a road</div>
+      <div class="row"><span class="sw ls-relaxed-sw"></span> possible slide (relaxed)</div>
+    </div>
     <h4 style="margin-top:8px">Routing</h4>
     <div class="row"><span class="sw route-sw"></span> evacuation route</div>
-    <div class="row"><span class="sw safe-sw"></span> safe high ground</div>
+    <div class="row"><span class="sw safe-sw"></span> <span id="safe-legend">safe ground</span></div>
   </div>
 
   <script src="{{ url_for('static', filename='vendor/leaflet.js') }}"></script>

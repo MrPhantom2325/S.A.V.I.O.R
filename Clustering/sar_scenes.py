@@ -293,15 +293,33 @@ def _name_points(lon, lat, places, bbox):
     return out
 
 
-def _safe_points(g, wet_ll, demand_ll, dem, tr, places, bbox):
+def _node_slope_deg(g, dem, tr):
+    """Terrain slope (degrees) under every road node, NaN where the DEM has no value."""
+    lat, lon = g.coords[:, 0].astype(float), g.coords[:, 1].astype(float)
+    px_y = abs(tr.e) * _M_PER_DEG
+    px_x = abs(tr.a) * _M_PER_DEG * math.cos(math.radians(float(lat.mean())))
+    filled = np.where(np.isnan(dem), np.nanmedian(dem), dem)
+    gy, gx = np.gradient(ndimage.gaussian_filter(filled, 1.0), px_y, px_x)
+    slope = np.degrees(np.arctan(np.hypot(gx, gy)))
+    slope[np.isnan(dem)] = np.nan
+    col = np.clip(((lon - tr.c) / tr.a).astype(int), 0, dem.shape[1] - 1)
+    row = np.clip(((lat - tr.f) / tr.e).astype(int), 0, dem.shape[0] - 1)
+    return slope[row, col].astype(float)
+
+
+def _safe_points(g, wet_ll, demand_ll, dem, tr, places, bbox,
+                 buffer_m=SAFE_BUFFER_M, terrain="high", max_slope=8.0):
     """
     Where to evacuate to: [(name, lat, lon)].
 
     Candidates are road junctions on the main road network that the model left
-    dry, well clear of any water and on the higher half of the dry ground. From
-    those, pick greedily the ones within SAFE_REACH_M of the most exposed marks
-    not yet served - so safe points end up next to the flooding, not just at the
-    edge of the scene.
+    clear of the hazard (wet_ll: flood water, or landslide debris), at least
+    buffer_m away from it. terrain="high" (floods) keeps the higher half of that
+    ground; terrain="flat" (landslides) keeps junctions on slopes under
+    max_slope degrees, away from the unstable hillsides. From those, pick
+    greedily the ones within SAFE_REACH_M of the most exposed marks not yet
+    served - so safe points end up next to the disaster, not just at the edge
+    of the scene.
     """
     lat, lon = g.coords[:, 0].astype(float), g.coords[:, 1].astype(float)
     mx = _M_PER_DEG * math.cos(math.radians((bbox[1] + bbox[3]) / 2))
@@ -322,19 +340,30 @@ def _safe_points(g, wet_ll, demand_ll, dem, tr, places, bbox):
         row = np.clip(((lat - tr.f) / tr.e).astype(int), 0, dem.shape[0] - 1)
         elev = dem[row, col].astype(float)
 
+    slope = (_node_slope_deg(g, dem, tr) if dem is not None and terrain == "flat"
+             else np.full(g.n_nodes, np.nan))
+
     degree = np.diff(g.indptr)
-    for buffer_m, min_deg in ((SAFE_BUFFER_M, 3), (SAFE_BUFFER_M / 2, 3), (SAFE_BUFFER_M / 4, 2)):
-        cand = main & inside & (d_wet > buffer_m) & (degree >= min_deg)
+    for buf, min_deg in ((buffer_m, 3), (buffer_m / 2, 3), (buffer_m / 4, 2)):
+        cand = main & inside & (d_wet > buf) & (degree >= min_deg)
         if cand.sum() >= N_SAFE:
             break
     if not cand.any():
         return []
-    if np.isfinite(elev[cand]).any():
-        high = cand & (elev >= np.nanquantile(elev[cand], SAFE_ELEV_Q))
-        cand = high if high.sum() >= N_SAFE else cand
-    ids = np.nonzero(cand)[0]
-    tie = np.nan_to_num(elev[ids], nan=0.0)
-    tie = tie / (np.abs(tie).max() + 1.0)               # < 1: only breaks ties, upward
+    if terrain == "flat":
+        if np.isfinite(slope[cand]).any():
+            flat = cand & (slope <= max_slope)
+            cand = flat if flat.sum() >= N_SAFE else cand
+        ids = np.nonzero(cand)[0]
+        tie = -np.nan_to_num(slope[ids], nan=max_slope)
+        tie = (tie - tie.min()) / (np.ptp(tie) + 1.0)    # < 1: only breaks ties, flatter
+    else:
+        if np.isfinite(elev[cand]).any():
+            high = cand & (elev >= np.nanquantile(elev[cand], SAFE_ELEV_Q))
+            cand = high if high.sum() >= N_SAFE else cand
+        ids = np.nonzero(cand)[0]
+        tie = np.nan_to_num(elev[ids], nan=0.0)
+        tie = tie / (np.abs(tie).max() + 1.0)           # < 1: only breaks ties, upward
 
     chosen = []
     if len(demand_ll):
@@ -356,7 +385,10 @@ def _safe_points(g, wet_ll, demand_ll, dem, tr, places, bbox):
     names = _name_points(lon[ids], lat[ids], places, bbox)
     out = []
     for i, nm in zip(ids, names):
-        label = f"High ground, {nm}" + (f" ({elev[i]:.0f} m)" if np.isfinite(elev[i]) else "")
+        if terrain == "flat":
+            label = f"Stable ground, {nm}" + (f" ({slope[i]:.0f}° slope)" if np.isfinite(slope[i]) else "")
+        else:
+            label = f"High ground, {nm}" + (f" ({elev[i]:.0f} m)" if np.isfinite(elev[i]) else "")
         out.append((label, round(float(lat[i]), 6), round(float(lon[i]), 6)))
     return out
 
@@ -473,7 +505,9 @@ def _load(key: str):
         with gzip.open(path, "rt") as f:
             scene = json.load(f)
         marks = pd.DataFrame(scene["marks"])
-        marks["ground_elev_m"] = marks["ground_elev_m"].astype(float)
+        for col, dtype in (("lon", float), ("lat", float), ("depth_cm", float),
+                           ("ground_elev_m", float), ("exposed", bool), ("area", object)):
+            marks[col] = (marks[col] if col in marks else pd.Series(dtype=dtype)).astype(dtype)
         marks["locality"] = "-"
         s, w = scene["meta"]["bbox"][1], scene["meta"]["bbox"][0]
         n, e = scene["meta"]["bbox"][3], scene["meta"]["bbox"][2]
@@ -483,9 +517,19 @@ def _load(key: str):
 
 
 def scene_marks(key: str) -> pd.DataFrame:
-    """Every flood mark of a scene. Columns: lon, lat, depth_cm, ground_elev_m,
-    area, locality, exposed."""
+    """Every flood mark of a scene (none for a landslide scene). Columns: lon, lat,
+    depth_cm, ground_elev_m, area, locality, exposed."""
     return _load(key)[2]
+
+
+def scene_hazard(key: str) -> str:
+    """'flood' (the Sentinel-1 model) or 'landslide' (the Landsat model)."""
+    return _load(key)[1].get("hazard", "flood")
+
+
+def scene_places(key: str) -> list:
+    """OSM settlements fetched at ingest, [(name, lat, lon)] - used to name zones."""
+    return [tuple(p) for p in _load(key)[1].get("places", [])]
 
 
 def scene_config(key: str) -> dict:
@@ -498,8 +542,19 @@ def scene_meta(key: str) -> dict:
     """Front-end description, shaped like cities.city_meta()."""
     m = _load(key)[1]
     w, s, e, n = m["bbox"]
+    if m.get("hazard") == "landslide":
+        return {
+            "key": key, "name": m["name"], "source": "model", "hazard": "landslide",
+            "subtitle": (f"Landslides detected by the Landsat change-detection model "
+                         f"({m['event_id']}, {m['event_date']})"),
+            "center": m["center"], "zoom": m["zoom"], "bbox": m["bbox"],
+            "safe_points": [{"name": nm, "lat": la, "lon": lo} for nm, la, lo in m["safe_points"]],
+            "overlay": None,
+            "model": {k: m[k] for k in ("event_id", "event_date", "n_polygons", "slide_km2",
+                                        "exposure_m", "safe_source")},
+        }
     return {
-        "key": key, "name": m["name"], "source": "model",
+        "key": key, "name": m["name"], "source": "model", "hazard": "flood", "bbox": m["bbox"],
         "subtitle": f"Flood extent detected by the Sentinel-1 model ({m['raster']})",
         "center": m["center"], "zoom": m["zoom"],
         "safe_points": [{"name": nm, "lat": la, "lon": lo} for nm, la, lo in m["safe_points"]],
@@ -535,8 +590,12 @@ def _main():
         for k in scene_keys():
             m = _load(k)[1]
             df = scene_marks(k)
-            print(f"{k:28} {m['name']:28} {len(df):5d} marks ({int(df.exposed.sum())} exposed)"
-                  f"  flood {m['flood_km2']} km2  {len(m['safe_points'])} safe points")
+            if m.get("hazard") == "landslide":
+                print(f"{k:28} {m['name']:28} landslide  {m['n_polygons']:3d} polygons"
+                      f"  {m['slide_km2']} km2  {len(m['safe_points'])} safe points")
+                continue
+            print(f"{k:28} {m['name']:28} flood  {len(df):5d} marks ({int(df.exposed.sum())} exposed)"
+                  f"  {m['flood_km2']} km2  {len(m['safe_points'])} safe points")
         return
     safe = None
     if a.safe:

@@ -102,6 +102,38 @@ chips the model never trained on); ingest gives 52 km² of flood in the 30 km
 window around Silghat / Kaliabor, 7 priority zones and 6 routes - the 7th zone,
 on the Brahmaputra bank, is 2.6 m deep on average and correctly reported cut off.
 
+## Landslides from the landslide model
+
+`landslides.py` feeds the polygons mapped by `../landslide-management-landsat-col-2`
+(Landsat 8/9 pre/post change detection, Landslide4Sense F1 0.75) into the same
+zoning and routing:
+
+```
+python landslides.py events                    # 39 events, slides mapped per event
+python landslides.py ingest wayanad_in_2024    # or several ids, or --all
+python app.py                                  # "Detected by the landslide model" in the dropdown
+```
+
+| model output | used as |
+|---|---|
+| `results/landslides_relaxed.geojson` (recall-first) | **road blocks** - a road edge through a slide (+25 m) is impassable, one within 150 m costs 3x (unstable slope) |
+| `results/landslides.geojson` (precision-first) | **zone marks** - points inside each slide, impact 0-100 = 60 for size (log, full at 50 ha) + 40 if it cuts a road; clustered and tiered like flood marks (every slide counts, none is noise) |
+
+Relaxed for blocking because a missed slide would route evacuees into it; strict
+for zones because a false one would send rescuers to the wrong place. A slide
+zone's route starts at the nearest open road off the debris (its access point).
+Safe points are road junctions at least 800 m from any debris on slopes under 8°.
+
+The layer is global: any flood scene or city whose roads overlap a mapped slide
+gets both hazards - landslide zones next to the flood zones, and routes that
+avoid deep water and debris together.
+
+Caveats: the event exports are centred on the town, not the slides; some
+polygons are far larger than the real slide (Acapulco 34 km², Atami 6.9 km²),
+which the log-scaled size score damps but does not remove; and
+`landslide_events.csv` has Petrópolis at +22.535 latitude (should be -22.535), so
+that event has no imagery.
+
 The venv also runs the model if you add `torch torchvision matplotlib`
 (install with `.venv/bin/python -m pip`, the venv's `pip` script still points at
 the folder it was created in).
@@ -152,7 +184,8 @@ Hover a row to highlight its zone + route; click to fly along the route.
 | `cities.py` | Per-city config: map view, flood-prone `areas` tuples, real-event `references`, and high-ground `safe_points`. `inundated_marks(city, stage_m, seed)` returns the wet marks; `city_meta(city)` is the front-end description. |
 | `roads.py` | Real road network per city. Reads an OpenStreetMap dump from `cache/roads_<city>.json.gz` (fetched from Overpass on first use if absent), parses it into a compact undirected CSR graph cached as `cache/graph_<city>.npz`, and snaps arbitrary lat/lon onto the nearest road node. |
 | `sar_scenes.py` | Bridge from the trained flood model. `ingest` turns a model GeoTIFF into a scene (`scenes/<key>.json.gz` + flood-extent PNG): flood marks with DEM depth, road graph, exposed marks, safe points. `scene_marks` / `scene_config` / `scene_meta` are the scene counterparts of `inundated_marks` / the city dict / `city_meta`. |
-| `routing.py` | Evacuation routing on that graph — water-depth-weighted multi-source Dijkstra (`scipy.sparse.csgraph`) from the safe points, returning one road route per zone plus distance / deepest-water / cut-off info. |
+| `landslides.py` | Bridge from the landslide model. Reads its polygons (strict + relaxed GeoJSON), finds the road edges each slide blocks, turns slides into impact-scored zone marks for any scene or city they fall in (`hazard_for`), and `ingest`s a scene per landslide event (road graph, place names, safe points on stable ground). |
+| `routing.py` | Evacuation routing on that graph — water-depth-weighted multi-source Dijkstra (`scipy.sparse.csgraph`) from the safe points, with landslide-blocked and under-slope edges, returning one road route per zone plus distance / deepest-water / access-point / cut-off info. |
 | `app.py` | Flask. `GET /api/flood?city=&stage_m=&eps_m=&min_samples=&depth_weight=&seed=` runs the whole pipeline; returns city meta + marks + zone polygons + routes (GeoJSON) + ranked summary + stats. `/` serves the page. |
 | `templates/index.html`, `static/` | Leaflet viewer. Leaflet is vendored in `static/vendor/` (no CDN for the library); the basemap is OpenStreetMap raster tiles, CSS-darkened. Marks coloured by depth, zones tier-coloured (Critical pulses), routes as marching-ant lines to green safe-point pins. |
 | `cache/` | Pre-built road graphs (~54 MB) + gzipped raw Overpass dumps. |

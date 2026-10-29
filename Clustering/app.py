@@ -6,8 +6,12 @@ affected zones with the clustering / scoring / tiering in flood_zones.py.
 
   cities.py      -> where each city floods + a "stage" dial to control how bad it is
   sar_scenes.py  -> real floods: the trained model's output raster as flood marks
+  landslides.py  -> real landslides: the Landsat model's polygons as marks + road blocks
   flood_zones.py -> DBSCAN footprints -> severity score (depth x density) -> tiers
   this file      -> serves the map (Leaflet) and the /api/flood endpoint
+
+Flood and landslide zones are scored and tiered separately (depth vs impact),
+then routed together: one road network carrying both hazards.
 
 Cities: New York City (hurricane surge), Chennai (monsoon deluge),
         Cuttack (Mahanadi-delta river flood).
@@ -22,10 +26,14 @@ from flask import Flask, jsonify, render_template, request, send_from_directory
 from cities import (CITIES, DEFAULT_CITY, inundated_marks, generate_candidates,
                     city_meta)
 from flood_zones import FloodSeverityZones, _hull_ring_lonlat
+from landslides import hazard_for
 from routing import compute_routes
-from sar_scenes import SCENE_DIR, scene_config, scene_keys, scene_marks, scene_meta
+from sar_scenes import (SCENE_DIR, scene_config, scene_hazard, scene_keys, scene_marks,
+                        scene_meta, scene_places)
 
 app = Flask(__name__)
+
+LS_ZONE_OFFSET = 1000          # landslide zone ids start here, so they never clash with flood ones
 
 TIER_COLOUR = {
     "Critical": "#7f0000",
@@ -43,7 +51,54 @@ def _safe(v):
     return v
 
 
+def _zones(marks, sev_col, eps_m, min_samples, weight, hazard, offset):
+    """Cluster one hazard's marks; returns (mark features, zone features, summary rows, n_noise)."""
+    model = FloodSeverityZones(eps_m=eps_m, min_samples=min_samples,
+                               severity_col=sev_col, depth_weight=weight)
+    model.fit(marks)
+    pts = model.points_
+    mark_feats, zone_feats, rows = [], [], []
+
+    for _, r in pts.iterrows():
+        zid = int(r["zone"]) + offset if r["zone"] >= 0 else -1
+        props = {"hazard": hazard, "area": r["area"], "locality": r["locality"],
+                 "zone": zid, "noise": bool(r["zone"] == -1),
+                 "ground_elev_m": _safe(float(r["ground_elev_m"]))}
+        if hazard == "flood":
+            props["depth_cm"] = _safe(round(float(r["depth_cm"]), 1))
+        else:
+            props.update(impact=_safe(float(r["impact"])), slide_ha=_safe(float(r["slide_ha"])),
+                         road_cut=bool(r["road_cut"]), event_id=r["event_id"])
+        mark_feats.append({"type": "Feature", "properties": props,
+                           "geometry": {"type": "Point",
+                                        "coordinates": [float(r["lon"]), float(r["lat"])]}})
+
+    for row in model.zones_.to_dict("records"):
+        g = pts[pts.zone == row["zone"]]
+        row["zone"] = int(row["zone"]) + offset
+        if hazard == "landslide":
+            # the severity columns hold impact (0-100), not depth
+            for a, b in (("mean_depth", "mean_impact"), ("max_depth", "max_impact"),
+                         ("p90_depth", "p90_impact")):
+                row[b] = row.pop(a, None)
+            slides = g.drop_duplicates("poly_id")
+            row["n_slides"] = int(len(slides))
+            row["slide_ha"] = round(float(slides.slide_ha.sum()), 2)
+            row["roads_cut"] = int(slides.road_cut.sum())
+        props = {k: _safe(v) for k, v in row.items()}
+        props["hazard"] = hazard
+        props["fill"] = TIER_COLOUR.get(row["tier"], "#fdcc8a")
+        props["name"] = g["area"].mode().iat[0] if len(g) else "zone"
+        props["localities"] = sorted(set(g["locality"]) - {"-"})
+        ring = _hull_ring_lonlat(g.lon.to_numpy(), g.lat.to_numpy())
+        zone_feats.append({"type": "Feature", "properties": props,
+                           "geometry": {"type": "Polygon", "coordinates": [ring]}})
+        rows.append(props)
+    return mark_feats, zone_feats, rows, int(model.n_noise_)
+
+
 def run_flood(city_key, stage_m, seed, eps_m, min_samples, depth_weight):
+    places = ()
     if city_key in CITIES:
         marks = inundated_marks(city_key, stage_m, seed=seed)
         total_candidates = len(generate_candidates(city_key, seed))
@@ -55,6 +110,13 @@ def run_flood(city_key, stage_m, seed, eps_m, min_samples, depth_weight):
         marks = water[water.exposed].reset_index(drop=True)
         total_candidates = len(water)
         meta, config = scene_meta(city_key), scene_config(city_key)
+        places = scene_places(city_key)
+
+    # Landslides mapped anywhere in this road network - a landslide scene, or a
+    # flood scene / city that a mapped slide happens to fall in.
+    ls = hazard_for(city_key, places)
+    ls_marks = (ls["marks"][ls["marks"].exposed].reset_index(drop=True)
+                if ls is not None else None)
 
     result = {
         "city": meta,
@@ -62,72 +124,57 @@ def run_flood(city_key, stage_m, seed, eps_m, min_samples, depth_weight):
                    "eps_m": eps_m, "min_samples": min_samples,
                    "depth_weight": depth_weight},
         "tier_colour": TIER_COLOUR,
+        "hazards": (["flood"] if len(water) or meta.get("hazard", "flood") == "flood" else [])
+                   + (["landslide"] if ls is not None else []),
         "marks": {"type": "FeatureCollection", "features": []},
         "zones": {"type": "FeatureCollection", "features": []},
         "routes": {"type": "FeatureCollection", "features": []},
+        "landslides": ls["geojson"] if ls else {"type": "FeatureCollection", "features": []},
         "summary": [],
         "stats": {"n_wet": int(len(marks)), "n_candidates": int(total_candidates),
-                  "n_zones": 0, "n_noise": 0,
+                  "n_zones": 0, "n_noise": 0, "n_cutoff": 0,
                   "max_depth_cm": float(marks.depth_cm.max()) if len(marks) else 0.0},
     }
+    if ls is not None:
+        result["stats"].update(
+            n_slides=ls["n_polygons"], n_slides_relaxed=ls["n_polygons_relaxed"],
+            slide_km2=ls["slide_km2"], n_roads_cut=ls["n_roads_cut"],
+            n_blocked_edges=ls["n_blocked_edges"], n_slide_marks=int(len(ls_marks)))
 
-    if len(marks) < max(min_samples, 3):
+    if len(marks) >= max(min_samples, 3):
+        mf, zf, rows, noise = _zones(marks, "depth_cm", eps_m, min_samples,
+                                     depth_weight, "flood", 0)
+        result["marks"]["features"] += mf
+        result["zones"]["features"] += zf
+        result["summary"] += rows
+        result["stats"]["n_noise"] = noise
+    if ls_marks is not None and len(ls_marks):
+        # every mapped slide is already a model detection, so none is noise:
+        # min_samples=1 makes each slide (or group within eps) its own zone
+        mf, zf, rows, _ = _zones(ls_marks, "impact", eps_m, 1,
+                                 depth_weight, "landslide", LS_ZONE_OFFSET)
+        result["marks"]["features"] += mf
+        result["zones"]["features"] += zf
+        result["summary"] += rows
+
+    if not result["zones"]["features"]:
         return result
 
-    model = FloodSeverityZones(
-        eps_m=eps_m, min_samples=min_samples,
-        severity_col="depth_cm", depth_weight=depth_weight,
-    )
-    model.fit(marks)
-    pts = model.points_
-
-    for _, r in pts.iterrows():
-        result["marks"]["features"].append({
-            "type": "Feature",
-            "properties": {
-                "depth_cm": _safe(round(float(r["depth_cm"]), 1)),
-                "ground_elev_m": _safe(float(r["ground_elev_m"])),
-                "area": r["area"], "locality": r["locality"],
-                "zone": int(r["zone"]), "noise": bool(r["zone"] == -1),
-            },
-            "geometry": {"type": "Point",
-                         "coordinates": [float(r["lon"]), float(r["lat"])]},
-        })
-
-    for _, zr in model.zones_.iterrows():
-        g = pts[pts.zone == zr["zone"]]
-        ring = _hull_ring_lonlat(g.lon.to_numpy(), g.lat.to_numpy())
-        props = {k: _safe(v) for k, v in zr.items()}
-        props["fill"] = TIER_COLOUR.get(zr["tier"], "#fdcc8a")
-        props["name"] = g["area"].mode().iat[0] if len(g) else "zone"
-        props["localities"] = sorted(set(g["locality"]) - {"-"})
-        result["zones"]["features"].append({
-            "type": "Feature",
-            "properties": props,
-            "geometry": {"type": "Polygon", "coordinates": [ring]},
-        })
-
-    # --- evacuation routes: every zone -> nearest safe ground outside the city --
+    # --- evacuation routes: every zone -> nearest safe ground, around both hazards --
     zone_dicts = [
         {"zone": int(zf["properties"]["zone"]), "tier": zf["properties"]["tier"],
-         "fill": zf["properties"]["fill"],
+         "fill": zf["properties"]["fill"], "hazard": zf["properties"]["hazard"],
          "centroid_lon": zf["properties"]["centroid_lon"],
          "centroid_lat": zf["properties"]["centroid_lat"]}
         for zf in result["zones"]["features"]
     ]
     route_feats, route_info = compute_routes(
-        water[["lon", "lat", "depth_cm"]], zone_dicts, config)
+        water[["lon", "lat", "depth_cm"]], zone_dicts, config, hazard=ls)
     result["routes"]["features"] = route_feats
 
-    result["summary"] = [
-        {**{k: _safe(v) for k, v in row.items()},
-         "name": zf["properties"]["name"],
-         "route": route_info.get(int(zf["properties"]["zone"]))}
-        for row, zf in zip(model.zones_.to_dict("records"),
-                           result["zones"]["features"])
-    ]
-    result["stats"]["n_zones"] = int(len(model.zones_))
-    result["stats"]["n_noise"] = int(model.n_noise_)
+    for row in result["summary"]:
+        row["route"] = route_info.get(int(row["zone"]))
+    result["stats"]["n_zones"] = len(result["summary"])
     result["stats"]["n_cutoff"] = sum(
         1 for v in route_info.values() if not v["reachable"])
     return result
@@ -136,11 +183,15 @@ def run_flood(city_key, stage_m, seed, eps_m, min_samples, depth_weight):
 @app.route("/")
 def index():
     cities = [{"key": k, "name": c["name"]} for k, c in CITIES.items()]
-    scenes = [{"key": k, "name": scene_meta(k)["name"]} for k in scene_keys()]
+    scenes = [{"key": k, "name": scene_meta(k)["name"]} for k in scene_keys()
+              if scene_hazard(k) == "flood"]
+    ls_scenes = sorted(({"key": k, "name": scene_meta(k)["name"]} for k in scene_keys()
+                        if scene_hazard(k) == "landslide"), key=lambda s: s["name"])
     start = request.args.get("city")
     if start not in CITIES and start not in scene_keys():
         start = DEFAULT_CITY
-    return render_template("index.html", cities=cities, scenes=scenes, default_city=start)
+    return render_template("index.html", cities=cities, scenes=scenes,
+                           ls_scenes=ls_scenes, default_city=start)
 
 
 @app.route("/scenes/<key>.png")

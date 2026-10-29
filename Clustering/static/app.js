@@ -17,6 +17,7 @@
 
   const svgRenderer = L.svg({ padding: 0.5 }); // zones/routes as SVG so CSS animation works
   const extentLayer = L.layerGroup().addTo(map); // model scenes: the detected flood raster
+  const landslideLayer = L.layerGroup().addTo(map); // landslide model polygons
   const zonesLayer = L.layerGroup().addTo(map);
   const routesLayer = L.layerGroup().addTo(map);
   const marksLayer = L.layerGroup().addTo(map);
@@ -35,6 +36,14 @@
     const c = (a, b) => Math.round(a + (b - a) * f);
     const [r, g, b] = [0, 1, 2].map((j) => c(stops[i][j], stops[i + 1][j]));
     return `rgb(${r},${g},${b})`;
+  }
+
+  // landslide impact 0..100: pale sand -> dark umber
+  function impactColour(v) {
+    const t = Math.max(0, Math.min(1, v / 100));
+    const a = [236, 214, 170], b = [122, 61, 12];
+    const [r, g, bl] = [0, 1, 2].map((j) => Math.round(a[j] + (b[j] - a[j]) * t));
+    return `rgb(${r},${g},${bl})`;
   }
 
   // ---- controls --------------------------------------------------- //
@@ -61,27 +70,49 @@
     }
   }
 
-  function applyCityMeta(m) {
+  function applyCityMeta(m, hazards, stats) {
     cityMeta = m;
-    $("title").textContent = `${m.name} flood — affected zones`;
+    const slide = m.hazard === "landslide";
+    const hasSlides = hazards.includes("landslide");
+    const hasFlood = hazards.includes("flood");
+    $("title").textContent = slide ? `${m.name} — affected zones`
+      : `${m.name} flood${hasSlides ? " + landslides" : ""} — affected zones`;
     $("subtitle").textContent = m.subtitle;
-    // A model scene is a measured flood: no stage to dial, no scenario to reseed.
+    // A model scene is a measured disaster: no stage to dial, no scenario to reseed.
     const model = m.source === "model";
     $("stage-card").hidden = model;
     $("seed-control").hidden = model;
-    $("model-card").hidden = !model;
-    $("t-extent-label").hidden = !model;
-    $("no-zones").innerHTML = model
+    $("model-card").hidden = !model && !hasSlides;
+    $("t-extent-label").hidden = !(model && !slide);
+    $("t-landslides-label").hidden = !hasSlides;
+    $("legend-flood").hidden = !hasFlood;
+    $("legend-landslide").hidden = !hasSlides;
+    $("safe-legend").textContent = slide ? "safe stable ground" : "safe high ground";
+    $("no-zones").innerHTML = model || hasSlides
       ? "No zone meets the clustering threshold &mdash; widen the DBSCAN radius or lower min marks."
       : "No zone meets the clustering threshold yet &mdash; raise the stage.";
-    if (model) {
+    const slideInfo = !hasSlides ? "" :
+      `<span><b>${stats.n_slides}</b> landslides mapped &middot; <b>${stats.slide_km2}</b> km&sup2;</span>` +
+      `<span><b>${stats.n_roads_cut}</b> cut a road &middot; <b>${stats.n_blocked_edges}</b> road segments blocked</span>`;
+    if (slide) {
+      const i = m.model;
+      $("model-info").innerHTML = slideInfo +
+        `<p class="note">Landsat 8/9 pre/post change detection (L4S F1 0.75), event ` +
+        `${i.event_id}, ${i.event_date}. Zones use slides within ${i.exposure_m} m of a road; ` +
+        `roads through any slide (relaxed set) are blocked. Safe points: ${i.safe_source}.</p>`;
+    } else if (model) {
       const i = m.model;
       $("model-info").innerHTML =
         `<span><b>${i.flood_km2}</b> km&sup2; flooded</span>` +
         (i.perm_water_km2 ? `<span><b>${i.perm_water_km2}</b> km&sup2; permanent water</span>` : "") +
+        slideInfo +
         `<p class="note">Marks every ${i.stride_m} m; zones use marks within ` +
         `${i.exposure_m} m of a road. Depth: ${i.depth_source}. Safe points: ${i.safe_source}.</p>`;
-    } else {
+    } else if (hasSlides) {
+      $("model-info").innerHTML = slideInfo +
+        `<p class="note">Landslides mapped by the Landsat model inside this city's road network.</p>`;
+    }
+    if (!model) {
       $("stage-head").textContent = m.driver[0].toUpperCase() + m.driver.slice(1);
       $("stage-label").textContent = m.stage_label;
       const sl = ctl.stage_m;
@@ -98,7 +129,8 @@
   }
 
   const layerByKey = { zones: zonesLayer, routes: routesLayer,
-                       marks: marksLayer, noise: noiseLayer, extent: extentLayer };
+                       marks: marksLayer, noise: noiseLayer, extent: extentLayer,
+                       landslides: landslideLayer };
   for (const key of Object.keys(layerByKey)) {
     $("t-" + key).addEventListener("change", (e) => {
       if (e.target.checked) layerByKey[key].addTo(map);
@@ -111,26 +143,49 @@
   const routeRefs = new Map();
 
   function draw(data) {
-    applyCityMeta(data.city);
+    const hazards = data.hazards || ["flood"];
+    applyCityMeta(data.city, hazards, data.stats);
     zonesLayer.clearLayers();
     routesLayer.clearLayers();
     marksLayer.clearLayers();
     noiseLayer.clearLayers();
+    landslideLayer.clearLayers();
     zoneRefs.clear();
     routeRefs.clear();
+
+    // landslide polygons from the model: relaxed (possible) as outlines, strict filled
+    for (const f of (data.landslides ? data.landslides.features : [])) {
+      const p = f.properties;
+      const strict = p.variant === "strict";
+      const rings = f.geometry.coordinates.map((r) => r.map((c) => [c[1], c[0]]));
+      L.polygon(rings, strict
+        ? { color: p.road_cut ? "#ff4d4d" : "#8c5a1e", weight: p.road_cut ? 2 : 1,
+            fillColor: "#c08a3e", fillOpacity: 0.55 }
+        : { color: "#d9b38c", weight: 1.2, dashArray: "4 3", fill: false, interactive: false }
+      ).bindPopup(
+        `<b>${strict ? "Landslide" : "Possible landslide (relaxed)"}</b><br>` +
+        `${p.event_id} &middot; ${p.event_date}<br>` +
+        `${(p.area_km2 * 100).toFixed(2)} ha` +
+        (p.road_cut ? `<br><span class="warn">cuts a road &mdash; blocked for routing</span>` : "")
+      ).addTo(landslideLayer);
+    }
 
     for (const f of data.marks.features) {
       const [lon, lat] = f.geometry.coordinates;
       const p = f.properties;
       const target = p.noise ? noiseLayer : marksLayer;
+      const slide = p.hazard === "landslide";
       L.circleMarker([lat, lon], {
-        radius: p.noise ? 2.5 : 3 + Math.sqrt(p.depth_cm) * 0.22,
+        radius: p.noise ? 2.5 : slide ? 2.5 + p.impact * 0.03 : 3 + Math.sqrt(p.depth_cm) * 0.22,
         color: p.noise ? "#8b95a1" : "#00000055",
         weight: p.noise ? 0 : 0.5,
-        fillColor: p.noise ? "#8b95a1" : depthColour(p.depth_cm),
+        fillColor: p.noise ? "#8b95a1" : slide ? impactColour(p.impact) : depthColour(p.depth_cm),
         fillOpacity: p.noise ? 0.5 : 0.9,
       }).bindPopup(
-        `<b>Flood mark</b><br>depth <b>${p.depth_cm} cm</b>` +
+        (slide
+          ? `<b>Landslide mark</b><br>impact <b>${p.impact}</b> / 100<br>` +
+            `slide ${p.slide_ha} ha${p.road_cut ? " &middot; <span class=\"warn\">cuts a road</span>" : ""}`
+          : `<b>Flood mark</b><br>depth <b>${p.depth_cm} cm</b>`) +
         (p.ground_elev_m != null ? `<br>ground elev ${p.ground_elev_m} m` : "") +
         `<br>${p.noise ? "unclustered (noise)" : p.area + " &middot; zone " + p.zone}`
       ).addTo(target);
@@ -153,8 +208,12 @@
         `<span style="color:${p.fill};font-weight:700">${p.tier}</span> ` +
         `&middot; score ${(p.severity_score ?? 0).toFixed(3)}<br>` +
         `${p.n_marks} marks &middot; ${(p.area_km2 ?? 0).toFixed(3)} km&sup2;<br>` +
-        (p.mean_depth != null
-          ? `depth mean ${p.mean_depth} cm &middot; max ${p.max_depth} cm<br>` : "") +
+        (p.hazard === "landslide"
+          ? `<b>Landslide</b>: ${p.n_slides} slide${p.n_slides === 1 ? "" : "s"}, ${p.slide_ha} ha` +
+            (p.roads_cut ? ` &middot; <span class="warn">${p.roads_cut} cut a road</span>` : "") +
+            `<br>impact mean ${p.mean_impact} &middot; max ${p.max_impact}<br>`
+          : p.mean_depth != null
+            ? `depth mean ${p.mean_depth} cm &middot; max ${p.max_depth} cm<br>` : "") +
         `${(p.localities || []).join(", ")}`
       );
       poly.addTo(zonesLayer);
@@ -171,10 +230,14 @@
         dashArray: "2 9", lineCap: "round",
         className: "evac-route",
       }).bindPopup(
-        `<b>Evacuation route — zone ${p.zone}</b><br>` +
+        `<b>Evacuation route — ${p.hazard === "landslide" ? "landslide" : "flood"} zone ${p.zone}</b><br>` +
         `<span style="color:${p.color};font-weight:700">${p.tier}</span> zone ` +
         `&rarr; <b>${p.safe_name}</b> (${p.bearing})<br>` +
-        `${p.distance_km} km by road &middot; deepest water on route ${p.max_depth_cm} cm`
+        `${p.distance_km} km by road` +
+        (p.max_depth_cm > 0 ? ` &middot; deepest water on route ${p.max_depth_cm} cm` : "") +
+        (p.hazard === "landslide"
+          ? `<br>starts at the nearest open road, ${p.access_m} m from the slide; avoids blocked roads`
+          : "")
       );
       line.addTo(routesLayer);
       routeRefs.set(p.zone, line);
@@ -194,14 +257,19 @@
 
   function renderPanel(data) {
     const s = data.stats;
+    const hazards = data.hazards || ["flood"];
+    const flood = hazards.includes("flood");
+    const slides = hazards.includes("landslide");
     $("stats").innerHTML =
-      `<span><b>${s.n_wet}</b> ${data.city.source === "model"
-        ? "flooded cells near roads" : "marks under water"}</span>` +
+      (flood ? `<span><b>${s.n_wet}</b> ${data.city.source === "model"
+        ? "flooded cells near roads" : "marks under water"}</span>` : "") +
+      (slides ? `<span><b>${s.n_slides}</b> landslides</span>` +
+        `<span class="${s.n_roads_cut ? "warn" : ""}"><b>${s.n_roads_cut}</b> roads cut</span>` : "") +
       `<span><b>${s.n_zones}</b> affected zones</span>` +
-      `<span><b>${Math.round(s.max_depth_cm)}</b> cm deepest</span>` +
+      (flood ? `<span><b>${Math.round(s.max_depth_cm)}</b> cm deepest</span>` : "") +
       (s.n_cutoff
         ? `<span class="warn"><b>${s.n_cutoff}</b> cut off</span>`
-        : `<span><b>${s.n_noise}</b> isolated</span>`);
+        : flood ? `<span><b>${s.n_noise}</b> isolated</span>` : "");
     $("zone-count").textContent = data.summary.length ? `(${data.summary.length})` : "";
 
     const tbody = $("zone-rows");
@@ -214,12 +282,16 @@
       const evac = !rt ? "-"
         : !rt.reachable ? `<span class="warn">cut off</span>`
         : `<span title="to ${rt.safe_name}">${rt.bearing}&nbsp;${rt.distance_km}&nbsp;km</span>`;
+      const slide = z.hazard === "landslide";
+      const peak = slide ? `<span title="impact 0-100">${z.max_impact ?? "-"}</span>`
+                         : `${z.max_depth ?? "-"}`;
       tr.innerHTML =
         `<td><span class="chip" style="background:${data.tier_colour[z.tier]}">${z.tier}</span></td>` +
-        `<td title="${z.name}">${nm}</td>` +
+        `<td title="${slide ? "landslide" : "flood"}: ${z.name}">` +
+        `<span class="hz ${slide ? "landslide" : "flood"}"></span>${nm}</td>` +
         `<td>${(z.severity_score ?? 0).toFixed(3)}</td>` +
         `<td>${z.n_marks}</td>` +
-        `<td>${z.max_depth ?? "-"}</td>` +
+        `<td>${peak}</td>` +
         `<td class="evac">${evac}</td>`;
       const hi = (on) => {
         const poly = zoneRefs.get(z.zone);

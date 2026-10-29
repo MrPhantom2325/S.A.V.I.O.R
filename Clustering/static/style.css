@@ -153,3 +153,14 @@ tbody tr:hover { background: #ffffff0d; }
 .model-info span { display: block; font-size: 12.5px; }
 .model-info b { color: var(--accent); font-size: 15px; }
 [hidden] { display: none !important; }
+
+/* landslides */
+.legend .ls-sw { background: #c08a3e; }
+.legend .ls-cut-sw { background: #c08a3e; box-shadow: inset 0 0 0 2px #ff4d4d; }
+.legend .ls-relaxed-sw { background: transparent; border: 1.5px dashed #d9b38c; }
+.hz { display: inline-block; width: 8px; height: 8px; margin-right: 5px;
+  vertical-align: 1px; flex: none; }
+.hz.flood { border-radius: 50%; background: #4aa3ff; }
+.hz.landslide { width: 0; height: 0; background: none;
+  border-left: 4.5px solid transparent; border-right: 4.5px solid transparent;
+  border-bottom: 8px solid #c08a3e; }
