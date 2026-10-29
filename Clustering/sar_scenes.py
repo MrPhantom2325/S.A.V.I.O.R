@@ -59,6 +59,7 @@ _DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/{z}/{x}/{y}.ti
 _M_PER_DEG = 111_320.0
 
 MAX_SIDE_KM = 40.0        # a raster wider than this is cropped to an AOI
+MIN_PX_M = 2.0            # finer rasters (drone orthomosaics) are read at this resolution
 AUTO_AOI_KM = 30.0        # side of the AOI picked when --bbox is not given
 STRIDE_M = 150.0          # ground spacing of the flood marks
 MIN_FILL = 0.35           # a cell becomes a mark when this much of it is flooded
@@ -131,8 +132,16 @@ def _read_masks(path, bbox, threshold):
                 raise SystemExit("--bbox does not overlap the raster "
                                  f"({b.left:.4f} {b.bottom:.4f} {b.right:.4f} {b.top:.4f})")
             win = from_bounds(w, s, e, n, vrt.transform).round_offsets().round_lengths()
-            arr = vrt.read(1, window=win)
             tr = vrt.window_transform(win)
+            px_m = abs(tr.e) * _M_PER_DEG
+            if px_m < MIN_PX_M:
+                # a drone map at a few cm/px: read it at MIN_PX_M - marks are 10s of m apart
+                f = MIN_PX_M / px_m
+                shape = (max(1, int(win.height / f)), max(1, int(win.width / f)))
+                arr = vrt.read(1, window=win, out_shape=shape, resampling=Resampling.nearest)
+                tr = tr * tr.scale(win.width / shape[1], win.height / shape[0])
+            else:
+                arr = vrt.read(1, window=win)
     flood, perm = _classes(arr, threshold)
     h, wd = arr.shape
     return flood, perm, tr, (tr.c, tr.f + h * tr.e, tr.c + wd * tr.a, tr.f)
@@ -308,7 +317,7 @@ def _node_slope_deg(g, dem, tr):
 
 
 def _safe_points(g, wet_ll, demand_ll, dem, tr, places, bbox,
-                 buffer_m=SAFE_BUFFER_M, terrain="high", max_slope=8.0):
+                 buffer_m=SAFE_BUFFER_M, terrain="high", max_slope=8.0, allowed=None):
     """
     Where to evacuate to: [(name, lat, lon)].
 
@@ -319,7 +328,8 @@ def _safe_points(g, wet_ll, demand_ll, dem, tr, places, bbox,
     max_slope degrees, away from the unstable hillsides. From those, pick
     greedily the ones within SAFE_REACH_M of the most exposed marks not yet
     served - so safe points end up next to the disaster, not just at the edge
-    of the scene.
+    of the scene. `allowed` (bool per node) rules out further nodes, e.g. ones
+    in a landslide's runout path; ignored if it would leave no candidate.
     """
     lat, lon = g.coords[:, 0].astype(float), g.coords[:, 1].astype(float)
     mx = _M_PER_DEG * math.cos(math.radians((bbox[1] + bbox[3]) / 2))
@@ -350,6 +360,12 @@ def _safe_points(g, wet_ll, demand_ll, dem, tr, places, bbox,
             break
     if not cand.any():
         return []
+    if allowed is not None:
+        if (cand & allowed).any():
+            cand = cand & allowed
+        else:
+            print("  [warning] every candidate safe point is ruled out (e.g. below a slide) - "
+                  "using them anyway; pass known shelters instead")
     if terrain == "flat":
         if np.isfinite(slope[cand]).any():
             flat = cand & (slope <= max_slope)
@@ -414,9 +430,30 @@ def _write_overlay(path, flood, perm, max_side=1400):
 # --------------------------------------------------------------------------- #
 # ingest                                                                      #
 # --------------------------------------------------------------------------- #
+def _load_assets(path, bbox):
+    """Buildings / vehicles triaged by the UAV pipeline (predict_orthomosaic.py's
+    *_assets.geojson) inside bbox, as compact records for the scene."""
+    with open(path) as f:
+        fc = json.load(f)
+    w, s, e, n = bbox
+    out = []
+    for feat in fc["features"]:
+        ring = np.asarray(feat["geometry"]["coordinates"][0], float)
+        lon, lat = ring[:-1, 0].mean(), ring[:-1, 1].mean()
+        if not (w <= lon <= e and s <= lat <= n):
+            continue
+        p = feat["properties"]
+        out.append({"lon": round(float(lon), 7), "lat": round(float(lat), 7),
+                    "ring": np.round(ring, 7).tolist(), "class_name": p["class_name"],
+                    "status": p["impact_status"], "rank": int(p["priority_rank"]),
+                    "submergence": p.get("submergence_ratio")})
+    return out
+
+
 def ingest(tif, name, key=None, bbox=None, dem_path=None, threshold=0.5,
-           stride_m=STRIDE_M, exposure_m=EXPOSURE_M, safe=None):
-    """Build and save a scene from a model GeoTIFF. Returns the scene key."""
+           stride_m=STRIDE_M, exposure_m=EXPOSURE_M, safe=None, assets=None):
+    """Build and save a scene from a model GeoTIFF (+ optional UAV assets GeoJSON).
+    Returns the scene key."""
     key = key or "sar_" + re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
     print(f"Ingesting {tif} as '{key}'")
 
@@ -458,6 +495,11 @@ def ingest(tif, name, key=None, bbox=None, dem_path=None, threshold=0.5,
     for n, la, lo in safe_points:
         print(f"  safe point: {n}  ({la:.4f}, {lo:.4f})")
 
+    asset_recs = _load_assets(assets, bbox) if assets else []
+    if assets:
+        print(f"  {len(asset_recs)} UAV-triaged buildings / vehicles, "
+              f"{sum(a['rank'] <= 2 for a in asset_recs)} needing rescue (rank 1-2)")
+
     os.makedirs(SCENE_DIR, exist_ok=True)
     _write_overlay(os.path.join(SCENE_DIR, f"{key}.png"), flood, perm)
     span = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
@@ -475,6 +517,7 @@ def ingest(tif, name, key=None, bbox=None, dem_path=None, threshold=0.5,
             "exposure_m": exposure_m,
             "safe_points": safe_points,
             "safe_source": "given" if safe else "auto: dry high-ground road junctions",
+            "assets": asset_recs,
         },
         "marks": {c: [None if isinstance(v, float) and math.isnan(v) else v
                       for v in marks[c].tolist()] for c in marks.columns},
@@ -527,6 +570,12 @@ def scene_hazard(key: str) -> str:
     return _load(key)[1].get("hazard", "flood")
 
 
+def scene_assets(key: str) -> list:
+    """UAV-triaged buildings / vehicles of a scene: dicts with lon, lat, ring,
+    class_name, status, rank (1 = immediate rescue ... 5 = safe). [] if none."""
+    return _load(key)[1].get("assets", [])
+
+
 def scene_places(key: str) -> list:
     """OSM settlements fetched at ingest, [(name, lat, lon)] - used to name zones."""
     return [tuple(p) for p in _load(key)[1].get("places", [])]
@@ -553,9 +602,11 @@ def scene_meta(key: str) -> dict:
             "model": {k: m[k] for k in ("event_id", "event_date", "n_polygons", "slide_km2",
                                         "exposure_m", "safe_source")},
         }
+    uav = bool(m.get("assets"))
     return {
         "key": key, "name": m["name"], "source": "model", "hazard": "flood", "bbox": m["bbox"],
-        "subtitle": f"Flood extent detected by the Sentinel-1 model ({m['raster']})",
+        "subtitle": (f"Flood extent detected by the {'UAV (drone)' if uav else 'Sentinel-1'} "
+                     f"model ({m['raster']})"),
         "center": m["center"], "zoom": m["zoom"],
         "safe_points": [{"name": nm, "lat": la, "lon": lo} for nm, la, lo in m["safe_points"]],
         "overlay": {"url": f"/scenes/{key}.png", "bounds": [[s, w], [n, e]]},
@@ -583,6 +634,7 @@ def _main():
     ing.add_argument("--exposure-m", type=float, default=EXPOSURE_M)
     ing.add_argument("--safe", action="append", metavar="NAME,LAT,LON",
                      help="a known shelter / safe point; repeatable (default: auto)")
+    ing.add_argument("--assets", help="*_assets.geojson from flood-management-uav/predict_orthomosaic.py")
     sub.add_parser("list", help="show the ingested scenes")
     a = ap.parse_args()
 
@@ -603,7 +655,7 @@ def _main():
                 for n, la, lo in (s.rsplit(",", 2) for s in a.safe)]
     ingest(a.tif, a.name, key=a.key, bbox=tuple(a.bbox) if a.bbox else None,
            dem_path=a.dem, threshold=a.threshold, stride_m=a.stride_m,
-           exposure_m=a.exposure_m, safe=safe)
+           exposure_m=a.exposure_m, safe=safe, assets=a.assets)
 
 
 if __name__ == "__main__":

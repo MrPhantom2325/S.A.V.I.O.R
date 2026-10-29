@@ -43,6 +43,7 @@ _HW = ("motorway|trunk|primary|secondary|tertiary|residential|unclassified|"
        "tertiary_link")
 _MIRRORS = [
     "https://overpass-api.de/api/interpreter",
+    "https://overpass.openstreetmap.fr/api/interpreter",   # up when the .de pool is at capacity
     "https://lz4.overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
 ]

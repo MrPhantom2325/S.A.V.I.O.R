@@ -86,7 +86,9 @@ There are **two different class ID spaces** — do not confuse them:
 
 ## Gotchas & Non-Obvious Patterns
 
-- **Weight loading is CUDA-gated** (`models/segmentor.py` `UAVFloodSegmentor.__init__`): checkpoint is only loaded `if weights_path is not None and torch.cuda.is_available()`. On CPU, weights are silently ignored even if a valid path is provided. If running on CPU, the segmentor uses random-initialized weights.
+- **Weight loading** (`models/segmentor.py` `UAVFloodSegmentor.__init__`): the checkpoint is loaded whenever `weights_path` is given, with `map_location` set to the device. (It used to be gated on `torch.cuda.is_available()`, which silently left CPU / Apple-silicon runs on random weights.)
+
+- **Georeferenced output**: `pipeline.py` works in pixel space. `predict_orthomosaic.py` runs it frame by frame (~60 m of ground per frame, matching FloodNet photos) over a georeferenced orthomosaic and writes `*_disaster_map.tif` + `*_assets.geojson`, which `../Clustering/sar_scenes.py ingest --assets` turns into routed priority zones.
 
 - **Tiled inference threshold**: `pipeline.py` triggers `predict_tiled` only when `w > 1200 or h > 1200`. This 1200 px threshold is hardcoded, not in `config.yaml`. Tiling uses `tile_size`/`overlap` from config (default 1024 / 0.20).
 

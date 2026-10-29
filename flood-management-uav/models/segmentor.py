@@ -224,7 +224,9 @@ class UAVFloodSegmentor:
         self.num_classes = num_classes
         self.model = DeepLabV3Plus(num_classes=num_classes, pretrained=False).to(self.device)
 
-        if weights_path is not None and torch.cuda.is_available():
+        # map_location puts the weights on whatever device we have - gating this on
+        # CUDA left CPU / Apple-silicon runs on random weights without a word
+        if weights_path is not None:
             print(f"Loading segmentation checkpoint from {weights_path}...")
             state = torch.load(weights_path, map_location=self.device)
             if "model_state_dict" in state:

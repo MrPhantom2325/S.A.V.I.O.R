@@ -19,6 +19,8 @@
   const extentLayer = L.layerGroup().addTo(map); // model scenes: the detected flood raster
   const landslideLayer = L.layerGroup().addTo(map); // landslide model polygons
   const zonesLayer = L.layerGroup().addTo(map);
+  const assetsLayer = L.layerGroup().addTo(map);    // UAV-triaged buildings / vehicles
+  const RANK_COLOUR = { 1: "#ff3b3b", 2: "#ffb020", 3: "#f5e663", 4: "#5fbf7f", 5: "#5fbf7f" };
   const routesLayer = L.layerGroup().addTo(map);
   const marksLayer = L.layerGroup().addTo(map);
   const noiseLayer = L.layerGroup().addTo(map);
@@ -130,7 +132,7 @@
 
   const layerByKey = { zones: zonesLayer, routes: routesLayer,
                        marks: marksLayer, noise: noiseLayer, extent: extentLayer,
-                       landslides: landslideLayer };
+                       landslides: landslideLayer, assets: assetsLayer };
   for (const key of Object.keys(layerByKey)) {
     $("t-" + key).addEventListener("change", (e) => {
       if (e.target.checked) layerByKey[key].addTo(map);
@@ -150,8 +152,24 @@
     marksLayer.clearLayers();
     noiseLayer.clearLayers();
     landslideLayer.clearLayers();
+    assetsLayer.clearLayers();
     zoneRefs.clear();
     routeRefs.clear();
+
+    const assets = data.assets ? data.assets.features : [];
+    $("t-assets-label").hidden = !assets.length;
+    $("legend-uav").hidden = !assets.length;
+    for (const f of assets) {
+      const p = f.properties;
+      L.polygon(f.geometry.coordinates[0].map((c) => [c[1], c[0]]), {
+        color: RANK_COLOUR[p.rank] || "#5fbf7f", weight: p.rank <= 2 ? 2 : 1,
+        fillColor: RANK_COLOUR[p.rank] || "#5fbf7f", fillOpacity: p.rank <= 2 ? 0.6 : 0.25,
+      }).bindPopup(
+        `<b>${p.class_name}</b> (UAV)<br>${p.status}<br>` +
+        `triage rank ${p.rank}` + (p.submergence != null
+          ? ` &middot; ${Math.round(p.submergence * 100)}% under water` : "")
+      ).addTo(assetsLayer);
+    }
 
     // landslide polygons from the model: relaxed (possible) as outlines, strict filled
     for (const f of (data.landslides ? data.landslides.features : [])) {
@@ -214,6 +232,9 @@
             `<br>impact mean ${p.mean_impact} &middot; max ${p.max_impact}<br>`
           : p.mean_depth != null
             ? `depth mean ${p.mean_depth} cm &middot; max ${p.max_depth} cm<br>` : "") +
+        (p.rescue && (p.rescue.rank1 + p.rescue.rank2 + p.rescue.rank3)
+          ? `<span class="warn">UAV: ${p.rescue.rank1} submerged, ${p.rescue.rank2} isolated/trapped, ` +
+            `${p.rescue.rank3} threatened</span><br>` : "") +
         `${(p.localities || []).join(", ")}`
       );
       poly.addTo(zonesLayer);
@@ -266,6 +287,7 @@
       (slides ? `<span><b>${s.n_slides}</b> landslides</span>` +
         `<span class="${s.n_roads_cut ? "warn" : ""}"><b>${s.n_roads_cut}</b> roads cut</span>` : "") +
       `<span><b>${s.n_zones}</b> affected zones</span>` +
+      (s.n_rescue != null ? `<span class="${s.n_rescue ? "warn" : ""}"><b>${s.n_rescue}</b> need rescue (UAV)</span>` : "") +
       (flood ? `<span><b>${Math.round(s.max_depth_cm)}</b> cm deepest</span>` : "") +
       (s.n_cutoff
         ? `<span class="warn"><b>${s.n_cutoff}</b> cut off</span>`
@@ -281,14 +303,17 @@
       const rt = z.route;
       const evac = !rt ? "-"
         : !rt.reachable ? `<span class="warn">cut off</span>`
-        : `<span title="to ${rt.safe_name}">${rt.bearing}&nbsp;${rt.distance_km}&nbsp;km</span>`;
+        : `<span title="to ${rt.safe_name}">${rt.bearing} ${rt.distance_km}&nbsp;km</span>`;
       const slide = z.hazard === "landslide";
       const peak = slide ? `<span title="impact 0-100">${z.max_impact ?? "-"}</span>`
                          : `${z.max_depth ?? "-"}`;
       tr.innerHTML =
         `<td><span class="chip" style="background:${data.tier_colour[z.tier]}">${z.tier}</span></td>` +
         `<td title="${slide ? "landslide" : "flood"}: ${z.name}">` +
-        `<span class="hz ${slide ? "landslide" : "flood"}"></span>${nm}</td>` +
+        `<span class="hz ${slide ? "landslide" : "flood"}"></span>` +
+        (z.rescue && z.rescue.rank1 + z.rescue.rank2
+          ? `<span class="rescue" title="UAV: buildings/vehicles needing rescue">` +
+            `${z.rescue.rank1 + z.rescue.rank2}</span> ` : "") + `${nm}</td>` +
         `<td>${(z.severity_score ?? 0).toFixed(3)}</td>` +
         `<td>${z.n_marks}</td>` +
         `<td>${peak}</td>` +

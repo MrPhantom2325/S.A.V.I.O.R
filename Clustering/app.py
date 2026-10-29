@@ -28,8 +28,9 @@ from cities import (CITIES, DEFAULT_CITY, inundated_marks, generate_candidates,
 from flood_zones import FloodSeverityZones, _hull_ring_lonlat
 from landslides import hazard_for
 from routing import compute_routes
-from sar_scenes import (SCENE_DIR, scene_config, scene_hazard, scene_keys, scene_marks,
-                        scene_meta, scene_places)
+from sar_scenes import (SCENE_DIR, scene_assets, scene_config, scene_hazard, scene_keys,
+                        scene_marks, scene_meta, scene_places)
+from scipy.spatial import cKDTree
 
 app = Flask(__name__)
 
@@ -97,8 +98,37 @@ def _zones(marks, sev_col, eps_m, min_samples, weight, hazard, offset):
     return mark_feats, zone_feats, rows, int(model.n_noise_)
 
 
+def _attach_assets(result, assets, eps_m):
+    """UAV-triaged buildings / vehicles: map layer + per-zone rescue counts.
+    Each asset belongs to the zone of its nearest clustered mark within eps_m."""
+    result["assets"]["features"] = [
+        {"type": "Feature",
+         "properties": {k: a[k] for k in ("class_name", "status", "rank", "submergence")},
+         "geometry": {"type": "Polygon", "coordinates": [a["ring"]]}}
+        for a in assets]
+    pts = [(f["geometry"]["coordinates"], f["properties"]["zone"])
+           for f in result["marks"]["features"] if f["properties"]["zone"] >= 0]
+    if not pts or not assets:
+        return
+    lat0 = float(np.mean([a["lat"] for a in assets]))
+    mx = 111_320.0 * np.cos(np.radians(lat0))
+    xy = np.array([[c[0] * mx, c[1] * 111_320.0] for c, _ in pts])
+    zone_of = np.array([z for _, z in pts])
+    d, i = cKDTree(xy).query(np.array([[a["lon"] * mx, a["lat"] * 111_320.0] for a in assets]))
+    counts = {}
+    for a, dist, idx in zip(assets, d, i):
+        if dist <= eps_m and a["rank"] <= 3:
+            c = counts.setdefault(int(zone_of[idx]), {"rank1": 0, "rank2": 0, "rank3": 0})
+            c[f"rank{a['rank']}"] += 1
+    for zf in result["zones"]["features"]:
+        zf["properties"]["rescue"] = counts.get(int(zf["properties"]["zone"]),
+                                                {"rank1": 0, "rank2": 0, "rank3": 0})
+    result["stats"]["n_rescue"] = sum(a["rank"] <= 2 for a in assets)
+
+
 def run_flood(city_key, stage_m, seed, eps_m, min_samples, depth_weight):
     places = ()
+    assets = []
     if city_key in CITIES:
         marks = inundated_marks(city_key, stage_m, seed=seed)
         total_candidates = len(generate_candidates(city_key, seed))
@@ -111,6 +141,7 @@ def run_flood(city_key, stage_m, seed, eps_m, min_samples, depth_weight):
         total_candidates = len(water)
         meta, config = scene_meta(city_key), scene_config(city_key)
         places = scene_places(city_key)
+        assets = scene_assets(city_key)
 
     # Landslides mapped anywhere in this road network - a landslide scene, or a
     # flood scene / city that a mapped slide happens to fall in.
@@ -130,6 +161,7 @@ def run_flood(city_key, stage_m, seed, eps_m, min_samples, depth_weight):
         "zones": {"type": "FeatureCollection", "features": []},
         "routes": {"type": "FeatureCollection", "features": []},
         "landslides": ls["geojson"] if ls else {"type": "FeatureCollection", "features": []},
+        "assets": {"type": "FeatureCollection", "features": []},
         "summary": [],
         "stats": {"n_wet": int(len(marks)), "n_candidates": int(total_candidates),
                   "n_zones": 0, "n_noise": 0, "n_cutoff": 0,
@@ -157,6 +189,7 @@ def run_flood(city_key, stage_m, seed, eps_m, min_samples, depth_weight):
         result["zones"]["features"] += zf
         result["summary"] += rows
 
+    _attach_assets(result, assets, eps_m)
     if not result["zones"]["features"]:
         return result
 

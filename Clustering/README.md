@@ -122,7 +122,30 @@ python app.py                                  # "Detected by the landslide mode
 Relaxed for blocking because a missed slide would route evacuees into it; strict
 for zones because a false one would send rescuers to the wrong place. A slide
 zone's route starts at the nearest open road off the debris (its access point).
-Safe points are road junctions at least 800 m from any debris on slopes under 8°.
+Safe points are road junctions at least 800 m from any debris, on slopes under 8°,
+and off every slide's **runout path**: from each debris cell, steepest descent is
+traced for 5 km on a smoothed, pit-filled DEM, and junctions within 300 m of those
+paths are ruled out. Without that, the flat valley floor below a slide - where a
+debris flow ends up - looks like the ideal refuge: for Wayanad 2024 the first
+pick was Chooralmala, the village the flow destroyed; with the runout guard it is
+Puthumala, across the spur in the next drainage.
+
+## Drone (UAV) flood maps
+
+`../flood-management-uav/predict_orthomosaic.py` runs the UAV models over a
+georeferenced drone orthomosaic and writes the same kind of `*_disaster_map.tif`
+plus `*_assets.geojson` (buildings / vehicles with triage rank). Ingest both:
+
+```
+python sar_scenes.py ingest ../flood-management-uav/outputs/flight_disaster_map.tif \
+    --name "Place, date" --stride-m 30 --assets ../flood-management-uav/outputs/flight_assets.geojson
+```
+
+Rasters finer than 2 m are read at 2 m (marks are tens of metres apart). Each
+zone then counts the buildings / vehicles inside it that need rescue - submerged
+(rank 1) or isolated / trapped (rank 2) - shown as a red badge in the zone table,
+and the triaged footprints are drawn on the map. Tiers are still from depth x
+density; the badge tells rescuers where people are.
 
 The layer is global: any flood scene or city whose roads overlap a mapped slide
 gets both hazards - landslide zones next to the flood zones, and routes that

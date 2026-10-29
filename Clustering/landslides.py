@@ -42,6 +42,7 @@ import os
 
 import numpy as np
 import pandas as pd
+from scipy import ndimage
 from scipy.spatial import cKDTree
 
 import roads
@@ -69,6 +70,8 @@ PAD_KM = 3.0              # an event scene extends this far past its slides
 MIN_SIDE_KM = 8.0
 SAFE_CLEAR_M = 800.0      # a safe point keeps this far from any debris
 SAFE_MAX_SLOPE = 8.0      # ...and sits on ground flatter than this (degrees)
+RUNOUT_M = 5000.0         # ...and off the path debris would take downhill, traced this far
+RUNOUT_BUFFER_M = 300.0   # ...by at least this much (lateral spread of the flow)
 
 
 # --------------------------------------------------------------------------- #
@@ -322,6 +325,81 @@ def events() -> list[dict]:
     return rows
 
 
+def _fill_pits(z, eps=1e-3):
+    """Priority-flood depression filling (Barnes et al. 2014) with a tiny gradient,
+    so steepest descent from any cell runs on to the grid edge instead of
+    stopping in a DEM pit (noise, or a flat valley floor)."""
+    import heapq
+    h, w = z.shape
+    out = z.copy()
+    seen = np.zeros((h, w), bool)
+    heap = []
+    for r, c in ([(0, j) for j in range(w)] + [(h - 1, j) for j in range(w)]
+                 + [(i, 0) for i in range(1, h - 1)] + [(i, w - 1) for i in range(1, h - 1)]):
+        if not seen[r, c]:
+            seen[r, c] = True
+            heapq.heappush(heap, (out[r, c], r, c))
+    while heap:
+        e, r, c = heapq.heappop(heap)
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < h and 0 <= nc < w and not seen[nr, nc]:
+                    seen[nr, nc] = True
+                    out[nr, nc] = max(out[nr, nc], e + eps)
+                    heapq.heappush(heap, (out[nr, nc], nr, nc))
+    return out
+
+
+def _runout_cells(dem, starts_rc, max_steps):
+    """Grid cells on the steepest-descent paths from each start (D8 on a smoothed,
+    pit-filled DEM), followed until the grid edge or max_steps."""
+    filled = np.where(np.isnan(dem), np.nanmax(dem), dem)      # unknown = high: flow avoids it
+    z = np.pad(_fill_pits(ndimage.gaussian_filter(filled, 2.0)), 1, constant_values=np.inf)
+    h, w = dem.shape
+    path = np.zeros((h, w), bool)
+    r, c = starts_rc[:, 0] + 1, starts_rc[:, 1] + 1               # padded coordinates
+    dr = np.array([-1, -1, -1, 0, 0, 1, 1, 1])
+    dc = np.array([-1, 0, 1, -1, 1, -1, 0, 1])
+    for _ in range(max_steps):
+        path[r - 1, c - 1] = True
+        nz = z[r[:, None] + dr, c[:, None] + dc]
+        k = nz.argmin(axis=1)
+        moving = nz[np.arange(len(r)), k] < z[r, c]
+        if not moving.any():
+            break
+        r, c = (r + dr[k])[moving], (c + dc[k])[moving]
+    return path
+
+
+def _not_in_runout(g, dem, tr, bbox):
+    """
+    Road nodes clear of every slide's runout path. Debris runs downhill along
+    the drainage, so the flat valley floor below a slide - the obvious-looking
+    refuge - is where it ends up (Chooralmala, Wayanad 2024). From every debris
+    cell, follow steepest descent for up to RUNOUT_M; nodes within
+    RUNOUT_BUFFER_M of those paths are not safe.
+    """
+    h, w = dem.shape
+    starts = []
+    for p in polygons_in(bbox, "relaxed"):
+        pts = _interior(p, DEBRIS_STEP_M, "relaxed")
+        pts = pts[::max(1, len(pts) // 200)]
+        rc = np.column_stack([((pts[:, 1] - tr.f) / tr.e).astype(int),
+                              ((pts[:, 0] - tr.c) / tr.a).astype(int)])
+        starts.append(rc[(rc[:, 0] >= 0) & (rc[:, 0] < h) & (rc[:, 1] >= 0) & (rc[:, 1] < w)])
+    if not starts or not sum(len(s) for s in starts):
+        return np.ones(g.n_nodes, bool)
+    path = _runout_cells(dem, np.vstack(starts), int(RUNOUT_M / DEBRIS_STEP_M))
+    pr, pc = np.nonzero(path)
+    p_lon, p_lat = tr.c + (pc + 0.5) * tr.a, tr.f + (pr + 0.5) * tr.e
+    mx = _M_PER_DEG * math.cos(math.radians((bbox[1] + bbox[3]) / 2))
+    lat, lon = g.coords[:, 0].astype(float), g.coords[:, 1].astype(float)
+    d = cKDTree(np.column_stack([p_lon * mx, p_lat * _M_PER_DEG])).query(
+        np.column_stack([lon * mx, lat * _M_PER_DEG]))[0]
+    return d > RUNOUT_BUFFER_M
+
+
 def _pretty(eid):
     """wayanad_in_2024 -> 'Wayanad, IN (2024)'."""
     parts = eid.split("_")
@@ -385,9 +463,13 @@ def ingest(event_id, pad_km=PAD_KM, safe=None):
                            ["lon", "lat"]].to_numpy()
         if not len(demand):
             demand = haz["debris_ll"]
+        allowed = _not_in_runout(g, dem, tr, bbox) if dem is not None else None
+        if allowed is not None:
+            print(f"  {int((~allowed).sum())} of {g.n_nodes} road nodes lie on a slide's "
+                  f"downhill runout path - not used as safe points")
         safe_points = sar_scenes._safe_points(
             g, haz["debris_ll"], demand, dem, tr, places, bbox,
-            buffer_m=SAFE_CLEAR_M, terrain="flat", max_slope=SAFE_MAX_SLOPE)
+            buffer_m=SAFE_CLEAR_M, terrain="flat", max_slope=SAFE_MAX_SLOPE, allowed=allowed)
     if not safe_points:
         raise SystemExit("no road junction clear of the slides found for a safe point - pass --safe")
     for nm, la, lo in safe_points:
@@ -404,7 +486,8 @@ def ingest(event_id, pad_km=PAD_KM, safe=None):
             "n_polygons": haz["n_polygons"], "slide_km2": haz["slide_km2"],
             "exposure_m": EXPOSURE_M,
             "safe_points": safe_points,
-            "safe_source": "given" if safe else "auto: road junctions on stable ground clear of the slides",
+            "safe_source": "given" if safe else ("auto: road junctions on stable ground clear of "
+                                                 "the slides, not below them"),
             "places": [[nm, round(la, 6), round(lo, 6)] for nm, la, lo in places],
         },
         "marks": {c: [] for c in ("lon", "lat", "depth_cm", "ground_elev_m", "exposed", "area")},

@@ -97,6 +97,7 @@
         <label><input type="checkbox" id="t-noise" checked> Noise marks</label>
         <label id="t-extent-label" hidden><input type="checkbox" id="t-extent" checked> Model flood extent</label>
         <label id="t-landslides-label" hidden><input type="checkbox" id="t-landslides" checked> Landslides (model)</label>
+        <label id="t-assets-label" hidden><input type="checkbox" id="t-assets" checked> Buildings &amp; vehicles (UAV)</label>
       </div>
     </div>
   </aside>
@@ -117,6 +118,13 @@
       <div class="row"><span class="sw ls-sw"></span> mapped slide</div>
       <div class="row"><span class="sw ls-cut-sw"></span> slide cutting a road</div>
       <div class="row"><span class="sw ls-relaxed-sw"></span> possible slide (relaxed)</div>
+    </div>
+    <div id="legend-uav" hidden>
+      <h4 style="margin-top:8px">UAV triage</h4>
+      <div class="row"><span class="sw" style="background:#ff3b3b"></span> submerged &mdash; rescue now</div>
+      <div class="row"><span class="sw" style="background:#ffb020"></span> isolated / trapped</div>
+      <div class="row"><span class="sw" style="background:#f5e663"></span> water at the perimeter</div>
+      <div class="row"><span class="sw" style="background:#5fbf7f"></span> dry</div>
     </div>
     <h4 style="margin-top:8px">Routing</h4>
     <div class="row"><span class="sw route-sw"></span> evacuation route</div>

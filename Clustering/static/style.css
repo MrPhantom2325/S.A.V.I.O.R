@@ -100,14 +100,14 @@ body {
 #stats b { color: var(--accent); font-size: 15px; }
 .warn { color: #ff8f6b; }
 #stats .warn b { color: #ff8f6b; }
-td.evac { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+td.evac { font-variant-numeric: tabular-nums; color: var(--muted); line-height: 1.25; }
 
 .toggles { display: flex; flex-direction: column; gap: 6px; }
 .toggles label { display: flex; align-items: center; gap: 7px; font-size: 12.5px;
   color: var(--muted); }
 
 table { width: 100%; border-collapse: collapse; font-size: 12px; }
-th, td { text-align: right; padding: 5px 5px; border-bottom: 1px solid var(--line); }
+th, td { text-align: right; padding: 5px 4px; border-bottom: 1px solid var(--line); }
 th:nth-child(2), td:nth-child(2) { text-align: left; }
 th { color: var(--muted); font-weight: 600; font-size: 10px;
   text-transform: uppercase; letter-spacing: .03em; }
@@ -164,3 +164,8 @@ tbody tr:hover { background: #ffffff0d; }
 .hz.landslide { width: 0; height: 0; background: none;
   border-left: 4.5px solid transparent; border-right: 4.5px solid transparent;
   border-bottom: 8px solid #c08a3e; }
+
+/* UAV triage */
+.rescue { display: inline-block; min-width: 16px; padding: 0 4px; border-radius: 8px;
+  background: #ff3b3b; color: #fff; font-size: 10px; font-weight: 700; text-align: center; }
+td:nth-child(2) { white-space: nowrap; max-width: 84px; overflow: hidden; text-overflow: ellipsis; }

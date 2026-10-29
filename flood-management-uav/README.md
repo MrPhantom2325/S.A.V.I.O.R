@@ -91,6 +91,27 @@ uv run python pipeline.py --image data/floodnet/images/uav_flood_0001.jpg --outp
 - `outputs/<name>_flood_mask.png`: Binary inundation mask (1=Flooded, 0=Dry).
 - `outputs/<name>_disaster_report.json`: Quantitative disaster metrics including total flooded percentage, submerged building count, and NDRF/SDMA severity category.
 
+### 3b. Map a Whole Flight for Evacuation Routing
+
+`pipeline.py` works in image pixels. For routing, run it over a **georeferenced
+orthomosaic** (ODM / Pix4D / DroneDeploy / OpenAerialMap GeoTIFF) instead:
+
+```bash
+uv run python predict_orthomosaic.py --ortho flight.tif --output-dir outputs
+cd ../Clustering
+python sar_scenes.py ingest ../flood-management-uav/outputs/flight_disaster_map.tif \
+    --name "Place, date" --stride-m 30 --assets ../flood-management-uav/outputs/flight_assets.geojson
+```
+
+The mosaic is cut into frames covering ~60 m of ground (`--frame-m`), the same
+scale as a FloodNet photo, since the segmentor resizes each frame to 512 px.
+Each frame is read with a margin and only its core kept, so every building is
+assessed once. Outputs: `*_disaster_map.tif` (0 dry, 1 flood, 2 pool, 255 no
+imagery, on the mosaic's grid), `*_assets.geojson` (buildings / vehicles with
+impact status and triage rank, EPSG:4326) and `*_report.json`. In the routing
+viewer each zone then shows how many buildings / vehicles inside it need
+rescue (rank 1-2), and the triaged footprints are drawn on the map.
+
 ### 4. Evaluate Performance
 
 Compute dataset-wide mIoU, class-specific IoUs (Water, Flooded Roads, Flooded Buildings), and detector mAP:
