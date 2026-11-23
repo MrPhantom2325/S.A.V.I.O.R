@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.A.V.I.O.R story</title>
+<meta name="description" content="How S.A.V.I.O.R turns satellite images of floods and landslides into priority zones and safe evacuation routes - told through Assam and Wayanad.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/story.css">
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand">S.A.V.I.O.R</div>
+  <nav id="chapters" aria-label="Chapters">
+    <a href="#" data-jump="hero">Intro</a>
+    <a href="#" data-jump="pipeline">How it works</a>
+    <a href="#" data-jump="a1" class="flood">Assam</a>
+    <a href="#" data-jump="w1" class="slide">Wayanad</a>
+    <a href="#" data-jump="compare">Side by side</a>
+    <a href="#" data-jump="limits">Limits</a>
+    <a href="#" data-jump="live">Try it live</a>
+    <a href="#" data-jump="credits">Credits</a>
+  </nav>
+  <div id="progress"><div id="progress-fill"></div></div>
+</header>
+<div id="counter" hidden></div>
+
+<main id="story">
+<section id="steps">
+
+  <!-- 0 HERO -->
+  <article class="step hero" data-step="hero" data-chapter="Intro">
+    <div class="card">
+      <p class="kicker"><span data-m="team.dept"></span></p>
+      <h1>S.A.V.I.O.R</h1>
+      <p class="expand">Strategic AI for Vision-based Incident Observation &amp; Rescue</p>
+      <p class="lede">When disaster strikes, every minute counts.<br>Where do rescuers go &mdash; and how do they get there safely?</p>
+      <dl class="team">
+        <dt>Team</dt><dd><span data-m="team.authors"></span></dd>
+        <dt>Guide</dt><dd><span data-m="team.guide"></span></dd>
+      </dl>
+      <p class="keys"><kbd>&rarr;</kbd> / <kbd>&larr;</kbd> or <kbd>PgDn</kbd> / <kbd>PgUp</kbd> to step &middot; <kbd>P</kbd> step counter &middot; <kbd>F</kbd> fullscreen &middot; <kbd>B</kbd> basemap</p>
+    </div>
+  </article>
+
+  <!-- 1 PROBLEM -->
+  <article class="step" data-step="problem" data-chapter="The problem">
+    <div class="card">
+      <p class="kicker">The problem</p>
+      <h2>Three things go wrong in the first hours</h2>
+      <ul class="bullets">
+        <li><b>Clouds hide the flood.</b> Monsoon floods come with monsoon cloud &mdash; optical satellites see the cloud tops, not the water.</li>
+        <li><b>Landslides cut the roads.</b> The road a map app suggests may be under debris.</li>
+        <li><b>The shortest path is not the safe path.</b> Navigation that ignores the hazard sends teams straight through deep water or debris.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 2 PIPELINE -->
+  <article class="step" data-step="pipeline" data-chapter="How it works">
+    <div class="card">
+      <p class="kicker">How S.A.V.I.O.R works</p>
+      <h2>Two hazard models, one routing layer</h2>
+      <p>A <b class="c-flood">flood model</b> reads Sentinel-1 radar; a <b class="c-slide">landslide model</b> compares Landsat images from before and after. Each writes a map of the hazard.</p>
+      <p>Both maps feed the <b>same</b> zoning and routing layer: it groups affected places into priority zones, ranks them, and routes every zone to safe ground on the real road network &mdash; around deep water <em>and</em> debris.</p>
+    </div>
+  </article>
+
+  <!-- CHAPTER 1: ASSAM -->
+  <article class="step chapter-start" data-step="a1" data-chapter="Chapter 1 · Assam">
+    <div class="card">
+      <p class="kicker c-flood">Chapter 1 &middot; Assam floods</p>
+      <h2>Monsoon floods on the Brahmaputra</h2>
+      <p>On <b data-m="a24.post_date"></b>, during the monsoon floods, the Sentinel-1 satellite passed over the Brahmaputra valley in Assam.</p>
+      <p class="context">People affected (official figure): <span data-m="a24.context"></span></p>
+    </div>
+  </article>
+
+  <article class="step" data-step="a2" data-chapter="Chapter 1 · Assam">
+    <div class="card">
+      <p class="kicker c-flood">What the satellite saw</p>
+      <h2>Radar sees through cloud</h2>
+      <p>Drag the divider: <b data-m="a24.pre_date"></b> on the left, <b data-m="a24.post_date"></b> on the right.</p>
+      <p>Radar sends its own microwave pulse. Calm water reflects it away like a mirror, so <b>water looks dark</b> &mdash; cloud or no cloud.</p>
+      <p class="small">Display imagery: the same two Sentinel-1A passes, terrain-corrected (Sentinel-1 RTC, Microsoft Planetary Computer).</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="a3" data-chapter="Chapter 1 · Assam">
+    <div class="card">
+      <p class="kicker c-flood">What the model found &mdash; <span data-m="a24.month"></span></p>
+      <h2>One full scene, in <span data-m="a24.inference_s" data-u></span></h2>
+      <div class="statrow">
+        <div class="stat"><span class="num" data-m="a24.flood_km2" data-u></span><span class="lbl">mapped as active flood</span></div>
+        <div class="stat"><span class="num" data-m="a24.perm_km2" data-u></span><span class="lbl">permanent water, from the <span data-m="a24.pre_date"></span> baseline</span></div>
+      </div>
+      <p>The model ran over a scene of more than <span data-m="a24.area_km2" data-u></span> on one GPU.</p>
+      <p class="caveat">These areas are a <b>model estimate</b>; they have not been checked against an independent reference map.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="a4" data-chapter="Chapter 1 · Assam">
+    <div class="card">
+      <p class="kicker c-flood">How S.A.V.I.O.R plans the response &mdash; Silghat&ndash;Kaliabor, Assam</p>
+      <h2>From a flood map to a rescue plan</h2>
+      <p class="notice"><b>Different acquisition.</b> The zones and routes that follow were computed on the Sen1Floods11 India event (Sentinel-1, <span data-m="mos.event_date"></span>): <span data-m="mos.n_chips"></span> hand-labelled chips over the same stretch of the Brahmaputra, mosaicked and run through the model. The <span data-m="a24.month"></span> scene has not been routed yet.</p>
+      <p>Blue is what the model mapped as water: <span data-m="mos.flood_km2" data-u></span> in this window.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="a5" data-chapter="Chapter 1 · Assam">
+    <div class="card">
+      <p class="kicker c-flood">A bug worth telling</p>
+      <h2>The radar band that disappeared</h2>
+      <p>Our preprocessing decided "is this band in decibels?" by checking for any pixel above <span data-m="model.bug_threshold"></span>. Bright buildings exceed that, so decibel images were log-transformed <b>a second time</b> &mdash; and wiped out. <span data-m="model.bug_chips"></span> Assam chips were hit.</p>
+      <p>Fixing the test, with the <b>same weights</b>:</p>
+      <div class="statrow">
+        <div class="stat"><span class="num"><span data-m="model.test_iou_old" data-u></span> &rarr; <span data-m="model.test_iou_fixed" data-u></span></span><span class="lbl">Sen1Floods11 test IoU (<span data-m="model.n_test"></span> chips)</span></div>
+      </div>
+      <p>On Assam: IoU <b data-m="mos.iou_all68"></b> over all <span data-m="mos.n_chips"></span> chips, <b data-m="mos.iou_test14"></b> on the chips the model never saw. Re-run here on those <span data-m="unitbug.n_chips"></span> unseen chips: <span data-m="unitbug.test14_old"></span> &rarr; <span data-m="unitbug.test14_fixed"></span>.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="a6" data-chapter="Chapter 1 · Assam">
+    <div class="card">
+      <p class="kicker c-flood">How deep, and where</p>
+      <h2>Depth from the terrain</h2>
+      <p>The model says <em>where</em> the water is, not how deep. S.A.V.I.O.R takes the ground height at the nearest dry edge as the water surface, and subtracts the ground underneath.</p>
+      <p><span data-m="mos.n_marks"></span> flooded cells; <span data-m="mos.n_exposed"></span> of them lie within reach of a road &mdash; places rescuers can actually get to.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="a7" data-chapter="Chapter 1 · Assam">
+    <div class="card">
+      <p class="kicker c-flood">Priority zones</p>
+      <h2><span data-m="mos.n_zones"></span> zones, ranked</h2>
+      <p>DBSCAN groups nearby flooded cells into zones; each gets a severity score from depth and density, then a tier.</p>
+      <ul class="tiers">
+        <li><i class="t-critical"></i>Critical <b data-m="mos.tier_critical"></b></li>
+        <li><i class="t-high"></i>High <b data-m="mos.tier_high"></b></li>
+        <li><i class="t-moderate"></i>Moderate <b data-m="mos.tier_moderate"></b></li>
+        <li><i class="t-low"></i>Low <b data-m="mos.tier_low"></b></li>
+      </ul>
+      <p class="small">Click a zone on the map for its score and depth.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="a8" data-chapter="Chapter 1 · Assam">
+    <div class="card">
+      <p class="kicker c-flood">Getting help in &mdash; the shortest path</p>
+      <h2>The quickest route is a trap</h2>
+      <div class="big naive"><span data-m="route.sp_zones_gt2m"></span><small>of <span data-m="route.n_zones_compared"></span> zones</small></div>
+      <p>Routing by distance alone, the shortest path entered water deeper than <b data-m="route.danger_m" data-u></b> for these zones &mdash; up to <b data-m="route.sp_max_cm" data-u></b>. <span class="c-danger">Red</span> marks those stretches.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="a9" data-chapter="Chapter 1 · Assam">
+    <div class="card">
+      <p class="kicker c-flood">Getting help in &mdash; S.A.V.I.O.R</p>
+      <h2>Depth-aware routes</h2>
+      <div class="big savior"><span data-m="route.da_zones_gt2m"></span><small>routes in water over <span data-m="route.danger_m" data-u></span></small></div>
+      <p>Every road segment costs more the deeper its water, and roads are <b>blocked above <span data-m="route.block_cm" data-u></span></b>. One search from all safe points routes every zone at once. No S.A.V.I.O.R route went deeper than <b data-m="route.da_max_cm" data-u></b>.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="a10" data-chapter="Chapter 1 · Assam">
+    <div class="card">
+      <p class="kicker c-flood">When there is no road out</p>
+      <h2><span data-m="mos.cutoff_name"></span>: flagged for boat / air rescue</h2>
+      <p>The highest-scoring zone sits in water averaging <b data-m="mos.cutoff_mean_cm" data-u></b>. Every road out crosses water above the block depth, so S.A.V.I.O.R reports it <b>cut off</b> instead of drawing a route into it. (The shortest path happily drew one.)</p>
+      <p class="caveat">This zone lies on the Brahmaputra channel itself: the mosaic has no dry-season baseline, so the river counts as flood. The flag should be read with the map.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="a11" data-chapter="Chapter 1 · Assam">
+    <div class="card">
+      <p class="kicker c-flood">The trade-off</p>
+      <h2>Longer, but drier</h2>
+      <div class="statrow">
+        <div class="stat"><span class="num"><span data-m="route.wet100_sp_km" data-u></span> &rarr; <span data-m="route.wet100_da_km" data-u></span></span><span class="lbl">driven through water deeper than <span data-m="route.wet_m" data-u></span> (<span data-m="route.wet100_change_pct" data-u></span>)</span></div>
+        <div class="stat"><span class="num" data-m="route.len_change_pct" data-u></span><span class="lbl">longer routes overall</span></div>
+      </div>
+      <p class="small">Over the <span data-m="route.n_common"></span> zones both methods route. Some wet distance remains because each route starts inside the flood; that first leg may need a boat. Zoning and routing for this scene took <span data-m="speed.zoning_routing_s" data-u></span> on a CPU.</p>
+    </div>
+  </article>
+
+  <!-- CHAPTER 2: WAYANAD -->
+  <article class="step chapter-start" data-step="w1" data-chapter="Chapter 2 · Wayanad">
+    <div class="card">
+      <p class="kicker c-slide">Chapter 2 &middot; Wayanad landslide</p>
+      <h2>A debris flow down the valley</h2>
+      <p>On <b data-m="ls.wayanad_date"></b> a debris flow started above Punchirimattam in Wayanad, Kerala, and ran down the valley through Mundakkai and Chooralmala.</p>
+      <div class="statrow">
+        <div class="stat"><span class="num" data-m="ls.wayanad_dead"></span><span class="lbl">bodies found</span></div>
+        <div class="stat"><span class="num" data-m="ls.wayanad_missing"></span><span class="lbl">reported missing</span></div>
+      </div>
+      <p class="small">As on <span data-m="ls.toll_date"></span> &mdash; Kerala State Disaster Management Authority.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="w2" data-chapter="Chapter 2 · Wayanad">
+    <div class="card">
+      <p class="kicker c-slide">What the satellite saw</p>
+      <h2>A scar down the valley</h2>
+      <p>Landsat, same dry season, a year apart: <b data-m="ls.landsat_pre"></b> on the left, <b data-m="ls.landsat_post"></b> on the right.</p>
+      <p class="small">Display imagery: Landsat 8/9 Collection 2 Level-2, <span data-m="ls.landsat_res_m" data-u></span> pixels (Microsoft Planetary Computer).</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="w3" data-chapter="Chapter 2 · Wayanad">
+    <div class="card">
+      <p class="kicker c-slide">Vegetation loss</p>
+      <h2>Where the green disappeared</h2>
+      <p>A drop in NDVI &mdash; a vegetation index &mdash; between the two dates highlights the stripped slopes: <span data-m="ls.ndvi_loss_km2" data-u></span> drops by more than <span data-m="ls.ndvi_threshold"></span>.</p>
+      <p class="small">Display layer only: NDVI also drops on harvested fields, so it is not the model's detection.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="w4" data-chapter="Chapter 2 · Wayanad">
+    <div class="card">
+      <p class="kicker c-slide">What the model found</p>
+      <h2>Strict and relaxed slides</h2>
+      <p>The landslide model compares before/after Landsat composites and keeps two versions of its answer:</p>
+      <ul class="bullets">
+        <li><b>Strict</b> (solid) &mdash; precision-first. Used for <b>priority zones</b>: a false slide would send rescuers to the wrong slope.</li>
+        <li><b>Relaxed</b> (dashed) &mdash; recall-first. Used to <b>block roads</b>: a missed slide would send evacuees into debris.</li>
+      </ul>
+      <p>Here: <span data-m="ls.n_strict"></span> strict slides covering <span data-m="ls.slide_km2" data-u></span>; <span data-m="ls.roads_cut"></span> of them cut a road.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="w5" data-chapter="Chapter 2 · Wayanad">
+    <div class="card">
+      <p class="kicker c-slide">Where the debris goes</p>
+      <h2>Blocked roads and the runout path</h2>
+      <p>Roads within <span data-m="ls.block_buffer_m" data-u></span> of debris are blocked (<span data-m="ls.blocked_edges"></span> segments here); within <span data-m="ls.risk_m" data-u></span> they cost <span data-m="ls.risk_factor"></span> more.</p>
+      <p>Debris runs downhill along the drainage. From every slide, S.A.V.I.O.R traces steepest descent for <span data-m="ls.runout_km" data-u></span> on the terrain (blue).</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="w6" data-chapter="Chapter 2 · Wayanad">
+    <div class="card">
+      <p class="kicker c-slide">The runout guard</p>
+      <h2>The obvious refuge is the danger zone</h2>
+      <p>Picked on distance and slope alone, the best safe point was a flat, well-connected junction in <b data-m="ls.safe_old"></b> &mdash; on the valley floor the debris flow destroyed.</p>
+      <p>With the runout guard, <span data-m="ls.runout_nodes"></span> of <span data-m="ls.graph_nodes"></span> road junctions are ruled out, and the safe point moves to <b data-m="ls.safe_new"></b>, across the spur in the next drainage.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="w7" data-chapter="Chapter 2 · Wayanad">
+    <div class="card">
+      <p class="kicker c-slide">Getting help in</p>
+      <h2>Debris-blind vs S.A.V.I.O.R</h2>
+      <p>At Wayanad, <span data-m="ls.wayanad_blind_cross"></span> debris-blind routes cross mapped debris; <span data-m="ls.wayanad_aware_cross"></span> S.A.V.I.O.R routes do.</p>
+      <div class="big naive"><span data-m="ls28.blind_pct" data-u></span><small>of debris-blind routes cross debris</small></div>
+      <p>Across <span data-m="ls28.n_scenes"></span> landslide events: <span data-m="ls28.blind_cross"></span> of <span data-m="ls28.blind_routes"></span> debris-blind routes, against <b class="c-savior"><span data-m="ls28.aware_cross"></span> of <span data-m="ls28.aware_routes"></span></b> S.A.V.I.O.R routes &mdash; for routes only <span data-m="ls28.len_change_pct" data-u></span> longer.</p>
+    </div>
+  </article>
+
+  <article class="step" data-step="w8" data-chapter="Chapter 2 · Wayanad">
+    <div class="card">
+      <p class="kicker c-slide">Being honest about Wayanad</p>
+      <h2>We see only part of the disaster</h2>
+      <p>The model mapped <span data-m="ls.n_strict"></span> slides covering <span data-m="ls.slide_km2" data-u></span>. That very likely <b>underestimates</b> the real event:</p>
+      <ul class="bullets">
+        <li><b><span data-m="ls.landsat_res_m" data-u></span> Landsat pixels</b> are coarse for a long, narrow debris channel.</li>
+        <li><b><span data-m="ls.composite_days" data-u></span> pre/post composites</b> blend many dates, diluting the change.</li>
+        <li><b>The scene is centred on the town</b>, not the slide source higher up the valley.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 5 SIDE BY SIDE -->
+  <article class="step" data-step="compare" data-chapter="Side by side">
+    <div class="card">
+      <p class="kicker">Side by side</p>
+      <h2>Same idea, two hazards</h2>
+      <p>For both disasters, routing that ignores the hazard sends a large share of routes into it. S.A.V.I.O.R's shared routing layer sends none.</p>
+      <p class="small">The measures differ: for floods, routes entering water deeper than <span data-m="route.danger_m" data-u></span>; for landslides, routes passing within <span data-m="ls.block_buffer_m" data-u></span> of mapped debris.</p>
+    </div>
+  </article>
+
+  <!-- 6 LIMITS -->
+  <article class="step" data-step="limits" data-chapter="Limits">
+    <div class="card">
+      <p class="kicker">What we learned &mdash; and what we can't claim</p>
+      <h2>Limits</h2>
+      <ul class="bullets tight">
+        <li><b>Flood accuracy is moderate.</b> Assam IoU <span data-m="mos.iou_all68"></span> (<span data-m="mos.iou_test14"></span> on unseen chips). The weights were trained before the unit fix and should be retrained.</li>
+        <li><b>Depth is estimated, not measured</b> &mdash; from a <span data-m="ls.dem_res_m" data-u></span> DEM, rough on a flat floodplain.</li>
+        <li><b>Tiers are relative</b> within a scene (quantile cut-offs): every scene has a Critical zone.</li>
+        <li><b>The landslide model learns from pseudo-labels</b> and overfits: training F1 <span data-m="ls.event_train_f1"></span> vs <span data-m="ls.event_val_f1"></span> on held-out events. Only the Landslide4Sense score (F1 <span data-m="ls.l4s_f1"></span>) is against human labels.</li>
+        <li><b>Safe points are geometric</b> &mdash; road junctions on high or stable ground, not checked against real relief camps.</li>
+        <li><b>The Assam routes use the Sen1Floods11 mosaic</b>, and the <span data-m="a24.month"></span> map is unvalidated.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 7 LIVE -->
+  <article class="step" data-step="live" data-chapter="Try it live">
+    <div class="card">
+      <p class="kicker">Try it live</p>
+      <h2>Ask the running system</h2>
+      <div id="live-status" class="live-status">Checking for the S.A.V.I.O.R server on this laptop&hellip;</div>
+      <div id="live-controls" hidden>
+        <label>Scene
+          <select id="live-scene">
+            <option value="sar_assam_model">Assam &mdash; Silghat&ndash;Kaliabor (flood)</option>
+            <option value="ls_wayanad_in_2024">Wayanad (landslide)</option>
+          </select>
+        </label>
+        <button id="live-run" type="button">Run</button>
+        <p class="small">Click a zone on the map to get its route.</p>
+        <div id="live-info" class="live-info"></div>
+      </div>
+      <div id="live-offline" hidden>
+        <p>The server isn't running. Start it from the repo root:</p>
+        <pre><code>Clustering/.venv/bin/python story/live_server.py</code></pre>
+        <p class="small">then come back to this step. Below: a recorded run.</p>
+        <img id="live-fallback" src="data/live_fallback.jpg" alt="Recorded run of the live demo">
+      </div>
+    </div>
+  </article>
+
+  <!-- 8 CREDITS -->
+  <article class="step" data-step="credits" data-chapter="Credits">
+    <div class="card">
+      <p class="kicker">Credits</p>
+      <h2>Thank you</h2>
+      <p><span data-m="team.authors"></span></p>
+      <p class="small"><span data-m="team.dept"></span> &middot; Guide: <span data-m="team.guide"></span></p>
+      <p class="small">Every number on this page is read from <code>data/metrics.json</code>; hover a number to see its source. Amber <span class="todo">TODO</span> badges mark values we could not verify.</p>
+    </div>
+  </article>
+
+</section>
+
+<aside id="visual" aria-label="Map and figures">
+  <div id="map" role="region" aria-label="Map"></div>
+  <div id="mapnote" hidden></div>
+  <div id="legend" hidden></div>
+  <div id="swipe" hidden>
+    <div class="swipe-line"></div>
+    <button class="swipe-handle" type="button" aria-label="Drag to compare before and after">&#x2194;</button>
+    <span class="swipe-tag left" id="swipe-left"></span>
+    <span class="swipe-tag right" id="swipe-right"></span>
+  </div>
+
+  <div class="panel" id="panel-pipeline" hidden>
+    <svg viewBox="0 0 1000 600" class="pipeline" role="img" aria-label="Pipeline: satellite images, hazard models, hazard maps, shared zoning and routing, responder map">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b98a8"/></marker>
+      </defs>
+      <g class="pl-row flood">
+        <rect x="20" y="60" width="170" height="90" rx="10"/><text x="105" y="98">Sentinel-1</text><text x="105" y="122" class="sub">radar, any weather</text>
+        <rect x="240" y="60" width="200" height="90" rx="10"/><text x="340" y="98">Flood model</text><text x="340" y="122" class="sub">ResNet-34 U-Net + ASPP</text>
+        <rect x="490" y="60" width="170" height="90" rx="10"/><text x="575" y="98">Flood map</text><text x="575" y="122" class="sub">GeoTIFF + depth</text>
+        <path class="flow" d="M190,105 L238,105" marker-end="url(#arr)"/>
+        <path class="flow" d="M440,105 L488,105" marker-end="url(#arr)"/>
+      </g>
+      <g class="pl-row slide">
+        <rect x="20" y="250" width="170" height="90" rx="10"/><text x="105" y="288">Landsat 8/9</text><text x="105" y="312" class="sub">before / after</text>
+        <rect x="240" y="250" width="200" height="90" rx="10"/><text x="340" y="288">Landslide model</text><text x="340" y="312" class="sub">Siamese U-Net</text>
+        <rect x="490" y="250" width="170" height="90" rx="10"/><text x="575" y="288">Slide polygons</text><text x="575" y="312" class="sub">strict / relaxed</text>
+        <path class="flow" d="M190,295 L238,295" marker-end="url(#arr)"/>
+        <path class="flow" d="M440,295 L488,295" marker-end="url(#arr)"/>
+      </g>
+      <path class="flow" d="M660,105 C720,105 720,195 758,195" marker-end="url(#arr)"/>
+      <path class="flow" d="M660,295 C720,295 720,225 758,225" marker-end="url(#arr)"/>
+      <g class="pl-shared">
+        <rect x="760" y="130" width="225" height="160" rx="12"/>
+        <text x="872" y="172">Shared zoning</text><text x="872" y="198">&amp; routing</text>
+        <text x="872" y="228" class="sub">DBSCAN zones &middot; tiers</text>
+        <text x="872" y="250" class="sub">hazard-aware Dijkstra</text>
+        <text x="872" y="272" class="sub">on OpenStreetMap roads</text>
+      </g>
+      <path class="flow" d="M872,290 L872,418" marker-end="url(#arr)"/>
+      <g class="pl-out">
+        <rect x="660" y="420" width="325" height="120" rx="12"/>
+        <text x="822" y="462">Responder map</text>
+        <text x="822" y="490" class="sub">priority zones &middot; safe routes</text>
+        <text x="822" y="512" class="sub">safe points &middot; cut-off flags</text>
+      </g>
+      <text x="300" y="455" class="note">One road network carries</text>
+      <text x="300" y="485" class="note">both hazards at once</text>
+    </svg>
+  </div>
+
+  <div class="panel" id="panel-a24" hidden>
+    <figure>
+      <img data-src="data/assam/assam2024_panels.jpg" alt="Assam: Sentinel-1 VV and VH backscatter, water probability, and the classified map">
+      <figcaption>Assam, <span data-m="a24.post_date"></span>. Radar VV, radar VH, water probability, classified map (red: active flood &middot; blue: permanent water from the <span data-m="a24.pre_date"></span> baseline &middot; grey: steep terrain excluded). Static figure from the model run; not georeferenced.</figcaption>
+    </figure>
+  </div>
+
+  <div class="panel" id="panel-unitbug" hidden>
+    <div class="ub-grid">
+      <figure><img data-src="data/unitbug/input_old.png" alt="Radar input after the double log transform"><figcaption>VV band as the model saw it <b class="c-danger">with the bug</b></figcaption></figure>
+      <figure><img data-src="data/unitbug/pred_old.png" alt="Prediction with the bug"><figcaption>Prediction with the bug &middot; IoU <span data-m="unitbug.chip_iou_old"></span></figcaption></figure>
+      <figure><img data-src="data/unitbug/label.png" alt="Hand label"><figcaption>Hand label (Sen1Floods11)</figcaption></figure>
+      <figure><img data-src="data/unitbug/input_fixed.png" alt="Radar input with the fix"><figcaption>Same band, <b class="c-savior">fixed</b></figcaption></figure>
+      <figure><img data-src="data/unitbug/pred_fixed.png" alt="Prediction with the fix"><figcaption>Prediction, same weights &middot; IoU <span data-m="unitbug.chip_iou_fixed"></span></figcaption></figure>
+      <figure class="ub-note"><p>Chip <code data-m="unitbug.chip"></code>, an unseen test chip from the Assam event. Nothing was retrained.</p></figure>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-compare" hidden>
+    <h3>Share of routes that enter the hazard</h3>
+    <div id="chart-legend" class="chart-legend"></div>
+    <div id="chart"></div>
+    <h3>Model and system numbers</h3>
+    <table id="mtable"></table>
+  </div>
+
+  <div class="panel" id="panel-limits" hidden>
+    <h3>Next steps</h3>
+    <ol class="next">
+      <li>Retrain the flood model on correctly scaled inputs.</li>
+      <li>Zone and route the <span data-m="a24.month"></span> scene itself, with its dry-season baseline removing the river.</li>
+      <li>Split each route into an on-foot / boat first leg and a vehicle leg.</li>
+      <li>Check zones, routes and safe points against real relief camps and road closures.</li>
+      <li>Digitise slide outlines for the landslide events and evaluate on a region-held-out benchmark split.</li>
+      <li>Shorter post-event windows, and radar, so landslides can be mapped within days.</li>
+    </ol>
+  </div>
+
+  <div class="panel" id="panel-credits" hidden>
+    <h3>Data sources and licences</h3>
+    <table id="credits-table"></table>
+  </div>
+</aside>
+</main>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data/metrics.js"></script>
+<script src="js/story.js"></script>
+</body>
+</html>

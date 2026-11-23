@@ -815,6 +815,37 @@ def landsat_pair(bbox, offline):
     return out
 
 
+def context_coast(offline):
+    """Offline map backdrop: Natural Earth 1:50m coastline (public domain), clipped to the region."""
+    src = os.path.join(CACHE, "ne_50m_coastline.geojson")
+    if not offline:
+        try:
+            download("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_coastline.geojson", src)
+        except Exception as exc:                                         # noqa: BLE001
+            warn(f"Natural Earth coastline download failed: {exc!r}")
+    if not os.path.exists(src):
+        if not os.path.exists(os.path.join(DATA, "context", "coast.geojson")):
+            warn("no coastline backdrop (offline and not cached)")
+        return
+    w, s, e, n = 60.0, 0.0, 102.0, 38.0
+    feats = []
+    for f in json.load(open(src))["features"]:
+        g = f["geometry"]
+        for line in ([g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]):
+            run = []
+            for x, y in line:
+                if w <= x <= e and s <= y <= n:
+                    run.append([round(x, 3), round(y, 3)])
+                elif run:
+                    if len(run) > 1:
+                        feats.append(run)
+                    run = []
+            if len(run) > 1:
+                feats.append(run)
+    write_json("context/coast.geojson", fc([{"type": "Feature", "properties": {},
+                                             "geometry": {"type": "LineString", "coordinates": r}} for r in feats]))
+
+
 # --------------------------------------------------------------------------- #
 # 4. 28-scene landslide ablation                                              #
 # --------------------------------------------------------------------------- #
@@ -1076,6 +1107,14 @@ def build_metrics(A, U, W, T):
     else:
         todo("ls.ndvi_loss_km2", "NDVI-loss area", "Landsat imagery unavailable")
 
+    metric("a24.month", "July 2024", "Month of the full-scene Assam result", FJ, "post-flood acquisition from 6")
+    metric("model.bug_threshold", "1", "Old unit test: 'any pixel > 1' treated a band as linear power",
+           "story/build_story_data.py", "np.any(band > 1.0)",
+           note="Replica of origin/test/accuracy:flood-management/sen1floods11.py:191")
+    metric("route.wet_m", 1, "Depth threshold for the 'deep water' distance", FJ, "deeper than 1~m by 47", unit="m")
+    metric("ls.ndvi_threshold", 0.2, "NDVI drop shown as vegetation loss", "story/build_story_data.py", "np.nan_to_num(loss) > 0.2")
+    metric("ls.toll_date", "2024-08-15", "Date of the Kerala SDMA toll", "story/audit/sources/kerala_sdma_memorandum_p18.txt",
+           "as on 15-8-2024", display="15 August 2024")
     metric("ls.composite_days", 180, "Pre/post Landsat median-composite window", LJ, "180-day pre- and post-event",
            unit="days")
     metric("ls.n_events", 39, "Landslide events processed", LJ, "For 39 landslide events worldwide")
@@ -1103,6 +1142,8 @@ def build_metrics(A, U, W, T):
            url="https://github.com/tilezen/joerd/blob/master/docs/attribution.md")
     metric("credit.srtm_gee", "Courtesy of NASA and USGS, accessed through Google Earth Engine", "SRTM slope band (landslide model)",
            LJ, "SRTM elevation data are from NASA and USGS")
+    metric("credit.naturalearth", "Public domain", "Coastline backdrop: Natural Earth 1:50m",
+           url="https://github.com/nvkelso/natural-earth-vector/blob/master/LICENSE.md")
     metric("credit.leaflet", "BSD-2-Clause", "Leaflet 1.9.4 (vendored)", url="https://github.com/Leaflet/Leaflet/blob/main/LICENSE")
     metric("credit.kerala", "Kerala State Disaster Management Authority, Memorandum 17-08-2024", "Wayanad toll",
            url="https://sdma.kerala.gov.in/wp-content/uploads/2024/12/Memorandum_17082024.pdf")
@@ -1144,6 +1185,7 @@ def main():
         except Exception as exc:                                         # noqa: BLE001
             warn(f"unit-bug beat failed: {exc!r}")
     W = wayanad(a.offline)
+    context_coast(a.offline)
     T = ls28()
     build_metrics(A, U, W, T)
 

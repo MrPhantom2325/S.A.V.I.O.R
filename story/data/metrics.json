@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-23T15:02:48Z",
+ "generated": "2026-11-23T15:28:20Z",
  "command": "Clustering/.venv/bin/python story/build_story_data.py",
- "git_head": "3dcc133",
+ "git_head": "797306b",
  "metrics": {
   "team.authors": {
    "value": [
@@ -572,7 +572,7 @@
    "note": null
   },
   "speed.local_s": {
-   "value": 0.053,
+   "value": 0.05,
    "display": "0.05",
    "label": "Zoning + routing, re-run on the presentation laptop",
    "unit": "s",
@@ -1303,6 +1303,71 @@
    },
    "note": null
   },
+  "a24.month": {
+   "value": "July 2024",
+   "display": "July 2024",
+   "label": "Month of the full-scene Assam result",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/flood_journal_main.tex",
+    "line": 131,
+    "command": null
+   },
+   "note": null
+  },
+  "model.bug_threshold": {
+   "value": "1",
+   "display": "1",
+   "label": "Old unit test: 'any pixel > 1' treated a band as linear power",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/build_story_data.py",
+    "line": 572,
+    "command": null
+   },
+   "note": "Replica of origin/test/accuracy:flood-management/sen1floods11.py:191"
+  },
+  "route.wet_m": {
+   "value": 1,
+   "display": "1",
+   "label": "Depth threshold for the 'deep water' distance",
+   "unit": "m",
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/flood_journal_main.tex",
+    "line": 39,
+    "command": null
+   },
+   "note": null
+  },
+  "ls.ndvi_threshold": {
+   "value": 0.2,
+   "display": "0.2",
+   "label": "NDVI drop shown as vegetation loss",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/build_story_data.py",
+    "line": 807,
+    "command": null
+   },
+   "note": null
+  },
+  "ls.toll_date": {
+   "value": "2024-08-15",
+   "display": "15 August 2024",
+   "label": "Date of the Kerala SDMA toll",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/kerala_sdma_memorandum_p18.txt",
+    "line": 6,
+    "command": null
+   },
+   "note": null
+  },
   "ls.composite_days": {
    "value": 180,
    "display": "180",
@@ -1435,6 +1500,20 @@
     "path": "story/audit/sources/landslide_journal_main.tex",
     "line": 483,
     "command": null
+   },
+   "note": null
+  },
+  "credit.naturalearth": {
+   "value": "Public domain",
+   "display": "Public domain",
+   "label": "Coastline backdrop: Natural Earth 1:50m",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": null,
+    "url": "https://github.com/nvkelso/natural-earth-vector/blob/master/LICENSE.md"
    },
    "note": null
   },

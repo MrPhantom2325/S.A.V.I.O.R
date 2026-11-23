@@ -191,3 +191,21 @@ the app UI.**
 
 Nothing in the core pipeline needs changing. All exports run by importing the modules
 from `story/build_story_data.py`.
+
+---
+
+## 8. Resolutions (Phase 1, after the go-ahead)
+
+| item | resolution |
+|---|---|
+| Ch.1 data | Option A: the July 2024 full-scene result is shown as static panels (model estimate, unvalidated); zones and routes are labelled as the Sen1Floods11 India-event mosaic. |
+| Sen1Floods11 India event date | **2016-08-12** (`s1_date`, ISO_CC = IND) in `audit/sources/Sen1Floods11_Metadata.geojson`, downloaded from the public bucket |
+| Assam IoU | 0.52 (68 chips) / 0.71 (14 unseen); 0.33 not shown. Re-running the 14 unseen chips here reproduced 0.678 → 0.706 exactly (`data/unitbug/chips.json`). |
+| Test IoU | shown as the unit-bug beat, 44.1 % → 57.6 % |
+| Optimiser / chips | AdamW 3e-4 with a footnote; "486 permanent-water training chips (of 814), 753-chip pool" |
+| Speed | "zoning + routing 0.28 s; full-scene inference 84 s (GPU)"; 0.1–0.6 s not used |
+| Wayanad context | Kerala SDMA memorandum p. 18: 231 bodies found, 128 missing as on 15-8-2024 (`audit/sources/kerala_sdma_memorandum_p18.txt`) |
+| Assam context | **TODO**: ASDMA fails TLS verification, ReliefWeb returns 403 to automated clients (and its API needs a registered appname), and the MHA situation reports found are dated 23 Jul 2024 or later |
+| Imagery | Planetary Computer `sentinel-1-rtc` (the same S1A products: `…20240519T114910…`, `…20240706T114908…`) and `landsat-c2-l2` (`LC09_L2SP_145052_20240206`, `LC09_L2SP_145052_20250224`, 0 % cloud in the AOI) |
+| Licences | verified: Copernicus Sentinel legal notice, PC sentinel-1-rtc CC BY 4.0, USGS public domain, OSM ODbL, Terrain Tiles attribution, Natural Earth public domain, Leaflet BSD-2. **TODO**: Sen1Floods11 (no licence stated in its repo) and Landslide4Sense (Zenodo licence not confirmed) |
+| Naive routes | exported as geometries (`data/*/routes.geojson`, `kind = naive`) from the same graph with the hazard terms switched off |
