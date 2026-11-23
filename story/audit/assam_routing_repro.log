@@ -1,0 +1,6 @@
+zones 7 cut aware 1 cut shortest 0 noise 47 exposed marks 170 all marks 2437
+tiers [(1, 'Critical', 0.757, 'Silghat'), (4, 'Critical', 0.508, 'S sector'), (0, 'High', 0.343, 'Panpur'), (6, 'High', 0.283, 'S sector'), (5, 'Moderate', 0.278, 'S sector'), (3, 'Moderate', 0.257, 'E sector'), (2, 'Low', 0.096, 'Silghat')]
+aware {4: {'km': 7.26, 'max_cm': 54, 'wet100_km': 0.0}, 0: {'km': 1.84, 'max_cm': 113, 'wet100_km': 0.31}, 6: {'km': 3.48, 'max_cm': 105, 'wet100_km': 0.21}, 5: {'km': 8.53, 'max_cm': 184, 'wet100_km': 0.94}, 3: {'km': 3.34, 'max_cm': 15, 'wet100_km': 0.0}, 2: {'km': 3.98, 'max_cm': 52, 'wet100_km': 0.0}}
+short {1: {'km': 4.69, 'max_cm': 264, 'wet100_km': 1.05}, 4: {'km': 3.2, 'max_cm': 312, 'wet100_km': 1.6}, 0: {'km': 1.84, 'max_cm': 113, 'wet100_km': 0.31}, 6: {'km': 3.48, 'max_cm': 105, 'wet100_km': 0.21}, 5: {'km': 1.93, 'max_cm': 312, 'wet100_km': 0.65}, 3: {'km': 3.34, 'max_cm': 15, 'wet100_km': 0.0}, 2: {'km': 3.75, 'max_cm': 51, 'wet100_km': 0.0}}
+zones >200cm  shortest: 3  aware: 0
+warm run_flood time aware 0.048s shortest 0.049s

@@ -1,0 +1,16 @@
+{
+ "pre": {
+  "id": "LC09_L2SP_145052_20240206_02_T1",
+  "date": "2024-02-06",
+  "scene_cloud_pct": 0.37,
+  "aoi_cloud": 0.0
+ },
+ "post": {
+  "id": "LC09_L2SP_145052_20250224_02_T1",
+  "date": "2025-02-24",
+  "scene_cloud_pct": 0.56,
+  "aoi_cloud": 0.0
+ },
+ "ndvi_loss_threshold": 0.2,
+ "ndvi_loss_km2": 1.98
+}

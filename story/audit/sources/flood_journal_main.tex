@@ -1,0 +1,445 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.misc}
+\usepackage{stfloats}
+
+\definecolor{ieeeblue}{HTML}{1F5FA8}
+\definecolor{boxgrey}{HTML}{F2F2F2}
+\definecolor{critical}{HTML}{7F0000}
+
+\hyphenation{Sen-tinel back-scatter Open-Street-Map}
+
+\begin{document}
+
+\title{From Radar Backscatter to Evacuation Routes: Sentinel-1 Flood Segmentation with Depth-Aware Road-Network Prioritisation}
+
+\author{Shriyans~Nayak,
+        Priyam~Sarkar,
+        Riya~Kumari,
+        Renganayaki~Murugesh,
+        and~Chethana~V%
+\thanks{The authors are with the Department of Machine Learning, B.M.S. College of Engineering, Bengaluru, Karnataka 560019, India.}%
+\thanks{Code: \protect\url{https://github.com/priyams179/major-project-bmsce} (branches \texttt{main} and \texttt{integration/landslide-uav}).}}
+
+\markboth{Preprint, November~2026}%
+{Nayak \MakeLowercase{\textit{et al.}}: From Radar Backscatter to Evacuation Routes}
+
+\maketitle
+
+\begin{abstract}
+Satellite flood maps are rarely turned directly into rescue plans: they show where water is, but not which affected places matter most or how people can leave by road. We present an open, end-to-end pipeline that converts Sentinel-1 synthetic aperture radar (SAR) imagery into severity-ranked priority zones and depth-aware evacuation routes. A U-Net with an ImageNet-pretrained ResNet-34 encoder and an atrous spatial pyramid pooling (ASPP) bottleneck takes VV, VH and a cross-polarisation difference channel, and is trained with a masked focal Tversky loss on 753 chips from Sen1Floods11 and its permanent-water extension. During deployment we found a unit-detection fault in our preprocessing that log-transformed decibel bands a second time whenever any pixel exceeded 1; correcting it at inference, with the same weights, raised pooled intersection-over-union (IoU) on the 90-chip hand-labelled test set from 44.1\% to 57.6\% and recall from 53.7\% to 82.8\%, at a cost of 5.9 points of precision. Block-wise tiled inference maps a $17{,}409 \times 17{,}920$-pixel mosaic in 3~min on an 8~GB laptop. The flood map is converted into point marks with digital elevation model (DEM)-derived water depth, filtered to locations within 500~m of a road, clustered with DBSCAN into tiered zones, and routed to automatically selected high-ground safe points by one multi-source Dijkstra search over an OpenStreetMap graph whose edge costs grow with depth. On a model-derived scene in Assam, India, depth-aware routing reduced the distance travelled through water deeper than 1~m by 47\% and kept every route out of water deeper than 2~m, which shortest paths entered in three of seven zones, for routes 62\% longer.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Flood mapping, synthetic aperture radar, Sentinel-1, semantic segmentation, U-Net, atrous spatial pyramid pooling, evacuation routing, disaster response, DBSCAN.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{F}{loods} accounted for 44\% of all recorded disaster events worldwide between 2000 and 2019~\cite{undrr2020}, and satellite observations of 913 large flood events show that between 255 and 290 million people were directly affected over that period, with the share of the global population exposed rising by 20--24\%~\cite{tellman2021}. South Asia carries much of this burden: in the Brahmaputra basin of Assam, India, monsoon floods recur almost every year and cover thousands of square kilometres within days.
+
+In the first hours after such an event, responders need three answers: where the water is, which affected places should be reached first, and how people can be moved to safety by road. Optical satellites are of limited use for the first question during the monsoon because cloud hides the ground. C-band SAR from Sentinel-1~\cite{torres2012} sees through cloud, day and night: smooth open water reflects the radar pulse away from the sensor and appears dark, while rough land and vegetation scatter energy back and appear bright. This contrast underlies decades of threshold-based flood mapping~\cite{martinis2009,twele2016,chini2017} and, more recently, deep segmentation networks trained on benchmarks such as Sen1Floods11~\cite{bonafilia2020,katiyar2021,konapala2021}.
+
+Most of this work stops at a binary water mask. A mask answers the first question but not the other two. Turning it into decisions requires water depth, the road network, a notion of which flooded locations are exposed, and a routing model that treats deep water as hazardous rather than merely slow. Studies of emergency accessibility during floods~\cite{coles2017,yin2017} and of vehicle speed as a function of water depth~\cite{pregnolato2017} provide this reasoning, but typically take flood extents from hydraulic models rather than from satellite segmentation.
+
+This paper describes a system that connects the two. Its contributions are:
+\begin{enumerate}
+\item A Sentinel-1 flood segmentation model, a ResNet-34~\cite{he2016} U-Net~\cite{ronneberger2015} with an ASPP bottleneck~\cite{chen2017}, trained on 753 chips with a three-channel polarimetric input and a masked focal Tversky loss, together with a block-wise, Hann-blended inference engine that maps full scenes in bounded memory.
+\item A diagnosis of a unit-detection fault in SAR preprocessing, and a controlled measurement of its effect: with identical weights, correcting it raises test IoU by 13.4 points and recall by 29.1 points, with gains of up to 0.77 IoU in individual regions.
+\item A downstream module that converts any flood map into DEM-based depth marks, road-exposed priority zones and severity tiers, and computes evacuation routes for every zone in one multi-source Dijkstra search over a depth-penalised OpenStreetMap graph.
+\item An evaluation of the routing layer on the Assam scene, showing that depth-aware costs nearly halve the distance travelled through water deeper than 1~m and avoid water deeper than 2~m altogether compared with shortest paths, together with sensitivity analyses of the zoning parameters.
+\end{enumerate}
+
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:data} the data, and Section~\ref{sec:method} the method. Sections~\ref{sec:setup} and~\ref{sec:results} describe the experiments and results, Section~\ref{sec:discussion} discusses limitations, and Section~\ref{sec:conclusion} concludes.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  node distance=3.5mm and 3.5mm,
+  blk/.style={draw=black!60, fill=boxgrey, rounded corners=1.5pt, align=center, font=\scriptsize, minimum height=11mm, text width=24mm, inner sep=2pt},
+  key/.style={blk, fill=ieeeblue!12, draw=ieeeblue},
+  outb/.style={blk, fill=white},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!70},
+  lab/.style={font=\scriptsize\itshape, text=black!60}
+]
+\node[blk] (s1) {Sentinel-1 GRD scene\\or Sen1Floods11 chip\\(VV, VH)};
+\node[blk, right=of s1] (cal) {Calibration to $\sigma^0$ (dB)\\sign-tested unit check\\clip to $[-35, 0]$~dB};
+\node[blk, right=of cal] (stack) {3-channel input\\VV, VH,\\$(\mathrm{VH}-\mathrm{VV}+1)/2$};
+\node[key, right=of stack] (net) {ResNet-34 + ASPP\\U-Net, 512~px tiles,\\Hann blending, 2048~px blocks};
+\node[blk, right=of net] (post) {Threshold 0.5, remove\\components $<8$~px,\\slope $>5^\circ$, no-data};
+\node[outb, below=7mm of post] (map) {Disaster map GeoTIFF\\0 dry, 1 flood,\\2 permanent, 255 excluded};
+\node[blk, left=of map] (marks) {Marks every $\sim$150~m\\DEM depth (FwDET)\\keep $\le 500$~m from road};
+\node[key, left=of marks] (zones) {DBSCAN ($\varepsilon=400$~m)\\severity score\\quartile tiers};
+\node[blk, left=of zones] (safe) {Safe points: junctions\\on high ground,\\$>600$~m from water};
+\node[key, left=of safe] (route) {Multi-source Dijkstra\\on OSM graph, cost\\grows with depth};
+\draw[arr] (s1) -- (cal); \draw[arr] (cal) -- (stack); \draw[arr] (stack) -- (net); \draw[arr] (net) -- (post);
+\draw[arr] (post) -- (map); \draw[arr] (map) -- (marks); \draw[arr] (marks) -- (zones); \draw[arr] (zones) -- (safe); \draw[arr] (safe) -- (route);
+\node[below=1.5mm of route, font=\scriptsize, align=center] (res) {Output per zone: tier, route (km, bearing), safe point, cut-off flag};
+\node[lab, above=0.5mm of cal.north west, anchor=south west] {Segmentation (Sec.~\ref{sec:prep}--\ref{sec:inference})};
+\node[lab, below=0.5mm of marks.south east, anchor=north east] {Prioritisation and routing (Sec.~\ref{sec:marks}--\ref{sec:routing})};
+\end{tikzpicture}
+\caption{System overview. The segmentation stage (top row) writes a georeferenced disaster map; the prioritisation stage (bottom row, right to left) turns it into tiered zones and evacuation routes. Blue boxes are the learned model and the two decision steps.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Related Work}\label{sec:related}
+
+\subsection{Thresholding and change detection}
+Because open water is dark in SAR, the classical approach selects a backscatter threshold, often with Otsu's method~\cite{otsu1979}. Global thresholds fail when water occupies a small fraction of a scene, so split-based schemes compute thresholds on tiles that contain both classes~\cite{martinis2009,chini2017}, and operational chains such as that of Twele~\textit{et al.}~\cite{twele2016} add fuzzy-logic refinement with elevation and slope. These methods need no training data but are sensitive to wind-roughened water, flooded vegetation and radar shadow.
+
+\subsection{Deep learning on Sen1Floods11}
+Sen1Floods11~\cite{bonafilia2020} provides 446 hand-labelled $512\times512$ Sentinel-1 chips at 10~m from 11 flood events on six continents, plus weakly labelled and permanent-water subsets. Its authors reported mean IoU of 0.359 for per-event Otsu thresholding on VH and 0.313 for a fully convolutional network trained on hand labels, for all surface water on the hand-labelled test set. Katiyar~\textit{et al.}~\cite{katiyar2021} trained off-the-shelf SegNet and U-Net models and reached 0.436 mean IoU with VV, VH and VH/VV inputs, and Konapala~\textit{et al.}~\cite{konapala2021} studied combinations of Sentinel-1 and Sentinel-2 inputs. Foundation models pretrained on optical Harmonized Landsat--Sentinel imagery report water IoU near 0.83 on this benchmark~\cite{jakubik2023}, but they rely on cloud-free optical bands, which are often unavailable during monsoon floods. Optical models designed for on-board processing~\cite{mateo2021} face the same limitation.
+
+\subsection{From flood extent to depth and accessibility}
+Flood extent alone does not convey severity. The Floodwater Depth Estimation Tool (FwDET)~\cite{cohen2018} estimates depth by assigning each inundated pixel the elevation of the nearest flood boundary and subtracting the ground elevation. On the transport side, Pregnolato~\textit{et al.}~\cite{pregnolato2017} fitted a depth--disruption function for vehicle speed and treated roads as impassable at 30~cm. Coles~\textit{et al.}~\cite{coles2017} and Yin~\textit{et al.}~\cite{yin2017} used such relationships with hydraulic flood models to quantify how flooding reduces the reach of emergency services in York and Lower Manhattan. Our work joins these threads: depth and routing are driven directly by a satellite segmentation, and every affected zone is routed to safety rather than measuring the reach of fixed service stations.
+
+\section{Data}\label{sec:data}
+
+\subsection{Training and evaluation chips}
+Table~\ref{tab:data} lists the data. The 446 hand-labelled Sen1Floods11 chips are divided into the official train (252), validation (89) and test (90) splits plus 15 chips from Bolivia. Labels are 1 for water, 0 for dry land and $-1$ for cloud or invalid pixels, which are excluded from losses and metrics. To teach the model what permanent rivers and lakes look like, we add the permanent-water training split of Sen1Floods11, whose labels come from the JRC Global Surface Water dataset~\cite{pekel2016}. The upgraded model's training pool therefore contains $252 + 15 + 486 = 753$ chips. Chips that are not $512\times512$ are centre-cropped or reflection-padded. Validation and test use only hand-labelled chips from the official splits, so the Bolivia chips cannot serve as an independent hold-out in this work.
+
+\begin{table}[!t]
+\centering
+\caption{Data used for training and evaluation}
+\label{tab:data}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Subset (Sen1Floods11 unless noted) & Chips & Use \\
+\midrule
+Hand-labelled, train & 252 & training, both models \\
+Hand-labelled, Bolivia & 15 & training, ResNet-34 \\
+Permanent water (JRC labels), train & 486 & training, ResNet-34 \\
+Hand-labelled, validation & 89 & model selection \\
+Hand-labelled, test & 90 & evaluation, 11 regions \\
+\midrule
+India event (Assam), all splits & 68 & regional tests, mosaic \\
+Sentinel-1 IW GRD scenes, Assam 2024 & 2 & full-scene case study \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Assam scenes}
+Two Assam data sets are used for scene-scale tests. The first is a mosaic of the 68 Sen1Floods11 chips from the India event, all of which lie in Assam, assembled into one $17{,}409\times17{,}920$-pixel raster; we use it for the prioritisation and routing experiments. The second is a pair of Sentinel-1A IW GRD products over the Brahmaputra (relative orbit 143, frame 81): a post-flood acquisition from 6~July~2024 and a dry-season acquisition from 19~May~2024, obtained from the Alaska Satellite Facility.
+
+\section{Method}\label{sec:method}
+
+\subsection{Preprocessing and unit detection}\label{sec:prep}
+Raw digital numbers (DN) are converted to backscatter using the calibration and thermal-noise look-up tables in the product annotation,
+\begin{equation}
+\sigma^0 = \frac{\max(\mathrm{DN}^2 - N, 0)}{A^2}, \quad
+\sigma^0_{\mathrm{dB}} = 10\log_{10}\max(\sigma^0, 10^{-6}),
+\end{equation}
+where $N$ and $A$ are the interpolated noise and calibration values. Each band is then scaled to $[0,1]$ over the range $-35$ to 0~dB:
+\begin{equation}
+x = \operatorname{clip}\!\left(\frac{\sigma^0_{\mathrm{dB}} + 35}{35},\, 0,\, 1\right).
+\end{equation}
+The third input channel is the clipped cross-polarisation difference $d = \operatorname{clip}((x_{\mathrm{VH}} - x_{\mathrm{VV}} + 1)/2, 0, 1)$, which emphasises depolarisation by partially submerged vegetation.
+
+Because inputs arrive either as linear power (raw products) or already in decibels (Sen1Floods11 chips), the preprocessing must decide which unit a band is in. Our original implementation treated a band as linear whenever \emph{any} pixel exceeded 1. That test is wrong for decibel data: bright targets such as buildings and corner reflectors commonly exceed 0~dB, and 67 of the 68 India-event chips contain at least one pixel above 1~dB. Such bands were log-transformed a second time, which maps every negative value to the floor and erases most of the image. The corrected test uses the sign: linear power is never negative, whereas any decibel image of the Earth's surface contains negative values,
+\begin{equation}
+\text{band is linear} \iff \min_{i} b_i \ge 0 .
+\end{equation}
+The fault was present from the first version of the code, so both models in this paper were trained on partly corrupted inputs. We report the effect of correcting it at inference in Section~\ref{sec:res-norm}. Full-scene products calibrated by our own reader are clipped at 0~dB before normalisation, so they were never affected.
+
+\subsection{Network}\label{sec:net}
+The segmentation network (Fig.~\ref{fig:arch}) is a U-Net whose encoder is an ImageNet-pretrained~\cite{deng2009} ResNet-34~\cite{he2016}. The five encoder stages produce features at strides 2, 4, 8, 16 and 32 with 64, 64, 128, 256 and 512 channels. At the bottleneck an ASPP module~\cite{chen2017,chen2018} applies a $1\times1$ convolution, three $3\times3$ atrous convolutions with dilation rates 6, 12 and 18, and global average pooling in parallel, each with 256 channels. The five branches are concatenated and projected back to 256 channels with dropout 0.2. ASPP widens the receptive field so that the network sees broad floodplains as well as narrow channels. Four decoder blocks each upsample by 2 bilinearly, apply a $3\times3$ convolution, concatenate the encoder skip connection, and apply two $3\times3$ convolution--batch-normalisation--ReLU layers. A final upsampling block and a $1\times1$ head return one water logit per pixel at full resolution. The model has 28.2~M trainable parameters, against 7.8~M for the baseline: a four-level U-Net with 32 base filters and transposed-convolution upsampling.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  enc/.style={draw=black!60, fill=boxgrey, text width=24mm, minimum height=5.2mm, align=center, inner sep=1pt},
+  dec/.style={draw=black!60, fill=white, text width=24mm, minimum height=5.2mm, align=center, inner sep=1pt},
+  aspp/.style={draw=ieeeblue, fill=ieeeblue!12, text width=34mm, minimum height=8mm, align=center, inner sep=1.5pt},
+  arr/.style={-{Stealth[length=1.6mm]}, black!70},
+  skip/.style={-{Stealth[length=1.6mm]}, ieeeblue, dashed}
+]
+\def\dy{0.78}
+\foreach \n/\t/\k in {in/{Input: VV, VH, diff.\ (3, /1)}/0, e0/{conv1 (64, /2)}/1, e1/{layer1 (64, /4)}/2, e2/{layer2 (128, /8)}/3, e3/{layer3 (256, /16)}/4, e4/{layer4 (512, /32)}/5}
+  \node[enc] (\n) at (0, -\k*\dy) {\t};
+\foreach \n/\t/\k in {out/{up + head (1, /1)}/0, d4/{up4 (32, /2)}/1, d3/{up3 (64, /4)}/2, d2/{up2 (128, /8)}/3, d1/{up1 (256, /16)}/4}
+  \node[dec] (\n) at (4.3, -\k*\dy) {\t};
+\node[aspp] (b) at (2.15, -6.05*\dy) {ASPP bottleneck: $1{\times}1$, atrous $r = 6, 12, 18$, image pooling $\rightarrow$ 256 ch.};
+\draw[arr] (in) -- (e0); \draw[arr] (e0) -- (e1); \draw[arr] (e1) -- (e2); \draw[arr] (e2) -- (e3); \draw[arr] (e3) -- (e4);
+\draw[arr] (e4.south) |- (b.west); \draw[arr] (b.east) -| (d1.south);
+\draw[arr] (d1) -- (d2); \draw[arr] (d2) -- (d3); \draw[arr] (d3) -- (d4); \draw[arr] (d4) -- (out);
+\draw[skip] (e3) -- (d1); \draw[skip] (e2) -- (d2); \draw[skip] (e1) -- (d3); \draw[skip] (e0) -- (d4);
+\node[font=\scriptsize\itshape, text=black!60, above=0.5mm of in] {ResNet-34 encoder (ImageNet)};
+\node[font=\scriptsize\itshape, text=black!60, above=0.5mm of out] {Decoder};
+\end{tikzpicture}
+\caption{ResNet-34 U-Net with an ASPP bottleneck. Numbers give channels and output stride; dashed arrows are skip connections.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Loss}
+Water typically covers less than 10\% of a chip, and in disaster response a missed flood pixel costs more than a false alarm. We therefore use the Tversky index~\cite{salehi2017} over valid pixels only,
+\begin{equation}
+TI = \frac{T + s}{T + \alpha F_P + \beta F_N + s},
+\end{equation}
+with soft counts $T = \sum_i m_i p_i y_i$, $F_P = \sum_i m_i p_i (1-y_i)$ and $F_N = \sum_i m_i (1-p_i) y_i$, where $p_i$ is the predicted probability, $y_i$ the label, $m_i$ the validity mask and $s=1$ a smoothing term. With $\alpha = 0.3$ and $\beta = 0.7$, false negatives are penalised more than false positives. The loss is the focal form $\mathcal{L} = (1 - TI)^{\gamma}$ with $\gamma = 1.33$, following~\cite{abraham2019}. The baseline U-Net uses an equal mixture of masked binary cross-entropy and soft Dice loss.
+
+\subsection{Training}
+Both models are trained with AdamW~\cite{loshchilov2019} (weight decay $10^{-4}$) and a cosine learning-rate schedule~\cite{loshchilov2017} decaying to $10^{-6}$, with batch size 16 and random horizontal and vertical flips and $90^\circ$ rotations. The ResNet-34 model uses a learning rate of $3\times10^{-4}$ for 25 epochs; the baseline uses $10^{-3}$ for 20 epochs. The checkpoint with the highest validation IoU is kept. Training the ResNet-34 model took 6.5~min on one NVIDIA RTX A5000 GPU.
+
+\subsection{Scene-scale inference and post-processing}\label{sec:inference}
+A full Sentinel-1 scene exceeds $25{,}000\times16{,}000$ pixels, which does not fit in memory at once. The scene is therefore read in $2048\times2048$ blocks with a 128-pixel margin of context. Each block is covered by $512\times512$ tiles (the training size) with a stride of 384 pixels, and overlapping predictions are blended with a two-dimensional Hann window to suppress seams. Tiles without valid radar data are skipped. Optional test-time augmentation averages the predictions for the original tile, horizontal and vertical flips, and a $90^\circ$ rotation. Only the block interior is written, so memory stays at a few hundred megabytes for any scene size.
+
+The probability map is thresholded at 0.5, and connected water components smaller than 8 pixels are removed. Pixels without radar data are marked as excluded (code 255); because missing data normalises to $-35$~dB, it would otherwise look exactly like water. Terrain slope is computed with Horn's method~\cite{horn1981} from a DEM, by default mosaicked from the open Terrain Tiles service~\cite{terraintiles} over the whole scene, and pixels steeper than $5^\circ$ are excluded to suppress radar shadow and layover. When a dry-season acquisition or a permanent-water layer is available, water present before the event is labelled as permanent (code 2) rather than flood (code 1).
+
+\subsection{From flood map to marks and depth}\label{sec:marks}
+The disaster map is reprojected to geographic coordinates and divided into ground cells about 150~m on a side; a cell becomes a \emph{mark} when at least 35\% of it is flooded. Water depth at each flooded pixel is estimated in the spirit of FwDET~\cite{cohen2018}: the water surface is taken as the elevation of the nearest dry pixel, and depth is that elevation minus the smoothed ground elevation, clipped to 10--600~cm. A mark's depth is the mean over its flooded pixels. Only marks within 500~m of a road are passed to the zoning step, because without this filter the river channel and uninhabited floodplain dominate the priority list (Section~\ref{sec:res-sens}). All marks are kept as the water field used for routing.
+
+\subsection{Zoning and severity tiers}\label{sec:zones}
+Exposed marks are clustered with DBSCAN~\cite{ester1996} using the haversine metric, so the neighbourhood radius $\varepsilon = 400$~m is a true ground distance; a zone needs at least 8 marks, and the rest are labelled noise. For zone $z$ with mean depth $\bar d_z$, 90th-percentile depth $d^{90}_z$ and mark density $\rho_z$ (marks per km$^2$ of its convex hull),
+\begin{equation}
+S_z = w\,\mathcal{N}\!\left(\tfrac{1}{2}\bar d_z + \tfrac{1}{2} d^{90}_z\right) + (1-w)\,\mathcal{N}(\rho_z),
+\end{equation}
+where $\mathcal{N}$ is min--max normalisation across the scene's zones and $w = 0.65$. Zones are tiered by the percentile rank of $S_z$: Critical ($\ge 75$th), High ($\ge 50$th), Moderate ($\ge 25$th) and Low.
+
+\subsection{Safe points and routing}\label{sec:routing}
+Roads are drawn from OpenStreetMap~\cite{haklay2008} through the Overpass interface and stored as a compressed sparse row graph. Safe points are chosen automatically. Candidates are junctions of at least three roads on the largest connected component, more than 600~m from any water and at or above the candidates' median elevation; the buffer is relaxed when fewer than eight candidates remain. Up to eight points are then chosen greedily, each time taking the candidate within 3~km of the most still-unserved exposed marks. Known shelters can be supplied instead.
+
+Water depth at each road node is an inverse-distance-squared average of the four nearest marks within 360~m, damped where fewer than three marks are in range. An edge of length $L$ whose deeper endpoint has depth $d$ (cm) receives the cost
+\begin{equation}
+c = \begin{cases} L\,(1 + 0.09\,d), & d \le 250, \\ L + 5\times10^{6}, & d > 250, \end{cases}
+\end{equation}
+so that 1~m of water multiplies the cost of an edge by 10 and 2~m by 19, and water deeper than 2.5~m is treated as impassable. A single multi-source Dijkstra search~\cite{dijkstra1959}, seeded from all safe points at once, yields for every node the cost to and identity of its nearest safe point. Each zone is then routed from the road node nearest its centroid by following predecessors. A zone whose cheapest route still crosses an impassable edge is reported as \emph{cut off}. Because the search runs once per scene rather than once per zone, the whole zoning and routing step took 0.28~s for the Assam scene on a CPU.
+
+\section{Experimental Setup}\label{sec:setup}
+Segmentation metrics are computed from a single confusion matrix accumulated over all valid pixels of a split (20{,}517{,}367 pixels for the test set), giving pooled IoU $=TP/(TP+FP+FN)$, precision, recall, F1 and accuracy. Pooled metrics weight large chips and large water bodies more heavily than the per-chip mean IoU reported in some prior work, so cross-paper comparisons are indicative only (Section~\ref{sec:discussion}). Accuracy is reported for completeness but is uninformative: a map that labels every pixel dry would exceed 87\% on the test set.
+
+For the routing experiments we use the Assam mosaic with the default parameters above. Route exposure is measured by interpolating depth along each route's vertices from the scene's marks and summing the length of segments deeper than 30~cm (the vehicle-impassability limit of~\cite{pregnolato2017}) and deeper than 100~cm. The comparison baseline is the same search with the depth penalty and hard block removed, which returns shortest paths. Zoning and routing were re-run from the repository on a CPU for this paper and reproduce the outputs stored with the code.
+
+\section{Results}\label{sec:results}
+
+\subsection{Training}
+Fig.~\ref{fig:training} shows training of the ResNet-34 model. Validation IoU rose from 1.3\% after the first epoch to 47.1\% by epoch 5 and then fluctuated between 42.6\% and 49.2\%, peaking at 49.18\% at epoch 24 (F1 65.94\%, precision 72.53\%, recall 60.44\%). Training loss fell from 0.307 to 0.181 and validation loss from 0.731 to 0.369 without diverging, so there is no sign of strong overfitting.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_training.pdf}
+\caption{Training of the ResNet-34 model on 753 chips. (a) Focal Tversky loss. (b) Validation IoU, precision and recall; the vertical line marks the selected checkpoint (epoch 24, IoU 49.18\%).}
+\label{fig:training}
+\end{figure}
+
+\subsection{Test-set accuracy}\label{sec:res-test}
+Table~\ref{tab:test} compares the models on the 90 test chips. Under the original preprocessing, the ResNet-34 model improved on the baseline U-Net only slightly: IoU rose from 43.75\% to 44.13\% and recall from 50.98\% to 53.67\%, finding 69{,}017 more flood pixels at the cost of 4.2 points of precision. Correcting the unit test changed the picture. With the same weights, IoU rose to 57.56\%, F1 to 73.07\% and recall to 82.76\%, and missed flood pixels fell by 62.8\%, from 1{,}188{,}790 to 442{,}480. False positives doubled, from 554{,}843 to 1{,}123{,}207, so precision fell from 71.28\% to 65.41\%. For flood response this is the preferred side of the trade-off, since a false alarm costs a wasted check while a miss can leave people unreached.
+
+\begin{table}[!t]
+\centering
+\caption{Pooled results on the Sen1Floods11 hand-labelled test set (90 chips, 20.5~M valid pixels)}
+\label{tab:test}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & U-Net & \multicolumn{2}{c}{ResNet-34 + ASPP} \\
+\cmidrule(l){3-4}
+Preprocessing & original & original & corrected \\
+\midrule
+Input channels & 2 & 3 & 3 \\
+Training chips & 252 & 753 & 753 \\
+\midrule
+IoU (\%) & 43.75 & 44.13 & \textbf{57.56} \\
+F1 (\%) & 60.87 & 61.24 & \textbf{73.07} \\
+Precision (\%) & \textbf{75.50} & 71.28 & 65.41 \\
+Recall (\%) & 50.98 & 53.67 & \textbf{82.76} \\
+Accuracy (\%) & 91.80 & 91.50 & \textbf{92.37} \\
+\midrule
+True positives & 1{,}308{,}294 & 1{,}377{,}311 & 2{,}123{,}621 \\
+False positives & 424{,}436 & 554{,}843 & 1{,}123{,}207 \\
+False negatives & 1{,}257{,}807 & 1{,}188{,}790 & 442{,}480 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Effect of the unit-detection fault}\label{sec:res-norm}
+Fig.~\ref{fig:regions} breaks the change down by region. The largest gains occur where the fault erased the input: Mekong rose from 0.05 to 0.82 IoU and Spain from 0.00 to 0.62, so before the correction the model found almost no water in those chips. Sri Lanka gained 0.14 and Paraguay 0.07. Somalia was unchanged because none of its chips triggered the faulty test. Two regions became worse: USA fell from 0.43 to 0.34 IoU as false positives more than doubled (77{,}610 to 171{,}840 pixels), and Pakistan fell slightly, from 0.21 to 0.20.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_regions.pdf}
+\caption{Test IoU by region with the original and corrected unit test, same model weights. Numbers in parentheses are chip counts; the right column gives the change. Red marks the two regions that became worse.}
+\label{fig:regions}
+\end{figure}
+
+Table~\ref{tab:assam} repeats the comparison on all 68 India-event chips, by official split. On the 14 test chips the model never saw, IoU rose from 0.678 to 0.706. The gains are larger on the validation (0.324 to 0.622) and training chips (0.161 to 0.332). That the training chips score lowest even after correction is consistent with the model having seen them only in corrupted form: it learned from inputs it will no longer receive. Retraining on correctly scaled inputs is therefore likely to improve the model further.
+
+\begin{table}[!t]
+\centering
+\caption{India-event (Assam) chips by split: original $\rightarrow$ corrected preprocessing}
+\label{tab:assam}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Split (chips) & IoU & Precision & Recall \\
+\midrule
+Test (14, unseen) & 0.678 $\rightarrow$ 0.706 & 0.843 $\rightarrow$ 0.799 & 0.776 $\rightarrow$ 0.858 \\
+Validation (14) & 0.324 $\rightarrow$ 0.622 & 0.863 $\rightarrow$ 0.765 & 0.342 $\rightarrow$ 0.770 \\
+Train (40) & 0.161 $\rightarrow$ 0.332 & 0.699 $\rightarrow$ 0.502 & 0.173 $\rightarrow$ 0.494 \\
+All (68) & 0.398 $\rightarrow$ 0.523 & 0.821 $\rightarrow$ 0.679 & 0.436 $\rightarrow$ 0.694 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_chips.pdf}
+\caption{Example test chips. (a) Midwest USA, where the model delineates the main water body but misses small ponds. (b) Brahmaputra braided channels in India, where it captures the network but merges narrow channels. Predictions were produced with the original preprocessing; per-chip IoU in parentheses.}
+\label{fig:chips}
+\end{figure*}
+
+\subsection{Qualitative results and full-scene mapping}\label{sec:res-scene}
+Fig.~\ref{fig:chips} shows two test chips. On the Midwest USA chip (IoU 91.9\%), the main water body is delineated closely but small ponds are missed. On the Brahmaputra chip (IoU 74.0\%), the braided channel network is captured, but narrow channels are merged into wider bodies, which inflates false positives along banks.
+
+Fig.~\ref{fig:scene} shows the 6~July~2024 Assam scene ($25{,}596\times16{,}744$~pixels, more than 40{,}000~km$^2$) processed with the dry-season scene of 19~May as a permanent-water baseline. With 512-pixel patches at a 256-pixel stride (6{,}435 patches) and four-fold test-time augmentation, inference took 84~s on one RTX A5000. The map classifies 8{,}546.6~km$^2$ as active flood and 1{,}385.3~km$^2$ as permanent water, with flooding across farmland and Kaziranga National Park south of the Brahmaputra. These areas have not been validated against an independent reference map for this event. With the block-wise engine of Section~\ref{sec:inference}, the $17{,}409\times17{,}920$-pixel India-event mosaic was processed in 3~min on a laptop with an 8~GB Apple M-series processor, whereas the earlier single-pass implementation needed tens of gigabytes of memory.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_assam_scene.jpg}
+\caption{Assam, 6~July~2024. From left: Sentinel-1 VV and VH backscatter, water probability with test-time augmentation, and the classified map (red: active flood; blue: permanent water from the 19~May baseline; grey: excluded steep terrain).}
+\label{fig:scene}
+\end{figure*}
+
+\subsection{Priority zones and routes in Assam}\label{sec:res-zones}
+Applied to the India-event mosaic, the pipeline found 52.3~km$^2$ of flood in a 30~km window around Silghat and Kaliabor. Of 2{,}437 flood marks, 170 lie within 500~m of a road; DBSCAN grouped them into 7 zones and labelled 47 as noise (Fig.~\ref{fig:routing}, Table~\ref{tab:zones}). Six zones received routes of 1.8--8.5~km to high ground at 76--81~m elevation. The highest-scoring zone, Silghat, has mean depth 259~cm and is reported as cut off. On inspection it lies on the Brahmaputra channel itself, which the model maps as water because the mosaic has no pre-flood baseline. This is the expected behaviour without a permanent-water layer, and it shows why the cut-off flag should be read together with the map. Zoning and routing for this scene took 0.28~s on a CPU.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_assam_routing.pdf}
+\caption{Zones and evacuation routes for the Assam mosaic. Points are road-exposed flood marks coloured by estimated depth; circled numbers are zones, outlined in their tier colour; lines are routes; triangles are safe points. The light-blue water layer covers only the footprints of the Sen1Floods11 chips. Roads \copyright~OpenStreetMap contributors.}
+\label{fig:routing}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Zones in the Assam mosaic ($\varepsilon = 400$~m, 8 marks, $w = 0.65$)}
+\label{tab:zones}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}clcccccl@{}}
+\toprule
+ & & & & & Depth (cm) & Route & Safe point, \\
+Zone & Place & Tier & $S_z$ & Marks & mean/max & (km) & elev.\ (m) \\
+\midrule
+1 & Silghat & Critical & 0.757 & 28 & 259/600 & cut off & -- \\
+4 & S sector & Critical & 0.508 & 10 & 77/162 & 7.26 & Kaliabor, 76 \\
+0 & Panpur & High & 0.343 & 19 & 86/181 & 1.84 & Panpur, 76 \\
+6 & S sector & High & 0.283 & 13 & 55/233 & 3.48 & Kaliabor, 76 \\
+5 & S sector & Moderate & 0.278 & 25 & 133/359 & 8.53 & Kaliabor, 76 \\
+3 & E sector & Moderate & 0.257 & 10 & 16/30 & 3.34 & E sector, 81 \\
+2 & Silghat & Low & 0.096 & 18 & 50/259 & 3.98 & Silghat, 79 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Depth-aware versus shortest-path routing}\label{sec:res-route}
+Table~\ref{tab:routing} compares depth-aware routes with shortest paths for every Assam zone. Over the six zones that both methods route, depth-aware routing reduced the length travelled through water deeper than 1~m from 2.77 to 1.47~km ($-47\%$) and through water deeper than 30~cm from 5.74 to 4.39~km ($-24\%$), while total route length grew from 17.5 to 28.4~km ($+62\%$). The detours are long because the flood is spread across a sparse rural network with few alternatives. The largest gain is in the deepest water: shortest paths entered water deeper than 2~m in three of the seven zones, reaching 3.1~m, whereas no depth-aware route exceeded 1.84~m. The trade is visible in zone~5, where the depth-aware route avoids 3.1~m of water at the cost of a longer path through 1--1.8~m; the cost function prefers more shallow water to any very deep water. Shortest-path routing also returned a route for the Silghat zone through 1.1~km of water deeper than 1~m, reaching 2.6~m, where the depth-aware search reported the zone as cut off.
+
+Some wet distance remains on every route because each route starts at a zone centroid, inside the flood. This matters for interpreting the hard block. When we lowered it from 250~cm to the 30~cm vehicle limit of~\cite{pregnolato2017}, 5 of the 7 zones became cut off, because their centroids already lie in water deeper than 30~cm. The routes produced by the default setting therefore describe the full exit path, including a first leg that may need to be made on foot or by boat. Section~\ref{sec:discussion} discusses how to separate the two.
+
+\begin{table}[!t]
+\centering
+\caption{Assam routes, shortest path (SP) versus depth-aware (DA): total length, length through water deeper than 30~cm and 100~cm, and maximum depth on the route}
+\label{tab:routing}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Total (km)} & \multicolumn{2}{c}{$>$30 cm (km)} & \multicolumn{2}{c}{$>$100 cm (km)} & \multicolumn{2}{c}{Max (cm)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Zone & SP & DA & SP & DA & SP & DA & SP & DA \\
+\midrule
+1 & 4.69 & cut off & 1.05 & -- & 1.05 & -- & 264 & -- \\
+4 & 3.20 & 7.26 & 2.24 & 0.42 & 1.60 & 0.00 & 312 & 54 \\
+0 & 1.84 & 1.84 & 0.69 & 0.69 & 0.31 & 0.31 & 113 & 113 \\
+6 & 3.48 & 3.48 & 0.42 & 0.42 & 0.21 & 0.21 & 105 & 105 \\
+5 & 1.93 & 8.53 & 0.97 & 1.69 & 0.65 & 0.94 & 312 & 184 \\
+3 & 3.34 & 3.34 & 0.00 & 0.00 & 0.00 & 0.00 & 15 & 15 \\
+2 & 3.75 & 3.98 & 1.42 & 1.16 & 0.00 & 0.00 & 51 & 52 \\
+\midrule
+\multicolumn{1}{@{}l}{Six zones} & 17.54 & 28.43 & 5.74 & \textbf{4.39} & 2.77 & \textbf{1.47} & 312 & \textbf{184} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensitivity of zoning}\label{sec:res-sens}
+Table~\ref{tab:sens} varies the two main zoning parameters on the Assam scene. The number of zones depends moderately on the DBSCAN radius: $\varepsilon = 200$~m produced no zone at all, because 150~m mark spacing leaves too few neighbours within that radius, while radii of 300--600~m gave 4--7 zones. The tier ranking depends more strongly on the depth weight $w$. Relative to $w = 0.65$, Kendall's $\tau$ between severity scores was 0.81 for both $w = 0.5$ and $w = 0.8$, but 0.52 for depth alone ($w = 1$) and 0.14 for density alone ($w = 0$). The weight therefore encodes a policy choice and should be set with responders rather than inferred from data.
+
+The road-exposure filter has a large effect. Without it, the Assam mosaic yields 11 zones covering 65.3~km$^2$, the largest a 35.2~km$^2$ zone along the river channel; with it, 7 zones cover 2.6~km$^2$ of populated, road-accessible flooding.
+
+\begin{table}[!t]
+\centering
+\caption{Zoning sensitivity in Assam: number of zones versus DBSCAN radius, and rank agreement (Kendall's $\tau$) with the default depth weight $w = 0.65$}
+\label{tab:sens}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}ccccc|cccc@{}}
+\toprule
+\multicolumn{5}{c|}{Zones for $\varepsilon$ (m)} & \multicolumn{4}{c}{$\tau$ for $w$} \\
+200 & 300 & 400 & 500 & 600 & 0.0 & 0.5 & 0.8 & 1.0 \\
+\midrule
+0 & 4 & 7 & 6 & 6 & 0.14 & 0.81 & 0.81 & 0.52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Preprocessing as a source of error}
+The largest single improvement in this work came not from the architecture, the loss or the data, but from a two-line change in how input units are detected. The fault was silent: training converged, validation curves looked normal, and test metrics were plausible. It surfaced only when chips from one region produced near-empty predictions. Any pipeline that accepts SAR data in more than one unit is exposed to the same risk, and we recommend testing unit detection on the full value range of the data, including bright targets, and reporting per-region rather than only pooled metrics, since pooled metrics hid the failure in Spain and the Mekong.
+
+\subsection{Comparison with published results}
+Table~\ref{tab:published} places our results beside published Sen1Floods11 numbers. The comparison is only indicative. Prior work reports mean IoU, while we report pooled IoU, which gives large water bodies more weight. Our training pool also differs, adding the Bolivia and permanent-water chips. With these caveats, the corrected model's 0.576 IoU is above the published SAR-only baselines (0.31--0.44) and below the optical foundation model (0.83), which relies on cloud-free imagery. A like-for-like comparison would require evaluating per-chip mean IoU on the same split, which we leave to future work.
+
+\begin{table}[!t]
+\centering
+\caption{Published Sen1Floods11 results on the hand-labelled test set (indicative only: aggregation and training data differ)}
+\label{tab:published}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Method & Input & IoU & Aggregation \\
+\midrule
+Otsu threshold~\cite{bonafilia2020} & S1 VH & 0.359 & mean \\
+FCNN, hand labels~\cite{bonafilia2020} & S1 VV, VH & 0.313 & mean \\
+SegNet~\cite{katiyar2021} & S1 VV, VH & 0.421 & mean \\
+U-Net~\cite{katiyar2021} & S1 VV, VH, VH/VV & 0.436 & mean \\
+Prithvi (pretrained)~\cite{jakubik2023} & optical (6 bands) & 0.830 & water class \\
+\midrule
+Ours, original preprocessing & S1 VV, VH, diff. & 0.441 & pooled \\
+Ours, corrected preprocessing & S1 VV, VH, diff. & 0.576 & pooled \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limitations}
+\textit{Training on corrupted inputs.} Both models were trained before the fault was found, and the corrected results use weights that never saw correctly scaled chips from the affected regions. Retraining is the most direct next step and is likely to reduce the USA and Pakistan regressions.
+
+\textit{Hyper-parameter provenance.} The learning rates in Section~\ref{sec:method} are the defaults of the training script and the commands recorded with it; earlier project reports quote a different value, and the run logs that would settle this were not preserved.
+
+\textit{Depth.} Water depth is estimated from a DEM of about 30~m resolution and is coarse on flat floodplains, where most flooding occurs. Depth estimates have not been validated against gauges or field measurements.
+
+\textit{Permanent water.} Without a pre-flood baseline, rivers are mapped as flood and may appear as cut-off Critical zones, as with Silghat. The dry-season baseline used in Fig.~\ref{fig:scene} should be standard in operation.
+
+\textit{Relative tiers.} Tiers are quartiles within a scene, so every scene has a Critical tier, and near-equal scores can fall into different tiers. Absolute depth thresholds would make tiers comparable across scenes.
+
+\textit{Vehicle passability.} The hard block of 2.5~m is permissive compared with the 30~cm vehicle limit, and a strict vehicle limit cuts off almost every zone because routes start inside the flood. Separating the route into a wet first leg to the nearest dry road node and a vehicle leg from there would address this.
+
+\textit{Evaluation of routing.} Routing is evaluated on a single scene, and its routes have not been compared with routes, shelters or road closures recorded during a real event. Safe points are heuristic road junctions on high ground, not verified shelters with capacity.
+
+\section{Conclusion}\label{sec:conclusion}
+We presented a pipeline that turns Sentinel-1 imagery into severity-tiered flood zones and depth-aware evacuation routes. The segmentation model, a ResNet-34 U-Net with ASPP and a recall-oriented focal Tversky loss, reached 57.6\% pooled IoU and 82.8\% recall on the Sen1Floods11 test set once a unit-detection fault in preprocessing was corrected, an improvement of 13.4 IoU points with unchanged weights. Block-wise inference makes full scenes tractable on modest hardware. Downstream, road-exposure filtering keeps the priority list focused on reachable places, and a single multi-source Dijkstra search with depth-dependent costs cuts the distance evacuees travel through water deeper than 1~m by 47\% in the Assam scene and keeps every route out of water deeper than 2~m. Future work will retrain on corrected inputs, separate on-foot and vehicle legs of each route, validate depth and routes against observations from a real event, and fuse the satellite maps with higher-resolution drone imagery for building-level triage.
+
+\section*{Acknowledgment}
+The authors thank the Department of Machine Learning, B.M.S. College of Engineering, for support. Sentinel-1 data are provided by the European Space Agency through the Copernicus programme; Sen1Floods11 by Cloud to Street; road data by OpenStreetMap contributors under the ODbL; and elevation data through the Terrain Tiles open dataset.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,6 @@
+Source: Kerala State Disaster Management Authority, Memorandum (17-08-2024), page 18
+URL: https://sdma.kerala.gov.in/wp-content/uploads/2024/12/Memorandum_17082024.pdf
+Retrieved: 2026-11-23 (text extracted with pypdf)
+
+2.1. Human Fatalities
+A total of 231 bodies have been found and 128 are reported to be missing as on 15-8-2024.

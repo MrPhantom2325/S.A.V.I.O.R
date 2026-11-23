@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Stable ground, Chooralmala (0\u00b0 slope)","role":"without_guard"},"geometry":{"type":"Point","coordinates":[76.16192,11.50059]}},{"type":"Feature","properties":{"name":"Stable ground, Puthumala (1\u00b0 slope)","role":"with_guard"},"geometry":{"type":"Point","coordinates":[76.14613,11.50399]}}]}

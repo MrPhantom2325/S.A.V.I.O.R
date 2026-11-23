@@ -1,0 +1,8 @@
+zone,name,tier,severity_score,marks,area_km2,mean_depth_cm,max_depth_cm,route_km,bearing,safe_point,reachable
+1,Silghat,Critical,0.757,28,0.5481,258.9,600.0,,,,False
+4,S sector,Critical,0.508,10,0.1029,77.3,161.9,7.26,SE,"High ground, Kaliabor (76 m)",True
+0,Panpur,High,0.343,19,0.3082,85.9,181.3,1.84,N,"High ground, Panpur (76 m)",True
+6,S sector,High,0.283,13,0.2057,54.9,233.3,3.48,NE,"High ground, Kaliabor (76 m)",True
+5,S sector,Moderate,0.278,25,0.8113,133.0,359.4,8.53,E,"High ground, Kaliabor (76 m)",True
+3,E sector,Moderate,0.257,10,0.1256,16.0,29.9,3.34,N,"High ground, E sector (81 m)",True
+2,Silghat,Low,0.096,18,0.5139,49.6,259.3,3.98,SE,"High ground, Silghat (79 m)",True

@@ -1,0 +1,111 @@
+{
+ "chips": [
+  {
+   "chip": "India_900498",
+   "max_vv_db": 2.0556,
+   "water_frac": 0.4731,
+   "iou_old": 0.7433,
+   "iou_fixed": 0.7181
+  },
+  {
+   "chip": "India_591317",
+   "max_vv_db": 10.6362,
+   "water_frac": 0.4635,
+   "iou_old": 0.8693,
+   "iou_fixed": 0.8547
+  },
+  {
+   "chip": "India_747992",
+   "max_vv_db": 9.8514,
+   "water_frac": 0.4476,
+   "iou_old": 0.5217,
+   "iou_fixed": 0.6355
+  },
+  {
+   "chip": "India_79637",
+   "max_vv_db": 6.2901,
+   "water_frac": 0.0197,
+   "iou_old": 0.0816,
+   "iou_fixed": 0.0917
+  },
+  {
+   "chip": "India_952728",
+   "max_vv_db": 20.5045,
+   "water_frac": 0.031,
+   "iou_old": 0.0,
+   "iou_fixed": 0.1367
+  },
+  {
+   "chip": "India_828067",
+   "max_vv_db": 19.3808,
+   "water_frac": 0.0382,
+   "iou_old": 0.0,
+   "iou_fixed": 0.4283
+  },
+  {
+   "chip": "India_570384",
+   "max_vv_db": 13.7319,
+   "water_frac": 0.0601,
+   "iou_old": 0.0,
+   "iou_fixed": 0.4238
+  },
+  {
+   "chip": "India_44475",
+   "max_vv_db": 5.99,
+   "water_frac": 0.0,
+   "iou_old": 0.0,
+   "iou_fixed": 0.0
+  },
+  {
+   "chip": "India_80221",
+   "max_vv_db": 8.9303,
+   "water_frac": 0.7544,
+   "iou_old": 0.8713,
+   "iou_fixed": 0.8681
+  },
+  {
+   "chip": "India_1018327",
+   "max_vv_db": 21.7343,
+   "water_frac": 0.1398,
+   "iou_old": 0.0,
+   "iou_fixed": 0.5014
+  },
+  {
+   "chip": "India_592446",
+   "max_vv_db": 7.6607,
+   "water_frac": 0.0403,
+   "iou_old": 0.4923,
+   "iou_fixed": 0.5019
+  },
+  {
+   "chip": "India_772630",
+   "max_vv_db": 11.5888,
+   "water_frac": 0.0087,
+   "iou_old": 0.0,
+   "iou_fixed": 0.0037
+  },
+  {
+   "chip": "India_631692",
+   "max_vv_db": 2.5098,
+   "water_frac": 0.0031,
+   "iou_old": 0.0,
+   "iou_fixed": 0.0
+  },
+  {
+   "chip": "India_399883",
+   "max_vv_db": 0.9242,
+   "water_frac": 0.52,
+   "iou_old": 0.7373,
+   "iou_fixed": 0.7373
+  }
+ ],
+ "pooled_iou": {
+  "old": 0.677993869435265,
+  "fixed": 0.7058035933684863
+ },
+ "shown": "India_1018327",
+ "model": "flood-management/best_model.pth",
+ "arch": "resnet34",
+ "in_channels": 3,
+ "threshold": 0.5
+}

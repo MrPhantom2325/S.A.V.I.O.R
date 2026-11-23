@@ -1,0 +1,4 @@
+# story/ overrides of the repo-wide ignores
+!data/
+!audit/*.log
+.cache/

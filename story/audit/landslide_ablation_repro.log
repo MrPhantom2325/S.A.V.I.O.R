@@ -1,0 +1,25 @@
+ls_acapulco_mx_2023        aware r5 cut0 km15.8 cross0 d25 0.00 d150 0.37 | blind r5 cut0 km15.4 cross0 d25 0.00 d150 1.38
+ls_atami_jp_2021           aware r1 cut0 km2.7 cross0 d25 0.00 d150 0.86 | blind r1 cut0 km2.7 cross0 d25 0.00 d150 0.86
+ls_atsuma_jp_2018          aware r3 cut0 km7.5 cross0 d25 0.00 d150 0.23 | blind r3 cut0 km7.7 cross1 d25 0.16 d150 0.40
+ls_bulambuli_ug_2024       aware r2 cut0 km21.9 cross0 d25 0.00 d150 0.14 | blind r2 cut0 km22.1 cross1 d25 0.22 d150 0.36
+ls_chimanimani_mz_2019     aware r1 cut0 km2.8 cross0 d25 0.00 d150 0.00 | blind r1 cut0 km2.8 cross0 d25 0.00 d150 0.00
+ls_hiroshima_jp_2014       aware r5 cut0 km12.8 cross0 d25 0.00 d150 0.55 | blind r5 cut0 km12.2 cross2 d25 0.36 d150 2.28
+ls_hooskanaden_us_2019     aware r1 cut0 km14.9 cross0 d25 0.00 d150 0.29 | blind r1 cut0 km14.9 cross1 d25 0.01 d150 0.34
+ls_idukki_in_2018          aware r2 cut1 km9.5 cross0 d25 0.00 d150 0.15 | blind r2 cut1 km9.5 cross0 d25 0.00 d150 0.15
+ls_kahramanmaras_tr_2023   aware r6 cut0 km34.1 cross0 d25 0.00 d150 1.21 | blind r6 cut0 km29.9 cross3 d25 0.68 d150 4.79
+ls_kavalappara_in_2019     aware r3 cut0 km16.8 cross0 d25 0.00 d150 0.56 | blind r3 cut0 km11.0 cross3 d25 0.48 d150 1.18
+ls_kzn_za_2019             aware r1 cut0 km6.2 cross0 d25 0.00 d150 0.21 | blind r1 cut0 km6.2 cross0 d25 0.00 d150 0.21
+ls_langnu_vn_2024          aware r2 cut0 km5.7 cross0 d25 0.00 d150 0.62 | blind r2 cut0 km5.6 cross1 d25 0.21 d150 0.76
+ls_minxian_cn_2013         aware r1 cut0 km8.6 cross0 d25 0.00 d150 0.19 | blind r1 cut0 km8.6 cross0 d25 0.00 d150 0.19
+ls_mocoa_co_2017           aware r2 cut0 km5.8 cross0 d25 0.00 d150 0.23 | blind r2 cut0 km6.0 cross1 d25 0.22 d150 0.52
+ls_naga_ph_2018            aware r3 cut0 km7.6 cross0 d25 0.00 d150 0.41 | blind r3 cut0 km7.6 cross0 d25 0.00 d150 0.41
+ls_oso_us_2014             aware r2 cut0 km28.6 cross0 d25 0.00 d150 1.66 | blind r2 cut0 km28.6 cross0 d25 0.00 d150 1.66
+ls_palu_id_2018            aware r1 cut0 km0.9 cross0 d25 0.00 d150 0.12 | blind r1 cut0 km1.3 cross1 d25 0.20 d150 0.51
+ls_quangtri_vn_2020        aware r2 cut0 km15.4 cross0 d25 0.00 d150 0.15 | blind r1 cut1 km11.9 cross1 d25 0.05 d150 0.24
+ls_ramban_in_2024          aware r2 cut1 km20.7 cross0 d25 0.00 d150 0.25 | blind r3 cut0 km22.6 cross3 d25 0.84 d150 2.50
+ls_sanfelice_it_2024       aware r2 cut0 km12.8 cross0 d25 0.00 d150 0.20 | blind r2 cut0 km12.8 cross0 d25 0.00 d150 0.20
+ls_shore_rd_nz_2023        aware r8 cut0 km23.4 cross0 d25 0.00 d150 2.18 | blind r8 cut0 km23.7 cross1 d25 0.26 d150 2.49
+ls_wajima_jp_2024          aware r7 cut1 km28.4 cross0 d25 0.00 d150 2.62 | blind r8 cut0 km29.7 cross5 d25 2.15 d150 6.39
+ls_wayanad_in_2024         aware r2 cut0 km7.4 cross0 d25 0.00 d150 0.74 | blind r2 cut0 km7.7 cross1 d25 0.11 d150 0.97
+aware {'routes': 64, 'cut': 4, 'km': 310.51, 'cross': 0, 'km25': 0.0, 'km150': 13.97}
+blind {'routes': 65, 'cut': 3, 'km': 300.59, 'cross': 25, 'km25': 5.95, 'km150': 28.79}

@@ -1,0 +1,6 @@
+DEM tiles missing: []
+nodes on runout path: 451 of 2470
+WITHOUT guard [('Stable ground, Chooralmala (0° slope)', 11.500589, 76.161919)]
+WITH guard [('Stable ground, Puthumala (1° slope)', 11.503994, 76.146133)]
+stored in scene: [['Stable ground, Puthumala (1° slope)', 11.503994, 76.146133]]
+n_strict 4 n_relaxed 4 roads_cut 2 blocked_edges 24 slide_km2 0.183

@@ -1,0 +1,5 @@
+split,iou_old,precision_old,recall_old,iou_fixed,precision_fixed,recall_fixed
+"test (14 chips, unseen)",0.678,0.843,0.776,0.706,0.799,0.858
+valid (14 chips),0.324,0.863,0.342,0.622,0.765,0.77
+train (40 chips),0.161,0.699,0.173,0.332,0.502,0.494
+all 68 chips,0.398,0.821,0.436,0.523,0.679,0.694

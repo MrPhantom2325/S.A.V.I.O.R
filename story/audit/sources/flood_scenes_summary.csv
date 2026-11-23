@@ -1,0 +1,5 @@
+scene,source,marks_used,zones,routes,cut_off,max_depth_cm,safe_points
+New York City,simulated stage scenario,867,16,16,0,247,5
+Chennai,simulated stage scenario,612,17,17,0,175,5
+Cuttack,simulated stage scenario,630,11,11,0,216,4
+"Assam (Sen1Floods11 S1, model)",Sentinel-1 model,170,7,6,1,600,8

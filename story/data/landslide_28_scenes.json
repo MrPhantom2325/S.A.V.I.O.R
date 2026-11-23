@@ -1,0 +1,380 @@
+{
+ "scenes": [
+  {
+   "scene": "ls_acapulco_mx_2023",
+   "aware": {
+    "routes": 5,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 5,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_atami_jp_2021",
+   "aware": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_atsuma_jp_2018",
+   "aware": {
+    "routes": 3,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 3,
+    "cut": 0,
+    "cross": 1
+   }
+  },
+  {
+   "scene": "ls_baghlan_af_2014",
+   "aware": {
+    "routes": 0,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 0,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_bulambuli_ug_2024",
+   "aware": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 1
+   }
+  },
+  {
+   "scene": "ls_chiareggio_it_2020",
+   "aware": {
+    "routes": 0,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 0,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_chimanimani_mz_2019",
+   "aware": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_enga_png_2024",
+   "aware": {
+    "routes": 0,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 0,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_hiroshima_jp_2014",
+   "aware": {
+    "routes": 5,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 5,
+    "cut": 0,
+    "cross": 2
+   }
+  },
+  {
+   "scene": "ls_hooskanaden_us_2019",
+   "aware": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 1
+   }
+  },
+  {
+   "scene": "ls_hualien_tw_2024",
+   "aware": {
+    "routes": 0,
+    "cut": 1,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 0,
+    "cut": 1,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_idukki_in_2018",
+   "aware": {
+    "routes": 2,
+    "cut": 1,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 2,
+    "cut": 1,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_kahramanmaras_tr_2023",
+   "aware": {
+    "routes": 6,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 6,
+    "cut": 0,
+    "cross": 3
+   }
+  },
+  {
+   "scene": "ls_kavalappara_in_2019",
+   "aware": {
+    "routes": 3,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 3,
+    "cut": 0,
+    "cross": 3
+   }
+  },
+  {
+   "scene": "ls_kzn_za_2019",
+   "aware": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_langnu_vn_2024",
+   "aware": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 1
+   }
+  },
+  {
+   "scene": "ls_minxian_cn_2013",
+   "aware": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_mocoa_co_2017",
+   "aware": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 1
+   }
+  },
+  {
+   "scene": "ls_naga_ph_2018",
+   "aware": {
+    "routes": 3,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 3,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_oso_us_2014",
+   "aware": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_palu_id_2018",
+   "aware": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 1,
+    "cut": 0,
+    "cross": 1
+   }
+  },
+  {
+   "scene": "ls_quangtri_vn_2020",
+   "aware": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 1,
+    "cut": 1,
+    "cross": 1
+   }
+  },
+  {
+   "scene": "ls_ramban_in_2024",
+   "aware": {
+    "routes": 2,
+    "cut": 1,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 3,
+    "cut": 0,
+    "cross": 3
+   }
+  },
+  {
+   "scene": "ls_regent_sl_2017",
+   "aware": {
+    "routes": 0,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 0,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_sanfelice_it_2024",
+   "aware": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 0
+   }
+  },
+  {
+   "scene": "ls_shore_rd_nz_2023",
+   "aware": {
+    "routes": 8,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 8,
+    "cut": 0,
+    "cross": 1
+   }
+  },
+  {
+   "scene": "ls_wajima_jp_2024",
+   "aware": {
+    "routes": 7,
+    "cut": 1,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 8,
+    "cut": 0,
+    "cross": 5
+   }
+  },
+  {
+   "scene": "ls_wayanad_in_2024",
+   "aware": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 0
+   },
+   "blind": {
+    "routes": 2,
+    "cut": 0,
+    "cross": 1
+   }
+  }
+ ],
+ "totals": {
+  "aware": {
+   "routes": 64,
+   "cut": 4,
+   "cross": 0
+  },
+  "blind": {
+   "routes": 65,
+   "cut": 3,
+   "cross": 25
+  }
+ }
+}

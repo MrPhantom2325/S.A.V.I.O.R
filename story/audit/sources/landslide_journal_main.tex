@@ -1,0 +1,488 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.misc}
+\usepackage{stfloats}
+
+\definecolor{ieeeblue}{HTML}{1F5FA8}
+\definecolor{boxgrey}{HTML}{F2F2F2}
+\definecolor{critical}{HTML}{7F0000}
+\definecolor{debris}{HTML}{A0522D}
+
+\hyphenation{Land-sat Open-Street-Map pseudo-labels Land-slide-Four-Sense}
+
+\begin{document}
+
+\title{Weakly Supervised Bi-Temporal Landsat Landslide Mapping for Debris-Aware Evacuation Routing}
+
+\author{Shriyans~Nayak,
+        Priyam~Sarkar,
+        Riya~Kumari,
+        Renganayaki~Murugesh,
+        and~Chethana~V%
+\thanks{The authors are with the Department of Machine Learning, B.M.S. College of Engineering, Bengaluru, Karnataka 560019, India.}%
+\thanks{Code: \protect\url{https://github.com/priyams179/major-project-bmsce} (branch \texttt{integration/landslide-uav}, folders \texttt{landslide-management-landsat-col-2} and \texttt{Clustering}).}}
+
+\markboth{Preprint, November~2026}%
+{Nayak \MakeLowercase{\textit{et al.}}: Weakly Supervised Landslide Mapping for Debris-Aware Routing}
+
+\maketitle
+
+\begin{abstract}
+Landslide maps made after an event are rarely connected to the decisions responders face: which failed slopes lie near people, which roads are buried, and where evacuees can wait without being in the path of further debris. We present an open pipeline that maps event landslides from Landsat 8/9 Collection~2 surface reflectance and converts them into blocked roads, severity-tiered zones and evacuation routes. For 39 landslide events worldwide, 180-day pre- and post-event median composites with SRTM slope are exported from Google Earth Engine. No polygon inventories exist for these events, so a Siamese U-Net with a shared encoder and absolute-difference fusion is trained on pseudo-labels from a consensus of three spectral-change indices, and its probabilities are combined with the index mask in a precision-first (strict) and a recall-first (relaxed) ensemble. The same code base trains a plain U-Net on the human-labelled Landslide4Sense patches, reaching an F1 score of 0.751 on a random 20\% validation split. On eight held-out events the bi-temporal model reaches F1 0.44 against the pseudo-labels; we show that the strict ensemble's apparent F1 of 0.93 is an artefact of scoring a rule against its own labels, and that a comparison with the Global Landslide Catalog cannot confirm localisation. The ensembles yield 141 strict and 237 relaxed polygons in 30 of the 39 events. Relaxed polygons block road edges, strict polygons become impact-weighted marks clustered with DBSCAN, and safe points are kept off D8-traced runout paths. Over 28 scenes, debris-aware routing removed all 5.95~km of route within 25~m of mapped debris and halved the length within 150~m, for routes 3.3\% longer, whereas 25 of 65 debris-blind routes crossed mapped debris.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Landslide mapping, change detection, Landsat, Siamese network, U-Net, weak supervision, Landslide4Sense, evacuation routing, disaster response.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{L}{andslides} killed 55,997 people in 4,862 distinct fatal events between 2004 and 2016, excluding those triggered by earthquakes~\cite{froude2018}, and the toll is concentrated in the mountain belts of South and East Asia and Central and South America~\cite{petley2012,froude2018}. Most deaths occur within hours of the event, and many of the survivors depend on a road network that the same slides have cut. Even where slides kill no one, the disruption to roads spreads the impact far beyond the slope that failed~\cite{postance2017}.
+
+A responder arriving after an event needs three things from a map: where the slopes have failed, which of those failures affect people and roads, and how people can be moved to ground that is out of the path of further debris. Optical satellite imagery answers the first question well, because a fresh slide strips vegetation and exposes bright, dry soil and rock. This change is visible in the near-infrared and shortwave-infrared bands, and change-detection indices built on them underpin both rule-based mapping tools~\cite{behling2014,scheip2021} and deep segmentation networks~\cite{ghorbanzadeh2019,prakash2020,shi2021}. The Landslide4Sense (L4S) benchmark~\cite{ghorbanzadeh2022l4s} and its competition~\cite{ghorbanzadeh2022comp} have made the comparison of such networks routine.
+
+Two gaps remain between these maps and a response plan. First, benchmark-trained networks work on single, curated image patches, whereas a new event needs a pre/post pair over an arbitrary location, and for most past events no polygon inventory exists to train or test on. Second, a landslide map is usually the end product: the blocked roads, the people exposed and the safe destinations are left for the responder to work out.
+
+This paper describes a system that addresses both. Its contributions are:
+\begin{enumerate}
+\item An event mapping pipeline that exports cloud-masked Landsat 8/9 Collection~2 pre/post composites with slope for any event coordinate, generates pseudo-labels from a three-index consensus, and trains a Siamese U-Net that is combined with the index mask in strict and relaxed ensembles. Run over 39 events, it produces georeferenced polygons for 30.
+\item A benchmark of the same code base on the human-labelled L4S patches (F1 0.751), together with an audit of what the event-level numbers can and cannot show: why scores against pseudo-labels are an upper bound, why the strict ensemble's precision of 1.0 holds by construction, and why a point-catalog check does not confirm localisation.
+\item A hazard layer that uses the two ensembles for different purposes: relaxed polygons block road edges and raise the cost of roads below unstable slopes, while strict polygons become impact-weighted marks that are clustered into tiered zones. Safe points are chosen off steepest-descent runout paths traced on a pit-filled digital elevation model (DEM).
+\item An ablation over 28 event scenes showing that debris-aware routing removes all route length within 25~m of mapped debris and halves the length within 150~m, while a debris-blind router sends 38\% of its routes through mapped debris.
+\end{enumerate}
+
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:data} the data, and Section~\ref{sec:method} the method. Sections~\ref{sec:setup} and~\ref{sec:results} describe the experiments and results, Section~\ref{sec:discussion} discusses limitations, and Section~\ref{sec:conclusion} concludes.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  node distance=3.5mm and 3.5mm,
+  blk/.style={draw=black!60, fill=boxgrey, rounded corners=1.5pt, align=center, font=\scriptsize, minimum height=11mm, text width=24mm, inner sep=2pt},
+  key/.style={blk, fill=ieeeblue!12, draw=ieeeblue},
+  outb/.style={blk, fill=white},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!70},
+  lab/.style={font=\scriptsize\itshape, text=black!60}
+]
+\node[blk] (ev) {Event list\\(id, date, lat, lon)\\39 events, 2013--2024};
+\node[blk, right=of ev] (gee) {Earth Engine export\\Landsat 8/9 C2 L2, QA mask\\$\pm$180-day medians\\6 bands + slope, 10$\times$10 km};
+\node[blk, right=of gee] (idx) {Pseudo-labels:\\dNBR, dNDMI, dSWIR2\\$\geq$2 of 3 votes\\+ morphology};
+\node[key, right=of idx] (net) {Siamese U-Net\\shared encoder,\\$|p-q|$ fusion,\\128~px tiles};
+\node[key, right=of net] (ens) {Ensemble with index\\strict: $P>0.30 \wedge I$\\relaxed: $P>0.25 \wedge$\\$(I \vee P>0.55)$};
+\node[outb, below=7mm of ens] (poly) {Polygons ($\geq$5 px)\\EPSG:4326 GeoJSON\\strict and relaxed};
+\node[blk, left=of poly] (block) {Relaxed $\rightarrow$ debris\\edges $<$25~m blocked,\\$<$150~m cost $\times$3};
+\node[key, left=of block] (zones) {Strict $\rightarrow$ marks, impact\\keep $\leq$500~m from road\\DBSCAN, quartile tiers};
+\node[blk, left=of zones] (safe) {Safe points: junctions\\$>$800~m from debris,\\slope $<8^\circ$, off runout};
+\node[key, left=of safe] (route) {Multi-source Dijkstra\\on OSM graph from\\access nodes off debris};
+\draw[arr] (ev) -- (gee); \draw[arr] (gee) -- (idx); \draw[arr] (idx) -- (net); \draw[arr] (net) -- (ens);
+\draw[arr] (ens) -- (poly); \draw[arr] (poly) -- (block); \draw[arr] (block) -- (zones); \draw[arr] (zones) -- (safe); \draw[arr] (safe) -- (route);
+\draw[arr, densely dashed] (idx.south) |- ($(idx.south)+(0,-2.2mm)$) -| (ens.south west);
+\node[below=1.5mm of route.south west, anchor=north west, font=\scriptsize, align=left] {Output per zone: tier, route (km, bearing), safe point, cut-off flag};
+\node[lab, above=0.5mm of gee.north west, anchor=south west] {Event mapping (Sec.~\ref{sec:labels}--\ref{sec:ensemble})};
+\node[lab, below=0.5mm of poly.south east, anchor=north east] {Hazard layer and routing (Sec.~\ref{sec:hazard}--\ref{sec:routing})};
+\end{tikzpicture}
+\caption{System overview. The mapping stage (top row) exports a pre/post pair for each event, labels it with an index consensus, trains a Siamese U-Net and combines the two into strict and relaxed polygons. The routing stage (bottom row, right to left) uses relaxed polygons to block roads and strict polygons to define zones. Blue boxes are the learned model and the decision steps; the dashed arrow is the index mask $I$ entering the ensemble.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Related Work}\label{sec:related}
+
+\subsection{Index-based and change-detection mapping}
+Fresh landslides remove vegetation and expose soil and rock, which lowers near-infrared reflectance and raises shortwave-infrared reflectance. Indices that contrast the two, such as the normalised burn ratio (NBR)~\cite{key2006} and the moisture index of Gao~\cite{gao1996}, therefore drop sharply over a new scar. Behling et al.~\cite{behling2014} mapped landslides over large areas from multi-temporal RapidEye NDVI trajectories, and HazMapper~\cite{scheip2021} offers a global, Earth Engine-based relative NDVI-change tool for rapid response. These methods need no training data but respond to any vegetation loss, including harvest, fire, construction and wind damage.
+
+\subsection{Deep learning and Landslide4Sense}
+Convolutional networks have been compared with conventional classifiers for landslide detection from optical imagery~\cite{ghorbanzadeh2019,prakash2020}, and Shi et al.~\cite{shi2021} combined a CNN with change detection on pre/post pairs. Siamese encoders with feature differencing, introduced for change detection by Daudt et al.~\cite{daudt2018}, are a natural fit for bi-temporal input. L4S~\cite{ghorbanzadeh2022l4s} provides 128$\times$128-pixel patches with 14 layers (Sentinel-2 bands B1--B12 and ALOS PALSAR slope and DEM) and human-drawn masks from four regions. In its 2022 competition~\cite{ghorbanzadeh2022comp} the winning team reached an F1 of 74.54\% on the hidden test set, against 59.92\% for the U-Net baseline. Because the benchmark is single-date and curated, it does not by itself provide a way to map a new event from a pre/post pair.
+
+\subsection{Landslides, roads and runout}
+Postance et al.~\cite{postance2017} showed that the indirect cost of landslide road closures can exceed the direct damage. Quantitative risk analysis~\cite{corominas2014} separates the source area from the runout path along which debris travels, and regional runout models such as Flow-R~\cite{horton2013} propagate debris downslope from source cells over a DEM using flow-direction algorithms related to the D8 method~\cite{ocallaghan1984}. We use the simplest form of this idea, a steepest-descent trace, only to keep safe points out of the likely path of debris.
+
+\section{Data}\label{sec:data}
+
+\subsection{Event inventory}
+The event list contains 40 landslides between 2013 and 2024 with a date and an approximate coordinate, from Asia, the Americas, Africa, Europe and Oceania. They include rainfall-triggered debris flows (Wayanad 2024, Kavalappara 2019, Hiroshima 2014, Mocoa 2017), earthquake-triggered slides (Atsuma 2018, Palu 2018, Kahramanmara\c{s} 2023, Wajima 2024) and large single failures (Oso 2014, Enga 2024). One event, Petr\'opolis 2022, was recorded with the wrong sign of latitude and has no usable imagery, leaving 39 processed events. Coordinates mark the affected town rather than the slide, which matters for the catalogue check in Section~\ref{sec:res-glc}.
+
+\subsection{Landsat composites}
+For each event, a Google Earth Engine~\cite{gorelick2017} script exports a $10\times10$~km window (5~km radius) at 30~m from Landsat 8 and 9 Collection~2 Level-2 surface reflectance~\cite{crawford2023}. Pixels flagged in bits 0--5 of the QA\_PIXEL band (fill, dilated cloud, cirrus, cloud, cloud shadow, snow) or saturated in the radiometric-saturation band are removed, and the median of the remaining observations is taken over the 180 days before (PRE) and after (POST) the event date. Each image holds six reflectance bands (blue, green, red, near infrared (NIR), SWIR1, SWIR2), the slope of the SRTM 1-arc-second DEM~\cite{farr2007} and a count of valid observations; missing values are set to $-9999$. The 39 pairs occupy 285~MB. Two exports are known to be degraded: the Ya'an 2013 PRE image was stored as raw digital numbers rather than reflectance, and only 19.9\% of the Kedarnath 2013 window has valid pixels.
+
+\subsection{Landslide4Sense}
+For a benchmark against human labels we use the 3,799 labelled patches of the L4S training set~\cite{ghorbanzadeh2022l4s}, whose validation and test masks are not public. We split them randomly at patch level, 80/20 with seed 42, into 3,040 training and 759 validation patches.
+
+\subsection{Global Landslide Catalog}
+The NASA Global Landslide Catalog (GLC)~\cite{kirschbaum2010,kirschbaum2015} records 11,033 landslide points compiled from news and disaster reports; our export ends in September 2017, so only events up to that date can be checked. It is a point catalogue, not an inventory of outlines.
+
+\subsection{Roads and elevation for routing}
+Road networks come from OpenStreetMap~\cite{haklay2008} through the Overpass API and are converted into an undirected graph with segment lengths in metres. The runout guard uses a DEM of the same scene. Table~\ref{tab:data} summarises the data.
+
+\begin{table}[!t]
+\centering
+\caption{Data used in this study}
+\label{tab:data}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.2cm}p{5.9cm}@{}}
+\toprule
+Source & Use \\
+\midrule
+Landsat 8/9 C2 L2 & 39 PRE/POST pairs, $10\times10$~km, 30~m, 6 bands + slope \\
+SRTM 1$''$ DEM & Slope input band; runout tracing \\
+Landslide4Sense & 3,799 labelled patches; 3,040 train / 759 val \\
+GLC (to 2017-09) & 11,033 points; external check for 9 events \\
+OpenStreetMap & Road graphs for 28 event scenes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method}\label{sec:method}
+
+\subsection{Pseudo-labels from an index consensus}\label{sec:labels}
+Let $\rho_{\mathrm{NIR}}$, $\rho_{1}$ and $\rho_{2}$ be NIR, SWIR1 and SWIR2 reflectance. With $\mathrm{NBR}=(\rho_{\mathrm{NIR}}-\rho_2)/(\rho_{\mathrm{NIR}}+\rho_2)$~\cite{key2006} and $\mathrm{NDMI}=(\rho_{\mathrm{NIR}}-\rho_1)/(\rho_{\mathrm{NIR}}+\rho_1)$~\cite{gao1996}, three change indices are computed on pixels valid in both images:
+\begin{align}
+\mathrm{dNBR} &= \mathrm{NBR}^{\mathrm{pre}}-\mathrm{NBR}^{\mathrm{post}}, \\
+\mathrm{dNDMI} &= \mathrm{NDMI}^{\mathrm{pre}}-\mathrm{NDMI}^{\mathrm{post}}, \\
+\mathrm{dSWIR2} &= \frac{\rho_2^{\mathrm{post}}-\rho_2^{\mathrm{pre}}}{|\rho_2^{\mathrm{pre}}|+0.05}.
+\end{align}
+All three are positive where vegetation and moisture are lost and bare ground is exposed. For each index $d$ we start from the threshold $t=\max(f,\;Q_{0.96}(d))$, where $Q_{0.96}$ is the 96th percentile over valid pixels and $f$ is a floor (0.20, 0.15 and 0.30 respectively). While more than a cap $c$ of the valid pixels exceed $t$ (10\%, 10\% and 12\%), $t$ is multiplied by 1.25, up to eight times. A pixel is labelled a landslide when at least two of the three indices exceed their thresholds. The mask is cleaned with a morphological opening (disk of radius 2), a closing (radius 3), and removal of components smaller than 25 pixels (2.25~ha). We call this mask $I$. It is a self-consistent signal of strong spectral change, not ground truth, and its limitations shape the evaluation in Section~\ref{sec:res-event}.
+
+\subsection{Siamese U-Net}\label{sec:net}
+The network (Fig.~\ref{fig:arch}) is a U-Net~\cite{ronneberger2015} with a shared-weight Siamese encoder~\cite{daudt2018}. The input tile has 21 channels, PRE (7), POST (7) and their difference (7); the forward pass uses the first two blocks, and the network forms its own difference in feature space. Reflectance is clipped to $[-0.2, 1]$ and rescaled, and slope is divided by $90^\circ$. One encoder of four double-convolution blocks (3$\times$3 convolution, batch normalisation, ReLU, twice) with 64, 128, 256 and 512 channels and 2$\times$2 max pooling is applied to PRE and to POST. At each scale $s$ the two feature maps $p_s$ and $q_s$ are fused by a double-convolution block applied to $[p_s,\,q_s,\,|p_s-q_s|]$, which reduces $3C$ channels to $C$. A decoder of three transposed-convolution upsampling steps with skip connections to the fused features, and a 1$\times$1 head, produce one logit per pixel. The model has 20.2~M parameters.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  nb/.style={draw=black!60, fill=boxgrey, rounded corners=1pt, font=\scriptsize, minimum width=13mm, minimum height=5.2mm, inner sep=1pt, align=center},
+  fu/.style={nb, fill=ieeeblue!12, draw=ieeeblue},
+  de/.style={nb, fill=white},
+  arr/.style={-{Stealth[length=1.5mm]}, black!70},
+  dn/.style={-{Stealth[length=1.5mm]}, black!45}
+]
+\foreach \i/\c in {1/64,2/128,3/256,4/512} {
+  \node[nb] (p\i) at (0, -0.85*\i) {Enc$_\i$ \c};
+  \node[nb] (q\i) at (1.75, -0.85*\i) {Enc$_\i$ \c};
+  \node[fu] (f\i) at (3.75, -0.85*\i) {Fuse$_\i$ \c};
+}
+\foreach \i/\c in {1/64,2/128,3/256} {
+  \node[de] (d\i) at (5.95, -0.85*\i) {Dec$_\i$ \c};
+}
+\node[font=\scriptsize, above=4.5mm of p1] (pre) {PRE (7)};
+\node[font=\scriptsize, above=4.5mm of q1] (post) {POST (7)};
+\node[font=\scriptsize\itshape, text=black!55] at (0.875, -0.85*4-0.6) {shared weights};
+\draw[densely dotted, black!45] ($(p1.north west)+(-0.1,0.3)$) rectangle ($(q4.south east)+(0.1,-0.08)$);
+\node[de, minimum width=10mm] (head) at (5.95, 0.2) {1$\times$1, $\sigma$};
+\foreach \i [count=\j from 2] in {1,2,3} {
+  \draw[dn] (p\i) -- (p\j); \draw[dn] (q\i) -- (q\j);
+}
+\foreach \i in {1,2,3,4} {
+  \draw[arr] (p\i.east) -- ++(0.2,0) |- ($(q\i.north)+(0,0.16)$) -| ($(f\i.north)+(-0.2,0)$);
+  \draw[arr] (q\i.east) -- (f\i.west);
+}
+\foreach \i in {1,2,3} { \draw[arr] (f\i) -- (d\i); }
+\draw[arr] (f4.east) -| node[pos=0.75, right, font=\tiny] {up} (d3.south);
+\draw[arr] (d3) -- node[right, font=\tiny] {up} (d2);
+\draw[arr] (d2) -- node[right, font=\tiny] {up} (d1);
+\draw[arr] (d1) -- (head);
+\node[font=\tiny, text=black!60, align=center] at (2.75, -0.85*4-0.6) {$[p,\,q,\,|p-q|]$};
+\end{tikzpicture}
+\caption{Siamese U-Net. One encoder (grey, shared weights) processes the PRE and POST images; at each scale the two feature maps and their absolute difference are fused (blue) and passed as skip connections to the decoder. Numbers are channel widths; downward arrows are 2$\times$2 max pooling.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Loss and training}\label{sec:training}
+Pseudo-labels are sparse, so the loss sums a focal binary cross-entropy~\cite{lin2017} ($\gamma=2$, positive weight 5) and a soft Dice loss~\cite{milletari2016}, both restricted to valid pixels. Training uses AdamW~\cite{loshchilov2019} (learning rate $3\times10^{-4}$, weight decay $10^{-4}$) with cosine decay, batches of 16, 128-pixel tiles at stride 64, gradient clipping at 1.0, and augmentation by flips, 90$^\circ$ rotations and $\pm$10\% brightness jitter, for 50 epochs. Validation is split by event (seed 42), holding out eight events so that no tile of a validation event is seen in training; the checkpoint with the best validation F1 is kept.
+
+\subsection{Ensemble and geocoding}\label{sec:ensemble}
+At inference the model is run over each scene in 128-pixel tiles with 32 pixels of overlap, and overlapping probabilities $P$ are averaged. Two masks are formed with the index mask $I$:
+\begin{align}
+M_{\mathrm{strict}} &= (P>0.30)\wedge I, \label{eq:strict}\\
+M_{\mathrm{relaxed}} &= (P>0.25)\wedge\bigl(I \vee P>0.55\bigr). \label{eq:relaxed}
+\end{align}
+The strict mask requires both the network and the indices to agree; the relaxed mask also accepts confident network detections that the indices miss. Each mask is vectorised into polygons of at least five pixels, reprojected to EPSG:4326, and tagged with its area ($n_{\mathrm{px}}\times900$~m$^2$), centroid and event.
+
+\subsection{Landslide4Sense model}\label{sec:l4smodel}
+For the benchmark we train a single-image U-Net with the same encoder and decoder (no Siamese branch, 14 input channels, 7.7~M parameters) on L4S, with the dataset's official per-band mean and standard deviation, the same loss and optimiser, and 60 epochs. The checkpoint with the best validation F1 is kept, and a probability threshold of 0.5 is used unless stated otherwise.
+
+\subsection{Hazard layer}\label{sec:hazard}
+The routing layer is shared with a companion flood system; here we describe the landslide-specific parts. A routing scene is the bounding box of an event's slides padded by 3~km, with a minimum side of 8~km, and its OpenStreetMap roads form a graph $G=(V,E)$.
+
+\textit{Road blocking from relaxed polygons.} Each relaxed polygon is filled with debris points on a 30~m grid. An edge is sampled every 10~m; it is blocked if any sample lies within 25~m of a debris point, and marked risky if any lies within 150~m. Blocked edges are removed from the routing graph, and risky edges cost three times their length, representing roads below an unstable slope. The relaxed set is used here because a missed slide would send evacuees into it.
+
+\textit{Zone marks from strict polygons.} Strict polygons are filled with marks every 45~m (coarser if needed to stay under 4,000 marks per scene). A mark inherits the area $a$ (ha) of its slide and whether that slide cuts a road ($r\in\{0,1\}$, the strict polygon itself blocks an edge), and receives an impact score
+\begin{equation}
+\mathrm{impact} = 100\left(0.6\min\!\left(1,\frac{\log_{10}(1+a)}{\log_{10}51}\right) + 0.4\,r\right),
+\end{equation}
+so that size saturates at 50~ha and a road cut adds 40 points. Only marks within 500~m of a road are kept, since they are the ones responders can reach. The strict set is used here because a false slide would send rescuers to the wrong place.
+
+\textit{Zoning.} Marks are clustered with DBSCAN~\cite{ester1996} ($\varepsilon=400$~m, one mark per core point, so that no slide is discarded as noise). Each zone receives a severity score $S=w\,\tilde{m}+(1-w)\,\tilde{\delta}$ with $w=0.65$, where $\tilde{m}$ is the min--max normalised average of mean and 90th-percentile impact and $\tilde{\delta}$ the normalised density of marks. Zones are ranked into Critical, High, Moderate and Low tiers by score quartiles within the scene.
+
+\subsection{Safe points and runout guard}\label{sec:safe}
+Candidate safe points are road junctions (degree $\geq 3$) more than 800~m from any debris point on ground with slope below $8^\circ$. The flat valley floor below a slide satisfies these conditions, yet it is exactly where a debris flow comes to rest. We therefore smooth the DEM with a Gaussian filter ($\sigma=2$ cells), fill its depressions with the priority-flood algorithm~\cite{barnes2014}, and from every debris cell follow the steepest-descent (D8) neighbour~\cite{ocallaghan1984} for up to 5~km. Junctions within 300~m of any traced path are excluded. From the remaining candidates, safe points are selected greedily until every exposed mark has one within 3~km.
+
+\subsection{Routing}\label{sec:routing}
+A zone's route starts at its access node: the node nearest the zone centroid that is not inside debris and still has a way out, chosen among its 64 nearest nodes. One multi-source Dijkstra search~\cite{dijkstra1959} from all safe points over the blocked, risk-weighted graph gives every access node its nearest safe point and path. A zone whose access node cannot reach any safe point is reported as cut off, which is itself a useful output: it marks the places that need air or on-foot access.
+
+\section{Experimental Setup}\label{sec:setup}
+Models were trained in PyTorch on an NVIDIA RTX A5000 (24~GB); the L4S model took about 13~min. We report precision, recall, F1 and intersection-over-union (IoU) for the landslide class, pooled over all valid pixels of the validation set. For routing, we re-ran the released code on all event scenes with the default parameters ($\varepsilon=400$~m, $w=0.65$) and logged per-scene counts and run times on a cloud CPU. To measure the effect of the hazard layer, we repeated every run with a \emph{debris-blind} router in which no edge is blocked or risky and no node is treated as inside debris, so that routes are plain shortest paths between the same zones and safe points. For each route we measure whether it passes within 25~m of a relaxed debris point (\emph{crosses debris}) and its length within 25~m and 150~m of debris, sampling every 10~m.
+
+\section{Results}\label{sec:results}
+
+\subsection{Landslide4Sense benchmark}\label{sec:res-l4s}
+Fig.~\ref{fig:training}(a) shows the L4S training run. Validation F1 rises above 0.70 within ten epochs and reaches its best value, 0.751, at epoch 43, when training F1 is 0.746; the small gap indicates no overfitting. Table~\ref{tab:l4s} gives the metrics. At the default threshold the model has recall 0.803 and precision 0.705, IoU 0.601 and pixel accuracy 0.988.
+
+The threshold sweep in Fig.~\ref{fig:sweep} was run with the final (epoch 60) weights, whose F1 at 0.5 is 0.746. F1 is flat between 0.5 and 0.7 and peaks at 0.754 for a threshold of 0.65, where precision and recall are balanced; lower thresholds trade precision for recall almost linearly.
+
+These figures should be read with two caveats. The split is random at patch level, so neighbouring patches of the same scene can fall on both sides, and both the checkpoint and the threshold were chosen on the same validation set. The L4S competition scores in Table~\ref{tab:l4s} were measured on a hidden, region-held-out test set and are not directly comparable; we list them only to place the result.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_training.pdf}
+\caption{Training curves. (a) L4S single-image U-Net: training and validation F1 almost coincide; the marker shows the best validation F1 (epoch 43). (b) Event Siamese U-Net against pseudo-labels: training F1 keeps rising while F1 on held-out events stays near 0.4 (best at epoch 36).}
+\label{fig:training}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Landslide4Sense results (landslide class). Our rows use a random 20\% patch split of the labelled training set}
+\label{tab:l4s}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model / setting & P & R & F1 & IoU & Thr. \\
+\midrule
+U-Net, best epoch (43) & 0.705 & 0.803 & \textbf{0.751} & 0.601 & 0.50 \\
+U-Net, final epoch (60) & 0.677 & 0.832 & 0.746 & 0.595 & 0.50 \\
+U-Net, final epoch, swept & 0.738 & 0.771 & 0.754 & -- & 0.65 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Competition test set~\cite{ghorbanzadeh2022comp}, not comparable:}} \\
+U-Net baseline & -- & -- & 0.599 & -- & -- \\
+Winning team & -- & -- & 0.745 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_sweep.pdf}
+\caption{L4S validation precision, recall and F1 against the decision threshold, using the final (epoch 60) weights.}
+\label{fig:sweep}
+\end{figure}
+
+\subsection{Event model against pseudo-labels}\label{sec:res-event}
+On the eight held-out events, the Siamese U-Net reached its best validation F1 of 0.440 (precision 0.305, recall 0.789, IoU 0.282) at epoch 36 (Fig.~\ref{fig:training}(b)). Training F1 continued to rise to 0.827 by epoch 50 while validation F1 stayed between 0.40 and 0.44, which indicates that the model fits event-specific change that does not transfer to unseen events. Adding the RGB and slope bands to an earlier SWIR-only version raised validation F1 from 0.26 to 0.44.
+
+Table~\ref{tab:event} lists the scores of the model and of the two ensembles on the validation events. The network alone has high recall (0.87--0.88) and low precision (0.29--0.31): it marks most index-positive pixels and many others. The strict ensemble scores F1 0.932 with precision 1.000, but this number carries no information about landslides. Because the labels \emph{are} the index mask $I$, and the strict rule (\ref{eq:strict}) intersects the model with $I$, every strict positive is a label positive, and the ensemble's recall equals the model's recall on label pixels (0.873). The same circularity makes the index itself score 1.0. The relaxed ensemble (F1 0.529) is less circular, since (\ref{eq:relaxed}) also admits pixels outside $I$. All event-level scores in this paper are therefore measures of agreement with the index consensus, not of landslide accuracy; the only score against human labels is the L4S benchmark.
+
+\begin{table}[!t]
+\centering
+\caption{Scores on the eight validation events, measured against the index pseudo-labels (agreement, not accuracy)}
+\label{tab:event}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Variant & P & R & F1 & IoU \\
+\midrule
+Model, threshold 0.30 & 0.312 & 0.873 & 0.460 & 0.299 \\
+Model, threshold 0.25 & 0.294 & 0.879 & 0.440 & 0.282 \\
+Relaxed ensemble, Eq.~(\ref{eq:relaxed}) & 0.378 & 0.879 & 0.529 & 0.359 \\
+Strict ensemble, Eq.~(\ref{eq:strict})$^{\dagger}$ & 1.000 & 0.873 & 0.932 & 0.873 \\
+Index mask $I^{\dagger}$ & 1.000 & 1.000 & 1.000 & 1.000 \\
+\bottomrule
+\multicolumn{5}{@{}p{0.95\columnwidth}@{}}{\footnotesize $^{\dagger}$Precision of 1 holds by construction, because the labels are $I$.}
+\end{tabular}
+\end{table}
+
+\subsection{Mapped landslides}\label{sec:res-map}
+Run over all 39 events, the ensembles produced 141 strict polygons covering 65.0~km$^2$ and 237 relaxed polygons covering 113.5~km$^2$ (Table~\ref{tab:mapping}). Thirty events have at least one polygon in either set. Fig.~\ref{fig:events} shows the mapped area per event. The relaxed rule adds 96 polygons; most of the extra area is in a few events (Shore~Rd 2023, Naga 2018, Acapulco 2023, Baghlan 2014), where confident network detections outside the index mask extend or connect strict polygons.
+
+Nine events have no polygon at all: Badulla 2017, Guizhou 2019, Kedarnath 2013, Ludian 2014, Maoxian 2017, Muriwai 2023, Shirur 2024, Sindhupalchok 2015 and Ya'an 2013. Several have identifiable data causes. Kedarnath has 19.9\% valid pixels and Ya'an a PRE image in raw digital numbers. Muriwai is recorded at $34.82^\circ$S, about 220~km north of Muriwai Beach ($36.83^\circ$S); the same coordinate appears in a public landslide report. Sindhupalchok is dated 2 August 2015, a year after the Jure slide of 2 August 2014. For the others, the model's probabilities stayed below 0.25 inside the index-positive areas, or the indices found too little change.
+
+At the other extreme, three events dominate the strict area: Acapulco 2023 (34.4~km$^2$ in one polygon), Shore~Rd 2023 (12.0~km$^2$) and Atami 2021 (6.9~km$^2$). These polygons are far larger than the slides reported for those events. Acapulco was struck by Hurricane Otis on the event date, and Shore~Rd by the Auckland floods; vegetation loss from wind and flooding produces the same spectral signature as a landslide and passes both the indices and the network. Size is damped, but not removed, by the logarithmic impact score in the routing layer.
+
+\begin{table}[!t]
+\centering
+\caption{Mapping output over 39 events}
+\label{tab:mapping}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Strict & Relaxed \\
+\midrule
+Polygons & 141 & 237 \\
+Mapped area (km$^2$) & 65.0 & 113.5 \\
+Events with $\geq$1 polygon & 30 & 30 \\
+Largest event (km$^2$) & 34.4 (Acapulco) & 43.1 (Acapulco) \\
+Median polygon area (ha) & 4.9 & 3.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_events.pdf}
+\caption{Mapped area per event for the strict (filled) and relaxed (open) ensembles, log scale; numbers are strict polygon counts. Nine events have no polygon (crosses). The largest outputs (Acapulco, Shore~Rd, Atami) are much larger than the reported slides and are likely dominated by storm-related vegetation loss.}
+\label{fig:events}
+\end{figure*}
+
+\subsection{Comparison with the Global Landslide Catalog}\label{sec:res-glc}
+For the events up to September 2017 we searched the GLC for points within $0.2^\circ$ and 60 days of each event and with a stated location accuracy of 10~km or better. Ten points matched, belonging to nine events (Table~\ref{tab:glc}). Four of these events have no strict polygon. For the five with polygons, the median distance from the GLC point to the nearest polygon is 8.3~km and none is within 1~km.
+
+These distances mostly measure where the event windows were placed rather than how well slides were detected. The scenes are centred on the listed coordinate, which often marks a town: the Oso coordinate lies about 7~km west of the catalogued 2014 slide, and the Regent coordinate about 10~km east of the catalogued 2017 slide, so the documented slides fall outside of the $10\times10$~km window. Only one matched point with polygons lies inside its scene: the Mocoa 2017 point is 2.95~km from the nearest strict polygon. Uniform random points in the same scene have a median distance of 3.99~km to those polygons, and 36.6\% of them are closer than the GLC point, so this single case is consistent with chance. The original QC script compared each distance with the polygons of a different, randomly chosen event, thousands of kilometres away; that control is uninformative, and we do not report it. In short, the catalogue check neither confirms nor rules out correct localisation.
+
+\begin{table}[!t]
+\centering
+\caption{GLC points matched to events ($\leq$2017) and distance to the nearest strict polygon of the same event}
+\label{tab:glc}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Event & Points & Polygons & Distance (km) & In scene \\
+\midrule
+Hiroshima 2014 & 1 & 6 & 11.08 & no \\
+Minxian 2013 & 1 & 2 & 10.74 & no \\
+Regent 2017 & 1 & 2 & 8.26 & no \\
+Oso 2014 & 1 & 8 & 5.17 & no \\
+Mocoa 2017 & 1 & 2 & 2.95 & yes \\
+Kedarnath 2013 & 2 & 0 & -- & yes \\
+Ludian 2014 & 1 & 0 & -- & no \\
+Sindhupalchok 2015 & 1 & 0 & -- & no \\
+Ya'an 2013 & 1 & 0 & -- & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Zones and routes over 28 scenes}\label{sec:res-scenes}
+Of the 30 events with polygons, 28 were ingested as routing scenes; Chamoli 2021 and Teesta 2023 have no cached road graph, and the ingest step stops when OpenStreetMap returns no roads for a window. Table~\ref{tab:scenes} lists the outcome per scene. In total the 28 scenes contain 137 strict and 231 relaxed slides; relaxed debris blocks 654 road segments, and 26 strict slides in 13 events cut a road. The layer produced 68 zones in 24 scenes and 64 routes; four zones (Hualien, Idukki, Ramban and Wajima, one each) are cut off because every path from their access node to a safe point is blocked. Four scenes have slides but no zone: in Enga 2024, for example, none of the 14 mapped slides lies within 500~m of a mapped road. Zoning and routing took 0.02--3.06~s per scene, dominated by mark generation in the scenes with the largest polygons.
+
+\begin{table}[!t]
+\centering
+\caption{Per-scene results of the hazard layer: strict (S) and relaxed (R) slides, blocked road segments, slides cutting a road, zones, routes, cut-off zones and run time}
+\label{tab:scenes}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Scene & S & R & Blocked & Cut & Zones & Routes & Off & $t$ (s) \\
+\midrule
+Acapulco 2023 & 1 & 10 & 0 & 0 & 5 & 5 & 0 & 3.06 \\
+Atami 2021 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 0.22 \\
+Atsuma 2018 & 7 & 7 & 8 & 1 & 3 & 3 & 0 & 0.05 \\
+Baghlan 2014 & 1 & 34 & 16 & 0 & 0 & 0 & 0 & 0.02 \\
+Bulambuli 2024 & 2 & 2 & 14 & 1 & 2 & 2 & 0 & 0.04 \\
+Chiareggio 2020 & 6 & 8 & 0 & 0 & 0 & 0 & 0 & 0.02 \\
+Chimanimani 2019 & 3 & 7 & 0 & 0 & 1 & 1 & 0 & 0.05 \\
+Enga 2024 & 14 & 14 & 0 & 0 & 0 & 0 & 0 & 0.02 \\
+Hiroshima 2014 & 6 & 6 & 43 & 3 & 5 & 5 & 0 & 0.69 \\
+Hooskanaden 2019 & 1 & 12 & 5 & 1 & 1 & 1 & 0 & 0.04 \\
+Hualien 2024 & 3 & 3 & 0 & 0 & 1 & 0 & 1 & 0.03 \\
+Idukki 2018 & 3 & 3 & 0 & 0 & 3 & 2 & 1 & 0.13 \\
+Kahramanmara\c{s} 2023 & 7 & 8 & 11 & 2 & 6 & 6 & 0 & 0.24 \\
+Kavalappara 2019 & 5 & 8 & 18 & 3 & 3 & 3 & 0 & 0.05 \\
+KwaZulu-Natal 2019 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 0.04 \\
+Lang Nu 2024 & 4 & 4 & 93 & 1 & 2 & 2 & 0 & 0.05 \\
+Minxian 2013 & 2 & 2 & 0 & 0 & 1 & 1 & 0 & 0.02 \\
+Mocoa 2017 & 2 & 2 & 6 & 1 & 2 & 2 & 0 & 0.03 \\
+Naga 2018 & 9 & 18 & 0 & 0 & 3 & 3 & 0 & 0.29 \\
+Oso 2014 & 8 & 10 & 0 & 0 & 2 & 2 & 0 & 0.04 \\
+Palu 2018 & 2 & 4 & 10 & 1 & 1 & 1 & 0 & 0.02 \\
+Quang Tri 2020 & 3 & 3 & 6 & 1 & 2 & 2 & 0 & 0.04 \\
+Ramban 2024 & 7 & 6 & 30 & 4 & 3 & 2 & 1 & 0.04 \\
+Regent 2017 & 2 & 3 & 0 & 0 & 0 & 0 & 0 & 0.08 \\
+San Felice 2024 & 6 & 6 & 0 & 0 & 2 & 2 & 0 & 0.09 \\
+Shore Rd 2023 & 18 & 3 & 67 & 0 & 8 & 8 & 0 & 1.18 \\
+Wajima 2024 & 9 & 42 & 303 & 5 & 8 & 7 & 1 & 0.15 \\
+Wayanad 2024 & 4 & 4 & 24 & 2 & 2 & 2 & 0 & 0.03 \\
+\midrule
+Total (28 scenes) & 137 & 231 & 654 & 26 & 68 & 64 & 4 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Debris-aware versus debris-blind routing}\label{sec:res-ablation}
+Table~\ref{tab:ablation} compares the two routers over all scenes. Debris-aware routes never pass within 25~m of mapped debris, by construction. The debris-blind router produced 65 routes, of which 25 (38\%) cross mapped debris, for 5.95~km of route within 25~m of it. Debris-aware routing also roughly halves the length within 150~m of debris, the distance at which an edge is treated as below an unstable slope, from 28.8 to 14.0~km ($-51\%$), while the total route length grows by only 3.3\%, from 300.6 to 310.5~km. The remaining 14.0~km near debris is mostly the first leg of each route, which starts next to the slide it serves.
+
+Fig.~\ref{fig:ablation} shows the effect per scene. Crossings occur in 14 of the 23 scenes with routes and are concentrated in the scenes with the densest mapped debris along roads: Wajima (5 of 8 blind routes), Kahramanmara\c{s} (3 of 6), Ramban (3 of 3) and Kavalappara (3 of 3). The blind router reports one cut-off zone fewer: in Ramban and Wajima it routes a zone through debris that the aware router reports as cut off, while in Quang Tri it reports a zone as cut off because, without the debris mask, the access node snaps to a dead end.
+
+Fig.~\ref{fig:kav} shows Kavalappara 2019. The blind router sends all three zones' routes across the slides. For the Critical zone (2) the blind route to the nearest safe point is 1.8~km and runs through the debris; the aware router, with that road blocked, reaches a different safe point to the south-east in 8.1~km.
+
+\begin{table}[!t]
+\centering
+\caption{Debris-aware versus debris-blind routing, all 28 scenes}
+\label{tab:ablation}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Blind & Aware \\
+\midrule
+Routes & 65 & 64 \\
+Cut-off zones & 3 & 4 \\
+Routes crossing debris ($<$25~m) & 25 & \textbf{0} \\
+Length within 25~m of debris (km) & 5.95 & \textbf{0.00} \\
+Length within 150~m of debris (km) & 28.79 & \textbf{13.97} \\
+Total route length (km) & 300.6 & 310.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_ablation.pdf}
+\caption{Route length within 150~m of mapped debris per scene, debris-aware (filled) versus debris-blind (open), for the 23 scenes with routes. Red labels give the number of blind routes that cross debris out of all blind routes in that scene.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_kav_map.pdf}
+\caption{Kavalappara, Kerala, 2019. (a) Debris-aware and (b) debris-blind routes from the three zones (numbered circles, outlined in their tier colour) to automatically selected safe points (triangles), over OpenStreetMap roads (grey). Circles on routes mark where a route passes within 25~m of mapped debris. The blind routes for all three zones cross a slide; the aware route from the Critical zone (2) detours south to a different safe point.}
+\label{fig:kav}
+\end{figure*}
+
+\subsection{Runout guard at Wayanad}\label{sec:res-runout}
+The 30 July 2024 Wayanad debris flow started above Punchirimattam and ran down the valley through Mundakkai and Chooralmala. The strict ensemble maps four slides (0.18~km$^2$) along this path, two of which cut a road, and the layer forms two zones, Punchirimattam (Critical) and Mundakkai (High), routed 4.14 and 3.31~km to a safe point (Fig.~\ref{fig:app}). Without the runout guard, the best-placed junction by the distance and slope criteria was in Chooralmala: flat, connected, and more than 800~m from the mapped debris, but on the valley floor where the 2024 flow destroyed the village. With the guard, the D8 trace from the mapped slides runs down the same valley, the Chooralmala junctions fall within 300~m of it, and the selected safe point moves to Puthumala, across the spur in the next drainage (Fig.~\ref{fig:runout}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_runout.jpg}
+\caption{Safe-point selection at Wayanad 2024. Brown: slides mapped by the model; blue: steepest-descent paths traced 5~km downhill from the debris on the pit-filled DEM; orange: roads within 300~m of a path, excluded as safe points. Without the guard the first choice is Chooralmala (cross), in the path of the debris flow; with it, Puthumala (circle).}
+\label{fig:runout}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_app.jpg}
+\caption{The response interface for Wayanad 2024. Mapped slides (red where they cut a road) lie along the Punchirimattam--Mundakkai--Chooralmala valley; the two zones are routed (dotted) to the safe point at Puthumala (green circle). The side panel lists the detection summary, zone tiers, scores and route distances, and exposes the zoning parameters.}
+\label{fig:app}
+\end{figure*}
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What the numbers show}
+The study has one accuracy measurement against human labels, the L4S benchmark, and it uses a different sensor (Sentinel-2), different bands and a single date. It shows that the shared encoder and decoder, loss and training recipe are competitive on a standard task: an F1 of 0.751 on a random patch split. It does not show how well the bi-temporal Landsat model finds slides at the 39 events, because no outlines exist for them. The event scores measure agreement with a heuristic, and the strict ensemble is guaranteed to agree with it. Spatial leakage in the random L4S split probably inflates the benchmark F1; a region-held-out split, as used in the competition, is the necessary next step.
+
+During development, an earlier branch of the project trained heavier backbones (DeepLabV3+, MiT-B2, ResNet-50) with self-training on L4S and reached validation F1 between 0.69 and 0.76 under its own split. Those models are not part of the final code; we mention them only to show that the plain U-Net's score lies in the same range.
+
+\subsection{Why route on relaxed and zone on strict}
+The two ensembles reflect two different costs of error. A false road block only lengthens a route (by 3.3\% on average here), whereas a missed block can send people into debris; the recall-first relaxed set is the right input for blocking. A false zone sends a team to the wrong slope, whereas a missed zone is still visible as a polygon on the map; the precision-first strict set is the right input for zoning. The ablation quantifies the first half of this argument. The runout guard is a qualitative check: it encodes the rule that the place a debris flow ends is not a refuge, and the Wayanad case shows that the rule changes the decision in a real event.
+
+\subsection{Limitations}
+\textit{Labels.} The pseudo-labels respond to any strong loss of vegetation and moisture. Hurricane and flood damage (Acapulco, Shore~Rd), harvest, fire and construction all pass the consensus, and the network learns them as landslides. Shadowed or narrow slides below 2.25~ha are removed by the area filter.
+
+\textit{Temporal compositing.} Medians over 180 days on each side of the event suppress cloud but mix in seasonal change and post-event recovery, and they delay mapping by up to six months. For response use, the post window must be shortened to the first clear acquisitions, or replaced with Sentinel-2 or SAR.
+
+\textit{Event list.} One event has a sign error in latitude (Petr\'opolis), one a coordinate about 220~km off (Muriwai), one a likely wrong year (Sindhupalchok), and several are centred on a town several kilometres from the slide (Oso, Regent). These errors propagate into every downstream number and need to be corrected before the event set is used as a benchmark.
+
+\textit{Validation.} Neither the mapped polygons nor the routes have been compared with field inventories, road closures or the routes used during an event. Safe points are road junctions that satisfy geometric criteria; they are not verified shelters, and the runout trace is a steepest-descent path, not a physically based runout model~\cite{horton2013}.
+
+\section{Conclusion}\label{sec:conclusion}
+We presented a pipeline that maps event landslides from Landsat 8/9 pre/post composites and converts them into blocked roads, tiered zones and evacuation routes. A Siamese U-Net trained on index-consensus pseudo-labels is combined with the indices into a precision-first and a recall-first ensemble, giving 141 and 237 polygons across 30 of 39 global events; the same code reaches an F1 of 0.751 on Landslide4Sense. Using the recall-first polygons to block roads and the precision-first polygons to define zones, the routing layer removed all route length within 25~m of mapped debris across 28 scenes, while a debris-blind router sent 38\% of its routes through it, and a runout guard moved the Wayanad safe point out of the path of the debris flow. We have also shown which of our own numbers cannot be read as accuracy. Future work will build an event set with digitised outlines for honest evaluation, evaluate on a region-held-out L4S split, shorten the post-event window or add Sentinel-2 and SAR for rapid response, and correct the event coordinates.
+
+\section*{Acknowledgment}
+The authors thank the Department of Machine Learning, B.M.S. College of Engineering, for support. Landsat data are courtesy of the U.S. Geological Survey, accessed through Google Earth Engine; SRTM elevation data are from NASA and USGS; Landslide4Sense is provided by its authors under an open licence; the Global Landslide Catalog is provided by NASA; and road data are by OpenStreetMap contributors under the ODbL.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
