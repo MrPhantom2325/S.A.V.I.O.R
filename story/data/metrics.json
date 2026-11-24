@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-24T04:49:24Z",
+ "generated": "2026-11-24T05:09:28Z",
  "command": "Clustering/.venv/bin/python story/build_story_data.py",
- "git_head": "ea07be0",
+ "git_head": "69aba01",
  "metrics": {
   "team.authors": {
    "value": [
@@ -1517,7 +1517,7 @@
    "status": "sourced",
    "source": {
     "path": "story/build_story_data.py",
-    "line": 1037,
+    "line": 1059,
     "command": null
    },
    "note": null
@@ -1684,6 +1684,20 @@
    "note": null,
    "exploratory": true
   },
+  "whatif.b150.block_m": {
+   "value": 1.5,
+   "display": "1.5",
+   "label": "Block depth for this run (roads closed above it)",
+   "unit": "m",
+   "status": "sourced",
+   "source": {
+    "path": "story/build_story_data.py",
+    "line": 56,
+    "command": null
+   },
+   "note": "Exploratory re-run; everything else unchanged",
+   "exploratory": true
+  },
   "whatif.b150.n_gt2": {
    "value": 0,
    "display": "0",
@@ -1752,6 +1766,20 @@
     "command": "Clustering/.venv/bin/python story/build_story_data.py"
    },
    "note": null,
+   "exploratory": true
+  },
+  "whatif.b200.block_m": {
+   "value": 2.0,
+   "display": "2.0",
+   "label": "Block depth for this run (roads closed above it)",
+   "unit": "m",
+   "status": "sourced",
+   "source": {
+    "path": "story/build_story_data.py",
+    "line": 56,
+    "command": null
+   },
+   "note": "Exploratory re-run; everything else unchanged",
    "exploratory": true
   },
   "whatif.b200.n_gt2": {
@@ -1824,6 +1852,19 @@
    "note": null,
    "exploratory": true
   },
+  "whatif.b250.block_m": {
+   "value": 2.5,
+   "display": "2.5",
+   "label": "Block depth for this run (roads closed above it)",
+   "unit": "m",
+   "status": "sourced",
+   "source": {
+    "path": "story/build_story_data.py",
+    "line": 56,
+    "command": null
+   },
+   "note": "Published setting: routing.BLOCK_DEPTH_CM = 250"
+  },
   "whatif.b250.n_gt2": {
    "value": 0,
    "display": "0",
@@ -1888,6 +1929,20 @@
     "command": "Clustering/.venv/bin/python story/build_story_data.py"
    },
    "note": null
+  },
+  "whatif.b300.block_m": {
+   "value": 3.0,
+   "display": "3.0",
+   "label": "Block depth for this run (roads closed above it)",
+   "unit": "m",
+   "status": "sourced",
+   "source": {
+    "path": "story/build_story_data.py",
+    "line": 56,
+    "command": null
+   },
+   "note": "Exploratory re-run; everything else unchanged",
+   "exploratory": true
   },
   "whatif.b300.n_gt2": {
    "value": 1,

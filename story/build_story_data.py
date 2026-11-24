@@ -993,6 +993,28 @@ def wayanad(offline):
             rc = np.column_stack([((pts[:, 1] - tr.f) / tr.e).astype(int), ((pts[:, 0] - tr.c) / tr.a).astype(int)])
             starts.append(rc[(rc[:, 0] >= 0) & (rc[:, 0] < h) & (rc[:, 1] >= 0) & (rc[:, 1] < w)])
         path = L._runout_cells(dem, np.vstack(starts), int(L.RUNOUT_M / L.DEBRIS_STEP_M))
+        # the same cells as points, ordered by 8-connected steps from a slide cell (animation only)
+        from collections import deque
+        steps = np.full(path.shape, -1, np.int32)
+        q = deque()
+        for r_, c_ in np.vstack(starts):
+            if path[r_, c_] and steps[r_, c_] < 0:
+                steps[r_, c_] = 0
+                q.append((r_, c_))
+        while q:
+            r_, c_ = q.popleft()
+            for dr in (-1, 0, 1):
+                for dc in (-1, 0, 1):
+                    rr_, cc_ = r_ + dr, c_ + dc
+                    if 0 <= rr_ < h and 0 <= cc_ < w and path[rr_, cc_] and steps[rr_, cc_] < 0:
+                        steps[rr_, cc_] = steps[r_, c_] + 1
+                        q.append((rr_, cc_))
+        rows_, cols_ = np.nonzero(path)
+        smax = int(steps.max())
+        write_json("wayanad/runout_cells.geojson", fc([
+            {"type": "Feature", "properties": {"step": int(steps[r_, c_]) if steps[r_, c_] >= 0 else smax + 1},
+             "geometry": {"type": "Point", "coordinates": [r5(tr.c + (c_ + 0.5) * tr.a), r5(tr.f + (r_ + 0.5) * tr.e)]}}
+            for r_, c_ in zip(rows_, cols_)]))
         img = np.zeros((h, w, 4), np.uint8)
         img[path] = (110, 200, 255, 235)
         kk = max(1, 1200 // max(h, w))
@@ -1588,6 +1610,11 @@ def build_metrics(A, U, W, T, X=None, C=None, TR=None):
         for b, r in X["whatif"].items():
             pre = f"whatif.b{b}"
             lbl = f"block depth {int(b) / 100:g} m"
+            metric(f"{pre}.block_m", int(b) / 100, "Block depth for this run (roads closed above it)",
+                   "story/build_story_data.py", "WHATIF_CM =", unit="m", display=f"{int(b) / 100:.1f}",
+                   exploratory=not r["published"],
+                   note="Published setting: routing.BLOCK_DEPTH_CM = 250" if r["published"] else
+                   "Exploratory re-run; everything else unchanged")
             metric(f"{pre}.n_gt2", r["n_gt2"], f"Routes entering > 2 m water, {lbl}", **V, exploratory=not r["published"])
             metric(f"{pre}.n_routed", r["n_routed"], f"Zones routed, {lbl}", **V, exploratory=not r["published"])
             metric(f"{pre}.n_cut", r["n_cut"], f"Zones cut off, {lbl}", **V, exploratory=not r["published"])
