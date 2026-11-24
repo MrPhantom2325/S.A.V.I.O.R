@@ -21,7 +21,6 @@
     "@visx/axis": "4.0.0",
     "@visx/scale": "4.0.0",
     "@visx/shape": "4.0.0",
-    "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "framer-motion": "14.14.0",
     "geist": "1.9.2",

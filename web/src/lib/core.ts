@@ -47,15 +47,6 @@ export function metricString(id: string): string {
   return Array.isArray(v) ? v.join(", ") : String(v);
 }
 
-/** Zone ids in severity order (rank 1 first), from the per-zone metrics. */
-export function zonesByRank(): number[] {
-  return Object.keys(METRICS_FILE.metrics)
-    .map((k) => /^zone\.(\d+)\.rank$/.exec(k))
-    .filter((m): m is RegExpExecArray => m !== null)
-    .map((m) => Number(m[1]))
-    .sort((a, b) => metricNumber(`zone.${a}.rank`) - metricNumber(`zone.${b}.rank`));
-}
-
 // ------------------------------------------------------------------ assets
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const asset = (p: string) => `${BASE_PATH}/${p.replace(/^\/+/, "")}`;
