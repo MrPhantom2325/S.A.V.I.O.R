@@ -1,0 +1,50 @@
+{
+  "name": "savior-story",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/sync-data.mjs",
+    "basemap": "node scripts/fetch-basemap.mjs",
+    "dev": "npm run data && next dev -p 3000",
+    "build": "npm run data && next build",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "present": "npm run build && serve out -l 3000 --no-clipboard",
+    "serve": "serve out -l 3000 --no-clipboard",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@protomaps/basemaps": "5.7.2",
+    "@radix-ui/react-slider": "1.6.1",
+    "@radix-ui/react-tooltip": "1.4.1",
+    "@visx/axis": "4.0.0",
+    "@visx/scale": "4.0.0",
+    "@visx/shape": "4.0.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "framer-motion": "14.14.0",
+    "geist": "1.9.2",
+    "lucide-react": "1.78.0",
+    "maplibre-gl": "6.19.0",
+    "next": "16.4.6",
+    "pmtiles": "4.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-map-gl": "8.1.3",
+    "tailwind-merge": "3.7.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "playwright": "1.65.1",
+    "serve": "14.2.8",
+    "tailwindcss": "4.3.5",
+    "typescript": "~5.9"
+  }
+}
