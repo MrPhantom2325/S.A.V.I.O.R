@@ -80,10 +80,22 @@ number to see its source. A missing or unverified value renders as an amber **TO
 badge. To fill one, replace its `todo(...)` call in `build_story_data.py` with a
 `metric(...)` call that carries a source, then rebuild.
 
-TODO badges at the time of writing:
-- `team.guide` (the guide's name was not provided)
-- `a24.context` (no official Assam people-affected figure could be retrieved; see its note)
-- `credit.sen1floods11` and `credit.l4s` (dataset licences not confirmed)
+TODO badges at the time of writing: none. The last four were resolved with cited sources
+(guide name; Assam people affected via the PTI report of the ASDMA bulletin; Sen1Floods11 and
+Landslide4Sense licences): see each metric's `source` and `note`.
+
+### Data added for the Next.js story (`web/`)
+
+| output | what it is |
+|---|---|
+| `data/assam/profiles.json` | depth (cm) along every shortest-path and S.A.V.I.O.R route, from `routing._node_depth` |
+| `data/assam/whatif.json` | exploratory re-runs with `BLOCK_DEPTH_CM` = 150/200/250/300 cm; the build asserts the 250 cm run equals the published routes |
+| `data/vehicles.json` | per-vertex timestamps at a nominal 30 km/h (illustration) and the "stop" point of each hazard-blind route |
+| `data/assam/chips.geojson`, `sar_2016*.png` | footprints of the 68 Sen1Floods11 India chips and a VV backdrop built from their own S1 bands (2016) |
+| `data/wayanad/profiles.json` | distance to the nearest relaxed debris along both Wayanad route sets |
+| `data/wayanad/terrain/` | terrarium raster-dem tiles (z8-12) from the cached AWS Terrain Tiles, for MapLibre 3D terrain |
+| `data/wayanad/ndvi_false_pos.geojson` | NDVI-loss patches touching no relaxed slide and no runout path |
+| `audit/sources/branch_landslide-management/` | files read with `git show origin/landslide-management:<path>` (branch not merged) |
 
 ## Live demo ("Try it live")
 

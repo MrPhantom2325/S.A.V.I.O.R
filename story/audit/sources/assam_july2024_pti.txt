@@ -1,0 +1,10 @@
+Source: PTI report, Telangana Today, 'Published Date - 6 July 2024, 12:01 PM'
+URL: https://telanganatoday.com/assam-flood-situation-remains-critical-24-5-lakh-reel-under-deluge-in-30-districts
+Retrieved: 2026-11-24
+
+"over 24.5 lakh people reeling under the deluge in 30 districts" (lede, attributed to "an official bulletin")
+"according to the bulletin of the Assam State Disaster Management Authority (ASDMA)"
+
+Primary source not retrievable: the ASDMA Daily Flood Report 06.07.2024
+(https://www.asdma.gov.in/pdf/flood_report/2024/Daily_Flood_Report_06.07.2024.pdf) fails TLS
+(expired / self-signed certificate) and ReliefWeb returns HTTP 403 to automated clients.

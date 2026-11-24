@@ -11,7 +11,11 @@
     "routes": 5,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Acapulco, MX (2023)",
+   "date": "2023-10-25",
+   "lon": -99.90407,
+   "lat": 16.8519
   },
   {
    "scene": "ls_atami_jp_2021",
@@ -24,7 +28,11 @@
     "routes": 1,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Atami, JP (2021)",
+   "date": "2021-07-03",
+   "lon": 139.08939,
+   "lat": 35.10221
   },
   {
    "scene": "ls_atsuma_jp_2018",
@@ -37,7 +45,11 @@
     "routes": 3,
     "cut": 0,
     "cross": 1
-   }
+   },
+   "name": "Atsuma, JP (2018)",
+   "date": "2018-09-06",
+   "lon": 142.0068,
+   "lat": 42.98007
   },
   {
    "scene": "ls_baghlan_af_2014",
@@ -50,7 +62,11 @@
     "routes": 0,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Baghlan, AF (2014)",
+   "date": "2014-05-02",
+   "lon": 67.99483,
+   "lat": 34.83191
   },
   {
    "scene": "ls_bulambuli_ug_2024",
@@ -63,7 +79,11 @@
     "routes": 2,
     "cut": 0,
     "cross": 1
-   }
+   },
+   "name": "Bulambuli, UG (2024)",
+   "date": "2024-11-27",
+   "lon": 34.37457,
+   "lat": 1.22997
   },
   {
    "scene": "ls_chiareggio_it_2020",
@@ -76,7 +96,11 @@
     "routes": 0,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Chiareggio, IT (2020)",
+   "date": "2020-08-12",
+   "lon": 9.7902,
+   "lat": 46.32396
   },
   {
    "scene": "ls_chimanimani_mz_2019",
@@ -89,7 +113,11 @@
     "routes": 1,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Chimanimani, MZ (2019)",
+   "date": "2019-03-15",
+   "lon": 32.91257,
+   "lat": -19.82631
   },
   {
    "scene": "ls_enga_png_2024",
@@ -102,7 +130,11 @@
     "routes": 0,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Enga, PNG (2024)",
+   "date": "2024-05-24",
+   "lon": 143.14798,
+   "lat": -5.34381
   },
   {
    "scene": "ls_hiroshima_jp_2014",
@@ -115,7 +147,11 @@
     "routes": 5,
     "cut": 0,
     "cross": 2
-   }
+   },
+   "name": "Hiroshima, JP (2014)",
+   "date": "2014-08-20",
+   "lon": 132.44325,
+   "lat": 34.37619
   },
   {
    "scene": "ls_hooskanaden_us_2019",
@@ -128,7 +164,11 @@
     "routes": 1,
     "cut": 0,
     "cross": 1
-   }
+   },
+   "name": "Hooskanaden, US (2019)",
+   "date": "2019-02-24",
+   "lon": -124.38159,
+   "lat": 42.22118
   },
   {
    "scene": "ls_hualien_tw_2024",
@@ -141,7 +181,11 @@
     "routes": 0,
     "cut": 1,
     "cross": 0
-   }
+   },
+   "name": "Hualien, TW (2024)",
+   "date": "2024-04-03",
+   "lon": 121.58248,
+   "lat": 24.04929
   },
   {
    "scene": "ls_idukki_in_2018",
@@ -154,7 +198,11 @@
     "routes": 2,
     "cut": 1,
     "cross": 0
-   }
+   },
+   "name": "Idukki, IN (2018)",
+   "date": "2018-08-09",
+   "lon": 77.0737,
+   "lat": 10.10847
   },
   {
    "scene": "ls_kahramanmaras_tr_2023",
@@ -167,7 +215,11 @@
     "routes": 6,
     "cut": 0,
     "cross": 3
-   }
+   },
+   "name": "Kahramanmaras, TR (2023)",
+   "date": "2023-02-06",
+   "lon": 36.90796,
+   "lat": 37.54679
   },
   {
    "scene": "ls_kavalappara_in_2019",
@@ -180,7 +232,11 @@
     "routes": 3,
     "cut": 0,
     "cross": 3
-   }
+   },
+   "name": "Kavalappara, IN (2019)",
+   "date": "2019-08-08",
+   "lon": 76.21752,
+   "lat": 11.42644
   },
   {
    "scene": "ls_kzn_za_2019",
@@ -193,7 +249,11 @@
     "routes": 1,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Kzn, ZA (2019)",
+   "date": "2019-04-11",
+   "lon": 30.73505,
+   "lat": -29.82416
   },
   {
    "scene": "ls_langnu_vn_2024",
@@ -206,7 +266,11 @@
     "routes": 2,
     "cut": 0,
     "cross": 1
-   }
+   },
+   "name": "Langnu, VN (2024)",
+   "date": "2024-09-10",
+   "lon": 104.5294,
+   "lat": 22.13696
   },
   {
    "scene": "ls_minxian_cn_2013",
@@ -219,7 +283,11 @@
     "routes": 1,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Minxian, CN (2013)",
+   "date": "2013-07-22",
+   "lon": 104.0237,
+   "lat": 34.55918
   },
   {
    "scene": "ls_mocoa_co_2017",
@@ -232,7 +300,11 @@
     "routes": 2,
     "cut": 0,
     "cross": 1
-   }
+   },
+   "name": "Mocoa, CO (2017)",
+   "date": "2017-04-01",
+   "lon": -76.67202,
+   "lat": 1.17149
   },
   {
    "scene": "ls_naga_ph_2018",
@@ -245,7 +317,11 @@
     "routes": 3,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Naga, PH (2018)",
+   "date": "2018-09-20",
+   "lon": 123.76081,
+   "lat": 10.19943
   },
   {
    "scene": "ls_oso_us_2014",
@@ -258,7 +334,11 @@
     "routes": 2,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Oso, US (2014)",
+   "date": "2014-03-22",
+   "lon": -121.95236,
+   "lat": 48.28373
   },
   {
    "scene": "ls_palu_id_2018",
@@ -271,7 +351,11 @@
     "routes": 1,
     "cut": 0,
     "cross": 1
-   }
+   },
+   "name": "Palu, ID (2018)",
+   "date": "2018-09-28",
+   "lon": 119.81271,
+   "lat": -0.19781
   },
   {
    "scene": "ls_quangtri_vn_2020",
@@ -284,7 +368,11 @@
     "routes": 1,
     "cut": 1,
     "cross": 1
-   }
+   },
+   "name": "Quangtri, VN (2020)",
+   "date": "2020-10-18",
+   "lon": 106.63793,
+   "lat": 16.73305
   },
   {
    "scene": "ls_ramban_in_2024",
@@ -297,7 +385,11 @@
     "routes": 3,
     "cut": 0,
     "cross": 3
-   }
+   },
+   "name": "Ramban, IN (2024)",
+   "date": "2024-04-25",
+   "lon": 75.18198,
+   "lat": 33.24472
   },
   {
    "scene": "ls_regent_sl_2017",
@@ -310,7 +402,11 @@
     "routes": 0,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Regent, SL (2017)",
+   "date": "2017-08-14",
+   "lon": -13.13422,
+   "lat": 8.44529
   },
   {
    "scene": "ls_sanfelice_it_2024",
@@ -323,7 +419,11 @@
     "routes": 2,
     "cut": 0,
     "cross": 0
-   }
+   },
+   "name": "Sanfelice, IT (2024)",
+   "date": "2024-08-27",
+   "lon": 14.50676,
+   "lat": 41.00158
   },
   {
    "scene": "ls_shore_rd_nz_2023",
@@ -336,7 +436,11 @@
     "routes": 8,
     "cut": 0,
     "cross": 1
-   }
+   },
+   "name": "Shore Rd, NZ (2023)",
+   "date": "2023-01-27",
+   "lon": 174.79176,
+   "lat": -36.84085
   },
   {
    "scene": "ls_wajima_jp_2024",
@@ -349,7 +453,11 @@
     "routes": 8,
     "cut": 0,
     "cross": 5
-   }
+   },
+   "name": "Wajima, JP (2024)",
+   "date": "2024-01-01",
+   "lon": 136.91645,
+   "lat": 37.34508
   },
   {
    "scene": "ls_wayanad_in_2024",
@@ -362,7 +470,11 @@
     "routes": 2,
     "cut": 0,
     "cross": 1
-   }
+   },
+   "name": "Wayanad, IN (2024)",
+   "date": "2024-07-30",
+   "lon": 76.14556,
+   "lat": 11.47953
   }
  ],
  "totals": {

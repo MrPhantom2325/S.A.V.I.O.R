@@ -52,6 +52,23 @@ UA = {"User-Agent": "story-page-build/1.0"}
 EVENT_DATE = "2024-07-30"
 DANGER_CM = 200.0                      # "entered > 2 m water" threshold for the routing beat
 DEPTH_STOPS = [(10, "#1d4e89"), (50, "#2a7fb8"), (100, "#3fb1d6"), (200, "#8fdcea"), (300, "#e6fbff")]
+VEHICLE_KMH = 30.0                     # nominal constant speed for the vehicle animation (illustration only)
+WHATIF_CM = (150, 200, 250, 300)       # exploratory block depths; 250 cm is the published setting
+TERRAIN_AOI = (75.95, 11.30, 76.32, 11.65)   # Wayanad raster-dem tiles (same box as the web basemap extract)
+TERRAIN_Z = (8, 12)
+BRANCH = "origin/landslide-management"
+LSD = "landslide-management-landsat-col-2"
+BRANCH_DIR = "branch_landslide-management"   # under story/audit/sources: committed files copied with `git show`
+BRANCH_FILES = {
+    f"{LSD}/REPORT.md": "REPORT.md",
+    f"{LSD}/results/landsentry/runs.csv": "landsentry_runs.csv",
+    f"{LSD}/results/landsentry/cross_event.json": "landsentry_cross_event.json",
+    f"{LSD}/results/uttarakhand/auc_across_draws.csv": "uttarakhand_auc_across_draws.csv",
+}
+CHECKPOINT_FILES = {                   # untracked training outputs the page cites -> story/audit/sources
+    f"{LSD}/checkpoints/l4s_val_metrics.json": "landslide_l4s_val_metrics.json",
+    f"{LSD}/checkpoints/history.json": "landslide_event_history.json",
+}
 
 sys.path.insert(0, CLU)
 sys.path.insert(1, FLOOD)
@@ -92,7 +109,7 @@ def find_line(path, needle):
 
 
 def metric(mid, value, label, path=None, needle=None, *, display=None, unit=None,
-           command=None, status="sourced", note=None, url=None):
+           command=None, status="sourced", note=None, url=None, exploratory=False):
     src = {"path": path, "line": find_line(path, needle) if (path and needle) else None,
            "command": command}
     if url:
@@ -104,6 +121,8 @@ def metric(mid, value, label, path=None, needle=None, *, display=None, unit=None
     METRICS[mid] = {"value": value,
                     "display": display if display is not None else (None if value is None else str(value)),
                     "label": label, "unit": unit, "status": status, "source": src, "note": note}
+    if exploratory:                    # new output, not a published result: the page labels it
+        METRICS[mid]["exploratory"] = True
 
 
 def todo(mid, label, note):
@@ -234,6 +253,62 @@ def copy_sources(offline):
                 "Retrieved: 2026-11-23 (text extracted with pypdf)\n\n"
                 "2.1. Human Fatalities\n"
                 "A total of 231 bodies have been found and 128 are reported to be missing as on 15-8-2024.\n")
+    with open(os.path.join(SOURCES, "assam_july2024_pti.txt"), "w") as f:
+        f.write("Source: PTI report, Telangana Today, 'Published Date - 6 July 2024, 12:01 PM'\n"
+                "URL: https://telanganatoday.com/assam-flood-situation-remains-critical-24-5-lakh-reel-under-deluge-in-30-districts\n"
+                "Retrieved: 2026-11-24\n\n"
+                "\"over 24.5 lakh people reeling under the deluge in 30 districts\" (lede, attributed to \"an official bulletin\")\n"
+                "\"according to the bulletin of the Assam State Disaster Management Authority (ASDMA)\"\n\n"
+                "Primary source not retrievable: the ASDMA Daily Flood Report 06.07.2024\n"
+                "(https://www.asdma.gov.in/pdf/flood_report/2024/Daily_Flood_Report_06.07.2024.pdf) fails TLS\n"
+                "(expired / self-signed certificate) and ReliefWeb returns HTTP 403 to automated clients.\n")
+    with open(os.path.join(SOURCES, "puthumala_2019_onmanorama.txt"), "w") as f:
+        f.write("Source: Onmanorama, 'Published: August 08, 2026 02:01 PM IST'\n"
+                "URL: https://www.onmanorama.com/news/kerala/2026/08/08/seven-years-after-puthumala-landslide-rehabilitation-colony-residents-protest.html\n"
+                "Retrieved: 2026-11-24\n\n"
+                "\"The Puthumala landslide occurred on August 8, 2019, destroying homes and sweeping away several people "
+                "in one of Wayanad's worst natural disasters.\"\n"
+                "\"the devastating landslide that claimed 17 lives in 2019\"\n"
+                "\"A Ramkumar, a former member of the Puthumala ward of Meppadi panchayat\"\n")
+
+    # committed files of the landslide-management branch: read with `git show`, never merged
+    bdir = os.path.join(SOURCES, BRANCH_DIR)
+    os.makedirs(bdir, exist_ok=True)
+    try:
+        sha = subprocess.check_output(["git", "-C", ROOT, "rev-parse", BRANCH], text=True,
+                                      stderr=subprocess.DEVNULL).strip()
+        for src, dst in BRANCH_FILES.items():
+            blob = subprocess.check_output(["git", "-C", ROOT, "show", f"{BRANCH}:{src}"])
+            with open(os.path.join(bdir, dst), "wb") as f:
+                f.write(blob)
+        with open(os.path.join(bdir, "PROVENANCE.txt"), "w") as f:
+            f.write(f"Copied read-only with `git show {BRANCH}:<path>` at commit {sha}.\n"
+                    "The branch is not merged. See story/AUDIT_landslide_region.md.\n\n")
+            for src, dst in BRANCH_FILES.items():
+                f.write(f"{dst}  <-  {src}\n")
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        have = all(os.path.exists(os.path.join(bdir, d)) for d in BRANCH_FILES.values())
+        (log if have else warn)(f"  {BRANCH} not available" + (" (keeping committed copies)" if have else ""))
+    for src, dst in CHECKPOINT_FILES.items():           # untracked in git: keep a cited copy
+        p = os.path.join(ROOT, src)
+        if os.path.exists(p):
+            shutil.copy(p, os.path.join(SOURCES, dst))
+        elif not os.path.exists(os.path.join(SOURCES, dst)):
+            warn(f"{src} missing and no copy in {rel(SOURCES)}")
+    if not offline:                                       # licence evidence
+        try:
+            download("https://zenodo.org/api/records/10463239", os.path.join(SOURCES, "zenodo_10463239_record.json"))
+        except Exception as exc:                                    # noqa: BLE001
+            warn(f"Zenodo record download failed: {exc!r}")
+        try:
+            zp = download(f"{S1F}/catalog.zip", os.path.join(CACHE, "s1f11", "catalog.zip"))
+            with zipfile.ZipFile(zp) as z:
+                m = next(n for n in z.namelist() if n.endswith("sen1floods11_hand_labeled_label/collection.json"))
+                with z.open(m) as src, open(os.path.join(SOURCES, "sen1floods11_hand_labeled_label_collection.json"),
+                                            "wb") as out:
+                    shutil.copyfileobj(src, out)
+        except Exception as exc:                                    # noqa: BLE001
+            warn(f"Sen1Floods11 STAC catalogue failed: {exc!r}")
     log(f"  {len(os.listdir(SOURCES))} files in {rel(SOURCES)}")
 
 
@@ -521,6 +596,8 @@ def assam(offline):
 
     # display imagery: Sentinel-1 RTC VV, 19 May vs 6 Jul 2024 (same S1A products as the model run)
     sar = {}
+    prev_p = os.path.join(DATA, "assam", "sar_items.json")       # offline: keep the item ids of the last online run
+    prev = json.load(open(prev_p)) if os.path.exists(prev_p) else {}
     hh, ww = grid_shape(bbox, 1800)
     for tag, day in (("pre", "2024-05-19"), ("post", "2024-07-06")):
         try:
@@ -537,7 +614,8 @@ def assam(offline):
             else:
                 write_png(f"assam/sar_{tag}.png", np.dstack([grey8] * 3 + [np.where(np.isfinite(vv), 255, 0)
                                                                          .astype(np.uint8)]), bbox)
-            sar[tag] = {"item": items[0]["id"] if items else "(cached)", "date": day, "aoi_coverage": round(cover, 3)}
+            sar[tag] = {"item": items[0]["id"] if items else prev.get(tag, {}).get("item", "(cached)"), "date": day,
+                        "aoi_coverage": round(cover, 3)}
             if cover < 0.98:
                 warn(f"S1 RTC {day}: only {cover:.0%} of the AOI covered")
         except Exception as exc:                                           # noqa: BLE001
@@ -551,7 +629,156 @@ def assam(offline):
     return dict(meta=meta, aware=aware, stats=stats, common=common, tiers=tiers, cut=cut, t_aware=t_aware, sar=sar,
                 sp_gt2=sum(v["max_cm"] > DANGER_CM for v in stats["naive"].values()),
                 da_gt2=sum(v["max_cm"] > DANGER_CM for v in stats["savior"].values()),
-                n_naive=len(stats["naive"]), n_aware=len(stats["savior"]))
+                n_naive=len(stats["naive"]), n_aware=len(stats["savior"]),
+                naive=naive, depth_along=depth_along, key=key, bbox=bbox)
+
+
+def timeline(cum_m):
+    """Seconds from the start at VEHICLE_KMH for every cumulative distance (m)."""
+    return [round(float(x) / (VEHICLE_KMH / 3.6), 1) for x in cum_m]
+
+
+def assam_extras(A):
+    """Depth along every route, vehicle timings, and the exploratory block-depth runs."""
+    import app
+    import routing
+    log("[1b] Assam: depth profiles, vehicle timings, what-if block depths")
+    depth_along = A["depth_along"]
+    profiles, vehicles = {}, {}
+    for kind, res in (("savior", A["aware"]), ("naive", A["naive"])):
+        for f in res["routes"]["features"]:
+            z = str(int(f["properties"]["zone"]))
+            co = f["geometry"]["coordinates"]
+            dep, seg, _ = depth_along(co)                   # router's own _node_depth at every vertex
+            cum = np.concatenate([[0.0], np.cumsum(seg)])
+            profiles.setdefault(z, {})[kind] = {
+                "d_m": [round(float(x), 1) for x in cum], "depth_cm": [round(float(x), 1) for x in dep],
+                "km": round(float(cum[-1]) / 1000, 3), "max_cm": round(float(dep.max()), 1)}
+            over = np.nonzero(dep > DANGER_CM)[0]
+            if kind == "savior" and len(over):
+                raise RuntimeError(f"S.A.V.I.O.R route of zone {z} enters > {DANGER_CM:.0f} cm water")
+            stop = None
+            if kind == "naive" and len(over):               # first vertex deeper than 2 m
+                i = int(over[0])
+                stop = {"i": i, "d_m": round(float(cum[i]), 1), "t_s": timeline([cum[i]])[0],
+                        "depth_cm": round(float(dep[i]), 1), "lonlat": [r5(co[i][0]), r5(co[i][1])]}
+            vehicles.setdefault(z, {})[kind] = {"coords": [[r5(x), r5(y)] for x, y in co], "t_s": timeline(cum),
+                                                "stop": stop}
+    write_json("assam/profiles.json", {"danger_cm": DANGER_CM, "block_cm": routing.BLOCK_DEPTH_CM,
+                                       "method": "routing._node_depth (inverse-distance depth of the 4 nearest flood "
+                                                 "marks) at every route vertex; distance from the zone along the route",
+                                       "zones": profiles})
+
+    # what-if: same scene, zones and safe points; only BLOCK_DEPTH_CM changes
+    block = routing.BLOCK_DEPTH_CM
+    runs = {}
+    for b in WHATIF_CM:
+        routing.BLOCK_DEPTH_CM = float(b)
+        try:
+            res = app.run_flood(A["key"], None, 42, 400.0, 8, 0.65)
+        finally:
+            routing.BLOCK_DEPTH_CM = block
+        feats, danger, per = [], [], {}
+        for f in res["routes"]["features"]:
+            co = f["geometry"]["coordinates"]
+            dep, seg, dseg = depth_along(co)
+            z = int(f["properties"]["zone"])
+            per[z] = {"km": float(seg.sum() / 1000), "max_cm": float(dep.max()),
+                      "wet100_km": float(seg[dseg > 100].sum() / 1000)}
+            feats.append(route_feature(f, "savior", {"max_cm_on_route": round(per[z]["max_cm"]),
+                                                     "route_km": round(per[z]["km"], 2)}))
+            for run in flagged_runs(co, dseg > DANGER_CM):
+                danger.append({"type": "Feature", "properties": {"zone": z},
+                               "geometry": {"type": "LineString", "coordinates": run}})
+        cut = sorted(int(r["zone"]) for r in res["summary"] if r.get("route") and not r["route"]["reachable"])
+        runs[str(b)] = {"block_cm": b, "published": b == round(block), "routes": fc(feats), "danger": fc(danger),
+                        "cut_zones": cut, "n_routed": len(per), "n_cut": len(cut),
+                        "n_gt2": sum(v["max_cm"] > DANGER_CM for v in per.values()),
+                        "total_km": round(sum(v["km"] for v in per.values()), 2),
+                        "wet100_km": round(sum(v["wet100_km"] for v in per.values()), 2),
+                        "zones": {str(z): {k: round(v, 2) for k, v in d.items()} for z, d in per.items()}}
+    pub = runs[str(round(block))]
+    ref_routes = [f["geometry"]["coordinates"] for f in A["aware"]["routes"]["features"]]
+    got_routes = [f["geometry"]["coordinates"] for f in pub["routes"]["features"]]
+    ref_km = round(sum(v["km"] for v in A["stats"]["savior"].values()), 2)
+    checks = {"n_gt2": (pub["n_gt2"], A["da_gt2"]), "n_cut": (pub["n_cut"], len(A["cut"])),
+              "n_routed": (pub["n_routed"], A["n_aware"]), "total_km": (pub["total_km"], ref_km),
+              "routes": (len(got_routes), len(ref_routes))}
+    bad = {k: v for k, v in checks.items() if v[0] != v[1]}
+    if bad or [[r5(x), r5(y)] for r in got_routes for x, y in r] != [[r5(x), r5(y)] for r in ref_routes for x, y in r]:
+        raise RuntimeError(f"what-if {block:.0f} cm run does not reproduce the published routing: {bad}")
+    log(f"  what-if {block:.0f} cm run reproduces the published routes exactly")
+    write_json("assam/whatif.json", {"danger_cm": DANGER_CM, "published_cm": block, "runs": runs})
+    return dict(vehicles=vehicles, profiles=profiles, whatif=runs)
+
+
+def mosaic_chips(A, offline):
+    """Footprints of the 68 Sen1Floods11 India chips and a 2016 VV backdrop from their S1 bands."""
+    import rasterio
+    from rasterio.enums import Resampling
+    from rasterio.transform import from_bounds
+    from rasterio.warp import reproject
+    log("[1c] Sen1Floods11 India chips: footprints + 2016 VV backdrop")
+    d = os.path.join(CACHE, "s1f11")
+    chips = []
+    for split in ("train", "valid", "test"):
+        p = os.path.join(d, f"flood_{split}_data.csv")
+        if not offline:
+            try:
+                download(f"{S1F}/splits/flood_handlabeled/flood_{split}_data.csv", p)
+            except Exception as exc:                                   # noqa: BLE001
+                warn(f"split {split}: {exc!r}")
+        if os.path.exists(p):
+            with open(p) as f:
+                chips += [(r[0].strip(), split) for r in csv.reader(f) if r and r[0].strip().startswith("India_")]
+    feats, have = [], []
+    for s1, split in chips:
+        ps = os.path.join(d, s1)
+        if not offline and not os.path.exists(ps):
+            try:
+                download(f"{S1F}/data/flood_events/HandLabeled/S1Hand/{s1}", ps)
+            except Exception as exc:                                   # noqa: BLE001
+                warn(f"chip {s1}: {exc!r}")
+        if not os.path.exists(ps):
+            continue
+        with rasterio.open(ps) as src:
+            if src.crs is None or src.crs.to_epsg() != 4326:
+                warn(f"{s1}: unexpected CRS {src.crs}")
+            w, s, e, n = src.bounds
+        feats.append({"type": "Feature", "properties": {"chip": s1.replace("_S1Hand.tif", ""), "split": split},
+                      "geometry": {"type": "Polygon", "coordinates": [[[r5(w), r5(s)], [r5(e), r5(s)], [r5(e), r5(n)],
+                                                                       [r5(w), r5(n)], [r5(w), r5(s)]]]}})
+        have.append((ps, (w, s, e, n)))
+    if not have:
+        warn("no Sen1Floods11 India chips available: no footprints or 2016 backdrop")
+        return None
+    write_json("assam/chips.geojson", fc(feats))
+    if len(feats) != 68:
+        warn(f"{len(feats)} India chips found, expected 68")
+    ub = (min(b[0] for _, b in have), min(b[1] for _, b in have), max(b[2] for _, b in have), max(b[3] for _, b in have))
+    w, s, e, n = A["bbox"]
+
+    def backdrop(name, bbox, px):
+        hh, ww = grid_shape(bbox, px)
+        tr = from_bounds(*bbox, ww, hh)
+        acc = np.full((hh, ww), np.nan, np.float32)
+        for ps, b in have:
+            if not (b[0] < bbox[2] and b[2] > bbox[0] and b[1] < bbox[3] and b[3] > bbox[1]):
+                continue
+            part = np.full((hh, ww), np.nan, np.float32)
+            with rasterio.open(ps) as src:
+                reproject(rasterio.band(src, 1), part, src_nodata=src.nodata, dst_transform=tr, dst_crs="EPSG:4326",
+                          dst_nodata=np.nan, resampling=Resampling.average)
+            acc = np.where(np.isnan(acc), part, acc)
+        v = np.clip((acc + 25.0) / 22.0, 0, 1)             # S1Hand VV is already dB; same -25..-3 dB stretch
+        grey8 = (np.nan_to_num(v) * 255).astype(np.uint8)
+        write_png(name, np.dstack([grey8] * 3 + [np.where(np.isfinite(acc), 255, 0).astype(np.uint8)]), bbox)
+        return float(np.isfinite(acc).mean())
+
+    cover_all = backdrop("assam/sar_2016.png", ub, 1800)                 # all 68 chips (overview)
+    cover_win = backdrop("assam/sar_2016_window.png", (w, s, e, n), 1600)  # the 30 km routing window
+    inside = sum(1 for _, b in have if b[0] < e and b[2] > w and b[1] < n and b[3] > s)
+    return dict(n=len(feats), bbox=ub, cover=round(cover_all, 3), cover_window=round(cover_win, 3), n_in_window=inside)
 
 
 # --------------------------------------------------------------------------- #
@@ -690,6 +917,43 @@ def wayanad(offline):
                 danger.append({"type": "Feature", "properties": {"zone": f["properties"]["zone"], "kind": kind},
                                "geometry": {"type": "LineString", "coordinates": run}})
         cross[kind] = (n_cross, len(res["routes"]["features"]))
+
+    # distance along each route vs distance to the nearest relaxed debris point (10 m samples,
+    # as debris_flags), and vehicle timings; a debris-blind vehicle stops at the first sample
+    # inside the 25 m block buffer
+    profiles, vehicles = {}, {}
+    for kind, res in (("savior", aware), ("naive", naive)):
+        for f in res["routes"]["features"]:
+            z = str(int(f["properties"]["zone"]))
+            co = np.asarray(f["geometry"]["coordinates"], float)
+            xy = np.column_stack([co[:, 0] * mx, co[:, 1] * 111_320.0])
+            seg = np.hypot(*np.diff(xy, axis=0).T)
+            pts, dd = [co[0]], [0.0]
+            for i, ln in enumerate(seg):
+                for t in np.linspace(0, 1, max(2, int(ln / 10) + 1))[1:]:
+                    pts.append(co[i] + (co[i + 1] - co[i]) * t)
+                    dd.append(float(seg[:i].sum() + ln * t))
+            pts = np.asarray(pts)
+            deb = tree.query(np.column_stack([pts[:, 0] * mx, pts[:, 1] * 111_320.0]))[0]
+            profiles.setdefault(z, {})[kind] = {"d_m": [round(x, 1) for x in dd],
+                                                "debris_m": [round(float(x), 1) for x in deb]}
+            near = np.nonzero(deb < L.BLOCK_BUFFER_M)[0]
+            flagged = any(debris_flags(co.tolist(), tree, mx, L.BLOCK_BUFFER_M))
+            if bool(len(near)) != flagged:
+                raise RuntimeError(f"Wayanad zone {z} ({kind}): debris profile disagrees with debris_flags")
+            if kind == "savior" and len(near):
+                raise RuntimeError(f"Wayanad S.A.V.I.O.R route of zone {z} passes within the block buffer")
+            stop = None
+            if kind == "naive" and len(near):
+                j = int(near[0])
+                stop = {"d_m": round(dd[j], 1), "t_s": timeline([dd[j]])[0], "debris_m": round(float(deb[j]), 1),
+                        "lonlat": [r5(pts[j, 0]), r5(pts[j, 1])]}
+            cum = np.concatenate([[0.0], np.cumsum(seg)])
+            vehicles.setdefault(z, {})[kind] = {"coords": [[r5(x), r5(y)] for x, y in co], "t_s": timeline(cum),
+                                                "stop": stop}
+    write_json("wayanad/profiles.json", {"buffer_m": L.BLOCK_BUFFER_M, "variant": "relaxed",
+                                         "method": "nearest relaxed-debris point (30 m grid) to route samples every 10 m",
+                                         "zones": profiles})
     write_json("wayanad/routes.geojson", fc(feats))
     write_json("wayanad/routes_danger.geojson", fc(danger))
     write_json("wayanad/zones.geojson", fc(zone_features(aware)))
@@ -749,15 +1013,122 @@ def wayanad(offline):
         if [list(x) for x in new] != [list(x) for x in meta["safe_points"]]:
             warn("recomputed guarded safe point differs from the stored scene")
 
-    landsat = {}
+    landsat, loss = {}, None
     try:
-        landsat = landsat_pair(bbox, offline)
+        landsat, loss = landsat_pair(bbox, offline)
     except Exception as exc:                                             # noqa: BLE001
         warn(f"Landsat imagery failed: {exc!r}")
     if landsat or not os.path.exists(os.path.join(DATA, "wayanad", "landsat_items.json")):
         write_json("wayanad/landsat_items.json", landsat, indent=1)
+    fp = None
+    if loss is not None and runout is not None:
+        fp = ndvi_false_positives(loss, bbox, path, tr, L.polygons_in(bbox, "relaxed"), L)
     return dict(meta=meta, haz=haz, aware=aware, cross=cross, runout=runout, landsat=landsat,
-                n_zones=len(aware["zones"]["features"]))
+                n_zones=len(aware["zones"]["features"]), vehicles=vehicles, fp=fp)
+
+
+def ndvi_false_positives(loss, bbox, path, tr_path, polys, L, min_px=5):
+    """NDVI-loss patches (drop > 0.2, 8-connected, >= min_px Landsat pixels) touching no relaxed slide
+    polygon and no runout cell -> polygons for highlighting on the 'Why not just NDVI?' beat."""
+    import rasterio.features
+    from rasterio.transform import from_bounds
+    from scipy import ndimage
+    hh, ww = loss.shape
+    lab, n = ndimage.label(np.nan_to_num(loss) > 0.2, structure=np.ones((3, 3)))
+    trl = from_bounds(*bbox, ww, hh)
+    rows, cols = np.nonzero(lab)
+    lon, lat = trl.c + (cols + 0.5) * trl.a, trl.f + (rows + 0.5) * trl.e
+    touch = np.zeros(len(lon), bool)
+    for p in polys:
+        touch |= L._inside(lon, lat, p["rings"])
+    pr = np.floor((lat - tr_path.f) / tr_path.e).astype(int)
+    pc = np.floor((lon - tr_path.c) / tr_path.a).astype(int)
+    ok = (pr >= 0) & (pr < path.shape[0]) & (pc >= 0) & (pc < path.shape[1])
+    touch[ok] |= path[pr[ok], pc[ok]]
+    hit = np.zeros(n + 1, bool)
+    np.logical_or.at(hit, lab[rows, cols], touch)
+    size = np.bincount(lab.ravel(), minlength=n + 1)
+    px_km2 = (abs(trl.a) * 111.32 * math.cos(math.radians((bbox[1] + bbox[3]) / 2))) * (abs(trl.e) * 111.32)
+    keep = [k for k in range(1, n + 1) if not hit[k] and size[k] >= min_px]
+    keep.sort(key=lambda k: -size[k])
+    feats = []
+    for rank, k in enumerate(keep, 1):
+        m = lab == k
+        for geom, _ in rasterio.features.shapes(m.astype(np.uint8), mask=m, transform=trl):
+            feats.append({"type": "Feature",
+                          "properties": {"patch": rank, "area_km2": round(float(size[k]) * px_km2, 4),
+                                         "n_px": int(size[k]), "highlight": rank <= 6},
+                          "geometry": {"type": "Polygon",
+                                       "coordinates": [[[r5(x), r5(y)] for x, y in ring] for ring in geom["coordinates"]]}})
+    write_json("wayanad/ndvi_false_pos.geojson", fc(feats))
+    n_all = int(sum(1 for k in range(1, n + 1) if size[k] >= min_px))
+    return dict(n=len(keep), n_all=n_all, km2=round(float(sum(size[k] for k in keep)) * px_km2, 3),
+                km2_all=round(float(sum(size[k] for k in range(1, n + 1) if size[k] >= min_px)) * px_km2, 3),
+                min_px=min_px)
+
+
+def wayanad_terrain(offline):
+    """Terrarium-encoded raster-dem PNG tiles (z8-12) for MapLibre 3D terrain, from the cached
+    AWS Terrain Tiles GeoTIFFs (the same DEM the runout trace uses)."""
+    import rasterio
+    import sar_scenes
+    from rasterio.enums import Resampling
+    from rasterio.transform import from_bounds
+    from rasterio.warp import reproject
+    log("[3b] Wayanad terrain tiles (terrarium)")
+    try:
+        srcs = sar_scenes._dem_tiles(TERRAIN_AOI)
+    except Exception as exc:                                             # noqa: BLE001
+        warn(f"Wayanad terrain DEM unavailable{' (offline)' if offline else ''}: {exc!r}")
+        return None
+    out_dir = os.path.join(DATA, "wayanad", "terrain")
+    shutil.rmtree(out_dir, ignore_errors=True)
+    R = 6378137.0
+    w, s, e, n = TERRAIN_AOI
+
+    def tile_xy(lon, lat, z):
+        k = 2 ** z
+        x = int((lon + 180) / 360 * k)
+        y = int((1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2 * k)
+        return x, y
+
+    count, nbytes, lo, hi = 0, 0, 1e9, -1e9
+    for z in range(TERRAIN_Z[0], TERRAIN_Z[1] + 1):
+        (x0, y0), (x1, y1) = tile_xy(w, n, z), tile_xy(e, s, z)
+        size = 2 * math.pi * R / 2 ** z
+        for x in range(x0, x1 + 1):
+            for y in range(y0, y1 + 1):
+                X0, Y1 = -math.pi * R + x * size, math.pi * R - y * size
+                tr = from_bounds(X0, Y1 - size, X0 + size, Y1, 256, 256)
+                dem = np.full((256, 256), np.nan, np.float32)
+                for p in srcs:
+                    part = np.full((256, 256), np.nan, np.float32)
+                    with rasterio.open(p) as src:
+                        reproject(rasterio.band(src, 1), part, dst_transform=tr, dst_crs="EPSG:3857",
+                                  dst_nodata=np.nan, resampling=Resampling.bilinear)
+                    dem = np.where(np.isnan(dem), part, dem)
+                dem[dem < -100] = np.nan                # source voids (e.g. -455 m pits in dem_11_1456_957)
+                if np.isnan(dem).all():
+                    continue
+                if np.isnan(dem).any():                 # display only: fill voids from the nearest valid cell
+                    from scipy import ndimage
+                    _, (iy, ix) = ndimage.distance_transform_edt(np.isnan(dem), return_indices=True)
+                    dem = dem[iy, ix]
+                lo, hi = min(lo, float(dem.min())), max(hi, float(dem.max()))
+                v = dem.astype(np.float64) + 32768.0
+                rgb = np.stack([np.floor(v / 256), np.floor(v) % 256, np.floor((v - np.floor(v)) * 256)], -1)
+                p = os.path.join(out_dir, str(z), str(x), f"{y}.png")
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                Image.fromarray(rgb.astype(np.uint8)).save(p, optimize=True)
+                count += 1
+                nbytes += os.path.getsize(p)
+    write_json("wayanad/terrain.json", {"tiles": "data/wayanad/terrain/{z}/{x}/{y}.png", "encoding": "terrarium",
+                                        "tileSize": 256, "minzoom": TERRAIN_Z[0], "maxzoom": TERRAIN_Z[1],
+                                        "bounds": list(TERRAIN_AOI), "elevation_m": [round(lo), round(hi)],
+                                        "source": "AWS Terrain Tiles (Clustering/cache/dem), "
+                                                  "https://registry.opendata.aws/terrain-tiles/"}, indent=1)
+    PRODUCED.append((rel(out_dir) + f"/ ({count} tiles)", nbytes))
+    return dict(n=count, bytes=nbytes)
 
 
 def landsat_pair(bbox, offline):
@@ -770,7 +1141,7 @@ def landsat_pair(bbox, offline):
         if offline:
             if not os.path.exists(cache_meta):
                 warn(f"offline: Landsat {tag} not cached")
-                return {}
+                return {}, None
             chosen = json.load(open(cache_meta))
         else:
             items = pc_search({"collections": ["landsat-c2-l2"], "bbox": list(bbox), "datetime": dt, "limit": 50,
@@ -789,7 +1160,7 @@ def landsat_pair(bbox, offline):
                     break
             if chosen is None:
                 warn(f"no clear Landsat {tag} scene in {dt}")
-                return {}
+                return {}, None
             os.makedirs(CACHE, exist_ok=True)
             json.dump(chosen, open(cache_meta, "w"))
         bands[tag] = {b: read_4326(hr, bbox, ww, hh, "bilinear", f"ls_{chosen['id']}_{b}") * 0.0000275 - 0.2
@@ -812,7 +1183,7 @@ def landsat_pair(bbox, offline):
              ((bbox[3] - bbox[1]) / hh * 111.32)
     out["ndvi_loss_threshold"] = 0.2
     out["ndvi_loss_km2"] = round(float(m.sum()) * px_km2, 2)
-    return out
+    return out, loss
 
 
 def context_coast(offline):
@@ -875,6 +1246,9 @@ def ls28():
             n_cross = sum(any(debris_flags(f["geometry"]["coordinates"], tree, mx, 25.0))
                           for f in r["routes"]["features"]) if tree is not None else 0
             row[mode] = {"routes": len(r["routes"]["features"]), "cut": r["stats"]["n_cutoff"], "cross": n_cross}
+        sm = json.load(gzip.open(os.path.join(CLU, "scenes", f"{k}.json.gz"), "rt"))["meta"]
+        row.update(name=sm["name"].replace(" landslides", ""), date=sm.get("event_date"),
+                   lon=r5(sm["center"][1]), lat=r5(sm["center"][0]))
         rows.append(row)
     tot = {m: {f: sum(r[m][f] for r in rows) for f in ("routes", "cut", "cross")} for m in ("aware", "blind")}
     write_json("landslide_28_scenes.json", {"scenes": rows, "totals": tot}, indent=1)
@@ -885,13 +1259,17 @@ def ls28():
                    for m in ("aware", "blind")}
         if ref_tot != tot:
             warn(f"28-scene totals differ from the journal: {tot} vs {ref_tot}")
+        for r in rows:                                   # per scene, not just the totals
+            v = ref.get(r["scene"])
+            if v is None or any(v[m][f] != r[m][f] for m in ("aware", "blind") for f in ("routes", "cut", "cross")):
+                warn(f"28 scenes: {r['scene']} differs from the journal's ablation JSON")
     return dict(tot=tot, n=len(rows))
 
 
 # --------------------------------------------------------------------------- #
 # 5. metrics.json                                                             #
 # --------------------------------------------------------------------------- #
-def build_metrics(A, U, W, T):
+def build_metrics(A, U, W, T, X=None, C=None, TR=None):
     import landslides as L
     import routing
     FJ = "story/audit/sources/flood_journal_main.tex"
@@ -909,7 +1287,8 @@ def build_metrics(A, U, W, T):
            display="Shriyans Nayak · Priyam Sarkar · Riya Kumari · Renganayaki Murugesh · Chethana V")
     metric("team.dept", "Department of Machine Learning, B.M.S. College of Engineering, Bengaluru",
            "Department and college", FJ, "Department of Machine Learning, B.M.S. College of Engineering, Bengaluru")
-    todo("team.guide", "Project guide", "Guide's name not provided ('<FILL IN>' in the Phase 1 decisions)")
+    metric("team.guide", "Chethana V", "Project guide", FJ, "Chethana~V",
+           note="Named as the project guide in the project brief; co-author on both journal manuscripts")
 
     # July 2024 full scene
     metric("a24.post_date", "2024-07-06", "Post-flood Sentinel-1 acquisition", FJ, "post-flood acquisition from 6",
@@ -921,10 +1300,13 @@ def build_metrics(A, U, W, T):
     metric("a24.perm_km2", 1385.3, "Permanent water (19 May baseline)", PR, "1,385.32", display="1,385.3", unit="km²")
     metric("a24.inference_s", 84, "Full-scene inference (one RTX A5000 GPU, 4-fold TTA)", PR, "84 seconds", unit="s")
     metric("a24.area_km2", 40000, "Scene footprint", PR, "covering over", display="40,000", unit="km²")
-    todo("a24.context", "People affected in Assam, early July 2024 (official source)",
-         "ASDMA bulletins (asdma.gov.in) fail TLS certificate verification; ReliefWeb returns HTTP 403 to "
-         "automated clients and its API needs a registered appname; the MHA situation reports found are "
-         "dated 23 July 2024 or later. Not filled.")
+    PTI = "story/audit/sources/assam_july2024_pti.txt"
+    PTI_URL = "https://telanganatoday.com/assam-flood-situation-remains-critical-24-5-lakh-reel-under-deluge-in-30-districts"
+    metric("a24.context", 2_450_000, "People affected by floods in Assam (6 July 2024)", PTI, "over 24.5 lakh",
+           display="24.5 lakh", unit="people", url=PTI_URL,
+           note="PTI report of the ASDMA bulletin ('over 24.5 lakh people ... in 30 districts'). The ASDMA PDF "
+                "itself could not be retrieved (TLS certificate failure) and ReliefWeb returns HTTP 403.")
+    metric("a24.context_districts", 30, "Assam districts affected (6 July 2024)", PTI, "in 30 districts", url=PTI_URL)
     for tag in ("pre", "post"):
         it = A["sar"].get(tag)
         if it:
@@ -1080,16 +1462,73 @@ def build_metrics(A, U, W, T):
     metric("ls28.aware_routes", tt["aware"]["routes"], "S.A.V.I.O.R routes", **V)
     metric("ls28.aware_cut", tt["aware"]["cut"], "Zones cut off by S.A.V.I.O.R", **V)
     metric("ls28.len_change_pct", 3.3, "Route-length cost of avoiding debris", LJ, "grows by only 3.3", display="+3.3", unit="%")
-    LSD = "landslide-management-landsat-col-2"
-    metric("ls.l4s_f1", 0.751, "Landslide4Sense validation F1 (human labels)", f"{LSD}/checkpoints/l4s_val_metrics.json",
-           None, display="0.75", note="Random patch split; possible spatial leakage (REPORT.md)",
-           command=f"python -c \"import json;print(json.load(open('{LSD}/checkpoints/l4s_val_metrics.json'))['f1'])\"")
-    metric("ls.event_val_f1", 0.44, "Event model validation F1 vs pseudo-labels (epoch 36)", f"{LSD}/checkpoints/history.json",
+    BD = f"story/audit/sources/{BRANCH_DIR}"
+    BR = f"{BD}/REPORT.md"
+    br_note = (f"Copied from {BRANCH}:{LSD}/REPORT.md (branch not merged); no report JSON with these values is "
+               "committed on the branch. Supersedes 0.751, whose epoch and threshold were chosen on the reported split.")
+    metric("ls.l4s_f1", 0.759, "Landslide4Sense test F1, single U-Net (70/15/15 split, threshold frozen on val)",
+           BR, "| Legacy baseline (SingleUNet + official norm, 60 ep) | 0.759", display="0.759", note=br_note)
+    metric("ls.l4s_f1_ensemble", 0.762, "Landslide4Sense test F1, 3-model ensemble", BR,
+           "| **New 3-Model Diverse Ensemble (Shipped Headline, TTA)** | **0.762**", display="0.762", note=br_note)
+    metric("ls.l4s_test_n", 569, "Landslide4Sense held-out test patches", BR, "**held-out test**, n=569")
+    EH = "story/audit/sources/landslide_event_history.json"
+    metric("ls.event_val_f1", 0.44, "Event model validation F1 vs pseudo-labels (epoch 36)", EH,
            None, display="0.44",
-           command=f"python -c \"import json;h=json.load(open('{LSD}/checkpoints/history.json'));print(max(r['val']['f1'] for r in h))\"")
-    metric("ls.event_train_f1", 0.827, "Event model training F1 (epoch 50)", f"{LSD}/checkpoints/history.json", None,
-           display="0.83",
-           command=f"python -c \"import json;h=json.load(open('{LSD}/checkpoints/history.json'));print(h[-1]['train']['f1'])\"")
+           command=f"python -c \"import json;h=json.load(open('{EH}'));print(max(r['val']['f1'] for r in h))\"",
+           note=f"Copy of the untracked {LSD}/checkpoints/history.json")
+    metric("ls.event_train_f1", 0.827, "Event model training F1 (epoch 50)", EH, None, display="0.83",
+           command=f"python -c \"import json;h=json.load(open('{EH}'));print(h[-1]['train']['f1'])\"",
+           note=f"Copy of the untracked {LSD}/checkpoints/history.json")
+    for mid, path in (("ls.event_val_f1", EH), ("ls.event_train_f1", EH)):      # recompute from the copy
+        h = json.load(open(os.path.join(ROOT, path)))
+        got = max(r["val"]["f1"] for r in h) if mid.endswith("val_f1") else h[-1]["train"]["f1"]
+        if round(got, 2) != round(METRICS[mid]["value"], 2):
+            warn(f"{mid}: {got} in {path} != {METRICS[mid]['value']}")
+
+    # India experiments on the landslide-management branch (exploratory, not in the papers)
+    import pandas as pd
+    runs = pd.read_csv(os.path.join(ROOT, BD, "landsentry_runs.csv"))
+    ce = json.load(open(os.path.join(ROOT, BD, "landsentry_cross_event.json")))
+
+    def ls_agg(model, source, target="kodagu", region="test"):
+        r = runs[(runs.model == model) & (runs.source == source) & (runs.target == target) & (runs.region == region)]
+        mean, std = float(r.f1.mean()), float(r.f1.std(ddof=1)) if len(r) > 1 else 0.0
+        ref = ce[f"{model}|{source}|{target}|{region}"]["f1"]
+        if abs(mean - ref["mean"]) > 1e-9 or abs(std - ref["std"]) > 1e-9:
+            raise RuntimeError(f"LandSentry {model}/{source}: runs.csv {mean}/{std} != cross_event.json {ref}")
+        return mean, std, len(r)
+
+    s_mean, s_std, s_n = ls_agg("siamese", "both")
+    n_mean, _, _ = ls_agg("ndvi_diff", "kodagu")
+    RC = "landsentry_runs.csv: mean f1 of model, source, target=kodagu, region=test; equals landsentry_cross_event.json"
+    metric("ind.s2_siamese_f1", round(s_mean, 3), "Sentinel-2 Siamese CNN F1, held-out Kodagu block (real inventory)",
+           f"{BD}/landsentry_runs.csv", None, display=f"{s_mean:.3f}", exploratory=True,
+           command=f"pandas: {RC} (model=siamese, source=both)",
+           note=f"Mean of {s_n} seeds, ± {s_std:.3f} (sample std); trained on Kodagu + Wayanad. Branch {BRANCH}")
+    metric("ind.s2_siamese_std", round(s_std, 3), "Seed-to-seed std of the Sentinel-2 Siamese F1",
+           f"{BD}/landsentry_runs.csv", None, display=f"{s_std:.3f}", exploratory=True,
+           command=f"pandas: {RC} (model=siamese, source=both), std ddof=1")
+    metric("ind.s2_ndvi_f1", round(n_mean, 3), "NDVI-difference baseline F1, same Kodagu block",
+           f"{BD}/landsentry_runs.csv", None, display=f"{n_mean:.3f}", exploratory=True,
+           command=f"pandas: {RC} (model=ndvi_diff, source=kodagu)")
+    auc = pd.read_csv(os.path.join(ROOT, BD, "uttarakhand_auc_across_draws.csv"))
+    om = auc[auc.design == "original matched"].pivot(index="draw", columns="test", values="auc")
+    t_all, t_xy = om["terrain (all)"], om["coordinates only"]
+    UC = f"{BD}/uttarakhand_auc_across_draws.csv"
+    ucmd = "pandas: design == 'original matched', pivot draw x test, column "
+    metric("ind.utk_auc", round(float(t_all.mean()), 3), "Uttarakhand (Rudraprayag) terrain susceptibility AUC, mean of draws",
+           UC, None, display=f"{t_all.mean():.3f}", exploratory=True, command=ucmd + "'terrain (all)', mean")
+    metric("ind.utk_auc_min", round(float(t_all.min()), 3), "Lowest terrain AUC across draws", UC, None,
+           display=f"{t_all.min():.2f}", exploratory=True, command=ucmd + "'terrain (all)', min",
+           note="Range across draws, not a confidence interval")
+    metric("ind.utk_auc_max", round(float(t_all.max()), 3), "Highest terrain AUC across draws", UC, None,
+           display=f"{t_all.max():.2f}", exploratory=True, command=ucmd + "'terrain (all)', max",
+           note="Range across draws, not a confidence interval")
+    metric("ind.utk_coords_auc", round(float(t_xy.mean()), 3), "Coordinates-only AUC, mean of draws", UC, None,
+           display=f"{t_xy.mean():.3f}", exploratory=True, command=ucmd + "'coordinates only', mean")
+    metric("ind.utk_wins", int((t_all > t_xy).sum()), "Draws in which terrain beats coordinates only", UC, None,
+           exploratory=True, command=ucmd + "count(terrain (all) > coordinates only)")
+    metric("ind.utk_draws", int(len(om)), "Random draws", UC, None, exploratory=True, command=ucmd + "row count")
     metric("ls.landsat_res_m", 30, "Landsat pixel size", "Clustering/landslides.py", "DEBRIS_STEP_M = 30.0", unit="m")
     metric("ls.dem_res_m", 30, "DEM used for flood depth (approx.)", CR, "~30 m DEM", display="~30", unit="m")
     li = W["landsat"]
@@ -1118,6 +1557,79 @@ def build_metrics(A, U, W, T):
     metric("ls.composite_days", 180, "Pre/post Landsat median-composite window", LJ, "180-day pre- and post-event",
            unit="days")
     metric("ls.n_events", 39, "Landslide events processed", LJ, "For 39 landslide events worldwide")
+    ev = set()                                             # events with >= 1 polygon in either layer
+    for v in ("strict", "relaxed"):
+        ev |= {p["event_id"] for p in L.polygons(v)}
+    if len(ev) != 30:
+        warn(f"{len(ev)} events have polygons, the journal says 30")
+    metric("ls.n_events_mapped", len(ev), "Landslide events with at least one mapped polygon", LJ,
+           "in 30 of the 39 events", display=f"{len(ev)} of 39",
+           command="Clustering/landslides.py polygons('strict') + polygons('relaxed'): distinct event_id",
+           note="The branch REPORT's '34/39' is wrong (story/AUDIT_landslide_region.md)")
+    metric("ls.n_strict_all", 141, "Strict polygons, all events", LJ, "141 strict and 237 relaxed")
+    metric("ls.n_relaxed_all", 237, "Relaxed polygons, all events", LJ, "141 strict and 237 relaxed")
+    PU = "story/audit/sources/puthumala_2019_onmanorama.txt"
+    PU_URL = ("https://www.onmanorama.com/news/kerala/2026/08/08/"
+              "seven-years-after-puthumala-landslide-rehabilitation-colony-residents-protest.html")
+    metric("ls.puthumala_date", "2019-08-08", "Earlier deadly landslide at Puthumala (Meppadi, Wayanad)", PU,
+           "occurred on August 8, 2019", display="8 August 2019", url=PU_URL)
+    metric("ls.puthumala_dead", 17, "Lives lost in the 2019 Puthumala landslide", PU, "claimed 17 lives", url=PU_URL)
+    W_fp = W.get("fp")
+    if W_fp:
+        metric("ls.ndvi_fp_n", W_fp["n"], "NDVI-loss patches touching no mapped slide and no runout path", **V,
+               exploratory=True, note=f"Patches of >= {W_fp['min_px']} Landsat pixels with NDVI drop > 0.2; display imagery")
+        metric("ls.ndvi_fp_km2", W_fp["km2"], "Area of those patches", **V, unit="km²", exploratory=True)
+        metric("ls.ndvi_patches_n", W_fp["n_all"], "All NDVI-loss patches of the same size", **V, exploratory=True)
+
+    # new outputs for the web story (exploratory: not in the papers)
+    metric("viz.vehicle_kmh", VEHICLE_KMH, "Nominal vehicle speed in the animations (illustration)",
+           "story/build_story_data.py", "VEHICLE_KMH =", unit="km/h", display=f"{VEHICLE_KMH:.0f}", exploratory=True)
+    if X:
+        for b, r in X["whatif"].items():
+            pre = f"whatif.b{b}"
+            lbl = f"block depth {int(b) / 100:g} m"
+            metric(f"{pre}.n_gt2", r["n_gt2"], f"Routes entering > 2 m water, {lbl}", **V, exploratory=not r["published"])
+            metric(f"{pre}.n_routed", r["n_routed"], f"Zones routed, {lbl}", **V, exploratory=not r["published"])
+            metric(f"{pre}.n_cut", r["n_cut"], f"Zones cut off, {lbl}", **V, exploratory=not r["published"])
+            metric(f"{pre}.total_km", r["total_km"], f"Total route length, {lbl}", **V, unit="km",
+                   exploratory=not r["published"])
+            metric(f"{pre}.wet100_km", r["wet100_km"], f"Route length through > 1 m water, {lbl}", **V, unit="km",
+                   exploratory=not r["published"])
+    # per-zone numbers for the ranked list and the all-zones table (rank = severity order)
+    zf = json.load(open(os.path.join(DATA, "assam", "zones.geojson")))["features"]
+    for rank, f in enumerate(sorted(zf, key=lambda f: -f["properties"]["severity_score"]), 1):
+        p = f["properties"]
+        z = int(p["zone"])
+        pre = f"zone.{z}"
+        metric(f"{pre}.rank", rank, f"Zone {z}: severity rank", **V)
+        metric(f"{pre}.name", p.get("name") or f"zone {z}", f"Zone {z}: nearest named place", **V)
+        metric(f"{pre}.tier", p["tier"], f"Zone {z}: tier", **V)
+        metric(f"{pre}.score", round(p["severity_score"], 3), f"Zone {z}: severity score (relative)", **V,
+               display=f"{p['severity_score']:.2f}")
+        for kind, tag in (("naive", "sp"), ("savior", "da")):
+            v = A["stats"][kind].get(z)
+            if v:
+                who = "shortest path" if kind == "naive" else "S.A.V.I.O.R route"
+                metric(f"{pre}.{tag}_max_cm", round(v["max_cm"]), f"Zone {z}: deepest water on the {who}", **V,
+                       unit="m", display=f"{v['max_cm'] / 100:.1f}")
+                metric(f"{pre}.{tag}_km", round(v["km"], 2), f"Zone {z}: {who} length", **V, unit="km",
+                       display=f"{v['km']:.1f}")
+        metric(f"{pre}.status", "cut off" if p.get("cut_off") else "routed", f"Zone {z}: routing result", **V)
+    # per-scene numbers for the 28-scene map
+    for r in json.load(open(os.path.join(DATA, "landslide_28_scenes.json")))["scenes"]:
+        pre = f"ls28.s.{r['scene']}"
+        metric(f"{pre}.name", r["name"], "Landslide scene", **V)
+        if r.get("date"):
+            metric(f"{pre}.date", r["date"], "Event date", **V,
+                   display=datetime.strptime(r["date"], "%Y-%m-%d").strftime("%-d %b %Y"))
+        metric(f"{pre}.blind", r["blind"]["cross"], "Debris-blind routes through debris", **V,
+               display=f"{r['blind']['cross']} of {r['blind']['routes']}")
+        metric(f"{pre}.aware", r["aware"]["cross"], "S.A.V.I.O.R routes through debris", **V,
+               display=f"{r['aware']['cross']} of {r['aware']['routes']}")
+    if C:
+        metric("mos.n_chip_footprints", C["n"], "Sen1Floods11 India chip footprints drawn", **V)
+    if TR:
+        metric("viz.terrain_tiles", TR["n"], "Wayanad terrain tiles (AWS Terrain Tiles, terrarium)", **V)
 
     # credits and licences (checked against the primary page; TODO where not confirmed)
     metric("credit.sentinel1", "Free, full and open access (EU law); attribution: 'Contains modified Copernicus Sentinel data 2024'",
@@ -1129,12 +1641,18 @@ def build_metrics(A, U, W, T):
     metric("credit.landsat", "Public domain (USGS data policy)", "Landsat 8/9 Collection 2 Level-2 (USGS)",
            url="https://www.usgs.gov/core-science-systems/hdds/data-policy",
            note="Planetary Computer landsat-c2-l2 collection licence link; cite doi:10.5066/P9OGBGM6")
-    todo("credit.sen1floods11", "Sen1Floods11 (Cloud to Street) licence",
-         "No licence stated in github.com/cloudtostreet/Sen1Floods11 (README or repo metadata). "
-         "Cite: Bonafilia et al., CVPR Workshops 2020.")
-    todo("credit.l4s", "Landslide4Sense (IARAI) dataset licence",
-         "Zenodo record 10463239 is open access, but its licence could not be confirmed (zenodo.org failed TLS "
-         "verification from this network). The benchmark code repository is MIT. Cite: Ghorbanzadeh et al., IEEE TGRS 2022.")
+    metric("credit.sen1floods11", "No open licence stated; the dataset's own STAC catalogue lists 'proprietary'",
+           "Sen1Floods11 (Cloud to Street; Bonafilia et al., CVPR Workshops 2020)",
+           "story/audit/sources/sen1floods11_hand_labeled_label_collection.json", '"license"',
+           url="https://storage.googleapis.com/sen1floods11/v1.1/catalog.zip",
+           note="The GitHub repository cloudtostreet/Sen1Floods11 has no LICENSE file. Used for research with citation.")
+    metric("credit.l4s", "CC BY 4.0", "Landslide4Sense (IARAI; Ghorbanzadeh et al., IEEE TGRS 2022)",
+           "story/audit/sources/zenodo_10463239_record.json", '"cc-by-4.0"',
+           url="https://zenodo.org/records/10463239", note="Zenodo record 10463239, metadata.license.id")
+    metric("credit.protomaps", "Map data © OpenStreetMap contributors (ODbL); basemap tiles and assets: Protomaps",
+           "Offline dark basemap (web story)", url="https://docs.protomaps.com/basemaps/downloads")
+    metric("credit.maplibre", "BSD-3-Clause", "MapLibre GL JS (web story)",
+           url="https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt")
     metric("credit.osm", "ODbL (Open Data Commons Open Database License)", "Road network: © OpenStreetMap contributors",
            url="https://www.openstreetmap.org/copyright")
     metric("credit.terrain", "Attribution required: SRTM, GMTED2010 and 3DEP courtesy of the U.S. Geological Survey; ETOPO1: NOAA",
@@ -1178,6 +1696,8 @@ def main():
     t0 = time.time()
     copy_sources(a.offline)
     A = assam(a.offline)
+    X = assam_extras(A)
+    C = mosaic_chips(A, a.offline)
     U = None
     if not a.skip_unitbug:
         try:
@@ -1185,9 +1705,15 @@ def main():
         except Exception as exc:                                         # noqa: BLE001
             warn(f"unit-bug beat failed: {exc!r}")
     W = wayanad(a.offline)
+    TR = wayanad_terrain(a.offline)
+    write_json("vehicles.json", {"speed_kmh": VEHICLE_KMH,
+                                 "note": "Illustration: timestamps at a constant nominal speed along each route. "
+                                         "A hazard-blind vehicle stops at the first vertex deeper than 2 m (flood) "
+                                         "or the first 10 m sample within 25 m of relaxed debris (landslide).",
+                                 "assam": X["vehicles"], "wayanad": W["vehicles"]})
     context_coast(a.offline)
     T = ls28()
-    build_metrics(A, U, W, T)
+    build_metrics(A, U, W, T, X, C, TR)
 
     log("\n=== summary ===")
     for p, nbytes in PRODUCED:

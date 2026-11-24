@@ -1,0 +1,7 @@
+Copied read-only with `git show origin/landslide-management:<path>` at commit 16482b3862ceb77486efae425fafe8a2570d4f36.
+The branch is not merged. See story/AUDIT_landslide_region.md.
+
+REPORT.md  <-  landslide-management-landsat-col-2/REPORT.md
+landsentry_runs.csv  <-  landslide-management-landsat-col-2/results/landsentry/runs.csv
+landsentry_cross_event.json  <-  landslide-management-landsat-col-2/results/landsentry/cross_event.json
+uttarakhand_auc_across_draws.csv  <-  landslide-management-landsat-col-2/results/uttarakhand/auc_across_draws.csv

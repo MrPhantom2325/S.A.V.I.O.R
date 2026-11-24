@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-23T15:28:20Z",
+ "generated": "2026-11-24T04:49:24Z",
  "command": "Clustering/.venv/bin/python story/build_story_data.py",
- "git_head": "797306b",
+ "git_head": "ea07be0",
  "metrics": {
   "team.authors": {
    "value": [
@@ -36,17 +36,17 @@
    "note": null
   },
   "team.guide": {
-   "value": null,
-   "display": null,
+   "value": "Chethana V",
+   "display": "Chethana V",
    "label": "Project guide",
    "unit": null,
-   "status": "TODO",
+   "status": "sourced",
    "source": {
-    "path": null,
-    "line": null,
+    "path": "story/audit/sources/flood_journal_main.tex",
+    "line": 29,
     "command": null
    },
-   "note": "Guide's name not provided ('<FILL IN>' in the Phase 1 decisions)"
+   "note": "Named as the project guide in the project brief; co-author on both journal manuscripts"
   },
   "a24.post_date": {
    "value": "2024-07-06",
@@ -127,17 +127,32 @@
    "note": null
   },
   "a24.context": {
-   "value": null,
-   "display": null,
-   "label": "People affected in Assam, early July 2024 (official source)",
-   "unit": null,
-   "status": "TODO",
+   "value": 2450000,
+   "display": "24.5 lakh",
+   "label": "People affected by floods in Assam (6 July 2024)",
+   "unit": "people",
+   "status": "sourced",
    "source": {
-    "path": null,
-    "line": null,
-    "command": null
+    "path": "story/audit/sources/assam_july2024_pti.txt",
+    "line": 5,
+    "command": null,
+    "url": "https://telanganatoday.com/assam-flood-situation-remains-critical-24-5-lakh-reel-under-deluge-in-30-districts"
    },
-   "note": "ASDMA bulletins (asdma.gov.in) fail TLS certificate verification; ReliefWeb returns HTTP 403 to automated clients and its API needs a registered appname; the MHA situation reports found are dated 23 July 2024 or later. Not filled."
+   "note": "PTI report of the ASDMA bulletin ('over 24.5 lakh people ... in 30 districts'). The ASDMA PDF itself could not be retrieved (TLS certificate failure) and ReliefWeb returns HTTP 403."
+  },
+  "a24.context_districts": {
+   "value": 30,
+   "display": "30",
+   "label": "Assam districts affected (6 July 2024)",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/assam_july2024_pti.txt",
+    "line": 5,
+    "command": null,
+    "url": "https://telanganatoday.com/assam-flood-situation-remains-critical-24-5-lakh-reel-under-deluge-in-30-districts"
+   },
+   "note": null
   },
   "a24.sar_pre": {
    "value": "S1A_IW_GRDH_1SDV_20240519T114910_20240519T114935_053940_068E82_rtc",
@@ -572,8 +587,8 @@
    "note": null
   },
   "speed.local_s": {
-   "value": 0.05,
-   "display": "0.05",
+   "value": 0.079,
+   "display": "0.08",
    "label": "Zoning + routing, re-run on the presentation laptop",
    "unit": "s",
    "status": "verified",
@@ -1198,17 +1213,43 @@
    "note": null
   },
   "ls.l4s_f1": {
-   "value": 0.751,
-   "display": "0.75",
-   "label": "Landslide4Sense validation F1 (human labels)",
+   "value": 0.759,
+   "display": "0.759",
+   "label": "Landslide4Sense test F1, single U-Net (70/15/15 split, threshold frozen on val)",
    "unit": null,
    "status": "sourced",
    "source": {
-    "path": "landslide-management-landsat-col-2/checkpoints/l4s_val_metrics.json",
-    "line": null,
-    "command": "python -c \"import json;print(json.load(open('landslide-management-landsat-col-2/checkpoints/l4s_val_metrics.json'))['f1'])\""
+    "path": "story/audit/sources/branch_landslide-management/REPORT.md",
+    "line": 418,
+    "command": null
    },
-   "note": "Random patch split; possible spatial leakage (REPORT.md)"
+   "note": "Copied from origin/landslide-management:landslide-management-landsat-col-2/REPORT.md (branch not merged); no report JSON with these values is committed on the branch. Supersedes 0.751, whose epoch and threshold were chosen on the reported split."
+  },
+  "ls.l4s_f1_ensemble": {
+   "value": 0.762,
+   "display": "0.762",
+   "label": "Landslide4Sense test F1, 3-model ensemble",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/branch_landslide-management/REPORT.md",
+    "line": 422,
+    "command": null
+   },
+   "note": "Copied from origin/landslide-management:landslide-management-landsat-col-2/REPORT.md (branch not merged); no report JSON with these values is committed on the branch. Supersedes 0.751, whose epoch and threshold were chosen on the reported split."
+  },
+  "ls.l4s_test_n": {
+   "value": 569,
+   "display": "569",
+   "label": "Landslide4Sense held-out test patches",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/branch_landslide-management/REPORT.md",
+    "line": 412,
+    "command": null
+   },
+   "note": null
   },
   "ls.event_val_f1": {
    "value": 0.44,
@@ -1217,11 +1258,11 @@
    "unit": null,
    "status": "sourced",
    "source": {
-    "path": "landslide-management-landsat-col-2/checkpoints/history.json",
+    "path": "story/audit/sources/landslide_event_history.json",
     "line": null,
-    "command": "python -c \"import json;h=json.load(open('landslide-management-landsat-col-2/checkpoints/history.json'));print(max(r['val']['f1'] for r in h))\""
+    "command": "python -c \"import json;h=json.load(open('story/audit/sources/landslide_event_history.json'));print(max(r['val']['f1'] for r in h))\""
    },
-   "note": null
+   "note": "Copy of the untracked landslide-management-landsat-col-2/checkpoints/history.json"
   },
   "ls.event_train_f1": {
    "value": 0.827,
@@ -1230,11 +1271,137 @@
    "unit": null,
    "status": "sourced",
    "source": {
-    "path": "landslide-management-landsat-col-2/checkpoints/history.json",
+    "path": "story/audit/sources/landslide_event_history.json",
     "line": null,
-    "command": "python -c \"import json;h=json.load(open('landslide-management-landsat-col-2/checkpoints/history.json'));print(h[-1]['train']['f1'])\""
+    "command": "python -c \"import json;h=json.load(open('story/audit/sources/landslide_event_history.json'));print(h[-1]['train']['f1'])\""
    },
-   "note": null
+   "note": "Copy of the untracked landslide-management-landsat-col-2/checkpoints/history.json"
+  },
+  "ind.s2_siamese_f1": {
+   "value": 0.694,
+   "display": "0.694",
+   "label": "Sentinel-2 Siamese CNN F1, held-out Kodagu block (real inventory)",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/branch_landslide-management/landsentry_runs.csv",
+    "line": null,
+    "command": "pandas: landsentry_runs.csv: mean f1 of model, source, target=kodagu, region=test; equals landsentry_cross_event.json (model=siamese, source=both)"
+   },
+   "note": "Mean of 3 seeds, \u00b1 0.008 (sample std); trained on Kodagu + Wayanad. Branch origin/landslide-management",
+   "exploratory": true
+  },
+  "ind.s2_siamese_std": {
+   "value": 0.008,
+   "display": "0.008",
+   "label": "Seed-to-seed std of the Sentinel-2 Siamese F1",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/branch_landslide-management/landsentry_runs.csv",
+    "line": null,
+    "command": "pandas: landsentry_runs.csv: mean f1 of model, source, target=kodagu, region=test; equals landsentry_cross_event.json (model=siamese, source=both), std ddof=1"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "ind.s2_ndvi_f1": {
+   "value": 0.672,
+   "display": "0.672",
+   "label": "NDVI-difference baseline F1, same Kodagu block",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/branch_landslide-management/landsentry_runs.csv",
+    "line": null,
+    "command": "pandas: landsentry_runs.csv: mean f1 of model, source, target=kodagu, region=test; equals landsentry_cross_event.json (model=ndvi_diff, source=kodagu)"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "ind.utk_auc": {
+   "value": 0.744,
+   "display": "0.744",
+   "label": "Uttarakhand (Rudraprayag) terrain susceptibility AUC, mean of draws",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/branch_landslide-management/uttarakhand_auc_across_draws.csv",
+    "line": null,
+    "command": "pandas: design == 'original matched', pivot draw x test, column 'terrain (all)', mean"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "ind.utk_auc_min": {
+   "value": 0.419,
+   "display": "0.42",
+   "label": "Lowest terrain AUC across draws",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/branch_landslide-management/uttarakhand_auc_across_draws.csv",
+    "line": null,
+    "command": "pandas: design == 'original matched', pivot draw x test, column 'terrain (all)', min"
+   },
+   "note": "Range across draws, not a confidence interval",
+   "exploratory": true
+  },
+  "ind.utk_auc_max": {
+   "value": 0.857,
+   "display": "0.86",
+   "label": "Highest terrain AUC across draws",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/branch_landslide-management/uttarakhand_auc_across_draws.csv",
+    "line": null,
+    "command": "pandas: design == 'original matched', pivot draw x test, column 'terrain (all)', max"
+   },
+   "note": "Range across draws, not a confidence interval",
+   "exploratory": true
+  },
+  "ind.utk_coords_auc": {
+   "value": 0.585,
+   "display": "0.585",
+   "label": "Coordinates-only AUC, mean of draws",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/branch_landslide-management/uttarakhand_auc_across_draws.csv",
+    "line": null,
+    "command": "pandas: design == 'original matched', pivot draw x test, column 'coordinates only', mean"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "ind.utk_wins": {
+   "value": 18,
+   "display": "18",
+   "label": "Draws in which terrain beats coordinates only",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/branch_landslide-management/uttarakhand_auc_across_draws.csv",
+    "line": null,
+    "command": "pandas: design == 'original matched', pivot draw x test, column count(terrain (all) > coordinates only)"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "ind.utk_draws": {
+   "value": 20,
+   "display": "20",
+   "label": "Random draws",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/branch_landslide-management/uttarakhand_auc_across_draws.csv",
+    "line": null,
+    "command": "pandas: design == 'original matched', pivot draw x test, column row count"
+   },
+   "note": null,
+   "exploratory": true
   },
   "ls.landsat_res_m": {
    "value": 30,
@@ -1324,7 +1491,7 @@
    "status": "sourced",
    "source": {
     "path": "story/build_story_data.py",
-    "line": 572,
+    "line": 799,
     "command": null
    },
    "note": "Replica of origin/test/accuracy:flood-management/sen1floods11.py:191"
@@ -1350,7 +1517,7 @@
    "status": "sourced",
    "source": {
     "path": "story/build_story_data.py",
-    "line": 807,
+    "line": 1037,
     "command": null
    },
    "note": null
@@ -1391,6 +1558,2679 @@
     "path": "story/audit/sources/landslide_journal_main.tex",
     "line": 40,
     "command": null
+   },
+   "note": null
+  },
+  "ls.n_events_mapped": {
+   "value": 30,
+   "display": "30 of 39",
+   "label": "Landslide events with at least one mapped polygon",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/landslide_journal_main.tex",
+    "line": 40,
+    "command": "Clustering/landslides.py polygons('strict') + polygons('relaxed'): distinct event_id"
+   },
+   "note": "The branch REPORT's '34/39' is wrong (story/AUDIT_landslide_region.md)"
+  },
+  "ls.n_strict_all": {
+   "value": 141,
+   "display": "141",
+   "label": "Strict polygons, all events",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/landslide_journal_main.tex",
+    "line": 40,
+    "command": null
+   },
+   "note": null
+  },
+  "ls.n_relaxed_all": {
+   "value": 237,
+   "display": "237",
+   "label": "Relaxed polygons, all events",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/landslide_journal_main.tex",
+    "line": 40,
+    "command": null
+   },
+   "note": null
+  },
+  "ls.puthumala_date": {
+   "value": "2019-08-08",
+   "display": "8 August 2019",
+   "label": "Earlier deadly landslide at Puthumala (Meppadi, Wayanad)",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/puthumala_2019_onmanorama.txt",
+    "line": 5,
+    "command": null,
+    "url": "https://www.onmanorama.com/news/kerala/2026/08/08/seven-years-after-puthumala-landslide-rehabilitation-colony-residents-protest.html"
+   },
+   "note": null
+  },
+  "ls.puthumala_dead": {
+   "value": 17,
+   "display": "17",
+   "label": "Lives lost in the 2019 Puthumala landslide",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/puthumala_2019_onmanorama.txt",
+    "line": 6,
+    "command": null,
+    "url": "https://www.onmanorama.com/news/kerala/2026/08/08/seven-years-after-puthumala-landslide-rehabilitation-colony-residents-protest.html"
+   },
+   "note": null
+  },
+  "ls.ndvi_fp_n": {
+   "value": 35,
+   "display": "35",
+   "label": "NDVI-loss patches touching no mapped slide and no runout path",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": "Patches of >= 5 Landsat pixels with NDVI drop > 0.2; display imagery",
+   "exploratory": true
+  },
+  "ls.ndvi_fp_km2": {
+   "value": 0.769,
+   "display": "0.769",
+   "label": "Area of those patches",
+   "unit": "km\u00b2",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "ls.ndvi_patches_n": {
+   "value": 43,
+   "display": "43",
+   "label": "All NDVI-loss patches of the same size",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "viz.vehicle_kmh": {
+   "value": 30.0,
+   "display": "30",
+   "label": "Nominal vehicle speed in the animations (illustration)",
+   "unit": "km/h",
+   "status": "sourced",
+   "source": {
+    "path": "story/build_story_data.py",
+    "line": 55,
+    "command": null
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b150.n_gt2": {
+   "value": 0,
+   "display": "0",
+   "label": "Routes entering > 2 m water, block depth 1.5 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b150.n_routed": {
+   "value": 5,
+   "display": "5",
+   "label": "Zones routed, block depth 1.5 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b150.n_cut": {
+   "value": 2,
+   "display": "2",
+   "label": "Zones cut off, block depth 1.5 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b150.total_km": {
+   "value": 19.9,
+   "display": "19.9",
+   "label": "Total route length, block depth 1.5 m",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b150.wet100_km": {
+   "value": 0.53,
+   "display": "0.53",
+   "label": "Route length through > 1 m water, block depth 1.5 m",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b200.n_gt2": {
+   "value": 0,
+   "display": "0",
+   "label": "Routes entering > 2 m water, block depth 2 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b200.n_routed": {
+   "value": 6,
+   "display": "6",
+   "label": "Zones routed, block depth 2 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b200.n_cut": {
+   "value": 1,
+   "display": "1",
+   "label": "Zones cut off, block depth 2 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b200.total_km": {
+   "value": 28.43,
+   "display": "28.43",
+   "label": "Total route length, block depth 2 m",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b200.wet100_km": {
+   "value": 1.47,
+   "display": "1.47",
+   "label": "Route length through > 1 m water, block depth 2 m",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b250.n_gt2": {
+   "value": 0,
+   "display": "0",
+   "label": "Routes entering > 2 m water, block depth 2.5 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "whatif.b250.n_routed": {
+   "value": 6,
+   "display": "6",
+   "label": "Zones routed, block depth 2.5 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "whatif.b250.n_cut": {
+   "value": 1,
+   "display": "1",
+   "label": "Zones cut off, block depth 2.5 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "whatif.b250.total_km": {
+   "value": 28.43,
+   "display": "28.43",
+   "label": "Total route length, block depth 2.5 m",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "whatif.b250.wet100_km": {
+   "value": 1.47,
+   "display": "1.47",
+   "label": "Route length through > 1 m water, block depth 2.5 m",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "whatif.b300.n_gt2": {
+   "value": 1,
+   "display": "1",
+   "label": "Routes entering > 2 m water, block depth 3 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b300.n_routed": {
+   "value": 7,
+   "display": "7",
+   "label": "Zones routed, block depth 3 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b300.n_cut": {
+   "value": 0,
+   "display": "0",
+   "label": "Zones cut off, block depth 3 m",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b300.total_km": {
+   "value": 33.12,
+   "display": "33.12",
+   "label": "Total route length, block depth 3 m",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "whatif.b300.wet100_km": {
+   "value": 2.52,
+   "display": "2.52",
+   "label": "Route length through > 1 m water, block depth 3 m",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null,
+   "exploratory": true
+  },
+  "zone.1.rank": {
+   "value": 1,
+   "display": "1",
+   "label": "Zone 1: severity rank",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.1.name": {
+   "value": "Silghat",
+   "display": "Silghat",
+   "label": "Zone 1: nearest named place",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.1.tier": {
+   "value": "Critical",
+   "display": "Critical",
+   "label": "Zone 1: tier",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.1.score": {
+   "value": 0.757,
+   "display": "0.76",
+   "label": "Zone 1: severity score (relative)",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.1.sp_max_cm": {
+   "value": 264,
+   "display": "2.6",
+   "label": "Zone 1: deepest water on the shortest path",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.1.sp_km": {
+   "value": 4.69,
+   "display": "4.7",
+   "label": "Zone 1: shortest path length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.1.status": {
+   "value": "cut off",
+   "display": "cut off",
+   "label": "Zone 1: routing result",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.4.rank": {
+   "value": 2,
+   "display": "2",
+   "label": "Zone 4: severity rank",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.4.name": {
+   "value": "S sector",
+   "display": "S sector",
+   "label": "Zone 4: nearest named place",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.4.tier": {
+   "value": "Critical",
+   "display": "Critical",
+   "label": "Zone 4: tier",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.4.score": {
+   "value": 0.508,
+   "display": "0.51",
+   "label": "Zone 4: severity score (relative)",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.4.sp_max_cm": {
+   "value": 312,
+   "display": "3.1",
+   "label": "Zone 4: deepest water on the shortest path",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.4.sp_km": {
+   "value": 3.2,
+   "display": "3.2",
+   "label": "Zone 4: shortest path length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.4.da_max_cm": {
+   "value": 54,
+   "display": "0.5",
+   "label": "Zone 4: deepest water on the S.A.V.I.O.R route",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.4.da_km": {
+   "value": 7.26,
+   "display": "7.3",
+   "label": "Zone 4: S.A.V.I.O.R route length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.4.status": {
+   "value": "routed",
+   "display": "routed",
+   "label": "Zone 4: routing result",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.0.rank": {
+   "value": 3,
+   "display": "3",
+   "label": "Zone 0: severity rank",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.0.name": {
+   "value": "Panpur",
+   "display": "Panpur",
+   "label": "Zone 0: nearest named place",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.0.tier": {
+   "value": "High",
+   "display": "High",
+   "label": "Zone 0: tier",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.0.score": {
+   "value": 0.343,
+   "display": "0.34",
+   "label": "Zone 0: severity score (relative)",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.0.sp_max_cm": {
+   "value": 113,
+   "display": "1.1",
+   "label": "Zone 0: deepest water on the shortest path",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.0.sp_km": {
+   "value": 1.84,
+   "display": "1.8",
+   "label": "Zone 0: shortest path length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.0.da_max_cm": {
+   "value": 113,
+   "display": "1.1",
+   "label": "Zone 0: deepest water on the S.A.V.I.O.R route",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.0.da_km": {
+   "value": 1.84,
+   "display": "1.8",
+   "label": "Zone 0: S.A.V.I.O.R route length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.0.status": {
+   "value": "routed",
+   "display": "routed",
+   "label": "Zone 0: routing result",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.6.rank": {
+   "value": 4,
+   "display": "4",
+   "label": "Zone 6: severity rank",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.6.name": {
+   "value": "S sector",
+   "display": "S sector",
+   "label": "Zone 6: nearest named place",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.6.tier": {
+   "value": "High",
+   "display": "High",
+   "label": "Zone 6: tier",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.6.score": {
+   "value": 0.283,
+   "display": "0.28",
+   "label": "Zone 6: severity score (relative)",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.6.sp_max_cm": {
+   "value": 105,
+   "display": "1.0",
+   "label": "Zone 6: deepest water on the shortest path",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.6.sp_km": {
+   "value": 3.48,
+   "display": "3.5",
+   "label": "Zone 6: shortest path length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.6.da_max_cm": {
+   "value": 105,
+   "display": "1.0",
+   "label": "Zone 6: deepest water on the S.A.V.I.O.R route",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.6.da_km": {
+   "value": 3.48,
+   "display": "3.5",
+   "label": "Zone 6: S.A.V.I.O.R route length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.6.status": {
+   "value": "routed",
+   "display": "routed",
+   "label": "Zone 6: routing result",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.5.rank": {
+   "value": 5,
+   "display": "5",
+   "label": "Zone 5: severity rank",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.5.name": {
+   "value": "S sector",
+   "display": "S sector",
+   "label": "Zone 5: nearest named place",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.5.tier": {
+   "value": "Moderate",
+   "display": "Moderate",
+   "label": "Zone 5: tier",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.5.score": {
+   "value": 0.278,
+   "display": "0.28",
+   "label": "Zone 5: severity score (relative)",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.5.sp_max_cm": {
+   "value": 312,
+   "display": "3.1",
+   "label": "Zone 5: deepest water on the shortest path",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.5.sp_km": {
+   "value": 1.93,
+   "display": "1.9",
+   "label": "Zone 5: shortest path length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.5.da_max_cm": {
+   "value": 184,
+   "display": "1.8",
+   "label": "Zone 5: deepest water on the S.A.V.I.O.R route",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.5.da_km": {
+   "value": 8.53,
+   "display": "8.5",
+   "label": "Zone 5: S.A.V.I.O.R route length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.5.status": {
+   "value": "routed",
+   "display": "routed",
+   "label": "Zone 5: routing result",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.3.rank": {
+   "value": 6,
+   "display": "6",
+   "label": "Zone 3: severity rank",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.3.name": {
+   "value": "E sector",
+   "display": "E sector",
+   "label": "Zone 3: nearest named place",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.3.tier": {
+   "value": "Moderate",
+   "display": "Moderate",
+   "label": "Zone 3: tier",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.3.score": {
+   "value": 0.257,
+   "display": "0.26",
+   "label": "Zone 3: severity score (relative)",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.3.sp_max_cm": {
+   "value": 15,
+   "display": "0.1",
+   "label": "Zone 3: deepest water on the shortest path",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.3.sp_km": {
+   "value": 3.34,
+   "display": "3.3",
+   "label": "Zone 3: shortest path length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.3.da_max_cm": {
+   "value": 15,
+   "display": "0.1",
+   "label": "Zone 3: deepest water on the S.A.V.I.O.R route",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.3.da_km": {
+   "value": 3.34,
+   "display": "3.3",
+   "label": "Zone 3: S.A.V.I.O.R route length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.3.status": {
+   "value": "routed",
+   "display": "routed",
+   "label": "Zone 3: routing result",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.2.rank": {
+   "value": 7,
+   "display": "7",
+   "label": "Zone 2: severity rank",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.2.name": {
+   "value": "Silghat",
+   "display": "Silghat",
+   "label": "Zone 2: nearest named place",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.2.tier": {
+   "value": "Low",
+   "display": "Low",
+   "label": "Zone 2: tier",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.2.score": {
+   "value": 0.096,
+   "display": "0.10",
+   "label": "Zone 2: severity score (relative)",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.2.sp_max_cm": {
+   "value": 51,
+   "display": "0.5",
+   "label": "Zone 2: deepest water on the shortest path",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.2.sp_km": {
+   "value": 3.75,
+   "display": "3.8",
+   "label": "Zone 2: shortest path length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.2.da_max_cm": {
+   "value": 52,
+   "display": "0.5",
+   "label": "Zone 2: deepest water on the S.A.V.I.O.R route",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.2.da_km": {
+   "value": 3.98,
+   "display": "4.0",
+   "label": "Zone 2: S.A.V.I.O.R route length",
+   "unit": "km",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "zone.2.status": {
+   "value": "routed",
+   "display": "routed",
+   "label": "Zone 2: routing result",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_acapulco_mx_2023.name": {
+   "value": "Acapulco, MX (2023)",
+   "display": "Acapulco, MX (2023)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_acapulco_mx_2023.date": {
+   "value": "2023-10-25",
+   "display": "25 Oct 2023",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_acapulco_mx_2023.blind": {
+   "value": 0,
+   "display": "0 of 5",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_acapulco_mx_2023.aware": {
+   "value": 0,
+   "display": "0 of 5",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_atami_jp_2021.name": {
+   "value": "Atami, JP (2021)",
+   "display": "Atami, JP (2021)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_atami_jp_2021.date": {
+   "value": "2021-07-03",
+   "display": "3 Jul 2021",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_atami_jp_2021.blind": {
+   "value": 0,
+   "display": "0 of 1",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_atami_jp_2021.aware": {
+   "value": 0,
+   "display": "0 of 1",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_atsuma_jp_2018.name": {
+   "value": "Atsuma, JP (2018)",
+   "display": "Atsuma, JP (2018)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_atsuma_jp_2018.date": {
+   "value": "2018-09-06",
+   "display": "6 Sep 2018",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_atsuma_jp_2018.blind": {
+   "value": 1,
+   "display": "1 of 3",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_atsuma_jp_2018.aware": {
+   "value": 0,
+   "display": "0 of 3",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_baghlan_af_2014.name": {
+   "value": "Baghlan, AF (2014)",
+   "display": "Baghlan, AF (2014)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_baghlan_af_2014.date": {
+   "value": "2014-05-02",
+   "display": "2 May 2014",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_baghlan_af_2014.blind": {
+   "value": 0,
+   "display": "0 of 0",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_baghlan_af_2014.aware": {
+   "value": 0,
+   "display": "0 of 0",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_bulambuli_ug_2024.name": {
+   "value": "Bulambuli, UG (2024)",
+   "display": "Bulambuli, UG (2024)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_bulambuli_ug_2024.date": {
+   "value": "2024-11-27",
+   "display": "27 Nov 2024",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_bulambuli_ug_2024.blind": {
+   "value": 1,
+   "display": "1 of 2",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_bulambuli_ug_2024.aware": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_chiareggio_it_2020.name": {
+   "value": "Chiareggio, IT (2020)",
+   "display": "Chiareggio, IT (2020)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_chiareggio_it_2020.date": {
+   "value": "2020-08-12",
+   "display": "12 Aug 2020",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_chiareggio_it_2020.blind": {
+   "value": 0,
+   "display": "0 of 0",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_chiareggio_it_2020.aware": {
+   "value": 0,
+   "display": "0 of 0",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_chimanimani_mz_2019.name": {
+   "value": "Chimanimani, MZ (2019)",
+   "display": "Chimanimani, MZ (2019)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_chimanimani_mz_2019.date": {
+   "value": "2019-03-15",
+   "display": "15 Mar 2019",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_chimanimani_mz_2019.blind": {
+   "value": 0,
+   "display": "0 of 1",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_chimanimani_mz_2019.aware": {
+   "value": 0,
+   "display": "0 of 1",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_enga_png_2024.name": {
+   "value": "Enga, PNG (2024)",
+   "display": "Enga, PNG (2024)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_enga_png_2024.date": {
+   "value": "2024-05-24",
+   "display": "24 May 2024",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_enga_png_2024.blind": {
+   "value": 0,
+   "display": "0 of 0",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_enga_png_2024.aware": {
+   "value": 0,
+   "display": "0 of 0",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hiroshima_jp_2014.name": {
+   "value": "Hiroshima, JP (2014)",
+   "display": "Hiroshima, JP (2014)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hiroshima_jp_2014.date": {
+   "value": "2014-08-20",
+   "display": "20 Aug 2014",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hiroshima_jp_2014.blind": {
+   "value": 2,
+   "display": "2 of 5",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hiroshima_jp_2014.aware": {
+   "value": 0,
+   "display": "0 of 5",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hooskanaden_us_2019.name": {
+   "value": "Hooskanaden, US (2019)",
+   "display": "Hooskanaden, US (2019)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hooskanaden_us_2019.date": {
+   "value": "2019-02-24",
+   "display": "24 Feb 2019",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hooskanaden_us_2019.blind": {
+   "value": 1,
+   "display": "1 of 1",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hooskanaden_us_2019.aware": {
+   "value": 0,
+   "display": "0 of 1",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hualien_tw_2024.name": {
+   "value": "Hualien, TW (2024)",
+   "display": "Hualien, TW (2024)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hualien_tw_2024.date": {
+   "value": "2024-04-03",
+   "display": "3 Apr 2024",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hualien_tw_2024.blind": {
+   "value": 0,
+   "display": "0 of 0",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_hualien_tw_2024.aware": {
+   "value": 0,
+   "display": "0 of 0",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_idukki_in_2018.name": {
+   "value": "Idukki, IN (2018)",
+   "display": "Idukki, IN (2018)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_idukki_in_2018.date": {
+   "value": "2018-08-09",
+   "display": "9 Aug 2018",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_idukki_in_2018.blind": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_idukki_in_2018.aware": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kahramanmaras_tr_2023.name": {
+   "value": "Kahramanmaras, TR (2023)",
+   "display": "Kahramanmaras, TR (2023)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kahramanmaras_tr_2023.date": {
+   "value": "2023-02-06",
+   "display": "6 Feb 2023",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kahramanmaras_tr_2023.blind": {
+   "value": 3,
+   "display": "3 of 6",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kahramanmaras_tr_2023.aware": {
+   "value": 0,
+   "display": "0 of 6",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kavalappara_in_2019.name": {
+   "value": "Kavalappara, IN (2019)",
+   "display": "Kavalappara, IN (2019)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kavalappara_in_2019.date": {
+   "value": "2019-08-08",
+   "display": "8 Aug 2019",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kavalappara_in_2019.blind": {
+   "value": 3,
+   "display": "3 of 3",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kavalappara_in_2019.aware": {
+   "value": 0,
+   "display": "0 of 3",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kzn_za_2019.name": {
+   "value": "Kzn, ZA (2019)",
+   "display": "Kzn, ZA (2019)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kzn_za_2019.date": {
+   "value": "2019-04-11",
+   "display": "11 Apr 2019",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kzn_za_2019.blind": {
+   "value": 0,
+   "display": "0 of 1",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_kzn_za_2019.aware": {
+   "value": 0,
+   "display": "0 of 1",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_langnu_vn_2024.name": {
+   "value": "Langnu, VN (2024)",
+   "display": "Langnu, VN (2024)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_langnu_vn_2024.date": {
+   "value": "2024-09-10",
+   "display": "10 Sep 2024",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_langnu_vn_2024.blind": {
+   "value": 1,
+   "display": "1 of 2",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_langnu_vn_2024.aware": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_minxian_cn_2013.name": {
+   "value": "Minxian, CN (2013)",
+   "display": "Minxian, CN (2013)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_minxian_cn_2013.date": {
+   "value": "2013-07-22",
+   "display": "22 Jul 2013",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_minxian_cn_2013.blind": {
+   "value": 0,
+   "display": "0 of 1",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_minxian_cn_2013.aware": {
+   "value": 0,
+   "display": "0 of 1",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_mocoa_co_2017.name": {
+   "value": "Mocoa, CO (2017)",
+   "display": "Mocoa, CO (2017)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_mocoa_co_2017.date": {
+   "value": "2017-04-01",
+   "display": "1 Apr 2017",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_mocoa_co_2017.blind": {
+   "value": 1,
+   "display": "1 of 2",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_mocoa_co_2017.aware": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_naga_ph_2018.name": {
+   "value": "Naga, PH (2018)",
+   "display": "Naga, PH (2018)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_naga_ph_2018.date": {
+   "value": "2018-09-20",
+   "display": "20 Sep 2018",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_naga_ph_2018.blind": {
+   "value": 0,
+   "display": "0 of 3",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_naga_ph_2018.aware": {
+   "value": 0,
+   "display": "0 of 3",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_oso_us_2014.name": {
+   "value": "Oso, US (2014)",
+   "display": "Oso, US (2014)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_oso_us_2014.date": {
+   "value": "2014-03-22",
+   "display": "22 Mar 2014",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_oso_us_2014.blind": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_oso_us_2014.aware": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_palu_id_2018.name": {
+   "value": "Palu, ID (2018)",
+   "display": "Palu, ID (2018)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_palu_id_2018.date": {
+   "value": "2018-09-28",
+   "display": "28 Sep 2018",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_palu_id_2018.blind": {
+   "value": 1,
+   "display": "1 of 1",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_palu_id_2018.aware": {
+   "value": 0,
+   "display": "0 of 1",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_quangtri_vn_2020.name": {
+   "value": "Quangtri, VN (2020)",
+   "display": "Quangtri, VN (2020)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_quangtri_vn_2020.date": {
+   "value": "2020-10-18",
+   "display": "18 Oct 2020",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_quangtri_vn_2020.blind": {
+   "value": 1,
+   "display": "1 of 1",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_quangtri_vn_2020.aware": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_ramban_in_2024.name": {
+   "value": "Ramban, IN (2024)",
+   "display": "Ramban, IN (2024)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_ramban_in_2024.date": {
+   "value": "2024-04-25",
+   "display": "25 Apr 2024",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_ramban_in_2024.blind": {
+   "value": 3,
+   "display": "3 of 3",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_ramban_in_2024.aware": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_regent_sl_2017.name": {
+   "value": "Regent, SL (2017)",
+   "display": "Regent, SL (2017)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_regent_sl_2017.date": {
+   "value": "2017-08-14",
+   "display": "14 Aug 2017",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_regent_sl_2017.blind": {
+   "value": 0,
+   "display": "0 of 0",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_regent_sl_2017.aware": {
+   "value": 0,
+   "display": "0 of 0",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_sanfelice_it_2024.name": {
+   "value": "Sanfelice, IT (2024)",
+   "display": "Sanfelice, IT (2024)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_sanfelice_it_2024.date": {
+   "value": "2024-08-27",
+   "display": "27 Aug 2024",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_sanfelice_it_2024.blind": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_sanfelice_it_2024.aware": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_shore_rd_nz_2023.name": {
+   "value": "Shore Rd, NZ (2023)",
+   "display": "Shore Rd, NZ (2023)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_shore_rd_nz_2023.date": {
+   "value": "2023-01-27",
+   "display": "27 Jan 2023",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_shore_rd_nz_2023.blind": {
+   "value": 1,
+   "display": "1 of 8",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_shore_rd_nz_2023.aware": {
+   "value": 0,
+   "display": "0 of 8",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_wajima_jp_2024.name": {
+   "value": "Wajima, JP (2024)",
+   "display": "Wajima, JP (2024)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_wajima_jp_2024.date": {
+   "value": "2024-01-01",
+   "display": "1 Jan 2024",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_wajima_jp_2024.blind": {
+   "value": 5,
+   "display": "5 of 8",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_wajima_jp_2024.aware": {
+   "value": 0,
+   "display": "0 of 7",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_wayanad_in_2024.name": {
+   "value": "Wayanad, IN (2024)",
+   "display": "Wayanad, IN (2024)",
+   "label": "Landslide scene",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_wayanad_in_2024.date": {
+   "value": "2024-07-30",
+   "display": "30 Jul 2024",
+   "label": "Event date",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_wayanad_in_2024.blind": {
+   "value": 1,
+   "display": "1 of 2",
+   "label": "Debris-blind routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "ls28.s.ls_wayanad_in_2024.aware": {
+   "value": 0,
+   "display": "0 of 2",
+   "label": "S.A.V.I.O.R routes through debris",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "mos.n_chip_footprints": {
+   "value": 68,
+   "display": "68",
+   "label": "Sen1Floods11 India chip footprints drawn",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "viz.terrain_tiles": {
+   "value": 40,
+   "display": "40",
+   "label": "Wayanad terrain tiles (AWS Terrain Tiles, terrarium)",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
    },
    "note": null
   },
@@ -1437,30 +4277,60 @@
    "note": "Planetary Computer landsat-c2-l2 collection licence link; cite doi:10.5066/P9OGBGM6"
   },
   "credit.sen1floods11": {
-   "value": null,
-   "display": null,
-   "label": "Sen1Floods11 (Cloud to Street) licence",
+   "value": "No open licence stated; the dataset's own STAC catalogue lists 'proprietary'",
+   "display": "No open licence stated; the dataset's own STAC catalogue lists 'proprietary'",
+   "label": "Sen1Floods11 (Cloud to Street; Bonafilia et al., CVPR Workshops 2020)",
    "unit": null,
-   "status": "TODO",
+   "status": "sourced",
    "source": {
-    "path": null,
-    "line": null,
-    "command": null
+    "path": "story/audit/sources/sen1floods11_hand_labeled_label_collection.json",
+    "line": 6725,
+    "command": null,
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/catalog.zip"
    },
-   "note": "No licence stated in github.com/cloudtostreet/Sen1Floods11 (README or repo metadata). Cite: Bonafilia et al., CVPR Workshops 2020."
+   "note": "The GitHub repository cloudtostreet/Sen1Floods11 has no LICENSE file. Used for research with citation."
   },
   "credit.l4s": {
-   "value": null,
-   "display": null,
-   "label": "Landslide4Sense (IARAI) dataset licence",
+   "value": "CC BY 4.0",
+   "display": "CC BY 4.0",
+   "label": "Landslide4Sense (IARAI; Ghorbanzadeh et al., IEEE TGRS 2022)",
    "unit": null,
-   "status": "TODO",
+   "status": "sourced",
+   "source": {
+    "path": "story/audit/sources/zenodo_10463239_record.json",
+    "line": 1,
+    "command": null,
+    "url": "https://zenodo.org/records/10463239"
+   },
+   "note": "Zenodo record 10463239, metadata.license.id"
+  },
+  "credit.protomaps": {
+   "value": "Map data \u00a9 OpenStreetMap contributors (ODbL); basemap tiles and assets: Protomaps",
+   "display": "Map data \u00a9 OpenStreetMap contributors (ODbL); basemap tiles and assets: Protomaps",
+   "label": "Offline dark basemap (web story)",
+   "unit": null,
+   "status": "sourced",
    "source": {
     "path": null,
     "line": null,
-    "command": null
+    "command": null,
+    "url": "https://docs.protomaps.com/basemaps/downloads"
    },
-   "note": "Zenodo record 10463239 is open access, but its licence could not be confirmed (zenodo.org failed TLS verification from this network). The benchmark code repository is MIT. Cite: Ghorbanzadeh et al., IEEE TGRS 2022."
+   "note": null
+  },
+  "credit.maplibre": {
+   "value": "BSD-3-Clause",
+   "display": "BSD-3-Clause",
+   "label": "MapLibre GL JS (web story)",
+   "unit": null,
+   "status": "sourced",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": null,
+    "url": "https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt"
+   },
+   "note": null
   },
   "credit.osm": {
    "value": "ODbL (Open Data Commons Open Database License)",

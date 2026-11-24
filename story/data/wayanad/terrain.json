@@ -1,0 +1,18 @@
+{
+ "tiles": "data/wayanad/terrain/{z}/{x}/{y}.png",
+ "encoding": "terrarium",
+ "tileSize": 256,
+ "minzoom": 8,
+ "maxzoom": 12,
+ "bounds": [
+  75.95,
+  11.3,
+  76.32,
+  11.65
+ ],
+ "elevation_m": [
+  -4,
+  2493
+ ],
+ "source": "AWS Terrain Tiles (Clustering/cache/dem), https://registry.opendata.aws/terrain-tiles/"
+}
