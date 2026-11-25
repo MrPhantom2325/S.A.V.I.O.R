@@ -32,17 +32,19 @@ export interface Beat {
   panel?: ReactNode;    // chart under the map
   overlay?: ReactNode;  // small caption over the map (e.g. the date ticker)
   wide?: boolean;       // hero card
+  optional?: boolean;   // can be skipped in a short slot (S on the beat before)
+  panelOnSelect?: boolean; // show the chart panel only once a zone is picked
 }
 
 const HZ = heroZone();
 const CZ = cutZone() ?? HZ;
 
-const P = ({ children }: { children: ReactNode }) => <p className="text-[15px] leading-relaxed text-ink-2">{children}</p>;
-const Small = ({ children }: { children: ReactNode }) => <p className="text-[12.5px] leading-relaxed text-ink-3">{children}</p>;
+const P = ({ children }: { children: ReactNode }) => <p className="text-[clamp(15px,0.95vw,18px)] leading-relaxed text-ink-2">{children}</p>;
+const Small = ({ children }: { children: ReactNode }) => <p className="text-[13.5px] leading-relaxed text-ink-3">{children}</p>;
 const Big = ({ children, sub, tone = "ink" }: { children: ReactNode; sub: ReactNode; tone?: "ink" | "blind" | "savior" }) => (
   <div className="my-1">
     <div className={`text-[44px] leading-none font-semibold tracking-tight ${tone === "blind" ? "text-blind" : tone === "savior" ? "text-savior" : "text-ink"}`}>{children}</div>
-    <div className="mt-1.5 text-[13px] leading-snug text-ink-3">{sub}</div>
+    <div className="mt-1.5 text-[clamp(13.5px,0.8vw,15px)] leading-snug text-ink-3">{sub}</div>
   </div>
 );
 const Notice = ({ children }: { children: ReactNode }) => (
@@ -53,6 +55,19 @@ const Illustration = () => (
 );
 
 const ASSAM_BASE: Scene["layers"] = ["a-sar2016-win", "a-window"];
+/** zone-focused beats: no routing-window outline (it would cut across the screen), rest of the scene dimmed */
+const ZONE_BASE: Scene["layers"] = ["a-sar2016-win", "a-focus"];
+
+const Dot = ({ color, label }: { color: string; label: ReactNode }) => (
+  <span className="inline-flex items-center gap-2 text-[13px] text-ink-2">
+    <span className="size-3 rounded-full border border-black/60" style={{ background: color }} aria-hidden />{label}
+  </span>
+);
+const Ring = ({ color, label }: { color: string; label: ReactNode }) => (
+  <span className="inline-flex items-center gap-2 text-[13px] text-ink-2">
+    <span className="size-3.5 rounded-full border-2" style={{ borderColor: color }} aria-hidden />{label}
+  </span>
+);
 
 export const BEATS: Beat[] = [
   // ------------------------------------------------------------------ intro
@@ -66,15 +81,15 @@ export const BEATS: Beat[] = [
         <div className="grid grid-cols-3 gap-2.5">
           <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
             <div className="text-[26px] font-semibold text-savior"><Stat id="route.da_zones_gt2m" /> <span className="text-[15px] text-ink-3">of</span> <M id="mos.n_zones" className="text-[20px] text-ink" /></div>
-            <div className="mt-1 text-[12px] leading-snug text-ink-3">zones routed into &gt; <M id="route.danger_m" /> water</div>
+            <div className="mt-1 text-[13.5px] leading-snug text-ink-3">zones routed into &gt; <M id="route.danger_m" /> water</div>
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
             <div className="text-[26px] font-semibold"><Stat id="ls28.blind_pct" className="text-blind" /> <span className="text-[15px] text-ink-3">→</span> <M id="chart.ls_savior_pct" className="text-[20px] text-savior" /></div>
-            <div className="mt-1 text-[12px] leading-snug text-ink-3">routes through debris (<M id="ls28.n_scenes" /> events)</div>
+            <div className="mt-1 text-[13.5px] leading-snug text-ink-3">routes through debris (<M id="ls28.n_scenes" /> events)</div>
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
             <div className="text-[26px] font-semibold text-flood"><Stat id="a24.inference_s" /></div>
-            <div className="mt-1 text-[12px] leading-snug text-ink-3">for a full radar scene</div>
+            <div className="mt-1 text-[13.5px] leading-snug text-ink-3">for a full radar scene</div>
           </div>
         </div>
         <div className="text-[13.5px] text-ink-2">
@@ -103,6 +118,7 @@ export const BEATS: Beat[] = [
       </ul>
     ),
     scene: { camera: "india", layers: [] },
+    optional: true,
   },
   {
     id: "how-it-works", chapter: "intro", kicker: "How S.A.V.I.O.R works", title: "Two hazard models, one routing layer",
@@ -177,12 +193,12 @@ export const BEATS: Beat[] = [
     body: (
       <>
         <Notice>
-          <b className="text-ink">Different acquisition.</b> The zones and routes that follow were computed on the Sen1Floods11 India event (Sentinel-1, <M id="mos.event_date" />): <M id="mos.n_chips" /> hand-labelled chips over the same stretch of the Brahmaputra, mosaicked and run through the model. The <M id="a24.month" /> scene has not been routed yet.
+          <b className="text-ink">Different acquisition.</b> The zones and routes that follow were computed on the Sen1Floods11 India event (Sentinel-1, <M id="mos.event_date" />): <M id="mos.n_chips" /> hand-labelled chips across central Assam, mosaicked and run through the model. The <M id="a24.month" /> scene has not been routed yet.
         </Notice>
-        <P>The backdrop is now the radar of those chips themselves, so results are never drawn on imagery from another date. The dashed box is the routing window: <M id="mos.flood_km2" /> of flood.</P>
+        <P>The backdrop is now the radar of those chips themselves, so results are never drawn on imagery from another date. The dashed box is the routing window: <M id="mos.n_chips_in_window" /> of the chips fall inside it, with <M id="mos.flood_km2" /> of flood.</P>
       </>
     ),
-    scene: { camera: "assam-chips", layers: ["a-sar2016-all", "a-chips", "a-window"] },
+    scene: { camera: "assam-chips", layers: ["a-sar2016-all", "a-chips", "a-window"], overlay: true },
     overlay: (
       <div className="flex flex-col items-center gap-2">
         <DateTicker />
@@ -219,7 +235,7 @@ export const BEATS: Beat[] = [
 
   // ------------------------------------------------------------------ routing (Assam)
   {
-    id: "shortest-trap", chapter: "routing", kicker: "Getting help in · the shortest path", title: "The quickest route is a trap",
+    id: "shortest-trap", chapter: "routing", kicker: "Getting people out · the shortest path", title: "The quickest route is a trap",
     body: (
       <>
         <Big tone="blind" sub={<>zones where the shortest path enters water deeper than <M id="route.danger_m" /></>}>
@@ -229,11 +245,11 @@ export const BEATS: Beat[] = [
         <Illustration />
       </>
     ),
-    scene: { camera: "assam-zone", layers: [...ASSAM_BASE, "a-depth", "a-zones", "a-zone-num"], anim: "flood-naive", zone: "hero", panel: true },
-    panel: <DepthChart zone={HZ} kinds={["naive"]} />,
+    scene: { camera: "assam-zone", layers: [...ZONE_BASE, "a-depth", "a-zones", "a-zone-num"], anim: "flood-naive", zone: "hero", panel: true },
+    panel: <DepthChart zone={HZ} kinds={["naive"]} header />,
   },
   {
-    id: "savior-route", chapter: "routing", kicker: "Getting help in · S.A.V.I.O.R", title: "A depth-aware route",
+    id: "savior-route", chapter: "routing", kicker: "Getting people out · S.A.V.I.O.R", title: "A depth-aware route",
     body: (
       <>
         <Big tone="savior" sub={<>deepest water on our route from the same zone, against <M id={`zone.${HZ}.sp_max_cm`} /> on the shortest path</>}>
@@ -243,8 +259,8 @@ export const BEATS: Beat[] = [
         <div className="flex flex-wrap gap-4"><Swatch color={C.blind} dashed label="shortest path" /><Swatch color={C.savior} label="S.A.V.I.O.R" /></div>
       </>
     ),
-    scene: { camera: "assam-zone", layers: [...ASSAM_BASE, "a-depth", "a-zones", "a-zone-num", "a-safe"], anim: "flood-both", zone: "hero", panel: true },
-    panel: <DepthChart zone={HZ} kinds={["naive", "savior"]} />,
+    scene: { camera: "assam-zone", layers: [...ZONE_BASE, "a-depth", "a-zones", "a-zone-num", "a-safe"], anim: "flood-both", zone: "hero", panel: true },
+    panel: <DepthChart zone={HZ} kinds={["naive", "savior"]} header />,
   },
   {
     id: "all-zones", chapter: "routing", kicker: "All zones at a glance", title: "Nobody sent into deep water",
@@ -254,11 +270,12 @@ export const BEATS: Beat[] = [
           <Stat id="route.da_zones_gt2m" /> <span className="text-[24px] text-ink-3">of <M id="mos.n_zones" /></span>
         </Big>
         <ZoneTable />
-        <Small>Click a row to see that zone&rsquo;s routes and depth profile.</Small>
+        <Small>Click a row to see that zone&rsquo;s routes, safe point and depth profile.</Small>
       </>
     ),
-    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-depth", "a-zones", "a-zone-num", "a-routes", "a-routes-naive", "a-danger", "a-cutoff", "a-safe"], zone: "table", panel: true },
-    panel: <DepthChart kinds={["naive", "savior"]} animated={false} />,
+    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-depth", "a-zones", "a-zone-num", "a-routes", "a-routes-naive", "a-danger", "a-cutoff", "a-safe"], zone: "table" },
+    panel: <DepthChart kinds={["naive", "savior"]} animated={false} header />,
+    panelOnSelect: true,
   },
   {
     id: "cut-off", chapter: "routing", kicker: "When there is no road out", title: <><M id="mos.cutoff_name" />: flagged for boat or air rescue</>,
@@ -268,7 +285,7 @@ export const BEATS: Beat[] = [
         <Caveat>This zone lies on the Brahmaputra channel itself: the mosaic has no dry-season baseline, so the river counts as flood. The flag should be read with the map.</Caveat>
       </>
     ),
-    scene: { camera: "assam-cut", layers: [...ASSAM_BASE, "a-depth", "a-zones", "a-zone-num", "a-routes-naive", "a-danger", "a-cutoff"], zone: CZ },
+    scene: { camera: "assam-cut", layers: [...ZONE_BASE, "a-depth", "a-zones", "a-zone-num", "a-routes-naive", "a-danger", "a-cutoff"], zone: CZ },
   },
   {
     id: "trade-off", chapter: "routing", kicker: "The trade-off", title: "Longer, but drier",
@@ -297,6 +314,7 @@ export const BEATS: Beat[] = [
       </>
     ),
     scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-depth", "a-zones", "a-zone-num", "a-whatif", "a-cutoff"] },
+    optional: true,
   },
 
   // ------------------------------------------------------------------ chapter 2: Wayanad
@@ -323,6 +341,7 @@ export const BEATS: Beat[] = [
       </>
     ),
     scene: { camera: "wayanad-top", layers: [], dim: true },
+    optional: true,
     visual: (
       <ImageCompare before="data/wayanad/landsat_pre.png" after="data/wayanad/landsat_post.png" beforeId="ls.landsat_pre" afterId="ls.landsat_post"
         note={<>Display imagery: Landsat 8/9 Collection 2 Level-2, <M id="ls.landsat_res_m" /> pixels (Microsoft Planetary Computer). The model ran on Earth Engine composites.</>} />
@@ -341,7 +360,7 @@ export const BEATS: Beat[] = [
         <Small>Benchmark, human labels: Landslide4Sense F1 <b className="text-ink-2"><M id="ls.l4s_f1" /></b> on a clean train/val/test split (ensemble of models: <M id="ls.l4s_f1_ensemble" />); a random patch split, not region-held-out.</Small>
       </>
     ),
-    scene: { camera: "wayanad-3d", layers: ["w-hillshade", "w-landsat", "w-slides"], terrain: true },
+    scene: { camera: "wayanad-valley", layers: ["w-hillshade", "w-landsat", "w-slides"], terrain: true },
   },
   {
     id: "ndvi", chapter: "wayanad", kicker: "Why not just NDVI?", title: "Vegetation loss is not a landslide",
@@ -349,10 +368,18 @@ export const BEATS: Beat[] = [
       <>
         <P>A drop in NDVI, a vegetation index, between the two dates highlights the stripped slopes: <M id="ls.ndvi_loss_km2" /> drops by more than <M id="ls.ndvi_threshold" />.</P>
         <P>But the index flags <em>any</em> vegetation loss. <b className="text-amber"><M id="ls.ndvi_fp_n" /> of <M id="ls.ndvi_patches_n" /></b> patches (<M id="ls.ndvi_fp_km2" />; the largest circled) touch no mapped slide and no runout path: fields and clearings. That is why a trained model is needed.</P>
+        <div className="flex flex-col gap-1.5">
+          <span className="inline-flex items-center gap-2 text-[13px] text-ink-2">
+            <span className="h-3 w-5 rounded-sm" style={{ background: "linear-gradient(90deg,#f2b27a,#e07b39,#b5521b)" }} aria-hidden />
+            NDVI drop &gt; <M id="ls.ndvi_threshold" /> (display layer)
+          </span>
+          <Swatch color="#ffd2ad" label="mapped slide (outline; dashed = relaxed)" />
+          <Ring color={C.amber} label="amber ring = loss that touches no slide or runout" />
+        </div>
         <Exploratory>Display layer and patch count: exploratory, not in the papers</Exploratory>
       </>
     ),
-    scene: { camera: "wayanad-top", layers: ["w-hillshade", "w-landsat", "w-ndvi", "w-ndvi-fp", "w-slides"], terrain: true },
+    scene: { camera: "wayanad-top", layers: ["w-hillshade", "w-landsat", "w-ndvi", "w-ndvi-fp", "w-slides-line"], terrain: true },
   },
   {
     id: "runout", chapter: "wayanad", kicker: "Where the debris goes", title: "Blocked roads and the runout path",
@@ -376,7 +403,7 @@ export const BEATS: Beat[] = [
     scene: { camera: "wayanad-3d", layers: ["w-hillshade", "w-landsat", "w-slides", "w-roads", "w-runout-cells", "w-runout-nodes", "w-safe-old", "w-safe-new"], terrain: true, anim: "safe-move" },
   },
   {
-    id: "debris-routes", chapter: "wayanad", kicker: "Getting help in", title: "Debris-blind vs S.A.V.I.O.R",
+    id: "debris-routes", chapter: "wayanad", kicker: "Getting people out", title: "Debris-blind vs S.A.V.I.O.R",
     body: (
       <>
         <div className="grid grid-cols-2 gap-4">
@@ -398,7 +425,11 @@ export const BEATS: Beat[] = [
           <Big tone="blind" sub={<>debris-blind routes through debris (<M id="ls28.blind_pct" />)</>}><Stat id="ls28.blind_cross" /> <span className="text-[22px] text-ink-3">of <M id="ls28.blind_routes" /></span></Big>
           <Big tone="savior" sub="S.A.V.I.O.R routes through debris"><Stat id="ls28.aware_cross" /> <span className="text-[22px] text-ink-3">of <M id="ls28.aware_routes" /></span></Big>
         </div>
-        <P>Avoiding debris made routes only <b className="text-ink"><M id="ls28.len_change_pct" /></b> longer. Violet dots: events where a debris-blind route crossed debris; hover one for its numbers.</P>
+        <P>Avoiding debris made routes only <b className="text-ink"><M id="ls28.len_change_pct" /></b> longer. Hover a dot for its numbers; dot size grows with the number of routes.</P>
+        <div className="flex flex-wrap gap-x-5 gap-y-1.5">
+          <Dot color={C.blind} label="a debris-blind route crossed debris" />
+          <Dot color="#5b6577" label="it didn't" />
+        </div>
       </>
     ),
     scene: { camera: "ls28", layers: ["ls28"] },
@@ -438,7 +469,12 @@ export const BEATS: Beat[] = [
   },
   {
     id: "limits", chapter: "close", kicker: "What we learned", title: "Limits, and what's next",
-    body: <P>What the numbers in this story can and cannot support, and the work that would close each gap.</P>,
+    body: (
+      <>
+        <P>What the numbers in this story can and cannot support, and the work that would close each gap.</P>
+        <P><b className="text-amber">Left</b>: limits a reviewer should hold us to. <b className="text-savior">Right</b>: the next step that answers each one.</P>
+      </>
+    ),
     scene: { camera: "india", layers: [], dim: true },
     visual: <Limits />,
   },
@@ -451,6 +487,7 @@ export const BEATS: Beat[] = [
       </>
     ),
     scene: { camera: "india", layers: [], dim: true },
+    optional: true,
     visual: <IndiaCards />,
   },
   {

@@ -29,6 +29,19 @@ function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] 
   return [ref, w];
 }
 
+/** Below 1500 px wide the chart panel is compact. */
+export function useCompact() {
+  const [c, setC] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1499px)");
+    const on = () => setC(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return c;
+}
+
 /** A full visual over the map area (right of the cards on desktop). */
 export function Stage({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -175,41 +188,46 @@ export function ImageCompare({ before, after, beforeId, afterId, note }: { befor
 }
 
 // ------------------------------------------------------------------ 5. figure stepper
-const PANELS = ["VV radar", "VH radar", "Water probability", "Response map"];
+const PANELS: { title: string; caption: string }[] = [
+  { title: "VV radar", caption: "Sentinel-1 VV backscatter: open water is dark" },
+  { title: "VH radar", caption: "Sentinel-1 VH backscatter, the second polarisation" },
+  { title: "Water probability", caption: "Model output per pixel, before the threshold" },
+  { title: "Response map", caption: "Red = active flood, blue = permanent water from the May baseline" },
+];
 export function PanelStepper() {
-  const [step, setStep] = useState(0); // 0 = all four; 1..4 = one panel
+  const [step, setStep] = useState(4); // 1..4 = one panel (default: response map); 0 = all four
+  const img = (i: number, cls: string) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={asset(`data/assam/assam2024_panel_${i}.jpg`)} alt={`${PANELS[i].title}: ${PANELS[i].caption}`} className={cls} draggable={false} />
+  );
+  const btn = (on: boolean) => cn("rounded-full border px-3.5 py-1 text-[13.5px]", on ? "border-flood/60 bg-flood/15 text-ink" : "border-white/10 text-ink-2 hover:bg-white/5");
   return (
     <Stage className="p-6">
-      <div className="flex w-full max-w-[1150px] flex-col gap-3">
-        <div className="glass relative overflow-hidden rounded-2xl p-2">
-          <div className="relative mx-auto overflow-hidden rounded-xl" style={step === 0 ? { width: "100%", aspectRatio: "2048 / 435" } : { height: "min(60vh, 560px)", aspectRatio: "512 / 435" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={asset("data/assam/assam2024_panels.jpg")}
-              alt="Four panels of the full-scene result: VV, VH, water probability, response map (red flood, blue permanent water)"
-              className={cn("absolute top-0 left-0 h-full max-w-none transition-transform duration-500", step === 0 ? "cursor-zoom-in" : "cursor-zoom-out")}
-              style={{ width: step === 0 ? "100%" : "400%", transform: step === 0 ? "none" : `translateX(-${(step - 1) * 25}%)` }}
-              onClick={(e) => {
-                if (step !== 0) return setStep(0);
-                const r = e.currentTarget.getBoundingClientRect();
-                setStep(1 + Math.min(3, Math.floor(((e.clientX - r.left) / r.width) * 4)));
-              }}
-            />
-          </div>
+      <div className="flex w-full max-w-[1150px] flex-col items-center gap-3">
+        <div className="glass rounded-2xl p-3">
+          {step === 0 ? (
+            <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+              {PANELS.map((pnl, i) => (
+                <button key={pnl.title} type="button" onClick={() => setStep(i + 1)} className="group flex flex-col gap-1.5 text-left">
+                  {img(i, "h-[min(30vh,260px)] w-auto rounded-lg border border-white/10 group-hover:border-flood/60")}
+                  <span className="text-[13.5px] font-medium text-ink">{pnl.title}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <figure className="flex flex-col gap-2">
+              {img(step - 1, "h-[min(60vh,600px)] w-auto rounded-lg border border-white/10")}
+              <figcaption className="text-[14px] text-ink-2"><b className="font-semibold text-ink">{PANELS[step - 1].title}.</b> {PANELS[step - 1].caption}</figcaption>
+            </figure>
+          )}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <button type="button" onClick={() => setStep(0)} aria-pressed={step === 0}
-            className={cn("rounded-full border px-3 py-1 text-[12.5px]", step === 0 ? "border-flood/60 bg-flood/15 text-ink" : "border-white/10 text-ink-2 hover:bg-white/5")}>
-            All four
-          </button>
-          {PANELS.map((p, i) => (
-            <button key={p} type="button" onClick={() => setStep(i + 1)} aria-pressed={step === i + 1}
-              className={cn("rounded-full border px-3 py-1 text-[12.5px]", step === i + 1 ? "border-flood/60 bg-flood/15 text-ink" : "border-white/10 text-ink-2 hover:bg-white/5")}>
-              {p}
-            </button>
+          {PANELS.map((pnl, i) => (
+            <button key={pnl.title} type="button" onClick={() => setStep(i + 1)} aria-pressed={step === i + 1} className={btn(step === i + 1)}>{pnl.title}</button>
           ))}
+          <button type="button" onClick={() => setStep(0)} aria-pressed={step === 0} className={btn(step === 0)}>All four</button>
         </div>
-        <p className="text-center text-[12px] text-ink-3">Click a panel to zoom in. Response map: red = flood, blue = permanent water.</p>
+        <p className="text-center text-[13px] text-ink-3">Full Sentinel-1 scene of <M id="a24.post_date" />, cropped from the flood paper&rsquo;s figure.</p>
       </div>
     </Stage>
   );
@@ -279,31 +297,38 @@ export function DateTicker() {
 // ------------------------------------------------------------------ profile charts
 interface Series { key: string; d: number[]; y: number[]; color: string; dashed: boolean; label: string; progressKey: string; stopAt?: number | null }
 
-function ProfileChart({ series, yMax, yLabel, xLabel, refs, height = 190, animated }: {
+function ProfileChart({ series, yMax, yLabel, xLabel, refs, height: h0 = 190, animated, header }: {
   series: Series[]; yMax: number; yLabel: string; xLabel: string; height?: number; animated: boolean;
-  refs: { y: number; label: string; color: string }[];
+  refs: { y: number; label: string; color: string }[]; header?: ReactNode;
 }) {
   const [ref, width] = useWidth<HTMLDivElement>();
-  const m = { l: 44, r: 14, t: 14, b: 34 };
+  const compact = useCompact();
+  const height = compact ? 140 : h0;
+  const m = { l: 46, r: 14, t: 16, b: 36 };
   const xMax = Math.max(...series.map((s) => s.d[s.d.length - 1] ?? 0), 1) / 1000;
   const x = scaleLinear({ domain: [0, xMax], range: [m.l, width - m.r] });
   const y = scaleLinear({ domain: [0, yMax], range: [height - m.b, m.t] });
   return (
     <div ref={ref} className="w-full" data-chart>
+      {header}
       <svg width={width} height={height} role="img" aria-label={`${yLabel} against ${xLabel}`}>
-        {refs.map((r) => (
-          <g key={r.label}>
-            <line x1={m.l} x2={width - m.r} y1={y(r.y)} y2={y(r.y)} stroke={r.color} strokeDasharray="5 4" strokeWidth={1.3} opacity={0.85} />
-            <text x={width - m.r - 4} y={y(r.y) - 5} textAnchor="end" fontSize={11} fill={r.color}>{r.label}</text>
-          </g>
-        ))}
+        {refs.map((r) => {
+          // two reference lines close together: the lower one's label goes under its line
+          const below = refs.some((o) => o.y > r.y && Math.abs(y(o.y) - y(r.y)) < 18);
+          return (
+            <g key={r.label}>
+              <line x1={m.l} x2={width - m.r} y1={y(r.y)} y2={y(r.y)} stroke={r.color} strokeDasharray="5 4" strokeWidth={1.3} opacity={0.85} />
+              <text x={width - m.r - 4} y={below ? y(r.y) + 14 : y(r.y) - 5} textAnchor="end" fontSize={12.5} fill={r.color}>{r.label}</text>
+            </g>
+          );
+        })}
         {series.map((s) => <SeriesLine key={s.key} s={s} x={x} y={y} yMax={yMax} animated={animated} />)}
         <AxisLeft scale={y} left={m.l} numTicks={4} stroke="#2a3242" tickStroke="#2a3242"
-          tickLabelProps={{ fill: "#8a95a8", fontSize: 10.5, textAnchor: "end", dx: -4, dy: 3 }} />
+          tickLabelProps={{ fill: "#9aa6ba", fontSize: 12, textAnchor: "end", dx: -4, dy: 3 }} />
         <AxisBottom scale={x} top={height - m.b} numTicks={6} stroke="#2a3242" tickStroke="#2a3242"
-          tickLabelProps={{ fill: "#8a95a8", fontSize: 10.5, textAnchor: "middle" }} />
-        <text x={width - m.r} y={height - 3} fontSize={11} fill="#8a95a8" textAnchor="end">{xLabel}</text>
-        <text x={m.l + 6} y={m.t + 2} fontSize={11} fill="#8a95a8">{yLabel}</text>
+          tickLabelProps={{ fill: "#9aa6ba", fontSize: 12, textAnchor: "middle" }} />
+        <text x={width - m.r} y={height - 3} fontSize={12.5} fill="#9aa6ba" textAnchor="end">{xLabel}</text>
+        <text x={m.l + 6} y={m.t + 2} fontSize={12.5} fill="#9aa6ba">{yLabel}</text>
       </svg>
       <div className="mt-0.5 flex flex-wrap gap-x-5 gap-y-1 pl-1">
         {series.map((s) => <Swatch key={s.key} color={s.color} dashed={s.dashed} label={s.label} />)}
@@ -318,8 +343,13 @@ function SeriesLine({ s, x, y, yMax, animated }: { s: Series; x: (v: number) => 
   const pts = s.d.map((d, i) => ({ d, v: Math.min(s.y[i], yMax) })).filter((q) => q.d <= reach);
   const stopIdx = s.stopAt != null ? s.d.findIndex((d) => d >= (s.stopAt as number)) : -1;
   const stopHit = stopIdx >= 0 && reach >= s.d[stopIdx];
+  // past the stop point the rest of the hazard-blind profile is drawn faint, so its peak stays visible
+  const rest = stopIdx >= 0 ? s.d.map((d, i) => ({ d, v: Math.min(s.y[i], yMax) })).filter((q) => q.d >= s.d[stopIdx]) : [];
   return (
     <g>
+      {stopHit && rest.length > 1 && (
+        <LinePath data={rest} x={(q) => x(q.d / 1000)} y={(q) => y(q.v)} stroke={s.color} strokeOpacity={0.4} strokeWidth={2} strokeDasharray="3 4" />
+      )}
       {pts.length > 1 && (
         <LinePath data={pts} x={(q) => x(q.d / 1000)} y={(q) => y(q.v)} stroke={s.color} strokeWidth={2.4} strokeDasharray={s.dashed ? "6 4" : undefined} />
       )}
@@ -329,7 +359,7 @@ function SeriesLine({ s, x, y, yMax, animated }: { s: Series; x: (v: number) => 
 }
 
 /** Depth along the shortest path and the S.A.V.I.O.R route of one Assam zone. */
-export function DepthChart({ zone, kinds, animated = true }: { zone?: number; kinds: ("naive" | "savior")[]; animated?: boolean }) {
+export function DepthChart({ zone, kinds, animated = true, header = false }: { zone?: number; kinds: ("naive" | "savior")[]; animated?: boolean; header?: boolean }) {
   const prof = useJSON<DepthProfiles>("data/assam/profiles.json");
   const tableZone = useStory((s) => s.zone);
   const z = zone ?? tableZone ?? heroZone();
@@ -350,6 +380,13 @@ export function DepthChart({ zone, kinds, animated = true }: { zone?: number; ki
       yLabel="water depth (m)"
       xLabel="distance from the zone (km)"
       animated={animated}
+      header={header ? (
+        <div className="mb-1 flex items-center gap-2 text-[13.5px]">
+          <RankDot z={z} small />
+          <span className="font-medium text-ink"><M id={`zone.${z}.name`} className="no-underline" /></span>
+          <span className="text-ink-3">· <M id={`zone.${z}.tier`} className="no-underline" /> · water depth along the routes</span>
+        </div>
+      ) : undefined}
       refs={[
         { y: metricNumber("route.danger_m"), label: `${metricText("route.danger_m")}: danger`, color: C.danger },
         { y: metricNumber("route.block_cm") / 100, label: `${metricText("route.block_cm")}: road closed`, color: C.amber },
@@ -492,7 +529,7 @@ export function SideBySide() {
     ["Full radar scene, one GPU", <M key="i" id="a24.inference_s" />],
     ["Zoning + routing, Assam (CPU)", <M key="z" id="speed.zoning_routing_s" />],
     ["Landslide4Sense F1, clean split (ensemble)", <><M id="ls.l4s_f1" /> (<M id="ls.l4s_f1_ensemble" />)</>],
-    ["Event model F1, train / held-out", <><M id="ls.event_train_f1" /> / <M id="ls.event_val_f1" /></>],
+    ["Event model F1, train / held-out (vs pseudo-labels)", <><M id="ls.event_train_f1" /> / <M id="ls.event_val_f1" /></>],
     ["Events with mapped slides", <M key="e" id="ls.n_events_mapped" />],
   ];
   return (
@@ -640,12 +677,12 @@ export function Limits() {
   ];
   const cols: [string, ReactNode[], string][] = [["What we can't claim yet", lim, C.amber], ["What's next", next, C.savior]];
   return (
-    <Stage className="p-6">
-      <div className="grid w-[min(94%,1000px)] grid-cols-1 gap-5 md:grid-cols-2">
+    <Stage className="justify-start p-6 pl-2">
+      <div className="grid w-[min(96%,1000px)] grid-cols-1 gap-5 md:grid-cols-2">
         {cols.map(([t, items, color]) => (
           <div key={t} className="glass rounded-3xl p-6">
             <div className="mb-3 text-[15px] font-semibold" style={{ color }}>{t}</div>
-            <ul className="space-y-2.5 text-[13.5px] leading-relaxed text-ink-2">
+            <ul className="space-y-2.5 text-[14.5px] leading-relaxed text-ink-2">
               {items.map((it, i) => (
                 <li key={i} className="flex gap-2.5"><span className="mt-2 size-1.5 shrink-0 rounded-full" style={{ background: color }} /><span>{it}</span></li>
               ))}

@@ -121,9 +121,9 @@ export function Stat({ id, unit = true, className }: { id: string; unit?: boolea
 
   return (
     <Tip content={<SourceCard m={m} />}>
-      <span ref={ref} tabIndex={0} className={cn("metric tnum", className)} data-m={id} data-u={unit ? 1 : 0} data-final={m.display}>
+      <span ref={ref} tabIndex={0} className={cn("metric tnum whitespace-nowrap", className)} data-m={id} data-u={unit ? 1 : 0} data-final={m.display}>
         {text}
-        {unit ? unitSuffix(m.unit) : ""}
+        {unit && unitSuffix(m.unit) ? <span className="text-[0.62em] font-medium">{unitSuffix(m.unit)}</span> : ""}
       </span>
     </Tip>
   );
