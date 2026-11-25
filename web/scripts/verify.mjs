@@ -110,6 +110,121 @@ async function checkBeat(page, id, w) {
   }
   const need = { refuge: ["Without the guard", "Safe point"], intro: ["Assam", "Wayanad"], "shortest-trap": ["stopped"], "debris-routes": ["starts on debris"], "cut-off": ["boat / air rescue"] }[id] ?? [];
   for (const t of need) if (!pills.some((p) => p.text.includes(t))) issues.push(`required map label "${t}" not drawn`);
+  // Wayanad beats: every HTML mark must sit where the GPU draws its ground point. Not via
+  // map.project() (markers are placed with it, so comparing the two proves nothing): a small
+  // coloured square is drawn on the terrain at each mark's true location (badge = route start,
+  // Puthumala pin = route end, pucks and stop marks at their own points), the HTML marks and the
+  // layers drawn above the terrain are hidden, and the frame's pixels are read back from WebGL.
+  // A square that cannot be seen means the point is behind a ridge from this camera: a failure.
+  // The animated trail is checked against the draped base route at 10 samples (3 px).
+  if (["wayanad", "wayanad-model", "ndvi", "runout", "refuge", "debris-routes", "honest-wayanad"].includes(id)) {
+    const geoW = await page.evaluate(async () => {
+      const { map, ctx } = window.__savior;
+      const V = ctx.vehicles.wayanad;
+      const wz = Object.keys(V).find((z) => V[z].naive?.stop) ?? Object.keys(V)[0];
+      const COLS = [[255, 0, 255], [0, 255, 255], [255, 255, 0], [255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 128, 0], [128, 0, 255]];
+      const items = [];
+      const anchorPx = (el, anchor, off) => {
+        const r = el.getBoundingClientRect();
+        return [r.left + r.width / 2 - off.x, (anchor === "bottom" ? r.bottom : r.top + r.height / 2) - off.y];
+      };
+      for (const m of ctx.marks) {
+        if (m.el.dataset.hidden !== undefined) continue;
+        let ll = null, anchor = "center";
+        const zm = /^wzone-(\d+)$/.exec(m.id);
+        if (zm && V[zm[1]]?.savior) ll = V[zm[1]].savior.coords[0];
+        if (m.id === "w-safe-new") { ll = V[wz].savior.coords.at(-1); anchor = "bottom"; }
+        if (m.id === "w-safe-old") { ll = m.ll; anchor = "bottom"; }
+        if (ll) items.push({ id: m.id, ll, dom: anchorPx(m.el, anchor, m.marker.getOffset()) });
+      }
+      for (const t of ctx.temp) {
+        const el = t.getElement();
+        const ll = t.getLngLat();
+        items.push({ id: el.className.includes("puck") ? "puck" : "stop mark", ll: [ll.lng, ll.lat], dom: anchorPx(el, "center", t.getOffset()) });
+      }
+      const marks = [];
+      // one square per distinct ground point (several marks can share one: badge, blind puck and
+      // stop mark at the debris start), about 10 px across at this zoom
+      const pts = [];
+      for (const it of items) {
+        let k = pts.findIndex((q) => Math.abs(q[0] - it.ll[0]) < 2e-6 && Math.abs(q[1] - it.ll[1]) < 2e-6);
+        if (k < 0) k = pts.push(it.ll) - 1;
+        it.k = k;
+      }
+      if (pts.length) {
+        const mpp = (156543.03 * Math.cos((map.getCenter().lat * Math.PI) / 180)) / 2 ** map.getZoom();
+        const d = (5 * mpp) / 111320;
+        map.addSource("probe", { type: "geojson", data: { type: "FeatureCollection", features: pts.map((ll, k) => ({ type: "Feature", properties: { k },
+          geometry: { type: "Polygon", coordinates: [[[ll[0] - d, ll[1] - d], [ll[0] + d, ll[1] - d], [ll[0] + d, ll[1] + d], [ll[0] - d, ll[1] + d], [ll[0] - d, ll[1] - d]]] } })) } });
+        map.addLayer({ id: "probe", type: "fill", source: "probe", paint: { "fill-color": ["match", ["get", "k"], ...COLS.flatMap((c, k) => [k, `rgb(${c.join(",")})`]), "#ffffff"], "fill-opacity": 1 } });
+        const hidden = map.getStyle().layers.filter((l) => ["heatmap", "circle", "symbol"].includes(l.type) && map.getLayoutProperty(l.id, "visibility") !== "none").map((l) => l.id);
+        hidden.forEach((l) => map.setLayoutProperty(l, "visibility", "none"));
+        const markerEls = [...document.querySelectorAll(".maplibregl-marker")];
+        markerEls.forEach((e) => (e.style.visibility = "hidden"));
+        await new Promise((r) => { map.once("idle", r); map.triggerRepaint(); setTimeout(r, 4000); });
+        const found = await new Promise((res) => {
+          map.once("render", () => {
+            const gl = map.painter.context.gl;
+            const ratio = map.getPixelRatio(), H = gl.drawingBufferHeight;
+            res(pts.map((ll, k) => {
+              const p = map.project(ll), R = 60;
+              const x0 = Math.round((p.x - R) * ratio), y0 = Math.round(H - (p.y + R) * ratio), w = Math.round(2 * R * ratio);
+              const buf = new Uint8Array(w * w * 4);
+              gl.readPixels(x0, y0, w, w, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+              const c = COLS[k % COLS.length];
+              let sx = 0, sy = 0, n = 0;
+              for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) {
+                const o = (j * w + i) * 4;
+                if (Math.abs(buf[o] - c[0]) + Math.abs(buf[o + 1] - c[1]) + Math.abs(buf[o + 2] - c[2]) < 60) { sx += i; sy += j; n++; }
+              }
+              return n >= 4 ? [(x0 + sx / n) / ratio, (H - (y0 + sy / n)) / ratio] : null;
+            }));
+          });
+          map.triggerRepaint();
+        });
+        markerEls.forEach((e) => (e.style.visibility = ""));
+        hidden.forEach((l) => map.setLayoutProperty(l, "visibility", "visible"));
+        map.removeLayer("probe");
+        map.removeSource("probe");
+        items.forEach((it) => {
+          const g = found[it.k];
+          const onScreen = it.dom[0] > 0 && it.dom[1] > 56 && it.dom[0] < window.innerWidth && it.dom[1] < window.innerHeight;
+          marks.push({ id: it.id, gpu: g ? g.map(Math.round) : null, dpx: g ? +Math.hypot(it.dom[0] - g[0], it.dom[1] - g[1]).toFixed(1) : null, x: Math.round(it.dom[0]), y: Math.round(it.dom[1]), onScreen });
+        });
+      }
+      // trail vs draped base route (same zone), projected with the terrain
+      const data = (sid) => { const dd = map.getSource(sid)?.serialize?.().data; return typeof dd === "object" && dd ? dd.features ?? [] : []; };
+      const trail = data("veh-trail");
+      const base = data("w-routes").filter((f) => f.properties.kind === "savior");
+      const routes = [];
+      if (trail.length && base.length) {
+        const zb = base.find((f) => String(f.properties.zone) === String(wz)) ?? base[0];
+        const bp = zb.geometry.coordinates.map((c) => map.project(c));
+        const solid = trail.filter((f) => !f.properties.dashed);
+        let worst = 0;
+        for (let k = 0; k < 10 && solid.length; k++) {
+          const f = solid[Math.floor((k / 10) * solid.length)];
+          const q = map.project(f.geometry.coordinates[0]);
+          worst = Math.max(worst, Math.min(...bp.map((b) => Math.hypot(b.x - q.x, b.y - q.y))));
+        }
+        routes.push({ zone: wz, samples: Math.min(10, solid.length), worst_px: +worst.toFixed(1) });
+      }
+      return { marks, routes };
+    });
+    for (const m of geoW.marks) {
+      if (!m.onScreen) continue;
+      if (m.dpx == null) issues.push(`${m.id}: its ground point is not visible (behind a ridge from this camera)`);
+      else if (m.dpx > 6) issues.push(`${m.id} is ${m.dpx} px from where its point is drawn (> 6 px)`);
+    }
+    for (const r of geoW.routes) if (r.worst_px > 3) issues.push(`zone ${r.zone}: trail ${r.worst_px} px off the draped route (> 3 px)`);
+    if (id === "refuge") {
+      for (const need of ["w-safe-old", "w-safe-new"]) {
+        const m = geoW.marks.find((x) => x.id === need);
+        if (!m || !(m.x > (geo.card?.right ?? 0) && m.y > 56 && m.x < w.w && m.y < w.h)) issues.push(`refuge: ${need} not in the frame clear of the card`);
+      }
+    }
+    (report.checks.wayanad_geometry ??= {})[`${id}@${w.w}`] = geoW;
+  }
   if (["what-if", "ndvi", "india-next"].includes(id)) {
     const n = await page.$$eval("[data-exploratory]", (els) => els.filter((e) => e.getClientRects().length).length);
     if (!n) issues.push("missing 'exploratory, not in the papers' label");
@@ -258,7 +373,7 @@ async function run() {
   // keep the sections written by --perf and --live
   try {
     const prev = JSON.parse(fs.readFileSync(path.join(OUT, "report.json"), "utf8"));
-    if (!ONLY) for (const k of ["perf_transitions", "live"]) if (prev[k]) report[k] = prev[k];
+    if (!ONLY) for (const k of ["perf_transitions", "live", "scroll"]) if (prev[k]) report[k] = prev[k];
   } catch { /* no earlier report */ }
   fs.writeFileSync(path.join(OUT, ONLY ? "report.partial.json" : "report.json"), JSON.stringify(report, null, 1));
   const nShots = Object.values(report.beats).reduce((a, b) => a + Object.keys(b).length, 0);
@@ -281,7 +396,16 @@ async function run() {
  */
 async function runPerf() {
   const tag = process.env.PERF_TAG || "current";
-  const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
+  // PERF_HEADED=1: a real window on this machine's GPU. PERF_UNCAPPED=1: no vsync / frame-rate cap,
+  // so a frame's delta is its real cost (capped runs report 16.7 ms for every frame that makes vsync).
+  const headed = process.env.PERF_HEADED === "1", uncapped = process.env.PERF_UNCAPPED === "1";
+  const browser = await chromium.launch({
+    headless: !headed,
+    // a covered or unfocused window is throttled by Chrome on macOS: keep it rendering at full rate
+    args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "--window-size=1920,1170",
+      "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--disable-background-timer-throttling",
+      ...(uncapped ? ["--disable-gpu-vsync", "--disable-frame-rate-limit"] : [])],
+  });
   const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   watch(page, "perf");
@@ -329,7 +453,7 @@ async function runPerf() {
   let rep = {};
   try { rep = JSON.parse(fs.readFileSync(file, "utf8")); } catch { /* first run */ }
   rep.perf_transitions ??= {};
-  rep.perf_transitions[tag] = { measured: new Date().toISOString(), viewport: "1920x1080", rows,
+  rep.perf_transitions[tag] = { measured: new Date().toISOString(), viewport: "1920x1080", headed, uncapped, base: BASE, rows,
     slowest: [...rows].sort((a, b) => b.p95 - a.p95).slice(0, 5) };
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(rep, null, 1));

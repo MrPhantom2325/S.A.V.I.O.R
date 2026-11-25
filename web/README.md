@@ -30,8 +30,9 @@ files. `npm run present` / `npm run serve` use `serve`, which answers range requ
 
 | key | action |
 |---|---|
-| `→` / `PageDown` | next beat (works with presentation clickers) |
-| `←` / `PageUp` | previous beat |
+| wheel / swipe | one beat per gesture (scroll down = next) |
+| `→` / `↓` / `PageDown` / Space | next beat (works with presentation clickers) |
+| `←` / `↑` / `PageUp` | previous beat |
 | `Home` / `End` | first / last beat |
 | `S` | skip the optional beats that follow (for a short slot) |
 | `P` | step counter on/off (also marks optional beats) |
@@ -40,12 +41,18 @@ files. `npm run present` / `npm run serve` use `serve`, which answers range requ
 
 The top bar has chapter links (Intro, Assam, Routing, Wayanad, Close) and a progress line. Every
 beat has a URL hash for jumping straight to it during Q&A, for example `#cut-off`, `#what-if`,
-`#refuge`. There are 31 beats (one is the chapter-2 title card); at about 30 s each the
+`#refuge`. There are 32 beats (two are chapter title cards, Assam and Wayanad); at about 30 s each the
 walk-through fits a 15-minute slot. Four are
 marked optional (`problem`, `what-if`, `wayanad-landsat`, `india-next`): press `S` on the beat
 before one to jump past it.
 `?static` freezes all animations at their end state; `prefers-reduced-motion` does the same.
-`?mute=1` turns the sound off (Playwright uses it).
+`?mute=1` turns the sound off (Playwright uses it). `?debug=1` shows a small overlay with the
+active beat, the map's beat, input locks and the last input (for "scrolling is stuck" reports).
+
+Scrolling never moves the page freely between beats: a wheel or swipe gesture accumulates to
+60 px and steps exactly one beat, then input is ignored for 700 ms (the only lock, time-based);
+a card or table that can still scroll in that direction keeps the wheel. The map ignores the wheel
+except on the live beat, where Ctrl/⌘ + wheel zooms it.
 
 Motion follows one grammar: outgoing layers fade first, the camera flies (one easing curve,
 about 1.6 s within a chapter and 3.2 s for Assam to Wayanad), incoming layers arrive in the last 40 % of
@@ -102,6 +109,10 @@ npm run verify
 - overlapping zone markers, or markers/labels hidden behind the card, the chart panel or the map
   legend (on the world map the card column is masked, so labels under the mask don't count);
 - a 250 cm what-if run that differs from the published routing;
+- on the Wayanad beats, an HTML mark (zone badge, safe-point pin, puck, stop mark) more than 6 px
+  from where the GPU draws its ground point, or a ground point hidden behind a ridge. A small
+  coloured square is drawn on the terrain at each mark's true location and the frame's pixels are
+  read back, so the check does not reuse `map.project()`, which places the marks itself;
 - an offline pass (every non-localhost request blocked) that fails to load the basemap, glyphs,
   sprites, fonts or terrain.
 
@@ -115,7 +126,14 @@ Two more modes merge their results into `report.json`:
   reproduces the recorded scenes (same zone ids, routes within 1 m, same cut-off zones, same safe
   points) and that the live beat draws the Wayanad and Assam scenes completely, live and replayed.
 
-`node scripts/record.mjs` records four 1920×1080 videos (sound muted) into `screenshots/videos/`
+`node scripts/scroll.mjs` drives the page in a headed browser with real wheel input (trackpad
+streams and fast flicks, over the card and over the map, during camera flights, after key
+steps) and checks that every gesture settles within 1.5 s on exactly one active beat, fully in
+view, one step in the scroll direction. For `--perf`, `PERF_HEADED=1` uses a real window and
+`PERF_UNCAPPED=1` removes the vsync/frame-rate cap, so frame times are real costs rather than
+16.7 ms ticks.
+
+`node scripts/record.mjs` records five 1920×1080 videos (sound muted) into `screenshots/videos/`
 and renders every sound cue into `screenshots/audio/cue_sheet.wav` (`--audio` for only the WAV).
 
 It also times the first beat and checks five beats at 390×844 (no horizontal overflow, top bar fits,

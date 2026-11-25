@@ -10,6 +10,8 @@
  *   b  what-if -> chapter-2 -> wayanad -> wayanad-model
  *   c  runout -> refuge -> debris-routes
  *   d  the live beat switching Assam -> Wayanad (needs story/live_server.py; else the replay)
+ *   e  a wheel scroll through the whole page, cursor over the map, trackpad streams and fast flicks
+ * `--only b,c,e` records a subset.
  * Audio (screenshots/audio/cue_sheet.wav + .json): every cue in sequence, rendered offline.
  */
 import fs from "node:fs";
@@ -64,24 +66,51 @@ async function record(browser, name, start, fn, query = "") {
   console.log(`video: screenshots/videos/${name}.webm`);
 }
 
+const ONLY = (() => {
+  const i = process.argv.indexOf("--only");
+  return i > 0 ? process.argv[i + 1].split(",") : null;
+})();
+const want = (k) => !ONLY || ONLY.includes(k);
+
 async function run() {
   const browser = await chromium.launch({ args: ARGS });
-  await audio(browser);
+  if (!ONLY) await audio(browser);
   if (!process.argv.includes("--audio")) {
     fs.mkdirSync(path.join(OUT, "videos"), { recursive: true });
-    await record(browser, "a_zones-to-all-zones", "zones", async (p) => {
+    if (want("a")) await record(browser, "a_zones-to-all-zones", "zones", async (p) => {
       for (const id of ["shortest-trap", "savior-route", "all-zones"]) await step(p, id);
     });
-    await record(browser, "b_what-if-to-wayanad-model", "what-if", async (p) => {
+    if (want("b")) await record(browser, "b_what-if-to-wayanad-model", "what-if", async (p) => {
       await step(p, "chapter-2");
       await step(p, "wayanad");
       await step(p, "wayanad-model", "s"); // S skips the optional Landsat swipe, as a presenter would
     });
-    await record(browser, "c_runout-to-debris-routes", "runout", async (p) => {
+    if (want("c")) await record(browser, "c_runout-to-debris-routes", "runout", async (p) => {
       for (const id of ["refuge", "debris-routes"]) await step(p, id);
     });
+    if (want("e")) await record(browser, "e_wheel-scroll-whole-page", "intro", async (p) => {
+      // real wheel input with hardware-like timing (CDP), cursor over the map, alternating a
+      // trackpad stream (28 x 4-12 px) and a fast flick (deltaY 800); then a few flicks back up
+      const cdp = await p.context().newCDPSession(p);
+      const wheel = (deltas) => {
+        const t0 = Date.now() / 1000;
+        return Promise.all(deltas.map((dy, k) => cdp.send("Input.dispatchMouseEvent", { type: "mouseWheel", x: 1500, y: 600, deltaX: 0, deltaY: dy, timestamp: t0 + k * 0.016 })));
+      };
+      await p.mouse.move(1500, 600);
+      const last = await p.$$eval("[data-beat]", (els) => els.length - 1);
+      for (let k = 0; k < 40; k++) {
+        const i = await p.evaluate(() => [...document.querySelectorAll("[data-beat]")].findIndex((e) => e.hasAttribute("data-active")));
+        if (i >= last) break;
+        await wheel(k % 2 ? [800] : Array.from({ length: 28 }, (_, j) => 4 + ((j * 7) % 9)));
+        await p.waitForTimeout(1700);
+      }
+      for (let k = 0; k < 3; k++) {
+        await wheel([-800]);
+        await p.waitForTimeout(1500);
+      }
+    });
     const live = await fetch("http://127.0.0.1:5001/").then((r) => r.ok).catch(() => false);
-    await record(browser, `d_live-assam-to-wayanad${live ? "" : "-replay"}`, "live", async (p) => {
+    if (want("d")) await record(browser, `d_live-assam-to-wayanad${live ? "" : "-replay"}`, "live", async (p) => {
       await p.waitForSelector("[data-live-scene]", { timeout: 20000 });
       if (live) {
         await p.click("[data-live-run]");
