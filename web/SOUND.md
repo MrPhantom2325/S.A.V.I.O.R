@@ -28,27 +28,28 @@ gain envelopes, so it works offline and needs no licences. There is no music and
 
 ## Cues
 
-The relative gain is set in `CUE_GAIN` in `src/lib/sound.ts`. The output peak is the relative
-gain × 0.25.
+The relative gain is set in `CUE_GAIN` in `src/lib/sound.ts` (the master gain is 0.25). The output
+peak is measured from the rendered cue sheet: full scale is 1.0.
 
 | Cue | Trigger | Sound | Relative gain | Output peak | Length |
 |---|---|---|---|---|---|
-| `tick` | Every beat change | 25 ms soft click, band-passed noise at 3.2 kHz | 0.32 | 0.08 | 0.03 s |
-| `whoosh` | Every camera flight (`fly()` in StoryMap) | Band-passed noise sweep, 320 → 1900 → 520 Hz. Length = flight duration (max 2.5 s). Gain grows with the zoom change | 0.5 (× 0.45–1.0) | ≤ 0.13 | 0.5–2.5 s |
-| `swell` | Chapter changes: Assam ↔ Wayanad, intro → Assam, Wayanad → Close, and switching scenes in the live beat | Three detuned triangle tones through a rising low-pass | 0.5 | 0.13 | 1.5 s |
-| `count` | Big numbers counting up (`<Stat>`) | 20 ms sine at 1.5 kHz | 0.22 | 0.06 | 0.03 s |
-| `countEnd` | The count reaches its final value | Slightly brighter blip: 2.1 kHz + 3.15 kHz | 0.32 | 0.08 | 0.08 s |
+| `tick` | Every beat change | 25 ms soft click, band-passed noise at 3.2 kHz | 0.32 | 0.03 | 0.03 s |
+| `whoosh` | Every camera flight (`fly()` in StoryMap) | Band-passed noise sweep, 320 → 1900 → 520 Hz. Length = flight duration (max 2.5 s). Gain grows with the zoom change | 0.5 (× 0.45–1.0) | 0.06 | 0.5–2.5 s |
+| `swell` | Chapter changes: Assam ↔ Wayanad, intro → Assam, Wayanad → Close, and switching scenes in the live beat | Three detuned triangle tones through a rising low-pass | 0.5 | 0.12 | 1.5 s |
+| `count` | Big numbers counting up (`<Stat>`) | 20 ms sine at 1.5 kHz | 0.22 | 0.05 | 0.03 s |
+| `countEnd` | The count reaches its final value | Slightly brighter blip: 2.1 kHz + 3.15 kHz | 0.32 | 0.11 | 0.08 s |
 | `radar` | Radar and Landsat swipes start (assam-radar, wayanad-landsat) | Sine chirp 620 → 1900 Hz, then a faint 2.4 kHz ping | 0.45 | 0.11 | 1.05 s |
-| `water` | A water layer fades in (depth cells or smoothed water) | Low-passed noise swell, 380 → 720 Hz | 0.5 | 0.13 | 1.2 s |
-| `stop` | A hazard-blind vehicle stops: at the 2 m line (flood) or on debris (Wayanad) | Two falling triangle tones, 520 → 370 Hz | 0.6 | 0.15 | 0.4 s |
-| `chime` | A S.A.V.I.O.R vehicle reaches its safe point | Two rising notes, G5 → C6, with a soft octave | 0.5 | 0.13 | 0.9 s |
-| `cutoff` | Arrival at the Silghat cut-off beat | Two soft siren blips, 760 → 540 Hz | 0.5 | 0.13 | 0.55 s |
-| `rumble` | The debris runout animation | Low-passed noise at 150 → 90 Hz, plus a 46 Hz sub sine | 0.75 | 0.19 | 1.5 s |
-| `move` | The safe point moves from Chooralmala to Puthumala | Small whoosh (dropped with reduced motion), then the chime | 0.45 | 0.11 | 1.4 s |
-| `pop` | The 28 event dots appear, 45 ms apart | Sine pop, 900 → 320 Hz | 0.3 (× 0.8) | 0.06 | 0.08 s |
+| `water` | A water layer fades in (depth cells or smoothed water) | Low-passed noise swell, 380 → 720 Hz | 0.95 | 0.08 | 1.2 s |
+| `stop` | A hazard-blind vehicle stops: at the 2 m line (flood) or on debris (Wayanad) | Two falling triangle tones, 520 → 370 Hz | 0.6 | 0.14 | 0.4 s |
+| `chime` | A S.A.V.I.O.R vehicle reaches its safe point | Two rising notes, G5 → C6, with a soft octave | 0.5 | 0.16 | 0.9 s |
+| `cutoff` | Arrival at the Silghat cut-off beat | Two soft siren blips, 760 → 540 Hz | 0.5 | 0.12 | 0.55 s |
+| `rumble` | The debris runout animation | Low-passed noise at 150 → 90 Hz, plus a 46 Hz sub sine | 0.75 | 0.15 | 1.5 s |
+| `move` | The safe point moves from Chooralmala to Puthumala | Small whoosh (dropped with reduced motion), then the chime | 0.45 | 0.13 | 1.4 s |
+| `pop` | The 28 event dots appear, 45 ms apart | Sine pop, 900 → 320 Hz | 0.3 (× 0.8) | 0.07 | 0.08 s |
 
-Levels are set for a projector room. Story cues sit clearly above the UI cues, and no cue peaks
-above 0.19 at the output, so nothing should startle. To adjust a level, change `CUE_GAIN` and
+Levels are set for a projector room. Story cues (0.08–0.16) sit clearly above the UI ticks
+(0.03–0.07), and no cue peaks above 0.16 of full scale, so nothing should startle. The swell sums three
+tones, so its envelope is scaled by 0.4 to keep it level with the others. To adjust a level, change `CUE_GAIN` and
 re-render the audio check.
 
 ## Audio check

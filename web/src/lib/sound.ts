@@ -13,7 +13,7 @@ export type Cue =
 
 /** Relative gain of each cue (the master is 0.25). Tuned for a projector room. */
 export const CUE_GAIN: Record<Cue, number> = {
-  tick: 0.32, whoosh: 0.5, swell: 0.5, count: 0.22, countEnd: 0.32, radar: 0.45, water: 0.5,
+  tick: 0.32, whoosh: 0.5, swell: 0.5, count: 0.22, countEnd: 0.32, radar: 0.45, water: 0.95,
   stop: 0.6, chime: 0.5, cutoff: 0.5, rumble: 0.75, move: 0.45, pop: 0.3,
 };
 const STORY_CUES = new Set<Cue>(["swell", "radar", "water", "stop", "chime", "cutoff", "rumble", "move"]);
@@ -116,7 +116,7 @@ const BUILD: Record<Cue, (o: Out, t: number, g: number, x: Opts) => number> = {
     lp.frequency.exponentialRampToValueAtTime(1600, t + 1.2);
     const e = ctx.createGain();
     e.gain.setValueAtTime(0.0001, t);
-    e.gain.exponentialRampToValueAtTime(g, t + 1.0);
+    e.gain.exponentialRampToValueAtTime(g * 0.4, t + 1.0); // three tones sum: keep the peak with the others
     e.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
     lp.connect(e).connect(dest);
     for (const [f, det] of [[220, -6], [329.6, 5], [440, 0]] as const) {
