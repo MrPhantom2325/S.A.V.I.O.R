@@ -55,7 +55,7 @@ async function gotoBeat(page, id) {
     window.__saviorSettled = false;
     window.location.hash = h;
   }, id);
-  await page.waitForSelector(`[data-beat="${id}"][data-active]`, { timeout: 15000 });
+  await page.waitForSelector(`[data-beat="${id}"][data-active]`, { state: "attached", timeout: 15000 });
   await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 25000 }).catch(() => {});
   await page.waitForTimeout(450);
 }
@@ -75,56 +75,46 @@ async function checkBeat(page, id, w) {
   const text = await page.evaluate(() => document.body.innerText);
   const bad = FORBIDDEN.exec(text);
   if (bad) issues.push(`forbidden text on screen: "${bad[0]}"`);
-  // layout: map content clear of the card and the chart panel; markers and labels don't overlap
+  // layout: map marks (zone badges, pins, pills) clear of the card; badges and pills don't overlap
   const geo = await page.evaluate((beat) => {
     const r = (el) => (el ? el.getBoundingClientRect().toJSON() : null);
     const card = r(document.querySelector(`[data-beat="${beat}"]`));
-    const panel = r(document.querySelector("[data-panel]"));
-    const legend = r(document.querySelector("[data-legend]"));
-    const s = window.__savior;
-    if (!s) return { card, panel, legend, zones: [], labels: {} };
-    const map = s.map;
-    const proj = (f) => { const p = map.project(f.geometry.coordinates); return [p.x, p.y]; };
-    const q = (layers) => { try { return map.queryRenderedFeatures({ layers: layers.filter((l) => map.getLayer(l)) }); } catch { return []; } };
-    const zoneLayerOn = map.getLayer("a-zone-num-bg") && map.getPaintProperty("a-zone-num-bg", "circle-opacity") > 0;
-    const zones = zoneLayerOn ? q(["a-zone-num-bg"]).map(proj) : [];
-    const labels = {};
-    for (const l of ["a-safe-label", "a-zone-num", "sites-label", "w-places", "w-safe-old-label", "w-safe-new-label", "ls28-label"]) {
-      if (map.getLayer(l) && map.getLayoutProperty(l, "visibility") === "visible") labels[l] = q([l]).map(proj);
-    }
-    // the world map covers the card column with an opaque mask (it hides the wrapped world copy):
-    // labels under it are not visible, so they are not "behind the card"
-    const m = document.querySelector("[data-mask]");
-    const mask = m && Number(getComputedStyle(m).opacity) > 0.5 ? m.getBoundingClientRect().right - 0.12 * m.getBoundingClientRect().width : 0;
-    for (const [l, pts] of Object.entries(labels)) labels[l] = pts.filter((p) => !(mask && p[0] < mask)).map((p) => [p[0], p[1]]);
-    return { card, panel, legend, zones, labels };
+    const vis = (el) => !el.closest(".mk[data-hidden]") && el.getClientRects().length > 0 && Number(getComputedStyle(el.closest(".mk") ?? el).opacity) > 0.1;
+    const zones = [...document.querySelectorAll(".mk [data-zone-badge] > .zb-dot")].filter(vis).map((el) => {
+      const b = el.getBoundingClientRect();
+      return [b.left + b.width / 2, b.top + b.height / 2];
+    });
+    const pills = [...document.querySelectorAll(".mk [data-pill]")].filter(vis).map((el) => ({ text: el.textContent.trim(), ...el.getBoundingClientRect().toJSON() }));
+    const stray = document.querySelectorAll("body > div.fixed [data-panel], [data-legend]:not(article [data-legend])").length;
+    return { card, zones, pills, stray };
   }, id);
   const inside = (p, rect, pad = 0) => rect && p[0] > rect.left - pad && p[0] < rect.right + pad && p[1] > rect.top - pad && p[1] < rect.bottom + pad;
   const onScreen = (p) => p[0] >= 0 && p[1] >= 56 && p[0] <= w.w && p[1] <= w.h;
-  if (geo.card && geo.panel && !(geo.panel.left >= geo.card.right || geo.panel.top >= geo.card.bottom)) issues.push("chart panel overlaps the card");
-  const zs = [...new Map(geo.zones.filter(onScreen).map((p) => [p.map((v) => Math.round(v)).join(","), p])).values()];
+  if (geo.stray) issues.push("a chart panel or map key floats outside the card");
+  const zs = geo.zones.filter(onScreen);
   for (let i = 0; i < zs.length; i++) {
     for (let j = i + 1; j < zs.length; j++) {
       const d = Math.hypot(zs[i][0] - zs[j][0], zs[i][1] - zs[j][1]);
-      if (d < 30) issues.push(`zone markers overlap (${d.toFixed(0)} px apart)`);
+      if (d < 30) issues.push(`zone badges overlap (${d.toFixed(0)} px apart)`);
     }
-    if (inside(zs[i], geo.card, 12)) issues.push("a zone marker is hidden behind the card");
-    if (inside(zs[i], geo.panel, 12)) issues.push("a zone marker is hidden behind the chart panel");
-    if (inside(zs[i], geo.legend, 12)) issues.push("a zone marker is hidden behind the map legend");
+    if (inside(zs[i], geo.card, 12)) issues.push("a zone badge is hidden behind the card");
   }
-  for (const [layer, pts] of Object.entries(geo.labels)) {
-    for (const p of pts.filter(onScreen)) {
-      if (inside(p, geo.card, 4)) issues.push(`${layer}: label behind the card`);
-      if (inside(p, geo.panel, 4)) issues.push(`${layer}: label behind the chart panel`);
+  const pills = geo.pills.filter((p) => onScreen([p.left + p.width / 2, p.top + p.height / 2]));
+  for (const p of pills) if (inside([p.left + p.width / 2, p.top + p.height / 2], geo.card, 4)) issues.push(`map label "${p.text}" behind the card`);
+  for (let i = 0; i < pills.length; i++) {
+    for (let j = i + 1; j < pills.length; j++) {
+      const a = pills[i], b = pills[j];
+      const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > 0 && oy > 0 && ox * oy > 0.5 * Math.min(a.width * a.height, b.width * b.height)) issues.push(`map labels overlap: "${a.text}" / "${b.text}"`);
     }
   }
-  const need = { refuge: ["w-safe-old-label", "w-safe-new-label"], intro: ["sites-label"] }[id] ?? [];
-  for (const l of need) if (!(geo.labels[l] ?? []).some(onScreen)) issues.push(`required label ${l} not drawn`);
+  const need = { refuge: ["Without the guard", "Safe point"], intro: ["Assam", "Wayanad"], "shortest-trap": ["stopped"], "debris-routes": ["starts on debris"], "cut-off": ["boat / air rescue"] }[id] ?? [];
+  for (const t of need) if (!pills.some((p) => p.text.includes(t))) issues.push(`required map label "${t}" not drawn`);
   if (["what-if", "ndvi", "india-next"].includes(id)) {
     const n = await page.$$eval("[data-exploratory]", (els) => els.filter((e) => e.getClientRects().length).length);
     if (!n) issues.push("missing 'exploratory, not in the papers' label");
   }
-  return { issues, numbers: nums.length, zones: zs.length, labels: Object.fromEntries(Object.entries(geo.labels).map(([k, v]) => [k, v.length])) };
+  return { issues, numbers: nums.length, zones: zs.length, labels: pills.length };
 }
 
 async function run() {
@@ -265,6 +255,11 @@ async function run() {
   if (report.failed_requests.length) fail.push(`${report.failed_requests.length} failed request(s): ${report.failed_requests.slice(0, 5).map((e) => e.url).join(" | ")}`);
   report.failures = fail;
   report.finished = new Date().toISOString();
+  // keep the sections written by --perf and --live
+  try {
+    const prev = JSON.parse(fs.readFileSync(path.join(OUT, "report.json"), "utf8"));
+    if (!ONLY) for (const k of ["perf_transitions", "live"]) if (prev[k]) report[k] = prev[k];
+  } catch { /* no earlier report */ }
   fs.writeFileSync(path.join(OUT, ONLY ? "report.partial.json" : "report.json"), JSON.stringify(report, null, 1));
   const nShots = Object.values(report.beats).reduce((a, b) => a + Object.keys(b).length, 0);
   console.log(`beats: ${Object.keys(report.beats).length} x ${SIZES.length} sizes = ${nShots} screenshots; perf ${JSON.stringify(report.perf)}`);
@@ -277,7 +272,183 @@ async function run() {
   console.log("all checks passed");
 }
 
-run().catch((e) => {
+// ------------------------------------------------------------------ --perf
+/**
+ * Step through the story with the arrow key (animations on, sound muted) and record
+ * requestAnimationFrame deltas from the key press until the scene settles. Per transition:
+ * p50 / p95 / max frame time and frames over 33 ms. Merged into screenshots/report.json.
+ * Fails when any transition's p95 exceeds 33 ms.
+ */
+async function runPerf() {
+  const tag = process.env.PERF_TAG || "current";
+  const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
+  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  watch(page, "perf");
+  const start = process.env.PERF_START || "intro";
+  await page.goto(`${BASE}/?mute=1&replay#${start}`, { waitUntil: "load" });
+  await page.waitForFunction(() => !!window.__savior, null, { timeout: 20000 });
+  await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(1500);
+  const ids = await page.$$eval("[data-beat]", (els) => els.map((e) => e.getAttribute("data-beat")));
+  const rows = [];
+  const i0 = Math.max(0, ids.indexOf(start));
+  const iEnd = process.env.PERF_STEPS ? Math.min(ids.length - 1, i0 + Number(process.env.PERF_STEPS)) : ids.length - 1;
+  for (let i = i0; i < iEnd; i++) {
+    await page.evaluate(() => {
+      window.__saviorSettled = false;
+      const d = (window.__perf = { t: [], last: performance.now(), on: true });
+      const tick = (now) => {
+        if (!d.on) return;
+        d.t.push(now - d.last);
+        d.last = now;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    await page.keyboard.press("ArrowRight");
+    const t0 = Date.now();
+    await page.waitForSelector(`[data-beat="${ids[i + 1]}"][data-active]`, { state: "attached", timeout: 15000 });
+    await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 20000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    const t = await page.evaluate(() => {
+      window.__perf.on = false;
+      return window.__perf.t.slice(1);
+    });
+    const sorted = [...t].sort((a, b) => a - b);
+    const q = (f) => (sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(f * sorted.length))] : 0);
+    rows.push({
+      from: ids[i], to: ids[i + 1], frames: t.length, ms: Date.now() - t0,
+      p50: +q(0.5).toFixed(1), p95: +q(0.95).toFixed(1), max: +(sorted.at(-1) ?? 0).toFixed(1),
+      dropped: t.filter((x) => x > 33).length, over50: t.filter((x) => x > 50).length,
+    });
+    process.stdout.write(`${ids[i]} -> ${ids[i + 1]}: p95 ${rows.at(-1).p95} ms, max ${rows.at(-1).max} ms, dropped ${rows.at(-1).dropped}\n`);
+  }
+  await browser.close();
+  const file = path.join(OUT, "report.json");
+  let rep = {};
+  try { rep = JSON.parse(fs.readFileSync(file, "utf8")); } catch { /* first run */ }
+  rep.perf_transitions ??= {};
+  rep.perf_transitions[tag] = { measured: new Date().toISOString(), viewport: "1920x1080", rows,
+    slowest: [...rows].sort((a, b) => b.p95 - a.p95).slice(0, 5) };
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(rep, null, 1));
+  const bad = rows.filter((r) => r.p95 > 33);
+  console.log(`\nslowest 5 (p95):\n${rep.perf_transitions[tag].slowest.map((r) => `  ${r.from} -> ${r.to}: p95 ${r.p95}, max ${r.max}, dropped ${r.dropped}/${r.frames}`).join("\n")}`);
+  if (report.console_errors.length) console.error(`console errors: ${report.console_errors.map((e) => e.text).join(" | ")}`);
+  if (bad.length) {
+    console.error(`FAILED: p95 > 33 ms on ${bad.length} transition(s)`);
+    process.exit(1);
+  }
+  console.log("perf: all transitions p95 <= 33 ms");
+}
+
+// ------------------------------------------------------------------ --live
+/**
+ * With story/live_server.py running: the live API must reproduce the recorded scenes (same zone ids,
+ * routes within 1 m, same cut-off zones, same safe points), and the live beat must draw everything
+ * the recorded beats show, in live mode and in the replay. Merged into screenshots/report.json.
+ */
+async function runLive() {
+  const API = (process.env.API_URL || "http://127.0.0.1:5001").replace(/\/$/, "");
+  const rec = (p) => JSON.parse(fs.readFileSync(path.join(REPO, "story", "data", p), "utf8"));
+  const hav = (a, b) => {
+    const r = Math.PI / 180, dl = (b[1] - a[1]) * r, dn = (b[0] - a[0]) * r;
+    const h = Math.sin(dl / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dn / 2) ** 2;
+    return 2 * 6371000 * Math.asin(Math.sqrt(h));
+  };
+  const out = { api: API, parity: {}, browser: {} };
+  const scenes = [["sar_assam_model", "assam"], ["ls_wayanad_in_2024", "wayanad"]];
+  const api = {};
+  for (const [key, kind] of scenes) {
+    const r = await fetch(`${API}/api/flood?city=${key}`).catch((e) => ({ ok: false, statusText: String(e) }));
+    if (!r.ok) {
+      fail.push(`live: API not reachable for ${key} (${r.statusText}); start story/live_server.py`);
+      continue;
+    }
+    const a = (api[kind] = await r.json());
+    const zones = rec(`${kind}/zones.geojson`).features;
+    const routes = rec(`${kind}/routes.geojson`).features.filter((f) => f.properties.kind === "savior");
+    const ids = (fs_) => fs_.map((f) => Number(f.properties.zone)).sort((x, y) => x - y);
+    const zSame = JSON.stringify(ids(a.zones.features)) === JSON.stringify(ids(zones));
+    let maxM = 0, nRoutes = 0, routeMismatch = [];
+    for (const f of a.routes.features) {
+      const z = Number(f.properties.zone);
+      const g = routes.find((x) => Number(x.properties.zone) === z);
+      if (!g || g.geometry.coordinates.length !== f.geometry.coordinates.length) { routeMismatch.push(z); continue; }
+      nRoutes++;
+      f.geometry.coordinates.forEach((c, i) => (maxM = Math.max(maxM, hav(c, g.geometry.coordinates[i]))));
+    }
+    if (a.routes.features.length !== routes.length) routeMismatch.push(`count ${a.routes.features.length} vs ${routes.length}`);
+    const cutApi = a.summary.filter((s) => s.route && s.route.reachable === false).map((s) => s.zone).sort();
+    const cutRec = zones.filter((f) => f.properties.cut_off).map((f) => f.properties.zone).sort();
+    const usedNames = new Set(a.routes.features.map((f) => f.properties.safe_name));
+    const safeApi = a.city.safe_points.filter((p) => usedNames.has(p.name));
+    const safeRec = rec(`${kind}/safe_points.geojson`).features.filter((f) => (kind === "assam" ? f.properties.used : f.properties.role === "with_guard"));
+    const safeOk = safeApi.length === safeRec.length && safeApi.every((p) => safeRec.some((f) => hav([p.lon, p.lat], f.geometry.coordinates) < 1));
+    out.parity[kind] = { zone_ids_equal: zSame, routes_compared: nRoutes, route_max_offset_m: +maxM.toFixed(3), route_mismatch: routeMismatch,
+      cut_off_api: cutApi, cut_off_recorded: cutRec, safe_points_equal: safeOk };
+    if (!zSame) fail.push(`live ${kind}: zone ids differ from the recorded scene`);
+    if (routeMismatch.length || maxM > 1) fail.push(`live ${kind}: routes differ from the recorded scene (max ${maxM.toFixed(2)} m, ${routeMismatch.join(", ")})`);
+    if (JSON.stringify(cutApi) !== JSON.stringify(cutRec)) fail.push(`live ${kind}: cut-off zones differ`);
+    if (!safeOk) fail.push(`live ${kind}: safe points differ`);
+  }
+  // browser: the live beat draws the Wayanad and Assam scenes completely, live and replayed
+  const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
+  const dir = path.join(OUT, "live");
+  fs.mkdirSync(dir, { recursive: true });
+  for (const mode of ["live", "replay"]) {
+    const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+    const page = await ctx.newPage();
+    watch(page, `live-${mode}`);
+    await page.goto(`${BASE}/?static&mute=1${mode === "replay" ? "&replay" : ""}#live`, { waitUntil: "load" });
+    await page.waitForFunction(() => !!window.__savior, null, { timeout: 20000 });
+    await page.waitForSelector(`[data-live="${mode}"]`, { timeout: 15000 }).catch(() => fail.push(`live ${mode}: the beat did not reach ${mode} mode`));
+    for (const [key, kind] of [scenes[1], scenes[0]]) {
+      await page.evaluate(() => (window.__saviorSettled = false));
+      await page.selectOption("[data-live-scene]", key);
+      if (mode === "live") await page.click("[data-live-run]").catch(() => {});
+      await page.waitForSelector(`[data-live-done="${key}"]`, { timeout: 30000 }).catch(() => {});
+      await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(800);
+      const st = await page.evaluate((k) => {
+        const { map } = window.__savior;
+        const op = (id, prop) => (map.getLayer(id) ? Number(map.getPaintProperty(id, prop)) : 0);
+        const vis = (sel) => [...document.querySelectorAll(sel)].filter((el) => !el.closest(".mk[data-hidden]") && el.getClientRects().length).length;
+        return {
+          badges: vis(".mk [data-zone-badge]"), cut_badges: vis(".mk .zb-cut"), safe_pins: vis(".mk .pin:not(.pin-old)"), old_pin: vis(".mk .pin-old"),
+          terrain: !!map.getTerrain(),
+          slides: op("w-slides-strict", "fill-opacity"), blocked: op("w-blocked", "line-opacity"), runout: op("w-runout-cells-0", "circle-opacity"),
+          w_routes: op("w-route-core", "line-opacity"), a_routes: op("a-route-core", "line-opacity"), water: op("a-water", "raster-opacity"),
+          done: !!document.querySelector(`[data-live-done="${k}"]`),
+        };
+      }, key);
+      await page.screenshot({ path: path.join(dir, `${mode}_${kind}.jpg`), type: "jpeg", quality: 72 });
+      const need = kind === "wayanad"
+        ? { done: st.done, badges: st.badges >= 2, safe_pin: st.safe_pins >= 1, old_pin: st.old_pin >= 1, terrain: st.terrain, slides: st.slides > 0, blocked: st.blocked > 0, runout: st.runout > 0, routes: st.w_routes > 0 }
+        : { done: st.done, badges: st.badges >= 7, cut_badge: st.cut_badges >= 1, safe_pin: st.safe_pins >= 1, routes: st.a_routes > 0, water: st.water > 0, flat: !st.terrain };
+      out.browser[`${mode}_${kind}`] = { ...st, checks: need };
+      for (const [k, ok] of Object.entries(need)) if (!ok) fail.push(`live ${mode} ${kind}: ${k} missing`);
+    }
+    await ctx.close();
+  }
+  await browser.close();
+  const file = path.join(OUT, "report.json");
+  let rep = {};
+  try { rep = JSON.parse(fs.readFileSync(file, "utf8")); } catch { /* first run */ }
+  rep.live = { ...out, console_errors: report.console_errors, failed_requests: report.failed_requests, failures: fail, measured: new Date().toISOString() };
+  fs.writeFileSync(file, JSON.stringify(rep, null, 1));
+  console.log(JSON.stringify(out, null, 1));
+  if (report.console_errors.length) fail.push(`${report.console_errors.length} console error(s): ${report.console_errors.slice(0, 3).map((e) => e.text).join(" | ")}`);
+  if (fail.length) {
+    console.error(`\nFAILED (${fail.length}):\n  ${fail.join("\n  ")}`);
+    process.exit(1);
+  }
+  console.log("live: API parity and live/replay drawing passed");
+}
+
+const MODE = process.argv.includes("--perf") ? runPerf : process.argv.includes("--live") ? runLive : run;
+MODE().catch((e) => {
   console.error(e);
   process.exit(1);
 });

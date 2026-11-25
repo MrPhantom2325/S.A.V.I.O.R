@@ -35,14 +35,22 @@ files. `npm run present` / `npm run serve` use `serve`, which answers range requ
 | `Home` / `End` | first / last beat |
 | `S` | skip the optional beats that follow (for a short slot) |
 | `P` | step counter on/off (also marks optional beats) |
+| `M` | sound on/off (speaker icon in the top bar; see [SOUND.md](SOUND.md)) |
 | `F` | fullscreen |
 
 The top bar has chapter links (Intro, Assam, Routing, Wayanad, Close) and a progress line. Every
 beat has a URL hash for jumping straight to it during Q&A, for example `#cut-off`, `#what-if`,
-`#refuge`. There are 30 beats; at about 30 s each the walk-through fits a 15-minute slot. Four are
+`#refuge`. There are 31 beats (one is the chapter-2 title card); at about 30 s each the
+walk-through fits a 15-minute slot. Four are
 marked optional (`problem`, `what-if`, `wayanad-landsat`, `india-next`): press `S` on the beat
 before one to jump past it.
 `?static` freezes all animations at their end state; `prefers-reduced-motion` does the same.
+`?mute=1` turns the sound off (Playwright uses it).
+
+Motion follows one grammar: outgoing layers fade first, the camera flies (one easing curve,
+about 1.6 s within a chapter and 3.2 s for Assam to Wayanad), incoming layers arrive in the last 40 % of
+the flight. Charts and map keys live in the card; every map label is an HTML mark (zone badges,
+safe-point pins, stop marks, event dots), and vehicles are HTML pucks.
 
 ## Try it live
 
@@ -52,10 +60,13 @@ Clustering/.venv/bin/python story/live_server.py      # API on http://127.0.0.1:
 ```
 
 On the "Try it live" beat the page calls `NEXT_PUBLIC_API_URL` (default
-`http://127.0.0.1:5001`): pick a scene, press Run, click a zone for its route. If the API is not
-reachable, and always on a deployed (non-localhost) build or with `?replay`, the beat plays the
-recorded run as an animated replay in the same map (every zone routed at once, the cut-off zone
-pulsing).
+`http://127.0.0.1:5001`): pick a scene (Assam or Wayanad) and press Run. The response goes through
+`liveToScene()` (`src/lib/live.ts`, zod-validated) and is drawn with the same layers and marks as
+the recorded beats; switching scene uses the chapter flight. The API does not return the blocked
+road edges, the debris runout path or the refuge the runout guard rejected, so for Wayanad those
+come from the recorded scene data (the card says so). If the API is not reachable, and always on a
+deployed build or with `?replay`, the beat replays the API's recorded responses
+(`tests/fixtures/live_*.json`, copied to `public/data/live/`) through the same path.
 
 ## Data and the numbers rule
 
@@ -93,6 +104,19 @@ npm run verify
 - a 250 cm what-if run that differs from the published routing;
 - an offline pass (every non-localhost request blocked) that fails to load the basemap, glyphs,
   sprites, fonts or terrain.
+
+Two more modes merge their results into `report.json`:
+
+- `node scripts/verify.mjs --perf` steps through the story with the arrow key (animations on) and
+  records requestAnimationFrame deltas per transition: p50, p95, max and frames over 33 ms. It
+  fails when a transition's p95 exceeds 33 ms. `PERF_START=<beat>` and `PERF_STEPS=<n>` run a
+  part of the story.
+- `node scripts/verify.mjs --live` (with `story/live_server.py` running) checks that the live API
+  reproduces the recorded scenes (same zone ids, routes within 1 m, same cut-off zones, same safe
+  points) and that the live beat draws the Wayanad and Assam scenes completely, live and replayed.
+
+`node scripts/record.mjs` records four 1920×1080 videos (sound muted) into `screenshots/videos/`
+and renders every sound cue into `screenshots/audio/cue_sheet.wav` (`--audio` for only the WAV).
 
 It also times the first beat and checks five beats at 390×844 (no horizontal overflow, top bar fits,
 card below the map and within the screen). Tile requests that MapLibre itself cancels when the

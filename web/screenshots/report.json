@@ -1,6 +1,6 @@
 {
  "base": "http://localhost:3000",
- "started": "2026-11-25T09:44:23.010Z",
+ "started": "2026-11-25T14:00:37.831Z",
  "sizes": [
   "1920x1080",
   "1366x768"
@@ -9,20 +9,16 @@
   "intro": {
    "1920x1080": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 74,
     "zones": 0,
-    "labels": {
-     "sites-label": 2
-    },
+    "labels": 2,
     "screenshot": "screenshots/1920x1080/00_intro.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 74,
     "zones": 0,
-    "labels": {
-     "sites-label": 2
-    },
+    "labels": 2,
     "screenshot": "screenshots/1366x768/00_intro.jpg"
    },
    "390x844": {
@@ -33,168 +29,160 @@
   "problem": {
    "1920x1080": {
     "issues": [],
-    "numbers": 0,
+    "numbers": 67,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1920x1080/01_problem.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 0,
+    "numbers": 67,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1366x768/01_problem.jpg"
    }
   },
   "how-it-works": {
    "1920x1080": {
     "issues": [],
-    "numbers": 0,
+    "numbers": 67,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1920x1080/02_how-it-works.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 0,
+    "numbers": 67,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1366x768/02_how-it-works.jpg"
    }
   },
   "assam": {
    "1920x1080": {
     "issues": [],
-    "numbers": 3,
+    "numbers": 70,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1920x1080/03_assam.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 3,
+    "numbers": 70,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1366x768/03_assam.jpg"
    }
   },
   "assam-radar": {
    "1920x1080": {
     "issues": [],
-    "numbers": 4,
+    "numbers": 71,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1920x1080/04_assam-radar.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 4,
+    "numbers": 71,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1366x768/04_assam-radar.jpg"
    }
   },
   "assam-model": {
    "1920x1080": {
     "issues": [],
-    "numbers": 6,
+    "numbers": 73,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1920x1080/05_assam-model.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 6,
+    "numbers": 73,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1366x768/05_assam-model.jpg"
    }
   },
   "unit-bug": {
    "1920x1080": {
     "issues": [],
-    "numbers": 14,
+    "numbers": 81,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1920x1080/06_unit-bug.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 14,
+    "numbers": 81,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1366x768/06_unit-bug.jpg"
    }
   },
   "response-scene": {
    "1920x1080": {
     "issues": [],
-    "numbers": 8,
+    "numbers": 75,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1920x1080/07_response-scene.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 8,
+    "numbers": 75,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1366x768/07_response-scene.jpg"
    }
   },
   "depth": {
    "1920x1080": {
     "issues": [],
-    "numbers": 3,
+    "numbers": 71,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1920x1080/08_depth.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 3,
+    "numbers": 71,
     "zones": 0,
-    "labels": {},
+    "labels": 0,
     "screenshot": "screenshots/1366x768/08_depth.jpg"
    }
   },
   "zones": {
    "1920x1080": {
     "issues": [],
-    "numbers": 22,
+    "numbers": 89,
     "zones": 7,
-    "labels": {
-     "a-zone-num": 7
-    },
+    "labels": 0,
     "screenshot": "screenshots/1920x1080/09_zones.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 22,
+    "numbers": 89,
     "zones": 7,
-    "labels": {
-     "a-zone-num": 7
-    },
+    "labels": 0,
     "screenshot": "screenshots/1366x768/09_zones.jpg"
    }
   },
   "shortest-trap": {
    "1920x1080": {
     "issues": [],
-    "numbers": 9,
+    "numbers": 77,
     "zones": 1,
-    "labels": {
-     "a-zone-num": 1
-    },
+    "labels": 1,
     "screenshot": "screenshots/1920x1080/10_shortest-trap.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 9,
+    "numbers": 77,
     "zones": 1,
-    "labels": {
-     "a-zone-num": 1
-    },
+    "labels": 1,
     "screenshot": "screenshots/1366x768/10_shortest-trap.jpg"
    },
    "390x844": {
@@ -205,44 +193,32 @@
   "savior-route": {
    "1920x1080": {
     "issues": [],
-    "numbers": 6,
+    "numbers": 73,
     "zones": 1,
-    "labels": {
-     "a-safe-label": 1,
-     "a-zone-num": 1
-    },
+    "labels": 1,
     "screenshot": "screenshots/1920x1080/11_savior-route.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 6,
+    "numbers": 73,
     "zones": 1,
-    "labels": {
-     "a-safe-label": 1,
-     "a-zone-num": 1
-    },
+    "labels": 1,
     "screenshot": "screenshots/1366x768/11_savior-route.jpg"
    }
   },
   "all-zones": {
    "1920x1080": {
     "issues": [],
-    "numbers": 45,
+    "numbers": 112,
     "zones": 7,
-    "labels": {
-     "a-safe-label": 0,
-     "a-zone-num": 7
-    },
+    "labels": 1,
     "screenshot": "screenshots/1920x1080/12_all-zones.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 45,
+    "numbers": 112,
     "zones": 7,
-    "labels": {
-     "a-safe-label": 0,
-     "a-zone-num": 7
-    },
+    "labels": 1,
     "screenshot": "screenshots/1366x768/12_all-zones.jpg"
    },
    "390x844": {
@@ -253,165 +229,161 @@
   "cut-off": {
    "1920x1080": {
     "issues": [],
-    "numbers": 2,
+    "numbers": 69,
     "zones": 1,
-    "labels": {
-     "a-zone-num": 1
-    },
+    "labels": 1,
     "screenshot": "screenshots/1920x1080/13_cut-off.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 2,
+    "numbers": 69,
     "zones": 1,
-    "labels": {
-     "a-zone-num": 1
-    },
+    "labels": 1,
     "screenshot": "screenshots/1366x768/13_cut-off.jpg"
    }
   },
   "trade-off": {
    "1920x1080": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 74,
     "zones": 7,
-    "labels": {
-     "a-safe-label": 4,
-     "a-zone-num": 7
-    },
+    "labels": 4,
     "screenshot": "screenshots/1920x1080/14_trade-off.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 74,
     "zones": 7,
-    "labels": {
-     "a-safe-label": 4,
-     "a-zone-num": 7
-    },
+    "labels": 4,
     "screenshot": "screenshots/1366x768/14_trade-off.jpg"
    }
   },
   "what-if": {
    "1920x1080": {
     "issues": [],
-    "numbers": 8,
+    "numbers": 75,
     "zones": 7,
-    "labels": {
-     "a-zone-num": 7
-    },
+    "labels": 1,
     "screenshot": "screenshots/1920x1080/15_what-if.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 8,
+    "numbers": 75,
     "zones": 7,
-    "labels": {
-     "a-zone-num": 7
-    },
+    "labels": 1,
     "screenshot": "screenshots/1366x768/15_what-if.jpg"
+   }
+  },
+  "chapter-2": {
+   "1920x1080": {
+    "issues": [],
+    "numbers": 68,
+    "zones": 0,
+    "labels": 0,
+    "screenshot": "screenshots/1920x1080/16_chapter-2.jpg"
+   },
+   "1366x768": {
+    "issues": [],
+    "numbers": 68,
+    "zones": 0,
+    "labels": 0,
+    "screenshot": "screenshots/1366x768/16_chapter-2.jpg"
    }
   },
   "wayanad": {
    "1920x1080": {
     "issues": [],
-    "numbers": 4,
+    "numbers": 71,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1920x1080/16_wayanad.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1920x1080/17_wayanad.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 4,
+    "numbers": 71,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1366x768/16_wayanad.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1366x768/17_wayanad.jpg"
    }
   },
   "wayanad-landsat": {
    "1920x1080": {
     "issues": [],
-    "numbers": 5,
+    "numbers": 72,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1920x1080/17_wayanad-landsat.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1920x1080/18_wayanad-landsat.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 5,
+    "numbers": 72,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1366x768/17_wayanad-landsat.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1366x768/18_wayanad-landsat.jpg"
    }
   },
   "wayanad-model": {
    "1920x1080": {
     "issues": [],
-    "numbers": 6,
+    "numbers": 73,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1920x1080/18_wayanad-model.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1920x1080/19_wayanad-model.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 6,
+    "numbers": 73,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1366x768/18_wayanad-model.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1366x768/19_wayanad-model.jpg"
    }
   },
   "ndvi": {
    "1920x1080": {
     "issues": [],
-    "numbers": 6,
+    "numbers": 73,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1920x1080/19_ndvi.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1920x1080/20_ndvi.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 6,
+    "numbers": 73,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1366x768/19_ndvi.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1366x768/20_ndvi.jpg"
    }
   },
   "runout": {
    "1920x1080": {
     "issues": [],
-    "numbers": 5,
+    "numbers": 72,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1920x1080/20_runout.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1920x1080/21_runout.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 5,
+    "numbers": 72,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1366x768/20_runout.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1366x768/21_runout.jpg"
    }
   },
   "refuge": {
    "1920x1080": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 74,
     "zones": 0,
-    "labels": {
-     "w-safe-old-label": 1,
-     "w-safe-new-label": 1
-    },
-    "screenshot": "screenshots/1920x1080/21_refuge.jpg"
+    "labels": 2,
+    "screenshot": "screenshots/1920x1080/22_refuge.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 74,
     "zones": 0,
-    "labels": {
-     "w-safe-old-label": 1,
-     "w-safe-new-label": 1
-    },
-    "screenshot": "screenshots/1366x768/21_refuge.jpg"
+    "labels": 2,
+    "screenshot": "screenshots/1366x768/22_refuge.jpg"
    },
    "390x844": {
     "issues": [],
@@ -421,77 +393,65 @@
   "debris-routes": {
    "1920x1080": {
     "issues": [],
-    "numbers": 4,
-    "zones": 0,
-    "labels": {
-     "w-safe-new-label": 1
-    },
-    "screenshot": "screenshots/1920x1080/22_debris-routes.jpg"
+    "numbers": 72,
+    "zones": 2,
+    "labels": 2,
+    "screenshot": "screenshots/1920x1080/23_debris-routes.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 4,
-    "zones": 0,
-    "labels": {
-     "w-safe-new-label": 1
-    },
-    "screenshot": "screenshots/1366x768/22_debris-routes.jpg"
+    "numbers": 72,
+    "zones": 2,
+    "labels": 2,
+    "screenshot": "screenshots/1366x768/23_debris-routes.jpg"
    }
   },
   "28-events": {
    "1920x1080": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 74,
     "zones": 0,
-    "labels": {
-     "ls28-label": 13
-    },
-    "screenshot": "screenshots/1920x1080/23_28-events.jpg"
+    "labels": 14,
+    "screenshot": "screenshots/1920x1080/24_28-events.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 74,
     "zones": 0,
-    "labels": {
-     "ls28-label": 12
-    },
-    "screenshot": "screenshots/1366x768/23_28-events.jpg"
+    "labels": 14,
+    "screenshot": "screenshots/1366x768/24_28-events.jpg"
    }
   },
   "honest-wayanad": {
    "1920x1080": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 74,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1920x1080/24_honest-wayanad.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1920x1080/25_honest-wayanad.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 74,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1366x768/24_honest-wayanad.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1366x768/25_honest-wayanad.jpg"
    }
   },
   "side-by-side": {
    "1920x1080": {
     "issues": [],
-    "numbers": 29,
+    "numbers": 96,
     "zones": 0,
-    "labels": {
-     "sites-label": 2
-    },
-    "screenshot": "screenshots/1920x1080/25_side-by-side.jpg"
+    "labels": 2,
+    "screenshot": "screenshots/1920x1080/26_side-by-side.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 29,
+    "numbers": 96,
     "zones": 0,
-    "labels": {
-     "sites-label": 2
-    },
-    "screenshot": "screenshots/1366x768/25_side-by-side.jpg"
+    "labels": 2,
+    "screenshot": "screenshots/1366x768/26_side-by-side.jpg"
    },
    "390x844": {
     "issues": [],
@@ -501,75 +461,65 @@
   "live": {
    "1920x1080": {
     "issues": [],
-    "numbers": 0,
+    "numbers": 74,
     "zones": 7,
-    "labels": {
-     "a-safe-label": 4,
-     "a-zone-num": 7
-    },
-    "screenshot": "screenshots/1920x1080/26_live.jpg"
+    "labels": 5,
+    "screenshot": "screenshots/1920x1080/27_live.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 0,
+    "numbers": 74,
     "zones": 7,
-    "labels": {
-     "a-safe-label": 4,
-     "a-zone-num": 7
-    },
-    "screenshot": "screenshots/1366x768/26_live.jpg"
+    "labels": 5,
+    "screenshot": "screenshots/1366x768/27_live.jpg"
    }
   },
   "limits": {
    "1920x1080": {
     "issues": [],
-    "numbers": 6,
+    "numbers": 73,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1920x1080/27_limits.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1920x1080/28_limits.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 6,
+    "numbers": 73,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1366x768/27_limits.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1366x768/28_limits.jpg"
    }
   },
   "india-next": {
    "1920x1080": {
     "issues": [],
-    "numbers": 9,
+    "numbers": 76,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1920x1080/28_india-next.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1920x1080/29_india-next.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 9,
+    "numbers": 76,
     "zones": 0,
-    "labels": {},
-    "screenshot": "screenshots/1366x768/28_india-next.jpg"
+    "labels": 0,
+    "screenshot": "screenshots/1366x768/29_india-next.jpg"
    }
   },
   "thanks": {
    "1920x1080": {
     "issues": [],
-    "numbers": 0,
+    "numbers": 67,
     "zones": 0,
-    "labels": {
-     "sites-label": 2
-    },
-    "screenshot": "screenshots/1920x1080/29_thanks.jpg"
+    "labels": 2,
+    "screenshot": "screenshots/1920x1080/30_thanks.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 0,
+    "numbers": 67,
     "zones": 0,
-    "labels": {
-     "sites-label": 2
-    },
-    "screenshot": "screenshots/1366x768/29_thanks.jpg"
+    "labels": 2,
+    "screenshot": "screenshots/1366x768/30_thanks.jpg"
    }
   }
  },
@@ -590,21 +540,926 @@
  "offline": {
   "blocked_external_requests": 0,
   "loaded": {
-   "basemap": 111,
-   "glyphs": 11,
+   "basemap": 113,
+   "glyphs": 12,
    "sprites": 2,
-   "terrain": 63,
+   "terrain": 56,
    "fonts": 2
   },
   "geist_font_loaded": true
  },
  "perf": {
-  "first_card_ms": 243,
-  "map_ready_ms": 867,
-  "dom_interactive_ms": 66,
+  "first_card_ms": 239,
+  "map_ready_ms": 922,
+  "dom_interactive_ms": 61,
   "load_ms": 195
  },
- "cancelled_requests": 12,
  "failures": [],
- "finished": "2026-11-25T09:46:13.967Z"
+ "finished": "2026-11-25T14:01:46.008Z",
+ "perf_transitions": {
+  "before": {
+   "measured": "2026-11-25T13:51:00.102Z",
+   "viewport": "1920x1080",
+   "rows": [
+    {
+     "from": "intro",
+     "to": "problem",
+     "frames": 135,
+     "ms": 2220,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "problem",
+     "to": "how-it-works",
+     "frames": 133,
+     "ms": 2215,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "how-it-works",
+     "to": "assam",
+     "frames": 150,
+     "ms": 2512,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "assam",
+     "to": "assam-radar",
+     "frames": 149,
+     "ms": 2501,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 33.3,
+     "dropped": 1,
+     "over50": 0
+    },
+    {
+     "from": "assam-radar",
+     "to": "assam-model",
+     "frames": 148,
+     "ms": 2480,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "assam-model",
+     "to": "unit-bug",
+     "frames": 148,
+     "ms": 2471,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "unit-bug",
+     "to": "response-scene",
+     "frames": 145,
+     "ms": 2477,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 50.1,
+     "dropped": 2,
+     "over50": 1
+    },
+    {
+     "from": "response-scene",
+     "to": "depth",
+     "frames": 148,
+     "ms": 2464,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "depth",
+     "to": "zones",
+     "frames": 150,
+     "ms": 2517,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "zones",
+     "to": "shortest-trap",
+     "frames": 335,
+     "ms": 5587,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 33.3,
+     "dropped": 1,
+     "over50": 0
+    },
+    {
+     "from": "shortest-trap",
+     "to": "savior-route",
+     "frames": 555,
+     "ms": 9265,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "savior-route",
+     "to": "all-zones",
+     "frames": 150,
+     "ms": 2500,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "all-zones",
+     "to": "cut-off",
+     "frames": 171,
+     "ms": 2885,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 50,
+     "dropped": 2,
+     "over50": 0
+    },
+    {
+     "from": "cut-off",
+     "to": "trade-off",
+     "frames": 149,
+     "ms": 2499,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "trade-off",
+     "to": "what-if",
+     "frames": 150,
+     "ms": 2516,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "what-if",
+     "to": "wayanad",
+     "frames": 67,
+     "ms": 3240,
+     "p50": 33.3,
+     "p95": 133.3,
+     "max": 216.7,
+     "dropped": 47,
+     "over50": 18
+    },
+    {
+     "from": "wayanad",
+     "to": "wayanad-landsat",
+     "frames": 147,
+     "ms": 2473,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 50,
+     "dropped": 3,
+     "over50": 0
+    },
+    {
+     "from": "wayanad-landsat",
+     "to": "wayanad-model",
+     "frames": 98,
+     "ms": 2764,
+     "p50": 33.3,
+     "p95": 66.7,
+     "max": 100.1,
+     "dropped": 50,
+     "over50": 6
+    },
+    {
+     "from": "wayanad-model",
+     "to": "ndvi",
+     "frames": 104,
+     "ms": 2482,
+     "p50": 16.7,
+     "p95": 50,
+     "max": 100,
+     "dropped": 33,
+     "over50": 4
+    },
+    {
+     "from": "ndvi",
+     "to": "runout",
+     "frames": 102,
+     "ms": 6573,
+     "p50": 33.4,
+     "p95": 150,
+     "max": 150.1,
+     "dropped": 85,
+     "over50": 34
+    },
+    {
+     "from": "runout",
+     "to": "refuge",
+     "frames": 91,
+     "ms": 4813,
+     "p50": 33.3,
+     "p95": 150,
+     "max": 216.6,
+     "dropped": 65,
+     "over50": 24
+    },
+    {
+     "from": "refuge",
+     "to": "debris-routes",
+     "frames": 184,
+     "ms": 8905,
+     "p50": 50.1,
+     "p95": 83.4,
+     "max": 233.4,
+     "dropped": 110,
+     "over50": 92
+    },
+    {
+     "from": "debris-routes",
+     "to": "28-events",
+     "frames": 139,
+     "ms": 2484,
+     "p50": 16.7,
+     "p95": 33.4,
+     "max": 66.6,
+     "dropped": 8,
+     "over50": 2
+    },
+    {
+     "from": "28-events",
+     "to": "honest-wayanad",
+     "frames": 150,
+     "ms": 2516,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "honest-wayanad",
+     "to": "side-by-side",
+     "frames": 148,
+     "ms": 2465,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 33.4,
+     "dropped": 2,
+     "over50": 0
+    },
+    {
+     "from": "side-by-side",
+     "to": "live",
+     "frames": 497,
+     "ms": 8294,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "live",
+     "to": "limits",
+     "frames": 151,
+     "ms": 2517,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "limits",
+     "to": "india-next",
+     "frames": 134,
+     "ms": 2235,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "india-next",
+     "to": "thanks",
+     "frames": 134,
+     "ms": 2227,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    }
+   ],
+   "slowest": [
+    {
+     "from": "ndvi",
+     "to": "runout",
+     "frames": 102,
+     "ms": 6573,
+     "p50": 33.4,
+     "p95": 150,
+     "max": 150.1,
+     "dropped": 85,
+     "over50": 34
+    },
+    {
+     "from": "runout",
+     "to": "refuge",
+     "frames": 91,
+     "ms": 4813,
+     "p50": 33.3,
+     "p95": 150,
+     "max": 216.6,
+     "dropped": 65,
+     "over50": 24
+    },
+    {
+     "from": "what-if",
+     "to": "wayanad",
+     "frames": 67,
+     "ms": 3240,
+     "p50": 33.3,
+     "p95": 133.3,
+     "max": 216.7,
+     "dropped": 47,
+     "over50": 18
+    },
+    {
+     "from": "refuge",
+     "to": "debris-routes",
+     "frames": 184,
+     "ms": 8905,
+     "p50": 50.1,
+     "p95": 83.4,
+     "max": 233.4,
+     "dropped": 110,
+     "over50": 92
+    },
+    {
+     "from": "wayanad-landsat",
+     "to": "wayanad-model",
+     "frames": 98,
+     "ms": 2764,
+     "p50": 33.3,
+     "p95": 66.7,
+     "max": 100.1,
+     "dropped": 50,
+     "over50": 6
+    }
+   ]
+  },
+  "after": {
+   "measured": "2026-11-25T13:53:44.140Z",
+   "viewport": "1920x1080",
+   "rows": [
+    {
+     "from": "intro",
+     "to": "problem",
+     "frames": 28,
+     "ms": 467,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "problem",
+     "to": "how-it-works",
+     "frames": 28,
+     "ms": 459,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "how-it-works",
+     "to": "assam",
+     "frames": 196,
+     "ms": 3273,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "assam",
+     "to": "assam-radar",
+     "frames": 124,
+     "ms": 2064,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "assam-radar",
+     "to": "assam-model",
+     "frames": 124,
+     "ms": 2067,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "assam-model",
+     "to": "unit-bug",
+     "frames": 124,
+     "ms": 2074,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "unit-bug",
+     "to": "response-scene",
+     "frames": 124,
+     "ms": 2075,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "response-scene",
+     "to": "depth",
+     "frames": 124,
+     "ms": 2074,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "depth",
+     "to": "zones",
+     "frames": 58,
+     "ms": 968,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "zones",
+     "to": "shortest-trap",
+     "frames": 438,
+     "ms": 7313,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "shortest-trap",
+     "to": "savior-route",
+     "frames": 1220,
+     "ms": 20353,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "savior-route",
+     "to": "all-zones",
+     "frames": 1222,
+     "ms": 20354,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "all-zones",
+     "to": "cut-off",
+     "frames": 132,
+     "ms": 2168,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "cut-off",
+     "to": "trade-off",
+     "frames": 1222,
+     "ms": 20395,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "trade-off",
+     "to": "what-if",
+     "frames": 56,
+     "ms": 889,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 100,
+     "dropped": 1,
+     "over50": 1
+    },
+    {
+     "from": "what-if",
+     "to": "chapter-2",
+     "frames": 333,
+     "ms": 5642,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 50,
+     "dropped": 4,
+     "over50": 0
+    },
+    {
+     "from": "chapter-2",
+     "to": "wayanad",
+     "frames": 144,
+     "ms": 2414,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "wayanad",
+     "to": "wayanad-landsat",
+     "frames": 133,
+     "ms": 2284,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 49.9,
+     "dropped": 3,
+     "over50": 0
+    },
+    {
+     "from": "wayanad-landsat",
+     "to": "wayanad-model",
+     "frames": 143,
+     "ms": 2399,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "wayanad-model",
+     "to": "ndvi",
+     "frames": 136,
+     "ms": 2292,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 33.3,
+     "dropped": 1,
+     "over50": 0
+    },
+    {
+     "from": "ndvi",
+     "to": "runout",
+     "frames": 331,
+     "ms": 5623,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 33.4,
+     "dropped": 5,
+     "over50": 0
+    },
+    {
+     "from": "runout",
+     "to": "refuge",
+     "frames": 221,
+     "ms": 3730,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 66.6,
+     "dropped": 5,
+     "over50": 1
+    },
+    {
+     "from": "refuge",
+     "to": "debris-routes",
+     "frames": 511,
+     "ms": 8633,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 66.8,
+     "dropped": 8,
+     "over50": 2
+    },
+    {
+     "from": "debris-routes",
+     "to": "28-events",
+     "frames": 124,
+     "ms": 2056,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 33.4,
+     "dropped": 2,
+     "over50": 0
+    },
+    {
+     "from": "28-events",
+     "to": "honest-wayanad",
+     "frames": 194,
+     "ms": 3295,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 50.1,
+     "dropped": 2,
+     "over50": 1
+    },
+    {
+     "from": "honest-wayanad",
+     "to": "side-by-side",
+     "frames": 196,
+     "ms": 3248,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "side-by-side",
+     "to": "live",
+     "frames": 1220,
+     "ms": 20382,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 50,
+     "dropped": 1,
+     "over50": 0
+    },
+    {
+     "from": "live",
+     "to": "limits",
+     "frames": 120,
+     "ms": 2008,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 100,
+     "dropped": 2,
+     "over50": 1
+    },
+    {
+     "from": "limits",
+     "to": "india-next",
+     "frames": 27,
+     "ms": 452,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "india-next",
+     "to": "thanks",
+     "frames": 27,
+     "ms": 451,
+     "p50": 16.7,
+     "p95": 16.7,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    }
+   ],
+   "slowest": [
+    {
+     "from": "intro",
+     "to": "problem",
+     "frames": 28,
+     "ms": 467,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "problem",
+     "to": "how-it-works",
+     "frames": 28,
+     "ms": 459,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "assam",
+     "to": "assam-radar",
+     "frames": 124,
+     "ms": 2064,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "unit-bug",
+     "to": "response-scene",
+     "frames": 124,
+     "ms": 2075,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "depth",
+     "to": "zones",
+     "frames": 58,
+     "ms": 968,
+     "p50": 16.7,
+     "p95": 16.8,
+     "max": 16.8,
+     "dropped": 0,
+     "over50": 0
+    }
+   ]
+  }
+ },
+ "live": {
+  "api": "http://127.0.0.1:5001",
+  "parity": {
+   "assam": {
+    "zone_ids_equal": true,
+    "routes_compared": 6,
+    "route_max_offset_m": 0.722,
+    "route_mismatch": [],
+    "cut_off_api": [
+     1
+    ],
+    "cut_off_recorded": [
+     1
+    ],
+    "safe_points_equal": true
+   },
+   "wayanad": {
+    "zone_ids_equal": true,
+    "routes_compared": 2,
+    "route_max_offset_m": 0.729,
+    "route_mismatch": [],
+    "cut_off_api": [],
+    "cut_off_recorded": [],
+    "safe_points_equal": true
+   }
+  },
+  "browser": {
+   "live_wayanad": {
+    "badges": 2,
+    "cut_badges": 0,
+    "safe_pins": 1,
+    "old_pin": 1,
+    "terrain": true,
+    "slides": 0.65,
+    "blocked": 0.95,
+    "runout": 0.9,
+    "w_routes": 1,
+    "a_routes": 0,
+    "water": 0,
+    "done": true,
+    "checks": {
+     "done": true,
+     "badges": true,
+     "safe_pin": true,
+     "old_pin": true,
+     "terrain": true,
+     "slides": true,
+     "blocked": true,
+     "runout": true,
+     "routes": true
+    }
+   },
+   "live_assam": {
+    "badges": 7,
+    "cut_badges": 1,
+    "safe_pins": 4,
+    "old_pin": 0,
+    "terrain": false,
+    "slides": 0,
+    "blocked": 0,
+    "runout": 0,
+    "w_routes": 0,
+    "a_routes": 1,
+    "water": 0.9,
+    "done": true,
+    "checks": {
+     "done": true,
+     "badges": true,
+     "cut_badge": true,
+     "safe_pin": true,
+     "routes": true,
+     "water": true,
+     "flat": true
+    }
+   },
+   "replay_wayanad": {
+    "badges": 2,
+    "cut_badges": 0,
+    "safe_pins": 1,
+    "old_pin": 1,
+    "terrain": true,
+    "slides": 0.65,
+    "blocked": 0.95,
+    "runout": 0.9,
+    "w_routes": 1,
+    "a_routes": 0,
+    "water": 0,
+    "done": true,
+    "checks": {
+     "done": true,
+     "badges": true,
+     "safe_pin": true,
+     "old_pin": true,
+     "terrain": true,
+     "slides": true,
+     "blocked": true,
+     "runout": true,
+     "routes": true
+    }
+   },
+   "replay_assam": {
+    "badges": 7,
+    "cut_badges": 1,
+    "safe_pins": 4,
+    "old_pin": 0,
+    "terrain": false,
+    "slides": 0,
+    "blocked": 0,
+    "runout": 0,
+    "w_routes": 0,
+    "a_routes": 1,
+    "water": 0.9,
+    "done": true,
+    "checks": {
+     "done": true,
+     "badges": true,
+     "cut_badge": true,
+     "safe_pin": true,
+     "routes": true,
+     "water": true,
+     "flat": true
+    }
+   }
+  },
+  "console_errors": [],
+  "failed_requests": [],
+  "failures": [],
+  "measured": "2026-11-25T14:01:55.026Z"
+ }
 }
