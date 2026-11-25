@@ -5,6 +5,7 @@ import { CloudRain, Mountain, Route as RouteIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Scene } from "@/components/StoryMap";
 import { Caveat, Exploratory, M, Stat, Swatch, Wordmark } from "@/components/ui";
+import { RouteKey } from "@/components/marks";
 import {
   Credits, DateTicker, DebrisChart, DepthChart, ImageCompare, IndiaCards, Limits, LiveDemo, PanelStepper,
   Pipeline, SideBySide, UnitBugGrid, WhatIfControl, ZoneList, ZoneTable,
@@ -33,6 +34,8 @@ export interface Beat {
   overlay?: ReactNode;  // small caption over the map (e.g. the date ticker)
   wide?: boolean;       // hero card
   optional?: boolean;   // can be skipped in a short slot (S on the beat before)
+  interstitial?: boolean; // chapter title card: full width while the camera travels
+  legend?: ReactNode;   // map key, inside the card
   panelOnSelect?: boolean; // show the chart panel only once a zone is picked
 }
 
@@ -54,9 +57,11 @@ const Illustration = () => (
   <Small>Vehicles move at a nominal <M id="viz.vehicle_kmh" /> along the routes the router returned: an illustration, sped up.</Small>
 );
 
+/** overview beats: one radar backdrop (feathered chips) and the routing window */
 const ASSAM_BASE: Scene["layers"] = ["a-sar2016-win", "a-window"];
-/** zone-focused beats: no routing-window outline (it would cut across the screen), rest of the scene dimmed */
-const ZONE_BASE: Scene["layers"] = ["a-sar2016-win", "a-focus"];
+/** zone-focused beats: no radar squares and no window outline; smooth water, the router's roads
+ *  (flooded edges by depth, closed edges dashed red), the rest of the scene dimmed */
+const ZONE_BASE: Scene["layers"] = ["a-focus", "a-water", "a-roads", "a-roads-wet"];
 
 const Dot = ({ color, label }: { color: string; label: ReactNode }) => (
   <span className="inline-flex items-center gap-2 text-[13px] text-ink-2">
@@ -216,6 +221,7 @@ export const BEATS: Beat[] = [
           <div className="h-2.5 w-full rounded-full" style={{ background: "linear-gradient(90deg,#1d4e89,#2a7fb8,#3fb1d6,#8fdcea,#e6fbff)" }} />
           <div className="mt-1 flex justify-between text-[11.5px] text-ink-3"><span>shallow</span><span>deeper</span></div>
         </div>
+        <Small>Each square on the map is one flood-mark cell, about <M id="mos.cell_m" /> across; later steps draw the same depths smoothed.</Small>
         <Caveat>Estimated, not measured: a coarse DEM is rough on a flat floodplain.</Caveat>
       </>
     ),
@@ -230,7 +236,7 @@ export const BEATS: Beat[] = [
         <Small>Scores are relative within this scene.</Small>
       </>
     ),
-    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-flood", "a-zones", "a-zone-num"], zone: "table" },
+    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-water", "a-zones", "a-zone-num"], zone: "table" },
   },
 
   // ------------------------------------------------------------------ routing (Assam)
@@ -245,8 +251,9 @@ export const BEATS: Beat[] = [
         <Illustration />
       </>
     ),
-    scene: { camera: "assam-zone", layers: [...ZONE_BASE, "a-depth", "a-zones", "a-zone-num"], anim: "flood-naive", zone: "hero", panel: true },
+    scene: { camera: "assam-zone", layers: [...ZONE_BASE, "a-zones", "a-zone-num"], anim: "flood-naive", zone: "hero" },
     panel: <DepthChart zone={HZ} kinds={["naive"]} header />,
+    legend: <RouteKey naive />,
   },
   {
     id: "savior-route", chapter: "routing", kicker: "Getting people out · S.A.V.I.O.R", title: "A depth-aware route",
@@ -256,11 +263,11 @@ export const BEATS: Beat[] = [
           <Stat id={`zone.${HZ}.da_max_cm`} />
         </Big>
         <P>Every road segment costs its length × (1 + <M id="route.wade" /> × depth in cm), and roads deeper than <b className="text-ink"><M id="route.block_cm" /></b> are closed. One multi-source Dijkstra from all safe points routes every zone at once.</P>
-        <div className="flex flex-wrap gap-4"><Swatch color={C.blind} dashed label="shortest path" /><Swatch color={C.savior} label="S.A.V.I.O.R" /></div>
       </>
     ),
-    scene: { camera: "assam-zone", layers: [...ZONE_BASE, "a-depth", "a-zones", "a-zone-num", "a-safe"], anim: "flood-both", zone: "hero", panel: true },
+    scene: { camera: "assam-zone", layers: [...ZONE_BASE, "a-zones", "a-zone-num", "a-safe"], anim: "flood-both", zone: "hero" },
     panel: <DepthChart zone={HZ} kinds={["naive", "savior"]} header />,
+    legend: <RouteKey naive />,
   },
   {
     id: "all-zones", chapter: "routing", kicker: "All zones at a glance", title: "Nobody sent into deep water",
@@ -273,9 +280,10 @@ export const BEATS: Beat[] = [
         <Small>Click a row to see that zone&rsquo;s routes, safe point and depth profile.</Small>
       </>
     ),
-    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-depth", "a-zones", "a-zone-num", "a-routes", "a-routes-naive", "a-danger", "a-cutoff", "a-safe"], zone: "table" },
+    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-water", "a-zones", "a-zone-num", "a-routes", "a-routes-naive", "a-cutoff", "a-safe"], zone: "table" },
     panel: <DepthChart kinds={["naive", "savior"]} animated={false} header />,
     panelOnSelect: true,
+    legend: <RouteKey naive cut closed={false} water={false} />,
   },
   {
     id: "cut-off", chapter: "routing", kicker: "When there is no road out", title: <><M id="mos.cutoff_name" />: flagged for boat or air rescue</>,
@@ -285,7 +293,8 @@ export const BEATS: Beat[] = [
         <Caveat>This zone lies on the Brahmaputra channel itself: the mosaic has no dry-season baseline, so the river counts as flood. The flag should be read with the map.</Caveat>
       </>
     ),
-    scene: { camera: "assam-cut", layers: [...ZONE_BASE, "a-depth", "a-zones", "a-zone-num", "a-routes-naive", "a-danger", "a-cutoff"], zone: CZ },
+    scene: { camera: "assam-cut", layers: [...ZONE_BASE, "a-zones", "a-zone-num", "a-routes-naive", "a-cutoff"], zone: CZ },
+    legend: <RouteKey naive cut />,
   },
   {
     id: "trade-off", chapter: "routing", kicker: "The trade-off", title: "Longer, but drier",
@@ -301,7 +310,8 @@ export const BEATS: Beat[] = [
         <Small>Over the <M id="route.n_common" /> zones both methods route. Some wet distance remains because each route starts inside the flood; that first leg may need a boat.</Small>
       </>
     ),
-    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-depth", "a-zones", "a-zone-num", "a-routes", "a-routes-naive", "a-danger", "a-safe"], zone: "all" },
+    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-water", "a-zones", "a-zone-num", "a-routes", "a-routes-naive", "a-safe"], zone: "all" },
+    legend: <RouteKey naive closed={false} water={false} />,
   },
   {
     id: "what-if", chapter: "routing", kicker: "What if?", title: "Move the block depth",
@@ -313,8 +323,21 @@ export const BEATS: Beat[] = [
         <Small><M id="whatif.b250.block_m" /> is the published setting; the other runs are new and not in the papers.</Small>
       </>
     ),
-    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-depth", "a-zones", "a-zone-num", "a-whatif", "a-cutoff"] },
+    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-water", "a-zones", "a-zone-num", "a-whatif", "a-cutoff"] },
     optional: true,
+    legend: <RouteKey naive={false} cut closed={false} water={false} />,
+  },
+  {
+    id: "chapter-2", chapter: "wayanad", kicker: "", interstitial: true,
+    title: (
+      <div className="space-y-2">
+        <p className="kicker">Chapter 2</p>
+        <p className="text-[clamp(28px,2.6vw,44px)] leading-tight font-semibold tracking-tight text-ink">Wayanad landslide, <M id="ls.wayanad_date" /></p>
+        <p className="text-[15px] text-ink-2">From floodwater in the Brahmaputra valley to debris in the Western Ghats: the same routing layer, a different hazard.</p>
+      </div>
+    ),
+    body: null,
+    scene: { camera: "wayanad-3d", layers: ["arc", "w-hillshade", "w-landsat"], terrain: true },
   },
 
   // ------------------------------------------------------------------ chapter 2: Wayanad
@@ -340,7 +363,7 @@ export const BEATS: Beat[] = [
         <P>The after image is the clearest scene of the next dry season, so both images share a season and the valley is free of cloud.</P>
       </>
     ),
-    scene: { camera: "wayanad-top", layers: [], dim: true },
+    scene: { camera: "wayanad-top", layers: ["w-hillshade"], dim: true, terrain: true },
     optional: true,
     visual: (
       <ImageCompare before="data/wayanad/landsat_pre.png" after="data/wayanad/landsat_post.png" beforeId="ls.landsat_pre" afterId="ls.landsat_post"
@@ -401,6 +424,13 @@ export const BEATS: Beat[] = [
       </>
     ),
     scene: { camera: "wayanad-3d", layers: ["w-hillshade", "w-landsat", "w-slides", "w-roads", "w-runout-cells", "w-runout-nodes", "w-safe-old", "w-safe-new"], terrain: true, anim: "safe-move" },
+    legend: (
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-ink-2">
+        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#6ec8ff]" />runout path</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded-full bg-danger/40" />junctions ruled out</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded-sm bg-slide/70" />mapped slide</span>
+      </div>
+    ),
   },
   {
     id: "debris-routes", chapter: "wayanad", kicker: "Getting people out", title: "Debris-blind vs S.A.V.I.O.R",
@@ -414,8 +444,9 @@ export const BEATS: Beat[] = [
         <Illustration />
       </>
     ),
-    scene: { camera: "wayanad-zone", layers: ["w-hillshade", "w-landsat", "w-slides", "w-roads", "w-blocked", "w-safe-new"], terrain: true, anim: "way-both", panel: true },
+    scene: { camera: "wayanad-zone", layers: ["w-hillshade", "w-landsat", "w-slides", "w-roads", "w-blocked", "w-routes", "w-zone-num", "w-safe-new"], terrain: true, anim: "way-both" },
     panel: <DebrisChart />,
+    legend: <RouteKey naive blindLabel="debris-blind route" water={false} />,
   },
   {
     id: "28-events", chapter: "wayanad", kicker: "Not just Wayanad", title: <><M id="ls28.n_scenes" /> landslide events worldwide</>,
@@ -447,7 +478,7 @@ export const BEATS: Beat[] = [
         <Small>Across all events, the ensembles mapped slides in <M id="ls.n_events_mapped" /> events (<M id="ls.n_strict_all" /> strict, <M id="ls.n_relaxed_all" /> relaxed polygons).</Small>
       </>
     ),
-    scene: { camera: "wayanad-top", layers: ["w-hillshade", "w-landsat", "w-slides"] },
+    scene: { camera: "wayanad-top", layers: ["w-hillshade", "w-landsat", "w-slides"], terrain: true },
   },
 
   // ------------------------------------------------------------------ close
@@ -465,7 +496,7 @@ export const BEATS: Beat[] = [
   {
     id: "live", chapter: "close", kicker: "Try it live", title: "Ask the running system",
     body: <LiveDemo />,
-    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-flood", "a-zones", "a-zone-num", "a-safe"], anim: "replay" },
+    scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-water", "a-zones", "a-zone-num", "a-safe"] },
   },
   {
     id: "limits", chapter: "close", kicker: "What we learned", title: "Limits, and what's next",

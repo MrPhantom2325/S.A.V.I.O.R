@@ -7,13 +7,15 @@ import { scaleLinear } from "@visx/scale";
 import { LinePath } from "@visx/shape";
 import { animate, AnimatePresence, motion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight, Info, Layers, MapPin, Mountain, Radio, Route, Satellite, Waves } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
-  animationsOff, asset, cn, getMetric, metricNumber, metricText, story, useJSON, useProgress, useStory,
+  animationsOff, asset, cn, cursor, getMetric, metricNumber, metricText, progress, story, useJSON, useStory,
   type DebrisProfiles, type DepthProfiles,
 } from "@/lib/core";
-import { C, TIER, heroZone, zoneIds } from "@/lib/zones";
+import { C, heroZone, zoneIds } from "@/lib/zones";
 import { Exploratory, M, Slider, SourceCard, Stat, Swatch, Tip } from "@/components/ui";
+import { ZoneBadge } from "@/components/marks";
+import { sound } from "@/lib/sound";
 
 // ------------------------------------------------------------------ helpers
 function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
@@ -137,8 +139,15 @@ export function ImageCompare({ before, after, beforeId, afterId, note }: { befor
   const dragging = useRef(false);
   useEffect(() => {
     if (animationsOff()) return;
+    const t = window.setTimeout(() => sound.play("radar"), 450);
     const a = animate(92, 50, { duration: 1.8, ease: [0.65, 0, 0.35, 1], delay: 0.5, onUpdate: setPos });
-    return () => a.stop();
+    return () => {
+      window.clearTimeout(t);
+      a.stop();
+    };
+  }, []);
+  useEffect(() => {
+    if (animationsOff()) return;
   }, []);
   const move = (clientX: number) => {
     const r = box.current?.getBoundingClientRect();
@@ -297,21 +306,67 @@ export function DateTicker() {
 // ------------------------------------------------------------------ profile charts
 interface Series { key: string; d: number[]; y: number[]; color: string; dashed: boolean; label: string; progressKey: string; stopAt?: number | null }
 
-function ProfileChart({ series, yMax, yLabel, xLabel, refs, height: h0 = 190, animated, header }: {
+function ProfileChart({ series, yMax, yLabel, xLabel, refs, height: h0 = 170, animated, header, yCap }: {
   series: Series[]; yMax: number; yLabel: string; xLabel: string; height?: number; animated: boolean;
-  refs: { y: number; label: string; color: string }[]; header?: ReactNode;
+  refs: { y: number; label: string; color: string }[]; header?: ReactNode; yCap?: boolean;
 }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const compact = useCompact();
-  const height = compact ? 140 : h0;
+  const height = compact ? 132 : h0;
   const m = { l: 46, r: 14, t: 16, b: 36 };
   const xMax = Math.max(...series.map((s) => s.d[s.d.length - 1] ?? 0), 1) / 1000;
   const x = scaleLinear({ domain: [0, xMax], range: [m.l, width - m.r] });
   const y = scaleLinear({ domain: [0, yMax], range: [height - m.b, m.t] });
+  const uid = `pc${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const svg = useRef<SVGSVGElement | null>(null);
+  const cur = useRef<SVGLineElement | null>(null);
+  const hover = useRef<SVGLineElement | null>(null);
+  const lead = series.find((s) => s.key === "savior") ?? series[0];
+  // vehicle progress -> clip widths, stop dots and the chart cursor, written straight to the SVG
+  useEffect(() => {
+    const paint = () => {
+      const v = progress.get().v;
+      for (const s of series) {
+        const p = v[s.progressKey];
+        const reach = !animated ? Infinity : p == null ? 0 : p + 0.5;
+        const c = svg.current?.querySelector<SVGRectElement>(`[data-clip="${s.key}"]`);
+        if (c) c.setAttribute("width", String(Math.max(0, (reach === Infinity ? width : x(Math.min(reach, xMax * 1000) / 1000)) - m.l + 3)));
+        const st = svg.current?.querySelector<SVGGElement>(`[data-stop-dot="${s.key}"]`);
+        const stopD = s.stopAt != null ? s.d[s.d.findIndex((d) => d >= (s.stopAt as number))] : null;
+        if (st) st.style.opacity = stopD != null && reach >= stopD ? "1" : "0";
+      }
+      const pl = lead ? v[lead.progressKey] : undefined;
+      if (cur.current) {
+        const on = animated && pl != null && pl > 0 && !animationsOff();
+        cur.current.style.opacity = on ? "0.55" : "0";
+        if (on) cur.current.setAttribute("transform", `translate(${x(Math.min(pl, xMax * 1000) / 1000)},0)`);
+      }
+    };
+    paint();
+    return progress.subscribe(paint);
+  }, [series, animated, width, x, xMax, lead, m.l]);
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const km = Math.max(0, Math.min(xMax, x.invert(e.clientX - r.left)));
+    hover.current?.setAttribute("transform", `translate(${x(km)},0)`);
+    if (hover.current) hover.current.style.opacity = "0.8";
+    if (lead) cursor.set({ key: lead.progressKey, d: km * 1000 });
+  };
+  const onLeave = () => {
+    if (hover.current) hover.current.style.opacity = "0";
+    cursor.set({ key: null, d: 0 });
+  };
   return (
     <div ref={ref} className="w-full" data-chart>
       {header}
-      <svg width={width} height={height} role="img" aria-label={`${yLabel} against ${xLabel}`}>
+      <svg ref={svg} width={width} height={height} role="img" aria-label={`${yLabel} against ${xLabel}`} onPointerMove={onMove} onPointerLeave={onLeave} className="touch-none">
+        <defs>
+          {series.map((s) => (
+            <clipPath key={s.key} id={`${uid}-${s.key}`}>
+              <rect data-clip={s.key} x={m.l - 3} y={0} width={animated ? 0 : width} height={height} />
+            </clipPath>
+          ))}
+        </defs>
         {refs.map((r) => {
           // two reference lines close together: the lower one's label goes under its line
           const below = refs.some((o) => o.y > r.y && Math.abs(y(o.y) - y(r.y)) < 18);
@@ -322,39 +377,40 @@ function ProfileChart({ series, yMax, yLabel, xLabel, refs, height: h0 = 190, an
             </g>
           );
         })}
-        {series.map((s) => <SeriesLine key={s.key} s={s} x={x} y={y} yMax={yMax} animated={animated} />)}
+        {series.map((s) => {
+          const pts = s.d.map((d, i) => ({ d, v: Math.min(s.y[i], yMax) }));
+          const stopIdx = s.stopAt != null ? s.d.findIndex((d) => d >= (s.stopAt as number)) : -1;
+          const rest = stopIdx >= 0 ? pts.filter((q) => q.d >= s.d[stopIdx]) : [];
+          return (
+            <g key={s.key}>
+              {/* past the stop point the rest of the hazard-blind profile is faint, so its peak stays visible */}
+              {rest.length > 1 && <LinePath data={rest} x={(q) => x(q.d / 1000)} y={(q) => y(q.v)} stroke={s.color} strokeOpacity={0.4} strokeWidth={2} strokeDasharray="3 4" />}
+              <g clipPath={`url(#${uid}-${s.key})`}>
+                <LinePath data={stopIdx >= 0 ? pts.filter((q) => q.d <= s.d[stopIdx]) : pts} x={(q) => x(q.d / 1000)} y={(q) => y(q.v)} stroke={s.color} strokeWidth={2.4} strokeDasharray={s.dashed ? "6 4" : undefined} />
+              </g>
+              {stopIdx >= 0 && (
+                <g data-stop-dot={s.key} style={{ opacity: animated ? 0 : 1 }}>
+                  <circle cx={x(s.d[stopIdx] / 1000)} cy={y(Math.min(s.y[stopIdx], yMax))} r={5.5} fill={C.danger} stroke="#05070b" strokeWidth={1.5} />
+                </g>
+              )}
+            </g>
+          );
+        })}
+        <line ref={cur} x1={0} x2={0} y1={m.t} y2={height - m.b} stroke="#e9eef6" strokeWidth={1} strokeDasharray="2 3" style={{ opacity: 0 }} />
+        <line ref={hover} x1={0} x2={0} y1={m.t} y2={height - m.b} stroke="#ffffff" strokeWidth={1.2} style={{ opacity: 0 }} />
         <AxisLeft scale={y} left={m.l} numTicks={4} stroke="#2a3242" tickStroke="#2a3242"
+          tickFormat={(v) => (yCap && Number(v) >= yMax ? `≥${String(v)}` : String(v))}
           tickLabelProps={{ fill: "#9aa6ba", fontSize: 12, textAnchor: "end", dx: -4, dy: 3 }} />
-        <AxisBottom scale={x} top={height - m.b} numTicks={6} stroke="#2a3242" tickStroke="#2a3242"
+        <AxisBottom scale={x} top={height - m.b} numTicks={5} stroke="#2a3242" tickStroke="#2a3242"
           tickLabelProps={{ fill: "#9aa6ba", fontSize: 12, textAnchor: "middle" }} />
         <text x={width - m.r} y={height - 3} fontSize={12.5} fill="#9aa6ba" textAnchor="end">{xLabel}</text>
         <text x={m.l + 6} y={m.t + 2} fontSize={12.5} fill="#9aa6ba">{yLabel}</text>
       </svg>
-      <div className="mt-0.5 flex flex-wrap gap-x-5 gap-y-1 pl-1">
+      <div className="mt-0.5 flex flex-wrap items-center gap-x-5 gap-y-1 pl-1">
         {series.map((s) => <Swatch key={s.key} color={s.color} dashed={s.dashed} label={s.label} />)}
+        <span className="ml-auto text-[11.5px] text-ink-3">hover to find it on the map</span>
       </div>
     </div>
-  );
-}
-
-function SeriesLine({ s, x, y, yMax, animated }: { s: Series; x: (v: number) => number; y: (v: number) => number; yMax: number; animated: boolean }) {
-  const p = useProgress(s.progressKey);
-  const reach = !animated ? Infinity : p < 0 ? 0 : p + 0.5;
-  const pts = s.d.map((d, i) => ({ d, v: Math.min(s.y[i], yMax) })).filter((q) => q.d <= reach);
-  const stopIdx = s.stopAt != null ? s.d.findIndex((d) => d >= (s.stopAt as number)) : -1;
-  const stopHit = stopIdx >= 0 && reach >= s.d[stopIdx];
-  // past the stop point the rest of the hazard-blind profile is drawn faint, so its peak stays visible
-  const rest = stopIdx >= 0 ? s.d.map((d, i) => ({ d, v: Math.min(s.y[i], yMax) })).filter((q) => q.d >= s.d[stopIdx]) : [];
-  return (
-    <g>
-      {stopHit && rest.length > 1 && (
-        <LinePath data={rest} x={(q) => x(q.d / 1000)} y={(q) => y(q.v)} stroke={s.color} strokeOpacity={0.4} strokeWidth={2} strokeDasharray="3 4" />
-      )}
-      {pts.length > 1 && (
-        <LinePath data={pts} x={(q) => x(q.d / 1000)} y={(q) => y(q.v)} stroke={s.color} strokeWidth={2.4} strokeDasharray={s.dashed ? "6 4" : undefined} />
-      )}
-      {stopHit && <circle cx={x(s.d[stopIdx] / 1000)} cy={y(Math.min(s.y[stopIdx], yMax))} r={5.5} fill={C.danger} stroke="#05070b" strokeWidth={1.5} />}
-    </g>
   );
 }
 
@@ -363,7 +419,7 @@ export function DepthChart({ zone, kinds, animated = true, header = false }: { z
   const prof = useJSON<DepthProfiles>("data/assam/profiles.json");
   const tableZone = useStory((s) => s.zone);
   const z = zone ?? tableZone ?? heroZone();
-  if (!prof) return <div className="h-[220px]" />;
+  if (!prof) return <div className="h-[200px]" />;
   const zp = prof.zones[String(z)] ?? {};
   const series: Series[] = [];
   if (kinds.includes("naive") && zp.naive) {
@@ -375,15 +431,16 @@ export function DepthChart({ zone, kinds, animated = true, header = false }: { z
   }
   return (
     <ProfileChart
+      key={z}
       series={series}
       yMax={3.5}
       yLabel="water depth (m)"
       xLabel="distance from the zone (km)"
       animated={animated}
       header={header ? (
-        <div className="mb-1 flex items-center gap-2 text-[13.5px]">
-          <RankDot z={z} small />
-          <span className="font-medium text-ink"><M id={`zone.${z}.name`} className="no-underline" /></span>
+        <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13.5px]">
+          <ZoneBadge z={z} size={22} expand={false} pulse={false} />
+          <span className="font-medium whitespace-nowrap text-ink"><M id={`zone.${z}.name`} className="no-underline" /></span>
           <span className="text-ink-3">· <M id={`zone.${z}.tier`} className="no-underline" /> · water depth along the routes</span>
         </div>
       ) : undefined}
@@ -395,10 +452,10 @@ export function DepthChart({ zone, kinds, animated = true, header = false }: { z
   );
 }
 
-/** Distance to the nearest relaxed debris along both Wayanad routes. */
+/** Distance to the nearest relaxed debris along both Wayanad routes (capped at 400 m). */
 export function DebrisChart() {
   const prof = useJSON<DebrisProfiles>("data/wayanad/profiles.json");
-  if (!prof) return <div className="h-[220px]" />;
+  if (!prof) return <div className="h-[200px]" />;
   const z = Object.keys(prof.zones).find((k) => (prof.zones[k].naive?.debris_m ?? []).some((v) => v < prof.buffer_m)) ?? Object.keys(prof.zones)[0];
   const zp = prof.zones[z];
   const series: Series[] = [];
@@ -411,31 +468,30 @@ export function DebrisChart() {
     <ProfileChart
       series={series}
       yMax={400}
+      yCap
       yLabel="distance to mapped debris (m)"
       xLabel="distance along the route (km)"
       animated
+      header={(
+        <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13.5px]">
+          <ZoneBadge z={Number(z)} size={22} expand={false} pulse={false} />
+          <span className="font-medium whitespace-nowrap text-ink"><M id={`wzone.${z}.name`} className="no-underline" /></span>
+          <span className="text-ink-3">· distance to debris along the routes</span>
+        </div>
+      )}
       refs={[{ y: metricNumber("ls.block_buffer_m"), label: `${metricText("ls.block_buffer_m")}: road blocked`, color: C.danger }]}
     />
   );
 }
 
 // ------------------------------------------------------------------ 9. ranked zones / 12. table
-function RankDot({ z, small }: { z: number; small?: boolean }) {
-  return (
-    <span className={cn("inline-flex shrink-0 items-center justify-center rounded-full font-bold text-[#05070b]", small ? "size-5 text-[11px]" : "size-6 text-[12px]")}
-      style={{ background: TIER[String(getMetric(`zone.${z}.tier`).value)] }}>
-      {getMetric(`zone.${z}.rank`).display}
-    </span>
-  );
-}
-
 export function ZoneList() {
   return (
     <ol className="mt-3 space-y-0.5">
       {zoneIds().map((z) => (
         <li key={z}>
           <button type="button" onClick={() => story.set({ zone: z })} className="flex w-full items-center gap-3 rounded-lg px-2 py-1 text-left text-[13.5px] hover:bg-white/[0.05]">
-            <RankDot z={z} />
+            <ZoneBadge z={z} size={26} expand={false} pulse={false} />
             <span className="flex-1 text-ink"><M id={`zone.${z}.name`} className="no-underline" /></span>
             <span className="w-20 text-ink-2"><M id={`zone.${z}.tier`} className="no-underline" /></span>
             <span className="w-12 text-right text-ink-2"><M id={`zone.${z}.score`} /></span>
@@ -466,7 +522,7 @@ export function ZoneTable() {
             return (
               <tr key={z} onClick={() => story.set({ zone: sel === z ? null : z })}
                 className={cn("cursor-pointer border-t border-white/5 hover:bg-white/[0.04]", sel === z && "bg-savior/10")}>
-                <td className="py-1.5 pl-2"><RankDot z={z} small /></td>
+                <td className="py-1.5 pl-2"><ZoneBadge z={z} size={22} expand={false} pulse={false} /></td>
                 <td><M id={`zone.${z}.name`} className="no-underline" /></td>
                 <td className="tnum"><M id={`zone.${z}.sp_max_cm`} /> / {cut ? "–" : <M id={`zone.${z}.da_max_cm`} />}</td>
                 <td className="tnum"><M id={`zone.${z}.sp_km`} unit={false} /> / {cut ? "–" : <M id={`zone.${z}.da_km`} unit={false} />}</td>
@@ -595,65 +651,99 @@ export function SideBySide() {
 // ------------------------------------------------------------------ 26. live
 type LiveState = "checking" | "live" | "replay";
 const API = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5001").replace(/\/$/, "");
+const LIVE_OPTIONS = [
+  { key: "sar_assam_model", label: "Assam: Silghat-Kaliabor (flood)", rec: "assam" },
+  { key: "ls_wayanad_in_2024", label: "Wayanad (landslide)", rec: "wayanad" },
+] as const;
 
+/** Live: call the running API; replay: the recorded responses of the same API (data/live/*.json).
+ *  Both go through liveToScene() and draw with the recorded beats' layers and marks. */
 export function LiveDemo() {
   const [state, setState] = useState<LiveState>("checking");
   const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<string | null>(null);
+  const [missing, setMissing] = useState<string[]>([]);
   const scene = useStory((s) => s.liveScene);
   const root = useRef<HTMLDivElement>(null);
   const seen = useInView(root, { once: true, amount: 0.5 });
-  useEffect(() => {
-    if (!seen) return;
-    const local = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-    const ctl = new AbortController();
-    if (!local || new URLSearchParams(window.location.search).has("replay")) {
-      queueMicrotask(() => setState("replay"));
-      return () => ctl.abort();
-    }
-    const t = setTimeout(() => ctl.abort(), 2500);
-    fetch(`${API}/`, { signal: ctl.signal, mode: "cors" })
-      .then((r) => setState(r.ok ? "live" : "replay"))
-      .catch(() => setState("replay"))
-      .finally(() => clearTimeout(t));
-    return () => ctl.abort();
-  }, [seen]);
-  const run = async () => {
+  const run = async (key = scene, mode: LiveState = state) => {
     setBusy(true);
+    story.set({ liveScene: key });
     try {
-      const r = await fetch(`${API}/api/flood?city=${encodeURIComponent(scene)}`);
-      const { showLiveResult } = await import("@/components/StoryMap");
-      showLiveResult(await r.json());
-      setDone(true);
+      const opt = LIVE_OPTIONS.find((o) => o.key === key) ?? LIVE_OPTIONS[0];
+      const url = mode === "live" ? `${API}/api/flood?city=${encodeURIComponent(key)}` : asset(`data/live/live_${opt.rec}.json`);
+      const [res, mod, live] = await Promise.all([fetch(url), import("@/components/StoryMap"), import("@/lib/live")]);
+      const sc = live.liveToScene(await res.json());
+      setMissing(sc.fromRecording);
+      await mod.showLive(sc);
+      setDone(key);
     } catch {
-      setState("replay");
+      if (mode === "live") setState("replay");
     } finally {
       setBusy(false);
     }
   };
-  if (state === "checking") return <div ref={root}><p className="mt-3 text-[13.5px] text-ink-3">Looking for the S.A.V.I.O.R server on this laptop…</p></div>;
-  if (state === "replay") {
+  useEffect(() => {
+    if (!seen) return;
+    const local = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    const ctl = new AbortController();
+    const replay = () => {
+      setState("replay");
+      void run("sar_assam_model", "replay"); // the replay draws the recorded Assam run straight away
+    };
+    if (!local || new URLSearchParams(window.location.search).has("replay")) {
+      queueMicrotask(replay);
+      return () => ctl.abort();
+    }
+    const t = setTimeout(() => ctl.abort(), 2500);
+    fetch(`${API}/`, { signal: ctl.signal, mode: "cors" })
+      .then((r) => (r.ok ? setState("live") : replay()))
+      .catch(() => replay())
+      .finally(() => clearTimeout(t));
+    return () => ctl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seen]);
+  if (state === "checking") {
     return (
-      <div className="mt-3 space-y-3 text-[13.5px] text-ink-2" data-live="replay">
-        <p className="flex items-start gap-2"><Radio className="mt-0.5 size-4 shrink-0 text-amber" /> Server not reachable, so this is the recorded run of the Assam scene: every zone routed at once, the cut-off zone pulsing.</p>
-        <p className="text-[12.5px] text-ink-3">To run it live on this laptop, start the API from the repo root and come back to this step:</p>
-        <pre className="overflow-x-auto rounded-lg border border-white/10 bg-black/40 px-3 py-2 font-mono text-[11.5px] text-ink">Clustering/.venv/bin/python story/live_server.py</pre>
+      <div ref={root} className="mt-3 space-y-2" data-live="checking">
+        <p className="text-[13.5px] text-ink-3">Looking for the S.A.V.I.O.R server on this laptop…</p>
+        <div className="shimmer h-9 w-full" />
       </div>
     );
   }
   return (
-    <div className="mt-3 space-y-3 text-[13.5px]" data-live="live">
-      <p className="flex items-center gap-2 text-savior"><Radio className="size-4" /> Connected to the local S.A.V.I.O.R API.</p>
+    <div className="mt-3 space-y-3 text-[13.5px]" data-live={state}>
+      {state === "live" ? (
+        <p className="flex items-center gap-2 text-savior"><Radio className="size-4" /> Connected to the local S.A.V.I.O.R API.</p>
+      ) : (
+        <p className="flex items-start gap-2 text-ink-2"><Radio className="mt-0.5 size-4 shrink-0 text-amber" /> Server not reachable, so this replays the API&rsquo;s recorded responses, drawn exactly as a live run would be.</p>
+      )}
       <div className="flex items-center gap-2">
-        <select value={scene} onChange={(e) => story.set({ liveScene: e.target.value })} className="flex-1 rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-ink">
-          <option value="sar_assam_model">Assam: Silghat-Kaliabor (flood)</option>
-          <option value="ls_wayanad_in_2024">Wayanad (landslide)</option>
+        <select value={scene} onChange={(e) => void run(e.target.value)} disabled={busy} className="flex-1 rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-ink" data-live-scene>
+          {LIVE_OPTIONS.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
         </select>
-        <button type="button" onClick={run} disabled={busy} className="rounded-lg bg-savior px-3 py-1.5 font-semibold text-[#05070b] disabled:opacity-50">
+        <button type="button" onClick={() => void run()} disabled={busy} className="rounded-lg bg-savior px-3 py-1.5 font-semibold text-[#05070b] disabled:opacity-50" data-live-run>
           {busy ? "Running…" : "Run"}
         </button>
       </div>
-      {done && <p className="text-ink-2">Live result drawn on the map. Click a zone for its route.</p>}
+      {busy && (
+        <div className="space-y-1.5" aria-hidden>
+          <div className="shimmer h-3 w-4/5" />
+          <div className="shimmer h-3 w-3/5" />
+        </div>
+      )}
+      {done && !busy && (
+        <p className="text-ink-2" data-live-done={done}>
+          Zones, routes and safe points drawn from the {state === "live" ? "API response" : "recorded response"}.
+          {missing.length > 0 && <span className="block text-[12.5px] text-ink-3">Not in the API response, drawn from the recorded scene: {missing.join(", ")}.</span>}
+        </p>
+      )}
+      {state === "replay" && (
+        <>
+          <p className="text-[12.5px] text-ink-3">To run it live on this laptop, start the API from the repo root and come back to this step:</p>
+          <pre className="overflow-x-auto rounded-lg border border-white/10 bg-black/40 px-3 py-2 font-mono text-[11.5px] text-ink">Clustering/.venv/bin/python story/live_server.py</pre>
+        </>
+      )}
     </div>
   );
 }

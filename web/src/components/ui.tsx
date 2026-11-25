@@ -4,8 +4,9 @@ import * as TooltipP from "@radix-ui/react-tooltip";
 import * as SliderP from "@radix-ui/react-slider";
 import { animate, useInView } from "framer-motion";
 import { Info } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { animationsOff, cn, getMetric, unitSuffix, type Metric } from "@/lib/core";
+import { sound } from "@/lib/sound";
 
 // ------------------------------------------------------------------ tooltip
 export function TipProvider({ children }: { children: ReactNode }) {
@@ -89,12 +90,13 @@ export function M({ id, unit = true, className }: { id: string; unit?: boolean; 
 
 const NUM = /^([+−-]?)(\d[\d,]*(?:\.\d+)?)$/;
 
-/** A big number that counts up once when it first comes into view (static when motion is off). */
+/** A big number that counts up once when it first comes into view (static when motion is off).
+ *  The count writes the text node directly (no React state per frame) and ticks softly. */
 export function Stat({ id, unit = true, className }: { id: string; unit?: boolean; className?: string }) {
   const m = getMetric(id);
   const ref = useRef<HTMLSpanElement>(null);
+  const num = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const [text, setText] = useState(m.display);
   const done = useRef(false);
 
   useEffect(() => {
@@ -107,23 +109,36 @@ export function Stat({ id, unit = true, className }: { id: string; unit?: boolea
     const target = Number(digits.replace(/,/g, ""));
     const fmt = (v: number) =>
       sign + v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: grouped });
+    const el = num.current;
+    let last = "";
     const ctl = animate(0, target, {
       duration: 1.1,
       ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => setText(fmt(v)),
-      onComplete: () => setText(m.display),
+      onUpdate: (v) => {
+        const t = fmt(v);
+        if (el && t !== last) {
+          el.textContent = t;
+          last = t;
+          sound.play("count");
+        }
+      },
+      onComplete: () => {
+        if (el) el.textContent = m.display;
+        sound.play("countEnd");
+      },
     });
     return () => {
       ctl.stop();
-      setText(m.display);
+      if (el) el.textContent = m.display;
     };
   }, [inView, m.display]);
 
+  const u = unit ? unitSuffix(m.unit) : "";
   return (
     <Tip content={<SourceCard m={m} />}>
       <span ref={ref} tabIndex={0} className={cn("metric tnum whitespace-nowrap", className)} data-m={id} data-u={unit ? 1 : 0} data-final={m.display}>
-        {text}
-        {unit && unitSuffix(m.unit) ? <span className="text-[0.62em] font-medium">{unitSuffix(m.unit)}</span> : ""}
+        <span ref={num}>{m.display}</span>
+        {u ? <span className="text-[0.62em] font-medium">{u}</span> : ""}
       </span>
     </Tip>
   );

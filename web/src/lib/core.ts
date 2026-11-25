@@ -141,11 +141,12 @@ export function useStory<T>(sel: (s: StoryState) => T): T {
   return useSyncExternalStore(story.subscribe, () => sel(story.get()), () => sel(story.get()));
 }
 
-/** Vehicle progress (metres along the route), written every animation frame. */
+/** Vehicle progress (metres along the route), written every animation frame. Read it with a
+ *  subscription that touches the DOM directly, never through React state. */
 export const progress = createStore<{ v: Record<string, number> }>({ v: {} });
-export function useProgress(key: string): number {
-  return useSyncExternalStore(progress.subscribe, () => progress.get().v[key] ?? -1, () => -1);
-}
+
+/** Chart hover: the route (progress key) and distance (m) to mark on the map; null = none. */
+export const cursor = createStore<{ key: string | null; d: number }>({ key: null, d: 0 });
 
 // ------------------------------------------------------------------ motion
 /** ?static freezes every animation at its end state (screenshots); reduced motion does the same. */

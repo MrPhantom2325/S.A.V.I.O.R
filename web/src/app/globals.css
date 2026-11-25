@@ -101,3 +101,164 @@ kbd {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------- motion budget
+   While the map camera moves, glass cards drop their backdrop blur (a blur over a moving WebGL
+   canvas repaints every frame) and use a near-opaque fill; the blur returns after moveend. */
+.glass {
+  transform: translateZ(0);
+  transition: background-color 0.35s ease;
+}
+html[data-moving] .glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgb(12 16 22 / 0.88);
+}
+html {
+  scroll-snap-type: y proximity;
+}
+section[data-index] {
+  scroll-snap-align: center;
+}
+
+/* ---------------------------------------------------------------- map marks */
+.map-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.2rem 0.6rem;
+  font: 500 12.5px/1.25 var(--font-sans);
+  color: var(--color-ink);
+  background: rgb(13 17 25 / 0.82);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.7);
+  pointer-events: auto;
+}
+.map-pill-savior { border-color: rgb(25 184 166 / 0.55); color: #c6f5ee; }
+.map-pill-danger { border-color: rgb(255 84 104 / 0.6); color: #ffd0d6; }
+.map-pill-blind { border-color: rgb(212 106 232 / 0.55); color: #f3d6fa; }
+.map-pill-muted { border-color: rgb(255 255 255 / 0.14); color: var(--color-ink-2); }
+
+/* MapLibre writes an inline opacity on the marker element itself (terrain occlusion), so marks
+   are shown and hidden on their children */
+.mk > div, .mk > svg { transition: opacity 0.45s ease; }
+.mk[data-hidden] > div, .mk[data-hidden] > svg { opacity: 0; }
+.mk[data-hidden], .mk[data-hidden] * { pointer-events: none !important; }
+
+/* zone badge: dark glass, tier ring, white rank */
+.zb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--zb);
+  height: var(--zb);
+  flex: none;
+}
+.zb-dot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: rgb(13 18 25 / 0.92);
+  border: 2px solid var(--tier);
+  color: #fff;
+  font: 700 calc(var(--zb) * 0.47) / 1 var(--font-sans);
+  box-shadow: 0 4px 14px -4px rgb(0 0 0 / 0.8);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.zb-selected .zb-dot { box-shadow: 0 0 0 4px rgb(25 184 166 / 0.35), 0 0 18px 2px rgb(25 184 166 / 0.55); }
+.zb-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 9999px;
+  border: 2px solid var(--tier);
+  animation: zb-pulse 2.6s ease-out infinite;
+}
+@keyframes zb-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.zb-pill {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  z-index: 3;
+  transform: translate(-6px, -50%);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.22rem 0.65rem;
+  font: 500 12.5px/1.25 var(--font-sans);
+  color: var(--color-ink);
+  background: rgb(13 17 25 / 0.92);
+  border: 1px solid var(--tier);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.zb:hover .zb-pill, .zb:focus-within .zb-pill { opacity: 1; transform: translate(0, -50%); }
+.zb-cut-ring {
+  position: absolute;
+  inset: -7px;
+  z-index: 0;
+  border-radius: 9999px;
+  border: 2.5px solid var(--color-danger);
+  box-shadow: 0 0 14px rgb(255 84 104 / 0.45);
+}
+.zb-cut-pill { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); z-index: 3; }
+
+/* safe-point pins */
+.pin { position: relative; display: inline-flex; align-items: center; }
+.pin-svg { filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.7)); }
+.pin-shape { fill: #0f1a1c; stroke: var(--color-savior); stroke-width: 2.2; }
+.pin-check { fill: none; stroke: #5ee6d4; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pin-old .pin-shape { fill: #161a21; stroke: #8b97ab; }
+.pin-x { fill: none; stroke: #ff8a98; stroke-width: 2.4; stroke-linecap: round; }
+.pin-label { position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
+.pin-left .pin-label { left: auto; right: calc(100% + 4px); }
+
+/* stop point */
+.stop-mark { position: relative; display: inline-flex; align-items: center; }
+.stop-glyph {
+  display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 9999px;
+  color: #fff; background: rgb(255 84 104 / 0.92); box-shadow: 0 0 0 3px rgb(255 84 104 / 0.25), 0 0 16px rgb(255 84 104 / 0.6);
+}
+.stop-label { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); }
+
+/* vehicle pucks */
+.puck {
+  width: 24px; height: 24px; border-radius: 9999px; display: flex; align-items: center; justify-content: center;
+  color: #fff; background: rgb(13 17 25 / 0.85); border: 2px solid var(--c);
+  box-shadow: 0 0 12px -2px var(--c), 0 3px 8px rgb(0 0 0 / 0.6);
+}
+
+/* 28-event dots */
+.ev { position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--d); height: var(--d); }
+.ev-dot { width: 100%; height: 100%; border-radius: 9999px; background: rgb(91 101 119 / 0.55); border: 2px solid #8b97ab; box-shadow: 0 2px 8px rgb(0 0 0 / 0.6); }
+.ev-blind .ev-dot { background: rgb(212 106 232 / 0.45); border-color: #e7a2f4; box-shadow: 0 0 12px rgb(212 106 232 / 0.5); }
+.ev-label { position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%); }
+
+/* leader line from a dodged zone badge back to its zone */
+.zm-lead { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zb-pulse::before { animation: none; opacity: 0; }
+}
+html[data-static] .zb-pulse::before { animation: none; opacity: 0; }
+
+/* skeleton shimmer (live run) */
+.shimmer {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.04) 0%, rgb(255 255 255 / 0.1) 50%, rgb(255 255 255 / 0.04) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
