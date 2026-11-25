@@ -616,7 +616,7 @@ def assam(offline):
     up = np.asarray(Image.fromarray(filled.astype(np.float32)).resize((W * kd, H * kd), Image.BILINEAR))
     mk = np.asarray(Image.fromarray(okg.astype(np.float32)).resize((W * kd, H * kd), Image.BILINEAR))
     up = gaussian_filter(up, sigma=kd * 0.5)
-    alpha = np.clip((gaussian_filter(mk, sigma=kd * 0.45) - 0.25) / 0.5, 0, 1)
+    alpha = np.clip((gaussian_filter(mk, sigma=kd * 1.1) - 0.12) / 0.55, 0, 1)   # ~20 px soft edge, chip edges too
     disp = np.zeros((*up.shape, 4), np.uint8)
     on = alpha > 0.01
     disp[on, :3] = colormap(up[on], DEPTH_STOPS)
@@ -1435,6 +1435,8 @@ def build_metrics(A, U, W, T, X=None, C=None, TR=None):
     aw = A["aware"]["stats"]
     metric("mos.flood_km2", A["meta"]["flood_km2"], "Flood in the 30 km window", **V, unit="km²")
     metric("mos.n_marks", aw["n_candidates"], "Flood marks (~150 m cells)", **V, display=f"{aw['n_candidates']:,}")
+    metric("mos.cell_m", float(A["meta"].get("stride_m", 152)), "Flood-mark cell size (the depth layer's pixels)", **V, unit="m",
+           display=f"{float(A['meta'].get('stride_m', 152)):.0f}")
     metric("mos.n_exposed", aw["n_wet"], "Marks within 500 m of a road", **V)
     metric("mos.n_zones", aw["n_zones"], "Priority zones", **V)
     metric("mos.n_noise", aw["n_noise"], "Marks labelled noise", **V)

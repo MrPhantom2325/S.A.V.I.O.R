@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-25T13:07:51Z",
+ "generated": "2026-11-25T13:31:31Z",
  "command": "Clustering/.venv/bin/python story/build_story_data.py",
- "git_head": "28a109f",
+ "git_head": "9c06a77",
  "metrics": {
   "team.authors": {
    "value": [
@@ -227,6 +227,19 @@
    "display": "2,437",
    "label": "Flood marks (~150 m cells)",
    "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "mos.cell_m": {
+   "value": 152.0,
+   "display": "152",
+   "label": "Flood-mark cell size (the depth layer's pixels)",
+   "unit": "m",
    "status": "verified",
    "source": {
     "path": null,
@@ -587,7 +600,7 @@
    "note": null
   },
   "speed.local_s": {
-   "value": 0.052,
+   "value": 0.05,
    "display": "0.05",
    "label": "Zoning + routing, re-run on the presentation laptop",
    "unit": "s",
