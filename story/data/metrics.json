@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-24T05:09:28Z",
+ "generated": "2026-11-25T09:32:43Z",
  "command": "Clustering/.venv/bin/python story/build_story_data.py",
- "git_head": "69aba01",
+ "git_head": "bc6e7bf",
  "metrics": {
   "team.authors": {
    "value": [
@@ -587,8 +587,8 @@
    "note": null
   },
   "speed.local_s": {
-   "value": 0.079,
-   "display": "0.08",
+   "value": 0.051,
+   "display": "0.05",
    "label": "Zoning + routing, re-run on the presentation laptop",
    "unit": "s",
    "status": "verified",
@@ -1491,7 +1491,7 @@
    "status": "sourced",
    "source": {
     "path": "story/build_story_data.py",
-    "line": 799,
+    "line": 827,
     "command": null
    },
    "note": "Replica of origin/test/accuracy:flood-management/sen1floods11.py:191"
@@ -1517,7 +1517,7 @@
    "status": "sourced",
    "source": {
     "path": "story/build_story_data.py",
-    "line": 1059,
+    "line": 1087,
     "command": null
    },
    "note": null
@@ -4267,6 +4267,19 @@
    "value": 68,
    "display": "68",
    "label": "Sen1Floods11 India chip footprints drawn",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "mos.n_chips_in_window": {
+   "value": 6,
+   "display": "6",
+   "label": "Sen1Floods11 India chips whose footprint intersects the 30 km routing window (meta.bbox)",
    "unit": null,
    "status": "verified",
    "source": {

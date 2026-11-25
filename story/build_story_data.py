@@ -577,6 +577,17 @@ def assam(offline):
     rr = np.clip(((n - water.lat.to_numpy()) / dy).astype(int), 0, H - 1)
     cc = np.clip(((water.lon.to_numpy() - w) / dx).astype(int), 0, W - 1)
     grid[rr, cc] = water.depth_cm.to_numpy(float)
+    # display only: the ~150 m mark stride and this grid's cell size beat against each other, so now and
+    # then a whole row/column of cells receives no mark and draws as a seam. Fill a NaN cell from its two
+    # neighbours when both sides (up/down or left/right) hold a mark. No metric reads this image.
+    up, dn = np.roll(grid, 1, 0), np.roll(grid, -1, 0)
+    lf, rt = np.roll(grid, 1, 1), np.roll(grid, -1, 1)
+    up[0], dn[-1], lf[:, 0], rt[:, -1] = np.nan, np.nan, np.nan, np.nan
+    hole = np.isnan(grid)
+    vert = hole & np.isfinite(up) & np.isfinite(dn)
+    horz = hole & ~vert & np.isfinite(lf) & np.isfinite(rt)
+    grid[vert] = (up[vert] + dn[vert]) / 2
+    grid[horz] = (lf[horz] + rt[horz]) / 2
     rgba = np.zeros((H, W, 4), np.uint8)
     ok = np.isfinite(grid)
     rgba[ok, :3] = colormap(grid[ok], DEPTH_STOPS)
@@ -593,6 +604,23 @@ def assam(offline):
     p = os.path.join(DATA, "assam", "assam2024_panels.jpg")
     im.save(p, quality=86, optimize=True)
     PRODUCED.append((rel(p), os.path.getsize(p)))
+    # the four plot areas on their own (the page shows them on a dark background with its own captions):
+    # find the non-white column and row runs of the figure
+    g = np.asarray(im.convert("L")) < 235
+
+    def runs(v):
+        on = np.concatenate([[False], v > 0.5, [False]])
+        d = np.diff(on.astype(int))
+        return list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]))
+    cols, rows = runs(g.mean(0)), runs(g.mean(1))
+    if len(cols) == 4 and rows:
+        r0, r1 = max(rows, key=lambda r: r[1] - r[0])
+        for i, (c0, c1) in enumerate(cols):
+            pi = os.path.join(DATA, "assam", f"assam2024_panel_{i}.jpg")
+            im.crop((int(c0), int(r0), int(c1), int(r1))).save(pi, quality=88, optimize=True)
+            PRODUCED.append((rel(pi), os.path.getsize(pi)))
+    else:
+        warn(f"assam2024 panels: expected 4 plot columns, found {len(cols)}; panel crops not written")
 
     # display imagery: Sentinel-1 RTC VV, 19 May vs 6 Jul 2024 (same S1A products as the model run)
     sar = {}
@@ -1655,6 +1683,8 @@ def build_metrics(A, U, W, T, X=None, C=None, TR=None):
                display=f"{r['aware']['cross']} of {r['aware']['routes']}")
     if C:
         metric("mos.n_chip_footprints", C["n"], "Sen1Floods11 India chip footprints drawn", **V)
+        metric("mos.n_chips_in_window", C["n_in_window"], "Sen1Floods11 India chips whose footprint intersects "
+               "the 30 km routing window (meta.bbox)", **V)
     if TR:
         metric("viz.terrain_tiles", TR["n"], "Wayanad terrain tiles (AWS Terrain Tiles, terrarium)", **V)
 
