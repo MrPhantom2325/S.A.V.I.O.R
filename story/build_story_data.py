@@ -153,6 +153,8 @@ def write_png(name, rgba, bounds=None):
         img = img.resize((round(img.size[0] * k), round(img.size[1] * k)), Image.NEAREST)
     if p.endswith(".jpg"):                      # opaque imagery: JPEG keeps the page light
         img.convert("L" if rgba.ndim == 2 or img.mode in ("L", "LA") else "RGB").save(p, quality=82, optimize=True)
+    elif p.endswith(".webp"):                   # display rasters: smaller and faster to decode than PNG
+        img.save(p, "WEBP", quality=88, method=6)
     else:
         img.save(p, optimize=True)
     PRODUCED.append((rel(p), os.path.getsize(p)))
@@ -161,6 +163,14 @@ def write_png(name, rgba, bounds=None):
         write_json(name.rsplit(".", 1)[0] + ".bounds.json",
                    {"bounds": [[s, w], [n, e]], "crs": "EPSG:4326", "size_px": list(img.size)})
     return p
+
+
+def feather(valid, px):
+    """Alpha 0..1 that ramps up over `px` pixels inside every edge of `valid` (soft chip edges)."""
+    from scipy.ndimage import distance_transform_edt
+    if not valid.any():
+        return valid.astype(np.float32)
+    return np.clip(distance_transform_edt(valid) / float(px), 0, 1).astype(np.float32)
 
 
 def fc(features):
@@ -596,6 +606,44 @@ def assam(offline):
     write_png("assam/depth.png", np.kron(rgba, np.ones((k, k, 1), np.uint8)), bbox)
     write_json("assam/depth_legend.json", {"stops_cm": DEPTH_STOPS, "cell_m": stride, "n_marks": int(len(water))})
 
+    # display-only water for the route-scale beats: the same depth grid, upsampled bilinearly with a
+    # light blur and a soft (feathered) edge, coloured with the same ramp. No metric reads it.
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    okg = np.isfinite(grid)
+    near = distance_transform_edt(~okg, return_distances=False, return_indices=True)
+    filled = grid[near[0], near[1]]                       # nearest mark under the gaps, masked below
+    kd = max(1, 1600 // max(H, W))
+    up = np.asarray(Image.fromarray(filled.astype(np.float32)).resize((W * kd, H * kd), Image.BILINEAR))
+    mk = np.asarray(Image.fromarray(okg.astype(np.float32)).resize((W * kd, H * kd), Image.BILINEAR))
+    up = gaussian_filter(up, sigma=kd * 0.5)
+    alpha = np.clip((gaussian_filter(mk, sigma=kd * 0.45) - 0.25) / 0.5, 0, 1)
+    disp = np.zeros((*up.shape, 4), np.uint8)
+    on = alpha > 0.01
+    disp[on, :3] = colormap(up[on], DEPTH_STOPS)
+    disp[..., 3] = (alpha * 215).astype(np.uint8)
+    write_png("assam/depth_display.webp", disp, bbox)
+
+    # the router's view of the roads: depth on every flooded edge, exactly as routing.compute_routes
+    # sets it (max of the two end nodes' _node_depth), and which edges are closed (> BLOCK_DEPTH_CM)
+    g = roads.get_graph(key)
+    gc = g.coords
+    lat0g = float(gc[:, 0].mean())
+    mxg = np.radians(1.0) * np.cos(np.radians(lat0g)) * 6371000.0
+    myg = np.radians(1.0) * 6371000.0
+    nd = routing._node_depth(gc, water.lon.to_numpy(float), water.lat.to_numpy(float), water.depth_cm.to_numpy(float),
+                             mxg, myg)
+    src_n = np.repeat(np.arange(g.n_nodes), np.diff(g.indptr))
+    ed = np.maximum(nd[src_n], nd[g.indices])
+    inb = ((gc[src_n, 1] > w) & (gc[src_n, 1] < e) & (gc[src_n, 0] > s) & (gc[src_n, 0] < n))
+    wet_feats = []
+    for i in np.nonzero((ed >= 10) & (src_n < g.indices) & inb)[0]:
+        a, b = src_n[i], g.indices[i]
+        wet_feats.append({"type": "Feature",
+                          "properties": {"depth_cm": round(float(ed[i])), "closed": bool(ed[i] > routing.BLOCK_DEPTH_CM)},
+                          "geometry": {"type": "LineString", "coordinates": [[r5(gc[a, 1]), r5(gc[a, 0])],
+                                                                             [r5(gc[b, 1]), r5(gc[b, 0])]]}})
+    write_json("assam/roads_wet.geojson", fc(wet_feats))
+
     # static panels of the July 2024 full-scene result (not georeferenced)
     im = Image.open(os.path.join(FLOOD, "figures", "assam_2024_resnet34_response.png")).convert("RGB")
     if max(im.size) > MAX_PX:
@@ -800,11 +848,12 @@ def mosaic_chips(A, offline):
             acc = np.where(np.isnan(acc), part, acc)
         v = np.clip((acc + 25.0) / 22.0, 0, 1)             # S1Hand VV is already dB; same -25..-3 dB stretch
         grey8 = (np.nan_to_num(v) * 255).astype(np.uint8)
-        write_png(name, np.dstack([grey8] * 3 + [np.where(np.isfinite(acc), 255, 0).astype(np.uint8)]), bbox)
+        a8 = (feather(np.isfinite(acc), 20) * 255).astype(np.uint8)  # ~20 px soft edge on every chip
+        write_png(name, np.dstack([grey8] * 3 + [a8]), bbox)
         return float(np.isfinite(acc).mean())
 
-    cover_all = backdrop("assam/sar_2016.png", ub, 1800)                 # all 68 chips (overview)
-    cover_win = backdrop("assam/sar_2016_window.png", (w, s, e, n), 1600)  # the 30 km routing window
+    cover_all = backdrop("assam/sar_2016.webp", ub, 1800)                 # all 68 chips (overview)
+    cover_win = backdrop("assam/sar_2016_window.webp", (w, s, e, n), 1600)  # the 30 km routing window
     inside = sum(1 for _, b in have if b[0] < e and b[2] > w and b[1] < n and b[3] > s)
     return dict(n=len(feats), bbox=ub, cover=round(cover_all, 3), cover_window=round(cover_win, 3), n_in_window=inside)
 
@@ -1220,7 +1269,12 @@ def landsat_pair(bbox, offline):
     lo, hi = np.nanpercentile(np.concatenate([v.ravel() for v in rgb.values()]), [2, 98])   # shared stretch
     for t, v in rgb.items():
         x = np.clip((v - lo) / (hi - lo), 0, 1) ** (1 / 1.4)
-        write_png(f"wayanad/landsat_{t}.png", (np.nan_to_num(x) * 255).astype(np.uint8), bbox)
+        rgb8 = (np.nan_to_num(x) * 255).astype(np.uint8)
+        write_png(f"wayanad/landsat_{t}.webp", rgb8, bbox)
+        write_png(f"wayanad/landsat_{t}.png", rgb8)       # the original story/ page still reads the PNGs
+        if t == "post":                         # map overlay: edges feathered so the scene sits in the page
+            write_png("wayanad/landsat_map.webp", np.dstack([rgb8, (feather(np.ones(rgb8.shape[:2], bool) & np.pad(
+                np.ones((rgb8.shape[0] - 2, rgb8.shape[1] - 2), bool), 1), 14) * 255).astype(np.uint8)]), bbox)
     ndvi = {t: (bands[t]["nir08"] - bands[t]["red"]) / np.maximum(bands[t]["nir08"] + bands[t]["red"], 1e-6)
             for t in bands}
     loss = ndvi["pre"] - ndvi["post"]
@@ -1670,6 +1724,21 @@ def build_metrics(A, U, W, T, X=None, C=None, TR=None):
                 metric(f"{pre}.{tag}_km", round(v["km"], 2), f"Zone {z}: {who} length", **V, unit="km",
                        display=f"{v['km']:.1f}")
         metric(f"{pre}.status", "cut off" if p.get("cut_off") else "routed", f"Zone {z}: routing result", **V)
+        stop = ((X or {}).get("vehicles", {}).get(str(z), {}).get("naive") or {}).get("stop")
+        if stop:
+            metric(f"{pre}.sp_stop_cm", stop["depth_cm"], f"Zone {z}: water depth where the shortest path first "
+                   "passes 2 m (where the animated vehicle stops)", **V, unit="m", display=f"{stop['depth_cm'] / 100:.1f}",
+                   exploratory=True, note="Route vertex sample from routing._node_depth (assam/profiles.json)")
+    # Wayanad zones (debris routing beats, live run): rank, name and tier for the zone badges
+    wz = json.load(open(os.path.join(DATA, "wayanad", "zones.geojson")))["features"]
+    for rank, f in enumerate(sorted(wz, key=lambda f: -f["properties"]["severity_score"]), 1):
+        p = f["properties"]
+        z = int(p["zone"])
+        metric(f"wzone.{z}.rank", rank, f"Wayanad zone {z}: severity rank", **V)
+        metric(f"wzone.{z}.name", p.get("name") or f"zone {z}", f"Wayanad zone {z}: nearest named place", **V)
+        metric(f"wzone.{z}.tier", p["tier"], f"Wayanad zone {z}: tier", **V)
+        metric(f"wzone.{z}.score", round(p["severity_score"], 3), f"Wayanad zone {z}: severity score (relative)", **V,
+               display=f"{p['severity_score']:.2f}")
     # per-scene numbers for the 28-scene map
     for r in json.load(open(os.path.join(DATA, "landslide_28_scenes.json")))["scenes"]:
         pre = f"ls28.s.{r['scene']}"

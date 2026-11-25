@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-25T09:32:43Z",
+ "generated": "2026-11-25T13:07:51Z",
  "command": "Clustering/.venv/bin/python story/build_story_data.py",
- "git_head": "bc6e7bf",
+ "git_head": "28a109f",
  "metrics": {
   "team.authors": {
    "value": [
@@ -587,7 +587,7 @@
    "note": null
   },
   "speed.local_s": {
-   "value": 0.051,
+   "value": 0.052,
    "display": "0.05",
    "label": "Zoning + routing, re-run on the presentation laptop",
    "unit": "s",
@@ -1491,7 +1491,7 @@
    "status": "sourced",
    "source": {
     "path": "story/build_story_data.py",
-    "line": 827,
+    "line": 876,
     "command": null
    },
    "note": "Replica of origin/test/accuracy:flood-management/sen1floods11.py:191"
@@ -1517,7 +1517,7 @@
    "status": "sourced",
    "source": {
     "path": "story/build_story_data.py",
-    "line": 1087,
+    "line": 1136,
     "command": null
    },
    "note": null
@@ -2105,6 +2105,20 @@
    },
    "note": null
   },
+  "zone.1.sp_stop_cm": {
+   "value": 259.0,
+   "display": "2.6",
+   "label": "Zone 1: water depth where the shortest path first passes 2 m (where the animated vehicle stops)",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": "Route vertex sample from routing._node_depth (assam/profiles.json)",
+   "exploratory": true
+  },
   "zone.4.rank": {
    "value": 2,
    "display": "2",
@@ -2221,6 +2235,20 @@
     "command": "Clustering/.venv/bin/python story/build_story_data.py"
    },
    "note": null
+  },
+  "zone.4.sp_stop_cm": {
+   "value": 267.3,
+   "display": "2.7",
+   "label": "Zone 4: water depth where the shortest path first passes 2 m (where the animated vehicle stops)",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": "Route vertex sample from routing._node_depth (assam/profiles.json)",
+   "exploratory": true
   },
   "zone.0.rank": {
    "value": 3,
@@ -2573,6 +2601,20 @@
    },
    "note": null
   },
+  "zone.5.sp_stop_cm": {
+   "value": 267.3,
+   "display": "2.7",
+   "label": "Zone 5: water depth where the shortest path first passes 2 m (where the animated vehicle stops)",
+   "unit": "m",
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": "Route vertex sample from routing._node_depth (assam/profiles.json)",
+   "exploratory": true
+  },
   "zone.3.rank": {
    "value": 6,
    "display": "6",
@@ -2798,6 +2840,110 @@
    "value": "routed",
    "display": "routed",
    "label": "Zone 2: routing result",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "wzone.1001.rank": {
+   "value": 1,
+   "display": "1",
+   "label": "Wayanad zone 1001: severity rank",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "wzone.1001.name": {
+   "value": "Punchiri Mattam Colony",
+   "display": "Punchiri Mattam Colony",
+   "label": "Wayanad zone 1001: nearest named place",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "wzone.1001.tier": {
+   "value": "Critical",
+   "display": "Critical",
+   "label": "Wayanad zone 1001: tier",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "wzone.1001.score": {
+   "value": 0.65,
+   "display": "0.65",
+   "label": "Wayanad zone 1001: severity score (relative)",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "wzone.1000.rank": {
+   "value": 2,
+   "display": "2",
+   "label": "Wayanad zone 1000: severity rank",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "wzone.1000.name": {
+   "value": "Mundakai",
+   "display": "Mundakai",
+   "label": "Wayanad zone 1000: nearest named place",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "wzone.1000.tier": {
+   "value": "High",
+   "display": "High",
+   "label": "Wayanad zone 1000: tier",
+   "unit": null,
+   "status": "verified",
+   "source": {
+    "path": null,
+    "line": null,
+    "command": "Clustering/.venv/bin/python story/build_story_data.py"
+   },
+   "note": null
+  },
+  "wzone.1000.score": {
+   "value": 0.35,
+   "display": "0.35",
+   "label": "Wayanad zone 1000: severity score (relative)",
    "unit": null,
    "status": "verified",
    "source": {
