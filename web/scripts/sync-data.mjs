@@ -39,6 +39,9 @@ for (const item of COPY) {
 
 // MapLibre 6 runs its tile parsing in a module worker; vendor it next to the page
 fs.mkdirSync(path.join(WEB, "public", "vendor"), { recursive: true });
+// recorded /api/flood responses (tests/fixtures, saved from story/live_server.py): the live beat's replay
+fs.mkdirSync(path.join(OUT, "live"), { recursive: true });
+for (const n of ["assam", "wayanad"]) fs.copyFileSync(path.join(WEB, "tests", "fixtures", `live_${n}.json`), path.join(OUT, "live", `live_${n}.json`));
 fs.copyFileSync(path.join(WEB, "node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs"), path.join(WEB, "public/vendor/maplibre-gl-worker.mjs"));
 
 // 2. metrics
