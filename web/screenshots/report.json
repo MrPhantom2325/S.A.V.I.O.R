@@ -1,6 +1,6 @@
 {
  "base": "http://localhost:3000",
- "started": "2026-11-24T05:45:59.623Z",
+ "started": "2026-11-25T09:44:23.010Z",
  "sizes": [
   "1920x1080",
   "1366x768"
@@ -24,6 +24,10 @@
      "sites-label": 2
     },
     "screenshot": "screenshots/1366x768/00_intro.jpg"
+   },
+   "390x844": {
+    "issues": [],
+    "screenshot": "screenshots/390x844/intro.jpg"
    }
   },
   "problem": {
@@ -93,14 +97,14 @@
   "assam-model": {
    "1920x1080": {
     "issues": [],
-    "numbers": 5,
+    "numbers": 6,
     "zones": 0,
     "labels": {},
     "screenshot": "screenshots/1920x1080/05_assam-model.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 5,
+    "numbers": 6,
     "zones": 0,
     "labels": {},
     "screenshot": "screenshots/1366x768/05_assam-model.jpg"
@@ -125,14 +129,14 @@
   "response-scene": {
    "1920x1080": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 8,
     "zones": 0,
     "labels": {},
     "screenshot": "screenshots/1920x1080/07_response-scene.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 8,
     "zones": 0,
     "labels": {},
     "screenshot": "screenshots/1366x768/07_response-scene.jpg"
@@ -177,7 +181,7 @@
   "shortest-trap": {
    "1920x1080": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 9,
     "zones": 1,
     "labels": {
      "a-zone-num": 1
@@ -186,18 +190,22 @@
    },
    "1366x768": {
     "issues": [],
-    "numbers": 7,
+    "numbers": 9,
     "zones": 1,
     "labels": {
      "a-zone-num": 1
     },
     "screenshot": "screenshots/1366x768/10_shortest-trap.jpg"
+   },
+   "390x844": {
+    "issues": [],
+    "screenshot": "screenshots/390x844/shortest-trap.jpg"
    }
   },
   "savior-route": {
    "1920x1080": {
     "issues": [],
-    "numbers": 4,
+    "numbers": 6,
     "zones": 1,
     "labels": {
      "a-safe-label": 1,
@@ -207,7 +215,7 @@
    },
    "1366x768": {
     "issues": [],
-    "numbers": 4,
+    "numbers": 6,
     "zones": 1,
     "labels": {
      "a-safe-label": 1,
@@ -222,7 +230,7 @@
     "numbers": 45,
     "zones": 7,
     "labels": {
-     "a-safe-label": 4,
+     "a-safe-label": 0,
      "a-zone-num": 7
     },
     "screenshot": "screenshots/1920x1080/12_all-zones.jpg"
@@ -232,10 +240,14 @@
     "numbers": 45,
     "zones": 7,
     "labels": {
-     "a-safe-label": 4,
+     "a-safe-label": 0,
      "a-zone-num": 7
     },
     "screenshot": "screenshots/1366x768/12_all-zones.jpg"
+   },
+   "390x844": {
+    "issues": [],
+    "screenshot": "screenshots/390x844/all-zones.jpg"
    }
   },
   "cut-off": {
@@ -351,14 +363,14 @@
   "ndvi": {
    "1920x1080": {
     "issues": [],
-    "numbers": 5,
+    "numbers": 6,
     "zones": 0,
     "labels": {},
     "screenshot": "screenshots/1920x1080/19_ndvi.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 5,
+    "numbers": 6,
     "zones": 0,
     "labels": {},
     "screenshot": "screenshots/1366x768/19_ndvi.jpg"
@@ -400,6 +412,10 @@
      "w-safe-new-label": 1
     },
     "screenshot": "screenshots/1366x768/21_refuge.jpg"
+   },
+   "390x844": {
+    "issues": [],
+    "screenshot": "screenshots/390x844/refuge.jpg"
    }
   },
   "debris-routes": {
@@ -428,7 +444,7 @@
     "numbers": 7,
     "zones": 0,
     "labels": {
-     "ls28-label": 24
+     "ls28-label": 13
     },
     "screenshot": "screenshots/1920x1080/23_28-events.jpg"
    },
@@ -437,7 +453,7 @@
     "numbers": 7,
     "zones": 0,
     "labels": {
-     "ls28-label": 24
+     "ls28-label": 12
     },
     "screenshot": "screenshots/1366x768/23_28-events.jpg"
    }
@@ -476,6 +492,10 @@
      "sites-label": 2
     },
     "screenshot": "screenshots/1366x768/25_side-by-side.jpg"
+   },
+   "390x844": {
+    "issues": [],
+    "screenshot": "screenshots/390x844/side-by-side.jpg"
    }
   },
   "live": {
@@ -570,20 +590,21 @@
  "offline": {
   "blocked_external_requests": 0,
   "loaded": {
-   "basemap": 102,
+   "basemap": 111,
    "glyphs": 11,
    "sprites": 2,
-   "terrain": 61,
+   "terrain": 63,
    "fonts": 2
   },
   "geist_font_loaded": true
  },
  "perf": {
-  "first_card_ms": 296,
-  "map_ready_ms": 1389,
+  "first_card_ms": 243,
+  "map_ready_ms": 867,
   "dom_interactive_ms": 66,
-  "load_ms": 219
+  "load_ms": 195
  },
+ "cancelled_requests": 12,
  "failures": [],
- "finished": "2026-11-24T05:48:10.397Z"
+ "finished": "2026-11-25T09:46:13.967Z"
 }

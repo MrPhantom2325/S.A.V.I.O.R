@@ -33,12 +33,15 @@ files. `npm run present` / `npm run serve` use `serve`, which answers range requ
 | `→` / `PageDown` | next beat (works with presentation clickers) |
 | `←` / `PageUp` | previous beat |
 | `Home` / `End` | first / last beat |
-| `P` | step counter on/off |
+| `S` | skip the optional beats that follow (for a short slot) |
+| `P` | step counter on/off (also marks optional beats) |
 | `F` | fullscreen |
 
 The top bar has chapter links (Intro, Assam, Routing, Wayanad, Close) and a progress line. Every
 beat has a URL hash for jumping straight to it during Q&A, for example `#cut-off`, `#what-if`,
-`#refuge`. There are 30 beats; at about 30 s each the walk-through fits a 15-minute slot.
+`#refuge`. There are 30 beats; at about 30 s each the walk-through fits a 15-minute slot. Four are
+marked optional (`problem`, `what-if`, `wayanad-landsat`, `india-next`): press `S` on the beat
+before one to jump past it.
 `?static` freezes all animations at their end state; `prefers-reduced-motion` does the same.
 
 ## Try it live
@@ -85,12 +88,15 @@ npm run verify
 - console errors or failed requests;
 - any on-screen number that differs from `metrics.json`;
 - "34 of 39", "0.751", "0.754" or UAV/drone text;
-- overlapping zone markers, or labels hidden behind the card or chart;
+- overlapping zone markers, or markers/labels hidden behind the card, the chart panel or the map
+  legend (on the world map the card column is masked, so labels under the mask don't count);
 - a 250 cm what-if run that differs from the published routing;
 - an offline pass (every non-localhost request blocked) that fails to load the basemap, glyphs,
   sprites, fonts or terrain.
 
-It also times the first beat and saves a few 390×844 phone screenshots. It launches Chromium
+It also times the first beat and checks five beats at 390×844 (no horizontal overflow, top bar fits,
+card below the map and within the screen). Tile requests that MapLibre itself cancels when the
+camera jumps (`net::ERR_ABORTED`) are counted, not failed. It launches Chromium
 with hardware GL (`--use-angle=metal`); software GL is too slow for the 3D terrain beats.
 
 ## Deploy (optional)

@@ -38,7 +38,11 @@ function watch(page, tag) {
     if (m.type() === "error") report.console_errors.push({ tag, text: m.text() });
   });
   page.on("pageerror", (e) => report.console_errors.push({ tag, text: String(e) }));
-  page.on("requestfailed", (r) => report.failed_requests.push({ tag, url: r.url(), error: r.failure()?.errorText }));
+  page.on("requestfailed", (r) => {
+    // MapLibre cancels in-flight tile range requests when the camera jumps on: not a load failure
+    if (r.failure()?.errorText === "net::ERR_ABORTED") report.cancelled_requests = (report.cancelled_requests ?? 0) + 1;
+    else report.failed_requests.push({ tag, url: r.url(), error: r.failure()?.errorText });
+  });
 }
 
 async function beatIds(page) {
@@ -76,8 +80,9 @@ async function checkBeat(page, id, w) {
     const r = (el) => (el ? el.getBoundingClientRect().toJSON() : null);
     const card = r(document.querySelector(`[data-beat="${beat}"]`));
     const panel = r(document.querySelector("[data-panel]"));
+    const legend = r(document.querySelector("[data-legend]"));
     const s = window.__savior;
-    if (!s) return { card, panel, zones: [], labels: {} };
+    if (!s) return { card, panel, legend, zones: [], labels: {} };
     const map = s.map;
     const proj = (f) => { const p = map.project(f.geometry.coordinates); return [p.x, p.y]; };
     const q = (layers) => { try { return map.queryRenderedFeatures({ layers: layers.filter((l) => map.getLayer(l)) }); } catch { return []; } };
@@ -87,7 +92,12 @@ async function checkBeat(page, id, w) {
     for (const l of ["a-safe-label", "a-zone-num", "sites-label", "w-places", "w-safe-old-label", "w-safe-new-label", "ls28-label"]) {
       if (map.getLayer(l) && map.getLayoutProperty(l, "visibility") === "visible") labels[l] = q([l]).map(proj);
     }
-    return { card, panel, zones, labels };
+    // the world map covers the card column with an opaque mask (it hides the wrapped world copy):
+    // labels under it are not visible, so they are not "behind the card"
+    const m = document.querySelector("[data-mask]");
+    const mask = m && Number(getComputedStyle(m).opacity) > 0.5 ? m.getBoundingClientRect().right - 0.12 * m.getBoundingClientRect().width : 0;
+    for (const [l, pts] of Object.entries(labels)) labels[l] = pts.filter((p) => !(mask && p[0] < mask)).map((p) => [p[0], p[1]]);
+    return { card, panel, legend, zones, labels };
   }, id);
   const inside = (p, rect, pad = 0) => rect && p[0] > rect.left - pad && p[0] < rect.right + pad && p[1] > rect.top - pad && p[1] < rect.bottom + pad;
   const onScreen = (p) => p[0] >= 0 && p[1] >= 56 && p[0] <= w.w && p[1] <= w.h;
@@ -96,10 +106,11 @@ async function checkBeat(page, id, w) {
   for (let i = 0; i < zs.length; i++) {
     for (let j = i + 1; j < zs.length; j++) {
       const d = Math.hypot(zs[i][0] - zs[j][0], zs[i][1] - zs[j][1]);
-      if (d < 26) issues.push(`zone markers overlap (${d.toFixed(0)} px apart)`);
+      if (d < 30) issues.push(`zone markers overlap (${d.toFixed(0)} px apart)`);
     }
     if (inside(zs[i], geo.card, 12)) issues.push("a zone marker is hidden behind the card");
     if (inside(zs[i], geo.panel, 12)) issues.push("a zone marker is hidden behind the chart panel");
+    if (inside(zs[i], geo.legend, 12)) issues.push("a zone marker is hidden behind the map legend");
   }
   for (const [layer, pts] of Object.entries(geo.labels)) {
     for (const p of pts.filter(onScreen)) {
@@ -230,6 +241,21 @@ async function run() {
     for (const id of ["intro", "shortest-trap", "all-zones", "refuge", "side-by-side"]) {
       await gotoBeat(page, id);
       await page.screenshot({ path: path.join(dir, `${id}.jpg`), type: "jpeg", quality: 70 });
+      // phone layout: nothing wider than the screen, the top bar fits, the card stays below the map
+      const m = await page.evaluate((beat) => {
+        const r = (el) => el?.getBoundingClientRect();
+        const header = [...document.querySelectorAll("header button, header span")].filter((e) => e.getClientRects().length).map((e) => r(e).right);
+        const card = r(document.querySelector(`[data-beat="${beat}"]`));
+        const map = r(document.querySelector("[aria-label=Map]"));
+        return { sw: document.documentElement.scrollWidth, vw: window.innerWidth, headerRight: Math.max(...header), cardTop: card.top, cardBottom: card.bottom, mapBottom: map.bottom, vh: window.innerHeight };
+      }, id);
+      const iss = [];
+      if (m.sw > m.vw) iss.push(`page is ${m.sw} px wide on a ${m.vw} px screen`);
+      if (m.headerRight > m.vw) iss.push("top bar overflows the screen");
+      if (m.cardTop < m.mapBottom - 2) iss.push(`card overlaps the map (${Math.round(m.mapBottom - m.cardTop)} px)`);
+      if (m.cardBottom > m.vh + 1) iss.push("card runs past the bottom of the screen");
+      (report.beats[id] ??= {})["390x844"] = { issues: iss, screenshot: path.join("screenshots/390x844", `${id}.jpg`) };
+      for (const x of iss) fail.push(`[390x844] ${id}: ${x}`);
     }
     await ctx.close();
   }
