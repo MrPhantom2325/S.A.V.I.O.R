@@ -114,12 +114,7 @@ html[data-moving] .glass {
   -webkit-backdrop-filter: none;
   background: rgb(12 16 22 / 0.88);
 }
-html {
-  scroll-snap-type: y proximity;
-}
-section[data-index] {
-  scroll-snap-align: center;
-}
+/* no CSS scroll snap: wheel/touch/keys step one beat at a time (Story.tsx) */
 
 /* ---------------------------------------------------------------- map marks */
 .map-pill {

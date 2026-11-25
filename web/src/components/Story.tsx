@@ -53,9 +53,12 @@ export default function Story() {
   const col = useRef<HTMLDivElement | null>(null);
   const activeRef = useRef(0);
   const lockUntil = useRef(0); // ignore the observer while a programmatic scroll settles
+  // wheel / touch: one beat per gesture (accumulate to 60 px), then ignore input for 700 ms
+  const input = useRef({ acc: 0, last: 0, stepped: false, lock: 0, lastInput: "", touchY: null as number | null });
   const desktop = useDesktop();
   const beat = BEATS[active];
   const scene = BEATS[view.i].scene;
+  const chapterTitle = useStory((st) => st.chapterTitle);
 
   // width of the card column -> map padding and visual area
   useEffect(() => {
@@ -73,13 +76,13 @@ export default function Story() {
         if (performance.now() < lockUntil.current) return;
         for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index));
       },
-      { rootMargin: "-48% 0px -48% 0px" },
+      { rootMargin: "-50% 0px -50% 0px", threshold: 0 }, // the section crossing the viewport centre line
     );
     sections.current.forEach((s) => s && io.observe(s));
     return () => io.disconnect();
   }, []);
 
-  // the map follows the active beat 120 ms later: fast scrolling applies one scene, not every one
+  // the map follows the active beat 300 ms later: one scene per step, never one per scroll position
   useEffect(() => {
     const apply = () => {
       const prev = viewRef.current;
@@ -90,7 +93,8 @@ export default function Story() {
       apply();
       return;
     }
-    const t = window.setTimeout(apply, 120);
+    // the map waits until the card's 420 ms scroll has mostly landed: the scroll keeps the main thread
+    const t = window.setTimeout(apply, 300);
     return () => window.clearTimeout(t);
   }, [active]);
 
@@ -104,11 +108,30 @@ export default function Story() {
     else sound.play("tick");
   }, [active]);
 
+  // time-based scroll (420 ms, ease-out): it always lands on time, even while the map drops frames
+  const scrollAnim = useRef(0);
   const go = useCallback((i: number, instant = false) => {
     const j = Math.max(0, Math.min(BEATS.length - 1, i));
-    lockUntil.current = performance.now() + (instant || animationsOff() ? 150 : 1100);
+    const fast = instant || animationsOff();
+    lockUntil.current = performance.now() + (fast ? 150 : 600);
+    input.current.lock = performance.now() + 700; // a key step also absorbs a following wheel burst
     setActive(j);
-    sections.current[j]?.scrollIntoView({ behavior: instant || animationsOff() ? "auto" : "smooth", block: "center" });
+    const sec = sections.current[j];
+    if (!sec) return;
+    const r = sec.getBoundingClientRect();
+    const target = Math.max(0, window.scrollY + r.top + r.height / 2 - window.innerHeight / 2);
+    cancelAnimationFrame(scrollAnim.current);
+    if (fast) {
+      window.scrollTo(0, target);
+      return;
+    }
+    const y0 = window.scrollY, t0 = performance.now(), ms = 420;
+    const tick = (now: number) => {
+      const f = Math.min(1, (now - t0) / ms);
+      window.scrollTo(0, y0 + (target - y0) * (1 - Math.pow(1 - f, 3)));
+      if (f < 1) scrollAnim.current = requestAnimationFrame(tick);
+    };
+    scrollAnim.current = requestAnimationFrame(tick);
   }, []);
 
   // deep link: #beat-id (also when the hash is edited during Q&A)
@@ -120,6 +143,71 @@ export default function Story() {
     jump();
     window.addEventListener("hashchange", jump);
     return () => window.removeEventListener("hashchange", jump);
+  }, [go]);
+
+  // Scrolling: the page never scrolls natively between beats. A wheel or swipe gesture steps exactly
+  // one beat; inner scrollers (a tall card, the zone table) keep the wheel while they can still
+  // scroll in that direction. The only lock is time-based, so nothing can stay stuck.
+  useEffect(() => {
+    const canScroll = (t: EventTarget | null, dy: number) => {
+      for (let el = t as HTMLElement | null; el && el !== document.body; el = el.parentElement) {
+        const st = getComputedStyle(el);
+        if (!/(auto|scroll)/.test(st.overflowY) || el.scrollHeight <= el.clientHeight + 1) continue;
+        if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+      }
+      return false;
+    };
+    // `at` is the input's own timestamp (same clock as performance.now()): an event sent during the
+    // lock but handled after it, because the page was busy, still belongs to the locked window
+    const step = (dir: number, how: string, at = performance.now()) => {
+      const s = input.current;
+      s.lastInput = how;
+      if (at < s.lock || s.stepped) return;
+      s.stepped = true;
+      s.acc = 0;
+      go(activeRef.current + dir);
+    };
+    const onWheel = (e: WheelEvent) => {
+      const s = input.current;
+      const t = e.target as HTMLElement;
+      // live beat: Ctrl/Cmd + wheel zooms the map (MapLibre handles it); elsewhere it stays browser zoom
+      if (e.ctrlKey || e.metaKey) return;
+      if (t.closest("select")) return;
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+      if (canScroll(t, dy)) return; // the card or table scrolls itself
+      e.preventDefault();
+      // gaps are measured on the events' own timestamps: wheel events queued behind a busy frame
+      // still belong to the same gesture (trackpad momentum keeps the gaps short)
+      if (e.timeStamp - s.last > 300) {
+        s.acc = 0;
+        // a gesture that starts while a step is still settling is absorbed whole
+        s.stepped = e.timeStamp < s.lock;
+      }
+      s.last = e.timeStamp;
+      s.acc += dy;
+      s.lastInput = `wheel ${Math.round(dy)} (acc ${Math.round(s.acc)})`;
+      if (Math.abs(s.acc) >= 60) step(Math.sign(s.acc), `wheel ${s.acc > 0 ? "down" : "up"}`, e.timeStamp);
+    };
+    const onTouchStart = (e: TouchEvent) => {
+      input.current.touchY = e.touches[0]?.clientY ?? null;
+      input.current.stepped = performance.now() < input.current.lock;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const y0 = input.current.touchY;
+      const y = e.touches[0]?.clientY;
+      if (y0 == null || y == null || (e.target as HTMLElement).closest("[data-map], select, input")) return;
+      if (canScroll(e.target, y0 - y)) return;
+      e.preventDefault();
+      if (Math.abs(y0 - y) >= 60) step(Math.sign(y0 - y), "swipe");
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+    };
   }, [go]);
 
   // sound needs a user gesture; then M toggles it
@@ -138,8 +226,9 @@ export default function Story() {
       const t = e.target as HTMLElement;
       if (t.closest("input, select, textarea, [role=slider]") || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key;
-      if (k === "ArrowRight" || k === "PageDown") go(activeRef.current + 1);
-      else if (k === "ArrowLeft" || k === "PageUp") go(activeRef.current - 1);
+      input.current.lastInput = `key ${k}`;
+      if (k === "ArrowRight" || k === "PageDown" || k === "ArrowDown" || k === " ") go(activeRef.current + 1);
+      else if (k === "ArrowLeft" || k === "PageUp" || k === "ArrowUp") go(activeRef.current - 1);
       else if (k === "Home") go(0);
       else if (k === "End") go(BEATS.length - 1);
       else if (k === "p" || k === "P") setCounter((c) => !c);
@@ -199,7 +288,7 @@ export default function Story() {
 
       {/* chapter title card (interstitial beats): fades in while the camera travels */}
       <AnimatePresence>
-        {beat.interstitial && desktop && (
+        {beat.interstitial && desktop && chapterTitle && (
           <motion.div
             key={`title-${beat.id}`}
             className="pointer-events-none fixed inset-x-0 top-[30vh] z-20 flex justify-center px-6"
@@ -213,6 +302,8 @@ export default function Story() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <DebugOverlay active={active} view={view.i} lockUntil={lockUntil} input={input} />
 
       <TopBar active={active} onChapter={(c) => go(chapterStart(c))} onStep={(d) => go(activeRef.current + d)} />
 
@@ -343,4 +434,35 @@ function TopBar({ active, onChapter, onStep }: { active: number; onChapter: (c: 
       </div>
     </header>
   );
+}
+
+/** ?debug=1: the active beat, the map's beat, locks and the last input, to diagnose "stuck" reports. */
+function DebugOverlay({ active, view, lockUntil, input }: {
+  active: number; view: number; lockUntil: React.RefObject<number>;
+  input: React.RefObject<{ acc: number; stepped: boolean; lock: number; lastInput: string }>;
+}) {
+  const ref = useRef<HTMLPreElement>(null);
+  const [on] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("debug") === "1");
+  useEffect(() => {
+    if (!on) return;
+    const id = window.setInterval(() => {
+      const now = performance.now();
+      const s = input.current;
+      const settled = (window as unknown as { __saviorSettled?: boolean }).__saviorSettled;
+      if (ref.current) {
+        ref.current.textContent = [
+          `beat     ${active} ${BEATS[active]?.id}`,
+          `map      ${view} ${BEATS[view]?.id}${settled ? " (settled)" : " (moving)"}`,
+          `observer ${Math.max(0, Math.round(lockUntil.current - now))} ms lock`,
+          `input    ${Math.max(0, Math.round(s.lock - now))} ms lock${s.stepped ? ", gesture used" : ""}`,
+          `last     ${s.lastInput || "-"}`,
+          `scrollY  ${Math.round(window.scrollY)}`,
+          `camera   ${document.documentElement.hasAttribute("data-moving") ? "moving" : "still"}`,
+        ].join("\n");
+      }
+    }, 100);
+    return () => window.clearInterval(id);
+  }, [on, active, view, lockUntil, input]);
+  if (!on) return null;
+  return <pre ref={ref} className="fixed right-3 bottom-3 z-50 rounded-lg bg-black/80 px-3 py-2 font-mono text-[11px] leading-snug text-[#9ef0b0]" data-debug />;
 }
