@@ -139,6 +139,18 @@ export const BEATS: Beat[] = [
 
   // ------------------------------------------------------------------ chapter 1: Assam
   {
+    id: "chapter-1", chapter: "assam", kicker: "", interstitial: true,
+    title: (
+      <div className="space-y-2">
+        <p className="kicker">Chapter 1</p>
+        <p className="text-[clamp(28px,2.6vw,44px)] leading-tight font-semibold tracking-tight text-ink">Assam floods, <M id="a24.post_date" /></p>
+        <p className="text-[15px] text-ink-2">Monsoon floods on the Brahmaputra: radar through the cloud, a flood map, then zones and routes to safe ground.</p>
+      </div>
+    ),
+    body: null,
+    scene: { camera: "assam-region", layers: ["a-window"], title: true },
+  },
+  {
     id: "assam", chapter: "assam", kicker: "Chapter 1 · Assam floods", title: "Monsoon floods on the Brahmaputra",
     body: (
       <>
@@ -337,7 +349,7 @@ export const BEATS: Beat[] = [
       </div>
     ),
     body: null,
-    scene: { camera: "wayanad-3d", layers: ["arc", "w-hillshade", "w-landsat"], terrain: true },
+    scene: { camera: "wayanad-3d", layers: ["arc", "w-hillshade", "w-landsat"], terrain: true, title: true },
   },
 
   // ------------------------------------------------------------------ chapter 2: Wayanad
@@ -423,7 +435,7 @@ export const BEATS: Beat[] = [
         <Caveat><M id="ls.safe_new" /> is outside this debris path, but was itself hit by a deadly landslide on <M id="ls.puthumala_date" /> (<M id="ls.puthumala_dead" /> lives lost). Safe points are geometric; checking them against official relief camps is a next step.</Caveat>
       </>
     ),
-    scene: { camera: "wayanad-3d", layers: ["w-hillshade", "w-landsat", "w-slides", "w-roads", "w-runout-cells", "w-runout-nodes", "w-safe-old", "w-safe-new"], terrain: true, anim: "safe-move" },
+    scene: { camera: "wayanad-3d", layers: ["w-hillshade", "w-landsat", "w-slides", "w-roads", "w-runout-cells", "w-runout-nodes", "w-safe-old", "w-safe-new", "w-move"], terrain: true, anim: "safe-move" },
     legend: (
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-ink-2">
         <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#6ec8ff]" />runout path</span>

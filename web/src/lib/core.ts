@@ -115,6 +115,8 @@ export interface StoryState {
   zone: number | null;        // zone picked in the all-zones table
   block: number;              // what-if block depth (cm)
   liveScene: string;
+  /** chapter title card: shown until the chapter flight lands */
+  chapterTitle: boolean;
 }
 type Listener = () => void;
 
@@ -136,7 +138,7 @@ function createStore<S extends object>(init: S) {
   };
 }
 
-export const story = createStore<StoryState>({ beat: 0, zone: null, block: 250, liveScene: "sar_assam_model" });
+export const story = createStore<StoryState>({ beat: 0, zone: null, block: 250, liveScene: "sar_assam_model", chapterTitle: true });
 export function useStory<T>(sel: (s: StoryState) => T): T {
   return useSyncExternalStore(story.subscribe, () => sel(story.get()), () => sel(story.get()));
 }

@@ -112,8 +112,8 @@ export function Stat({ id, unit = true, className }: { id: string; unit?: boolea
     const el = num.current;
     let last = "";
     const ctl = animate(0, target, {
-      duration: 1.1,
-      ease: [0.16, 1, 0.3, 1],
+      duration: 0.9,
+      ease: [0.33, 1, 0.68, 1], // ease-out cubic: no long crawl near the final value
       onUpdate: (v) => {
         const t = fmt(v);
         if (el && t !== last) {
