@@ -1,6 +1,6 @@
 {
  "base": "http://localhost:3000",
- "started": "2026-11-25T16:35:03.838Z",
+ "started": "2026-11-26T06:22:32.148Z",
  "sizes": [
   "1920x1080",
   "1366x768"
@@ -542,254 +542,1723 @@
  "console_errors": [],
  "failed_requests": [],
  "checks": {
+  "route_geometry": {
+   "shortest-trap@1920": [
+    {
+     "zone": "0",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "0",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "1",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "naive",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "naive",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    }
+   ],
+   "savior-route@1920": [
+    {
+     "zone": "0",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "0",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "1",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "savior",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "naive",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "savior",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "naive",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    }
+   ],
+   "all-zones@1920": [
+    {
+     "zone": "0",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "0",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "1",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    }
+   ],
+   "trade-off@1920": [
+    {
+     "zone": "0",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "0",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "1",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    }
+   ],
+   "shortest-trap@1366": [
+    {
+     "zone": "0",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "0",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "1",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "naive",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "naive",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    }
+   ],
+   "savior-route@1366": [
+    {
+     "zone": "0",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "0",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "1",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "savior",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "naive",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "savior",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "naive",
+     "from": "trail",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    }
+   ],
+   "all-zones@1366": [
+    {
+     "zone": "0",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "0",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "1",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    }
+   ],
+   "trade-off@1366": [
+    {
+     "zone": "0",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "0",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "1",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "2",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "3",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "4",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "5",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "savior",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    },
+    {
+     "zone": "6",
+     "kind": "naive",
+     "from": "run",
+     "samples": 10,
+     "worst_px": 0
+    }
+   ]
+  },
   "wayanad_geometry": {
    "wayanad@1920": {
     "marks": [],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
    },
    "wayanad-model@1920": {
     "marks": [],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
    },
    "ndvi@1920": {
     "marks": [],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
    },
    "runout@1920": {
     "marks": [],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
    },
    "refuge@1920": {
     "marks": [
      {
       "id": "w-safe-old",
       "gpu": [
-       1216,
-       745
+       1046,
+       695
       ],
-      "dpx": 1.8,
-      "x": 1217,
-      "y": 744,
+      "dpx": 1.2,
+      "x": 1047,
+      "y": 694,
       "onScreen": true
      },
      {
       "id": "w-safe-new",
       "gpu": [
-       1404,
-       722
+       1252,
+       741
       ],
-      "dpx": 2,
-      "x": 1406,
-      "y": 723,
+      "dpx": 1.1,
+      "x": 1252,
+      "y": 742,
       "onScreen": true
      }
     ],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": {
+     "head_px": 481,
+     "tip_to_pin_px": 3.2,
+     "pin": [
+      1252,
+      742
+     ]
+    }
    },
    "debris-routes@1920": {
     "marks": [
      {
       "id": "w-safe-new",
       "gpu": [
-       1326,
-       709
+       1385,
+       692
       ],
-      "dpx": 0,
-      "x": 1326,
-      "y": 709,
+      "dpx": 1.1,
+      "x": 1385,
+      "y": 693,
       "onScreen": true
      },
      {
       "id": "wzone-1001",
       "gpu": [
-       1317,
-       472
+       1271,
+       473
       ],
-      "dpx": 1.1,
-      "x": 1318,
-      "y": 472,
+      "dpx": 1.5,
+      "x": 1272,
+      "y": 473,
       "onScreen": true
      },
      {
       "id": "wzone-1000",
       "gpu": [
-       1251,
-       534
+       1237,
+       548
       ],
-      "dpx": 0.8,
-      "x": 1252,
-      "y": 534,
+      "dpx": 1.1,
+      "x": 1238,
+      "y": 547,
       "onScreen": true
      },
      {
       "id": "puck",
       "gpu": [
-       1342,
-       463
+       1289,
+       459
       ],
-      "dpx": 0.9,
-      "x": 1343,
-      "y": 463,
+      "dpx": 0.7,
+      "x": 1290,
+      "y": 459,
       "onScreen": true
      },
      {
       "id": "puck",
       "gpu": [
-       1326,
-       709
+       1385,
+       692
       ],
-      "dpx": 0,
-      "x": 1326,
-      "y": 709,
+      "dpx": 1.1,
+      "x": 1385,
+      "y": 693,
       "onScreen": true
      },
      {
       "id": "stop mark",
       "gpu": [
-       1342,
-       463
+       1289,
+       459
       ],
-      "dpx": 0.9,
-      "x": 1343,
-      "y": 463,
+      "dpx": 0.7,
+      "x": 1290,
+      "y": 459,
       "onScreen": true
      }
     ],
     "routes": [
      {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "trail",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "trail",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
       "zone": "1001",
+      "kind": "savior",
+      "from": "trail",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "trail",
       "samples": 10,
       "worst_px": 0
      }
-    ]
+    ],
+    "arrow": null
    },
    "honest-wayanad@1920": {
     "marks": [],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
    },
    "wayanad@1366": {
     "marks": [],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
    },
    "wayanad-model@1366": {
     "marks": [],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
    },
    "ndvi@1366": {
     "marks": [],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
    },
    "runout@1366": {
     "marks": [],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
    },
    "refuge@1366": {
     "marks": [
      {
       "id": "w-safe-old",
       "gpu": [
-       875,
-       528
+       760,
+       492
       ],
-      "dpx": 0.1,
-      "x": 875,
-      "y": 528,
+      "dpx": 1,
+      "x": 761,
+      "y": 492,
       "onScreen": true
      },
      {
       "id": "w-safe-new",
       "gpu": [
-       1002,
-       512
+       899,
+       524
       ],
-      "dpx": 1.1,
-      "x": 1003,
-      "y": 513,
+      "dpx": 0.7,
+      "x": 900,
+      "y": 524,
       "onScreen": true
      }
     ],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": {
+     "head_px": 193,
+     "tip_to_pin_px": 3.2,
+     "pin": [
+      900,
+      524
+     ]
+    }
    },
    "debris-routes@1366": {
     "marks": [
      {
       "id": "w-safe-new",
       "gpu": [
-       971,
-       559
+       1034,
+       534
       ],
-      "dpx": 0.9,
-      "x": 971,
-      "y": 560,
+      "dpx": 1.4,
+      "x": 1035,
+      "y": 535,
       "onScreen": true
      },
      {
       "id": "wzone-1001",
       "gpu": [
-       958,
-       315
+       913,
+       310
       ],
       "dpx": 1,
-      "x": 959,
-      "y": 315,
+      "x": 914,
+      "y": 310,
       "onScreen": true
      },
      {
       "id": "wzone-1000",
       "gpu": [
-       893,
-       378
+       880,
+       384
       ],
-      "dpx": 1.1,
-      "x": 894,
-      "y": 377,
+      "dpx": 1.3,
+      "x": 881,
+      "y": 383,
       "onScreen": true
      },
      {
       "id": "puck",
       "gpu": [
-       983,
-       307
+       932,
+       297
       ],
-      "dpx": 0.2,
-      "x": 983,
-      "y": 307,
+      "dpx": 0.7,
+      "x": 932,
+      "y": 296,
       "onScreen": true
      },
      {
       "id": "puck",
       "gpu": [
-       971,
-       559
+       1034,
+       534
       ],
-      "dpx": 0.9,
-      "x": 971,
-      "y": 560,
+      "dpx": 1.4,
+      "x": 1035,
+      "y": 535,
       "onScreen": true
      },
      {
       "id": "stop mark",
       "gpu": [
-       983,
-       307
+       932,
+       297
       ],
-      "dpx": 0.2,
-      "x": 983,
-      "y": 307,
+      "dpx": 0.7,
+      "x": 932,
+      "y": 296,
       "onScreen": true
      }
     ],
     "routes": [
      {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "trail",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "trail",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
       "zone": "1001",
+      "kind": "savior",
+      "from": "trail",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "trail",
       "samples": 10,
       "worst_px": 0
      }
-    ]
+    ],
+    "arrow": null
    },
    "honest-wayanad@1366": {
     "marks": [],
-    "routes": []
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
+   },
+   "wayanad@animated": {
+    "marks": [],
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
+   },
+   "wayanad-model@animated": {
+    "marks": [],
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
+   },
+   "ndvi@animated": {
+    "marks": [],
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
+   },
+   "runout@animated": {
+    "marks": [],
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
+   },
+   "refuge@animated": {
+    "marks": [
+     {
+      "id": "w-safe-old",
+      "gpu": [
+       1046,
+       695
+      ],
+      "dpx": 1.2,
+      "x": 1047,
+      "y": 694,
+      "onScreen": true
+     },
+     {
+      "id": "w-safe-new",
+      "gpu": [
+       1252,
+       741
+      ],
+      "dpx": 1.1,
+      "x": 1252,
+      "y": 742,
+      "onScreen": true
+     }
+    ],
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "run",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": {
+     "head_px": 481,
+     "tip_to_pin_px": 3.2,
+     "pin": [
+      1252,
+      742
+     ]
+    }
+   },
+   "debris-routes@animated": {
+    "marks": [
+     {
+      "id": "w-safe-new",
+      "gpu": [
+       1385,
+       692
+      ],
+      "dpx": 1.1,
+      "x": 1385,
+      "y": 693,
+      "onScreen": true
+     },
+     {
+      "id": "wzone-1001",
+      "gpu": [
+       1271,
+       473
+      ],
+      "dpx": 1.5,
+      "x": 1272,
+      "y": 473,
+      "onScreen": true
+     },
+     {
+      "id": "wzone-1000",
+      "gpu": [
+       1237,
+       548
+      ],
+      "dpx": 1.1,
+      "x": 1238,
+      "y": 547,
+      "onScreen": true
+     },
+     {
+      "id": "puck",
+      "gpu": [
+       1289,
+       459
+      ],
+      "dpx": 0.7,
+      "x": 1290,
+      "y": 459,
+      "onScreen": true
+     },
+     {
+      "id": "puck",
+      "gpu": [
+       1385,
+       692
+      ],
+      "dpx": 1.1,
+      "x": 1385,
+      "y": 693,
+      "onScreen": true
+     },
+     {
+      "id": "stop mark",
+      "gpu": [
+       1289,
+       459
+      ],
+      "dpx": 0.7,
+      "x": 1290,
+      "y": 459,
+      "onScreen": true
+     }
+    ],
+    "routes": [
+     {
+      "zone": "1000",
+      "kind": "savior",
+      "from": "trail",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1000",
+      "kind": "naive",
+      "from": "trail",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "savior",
+      "from": "trail",
+      "samples": 10,
+      "worst_px": 0
+     },
+     {
+      "zone": "1001",
+      "kind": "naive",
+      "from": "trail",
+      "samples": 10,
+      "worst_px": 0
+     }
+    ],
+    "arrow": null
    }
   },
   "whatif_250_equals_published": {
@@ -797,6 +2266,16 @@
    "whatif.b250.n_cut == mos.n_cutoff": true,
    "whatif.b250.n_routed == mos.n_routed": true,
    "whatif.b250.wet100_km == route.wet100_da_km": true
+  },
+  "animated_wayanad": {
+   "chapter-2": [],
+   "wayanad": [],
+   "wayanad-landsat": [],
+   "wayanad-model": [],
+   "ndvi": [],
+   "runout": [],
+   "refuge": [],
+   "debris-routes": []
   },
   "audit_cross_reference": {
    "checked": 27,
@@ -806,796 +2285,835 @@
  "offline": {
   "blocked_external_requests": 0,
   "loaded": {
-   "basemap": 157,
-   "glyphs": 11,
+   "basemap": 224,
+   "glyphs": 13,
    "sprites": 2,
-   "terrain": 58,
+   "terrain": 97,
    "fonts": 2
   },
   "geist_font_loaded": true
  },
  "perf": {
-  "first_card_ms": 197,
-  "map_ready_ms": 752,
-  "dom_interactive_ms": 49,
-  "load_ms": 155
+  "first_card_ms": 338,
+  "map_ready_ms": 1585,
+  "dom_interactive_ms": 138,
+  "load_ms": 257
  },
- "cancelled_requests": 3,
+ "cancelled_requests": 162,
  "failures": [],
- "finished": "2026-11-25T16:36:13.873Z",
+ "finished": "2026-11-26T06:24:56.191Z",
  "perf_transitions": {
   "before": {
-   "measured": "2026-11-25T13:51:00.102Z",
+   "measured": "2026-11-26T06:12:40.335Z",
    "viewport": "1920x1080",
+   "headed": true,
+   "uncapped": false,
+   "base": "http://localhost:3001",
    "rows": [
     {
      "from": "intro",
      "to": "problem",
-     "frames": 135,
-     "ms": 2220,
+     "frames": 41,
+     "ms": 647,
      "p50": 16.7,
      "p95": 16.8,
-     "max": 16.8,
+     "max": 17.4,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "problem",
      "to": "how-it-works",
-     "frames": 133,
-     "ms": 2215,
+     "frames": 39,
+     "ms": 640,
      "p50": 16.7,
      "p95": 16.8,
-     "max": 16.8,
+     "max": 17.6,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "how-it-works",
-     "to": "assam",
-     "frames": 150,
-     "ms": 2512,
+     "to": "chapter-1",
+     "frames": 197,
+     "ms": 3447,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
+     "p95": 17.6,
+     "max": 66.6,
+     "dropped": 6,
+     "over50": 1
+    },
+    {
+     "from": "chapter-1",
+     "to": "assam",
+     "frames": 135,
+     "ms": 2254,
+     "p50": 16.7,
+     "p95": 17.3,
+     "max": 17.8,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "assam",
      "to": "assam-radar",
-     "frames": 149,
-     "ms": 2501,
+     "frames": 133,
+     "ms": 2330,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 33.3,
-     "dropped": 1,
+     "p95": 32.6,
+     "max": 34.2,
+     "dropped": 6,
      "over50": 0
     },
     {
      "from": "assam-radar",
      "to": "assam-model",
-     "frames": 148,
-     "ms": 2480,
+     "frames": 134,
+     "ms": 2251,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
+     "p95": 17.6,
+     "max": 33.4,
+     "dropped": 1,
      "over50": 0
     },
     {
      "from": "assam-model",
      "to": "unit-bug",
-     "frames": 148,
-     "ms": 2471,
+     "frames": 135,
+     "ms": 2251,
      "p50": 16.7,
      "p95": 16.8,
-     "max": 16.8,
+     "max": 17.7,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "unit-bug",
      "to": "response-scene",
-     "frames": 145,
-     "ms": 2477,
+     "frames": 134,
+     "ms": 2251,
      "p50": 16.7,
      "p95": 16.8,
-     "max": 50.1,
-     "dropped": 2,
-     "over50": 1
+     "max": 33.4,
+     "dropped": 1,
+     "over50": 0
     },
     {
      "from": "response-scene",
      "to": "depth",
-     "frames": 148,
-     "ms": 2464,
+     "frames": 134,
+     "ms": 2240,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
+     "p95": 16.8,
+     "max": 17.7,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "depth",
      "to": "zones",
-     "frames": 150,
-     "ms": 2517,
+     "frames": 68,
+     "ms": 1143,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
+     "p95": 17,
+     "max": 17.7,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "zones",
      "to": "shortest-trap",
-     "frames": 335,
-     "ms": 5587,
+     "frames": 445,
+     "ms": 7474,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 33.3,
-     "dropped": 1,
+     "p95": 17.4,
+     "max": 33.4,
+     "dropped": 3,
      "over50": 0
     },
     {
      "from": "shortest-trap",
      "to": "savior-route",
-     "frames": 555,
-     "ms": 9265,
+     "frames": 489,
+     "ms": 8171,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
+     "p95": 17.4,
+     "max": 32.9,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "savior-route",
      "to": "all-zones",
-     "frames": 150,
-     "ms": 2500,
+     "frames": 110,
+     "ms": 1835,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
+     "p95": 16.8,
+     "max": 16.9,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "all-zones",
      "to": "cut-off",
-     "frames": 171,
-     "ms": 2885,
+     "frames": 140,
+     "ms": 2340,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 50,
-     "dropped": 2,
+     "p95": 17.2,
+     "max": 17.7,
+     "dropped": 0,
      "over50": 0
     },
     {
      "from": "cut-off",
      "to": "trade-off",
-     "frames": 149,
-     "ms": 2499,
+     "frames": 135,
+     "ms": 2259,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
+     "p95": 16.9,
+     "max": 17.7,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "trade-off",
      "to": "what-if",
-     "frames": 150,
-     "ms": 2516,
+     "frames": 67,
+     "ms": 1123,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
+     "p95": 17.4,
+     "max": 17.7,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "what-if",
+     "to": "chapter-2",
+     "frames": 370,
+     "ms": 6476,
+     "p50": 16.7,
+     "p95": 17.7,
+     "max": 66.7,
+     "dropped": 14,
+     "over50": 1
+    },
+    {
+     "from": "chapter-2",
      "to": "wayanad",
-     "frames": 67,
-     "ms": 3240,
-     "p50": 33.3,
-     "p95": 133.3,
-     "max": 216.7,
-     "dropped": 47,
-     "over50": 18
+     "frames": 130,
+     "ms": 2717,
+     "p50": 16.7,
+     "p95": 33.4,
+     "max": 50,
+     "dropped": 30,
+     "over50": 0
     },
     {
      "from": "wayanad",
      "to": "wayanad-landsat",
-     "frames": 147,
-     "ms": 2473,
+     "frames": 122,
+     "ms": 2542,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 50,
-     "dropped": 3,
-     "over50": 0
+     "p95": 34.3,
+     "max": 50.9,
+     "dropped": 26,
+     "over50": 2
     },
     {
      "from": "wayanad-landsat",
      "to": "wayanad-model",
-     "frames": 98,
-     "ms": 2764,
-     "p50": 33.3,
-     "p95": 66.7,
-     "max": 100.1,
-     "dropped": 50,
-     "over50": 6
+     "frames": 140,
+     "ms": 2571,
+     "p50": 16.7,
+     "p95": 33.3,
+     "max": 50,
+     "dropped": 12,
+     "over50": 0
     },
     {
      "from": "wayanad-model",
      "to": "ndvi",
-     "frames": 104,
-     "ms": 2482,
+     "frames": 140,
+     "ms": 2519,
      "p50": 16.7,
-     "p95": 50,
-     "max": 100,
-     "dropped": 33,
-     "over50": 4
+     "p95": 33.3,
+     "max": 50,
+     "dropped": 9,
+     "over50": 0
     },
     {
      "from": "ndvi",
      "to": "runout",
-     "frames": 102,
-     "ms": 6573,
-     "p50": 33.4,
-     "p95": 150,
-     "max": 150.1,
-     "dropped": 85,
-     "over50": 34
+     "frames": 304,
+     "ms": 5763,
+     "p50": 16.7,
+     "p95": 33.4,
+     "max": 50.1,
+     "dropped": 36,
+     "over50": 3
     },
     {
      "from": "runout",
      "to": "refuge",
-     "frames": 91,
-     "ms": 4813,
-     "p50": 33.3,
-     "p95": 150,
-     "max": 216.6,
-     "dropped": 65,
-     "over50": 24
+     "frames": 204,
+     "ms": 3896,
+     "p50": 16.7,
+     "p95": 33.4,
+     "max": 50,
+     "dropped": 27,
+     "over50": 0
     },
     {
      "from": "refuge",
      "to": "debris-routes",
-     "frames": 184,
-     "ms": 8905,
-     "p50": 50.1,
-     "p95": 83.4,
-     "max": 233.4,
-     "dropped": 110,
-     "over50": 92
+     "frames": 483,
+     "ms": 8812,
+     "p50": 16.7,
+     "p95": 33.3,
+     "max": 83.3,
+     "dropped": 32,
+     "over50": 4
     },
     {
      "from": "debris-routes",
      "to": "28-events",
-     "frames": 139,
-     "ms": 2484,
+     "frames": 132,
+     "ms": 2603,
      "p50": 16.7,
      "p95": 33.4,
-     "max": 66.6,
-     "dropped": 8,
+     "max": 50.2,
+     "dropped": 19,
      "over50": 2
     },
     {
      "from": "28-events",
      "to": "honest-wayanad",
-     "frames": 150,
-     "ms": 2516,
+     "frames": 146,
+     "ms": 2705,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
+     "p95": 33.3,
+     "max": 50.1,
+     "dropped": 14,
+     "over50": 1
     },
     {
      "from": "honest-wayanad",
      "to": "side-by-side",
-     "frames": 148,
-     "ms": 2465,
+     "frames": 201,
+     "ms": 3440,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 33.4,
-     "dropped": 2,
-     "over50": 0
+     "p95": 17.6,
+     "max": 66.7,
+     "dropped": 4,
+     "over50": 1
     },
     {
      "from": "side-by-side",
      "to": "live",
-     "frames": 497,
-     "ms": 8294,
+     "frames": 120,
+     "ms": 2239,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
-     "dropped": 0,
+     "p95": 33.3,
+     "max": 49.8,
+     "dropped": 11,
      "over50": 0
     },
     {
      "from": "live",
      "to": "limits",
-     "frames": 151,
-     "ms": 2517,
+     "frames": 133,
+     "ms": 2241,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
-     "dropped": 0,
+     "p95": 17.5,
+     "max": 33.4,
+     "dropped": 2,
      "over50": 0
     },
     {
      "from": "limits",
      "to": "india-next",
-     "frames": 134,
-     "ms": 2235,
+     "frames": 38,
+     "ms": 632,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
+     "p95": 17.7,
+     "max": 17.8,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "india-next",
      "to": "thanks",
-     "frames": 134,
-     "ms": 2227,
+     "frames": 39,
+     "ms": 653,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
+     "p95": 17.6,
+     "max": 17.6,
      "dropped": 0,
      "over50": 0
     }
    ],
    "slowest": [
     {
+     "from": "wayanad",
+     "to": "wayanad-landsat",
+     "frames": 122,
+     "ms": 2542,
+     "p50": 16.7,
+     "p95": 34.3,
+     "max": 50.9,
+     "dropped": 26,
+     "over50": 2
+    },
+    {
+     "from": "chapter-2",
+     "to": "wayanad",
+     "frames": 130,
+     "ms": 2717,
+     "p50": 16.7,
+     "p95": 33.4,
+     "max": 50,
+     "dropped": 30,
+     "over50": 0
+    },
+    {
      "from": "ndvi",
      "to": "runout",
-     "frames": 102,
-     "ms": 6573,
-     "p50": 33.4,
-     "p95": 150,
-     "max": 150.1,
-     "dropped": 85,
-     "over50": 34
+     "frames": 304,
+     "ms": 5763,
+     "p50": 16.7,
+     "p95": 33.4,
+     "max": 50.1,
+     "dropped": 36,
+     "over50": 3
     },
     {
      "from": "runout",
      "to": "refuge",
-     "frames": 91,
-     "ms": 4813,
-     "p50": 33.3,
-     "p95": 150,
-     "max": 216.6,
-     "dropped": 65,
-     "over50": 24
+     "frames": 204,
+     "ms": 3896,
+     "p50": 16.7,
+     "p95": 33.4,
+     "max": 50,
+     "dropped": 27,
+     "over50": 0
     },
     {
-     "from": "what-if",
-     "to": "wayanad",
-     "frames": 67,
-     "ms": 3240,
-     "p50": 33.3,
-     "p95": 133.3,
-     "max": 216.7,
-     "dropped": 47,
-     "over50": 18
-    },
-    {
-     "from": "refuge",
-     "to": "debris-routes",
-     "frames": 184,
-     "ms": 8905,
-     "p50": 50.1,
-     "p95": 83.4,
-     "max": 233.4,
-     "dropped": 110,
-     "over50": 92
-    },
-    {
-     "from": "wayanad-landsat",
-     "to": "wayanad-model",
-     "frames": 98,
-     "ms": 2764,
-     "p50": 33.3,
-     "p95": 66.7,
-     "max": 100.1,
-     "dropped": 50,
-     "over50": 6
+     "from": "debris-routes",
+     "to": "28-events",
+     "frames": 132,
+     "ms": 2603,
+     "p50": 16.7,
+     "p95": 33.4,
+     "max": 50.2,
+     "dropped": 19,
+     "over50": 2
     }
    ]
   },
   "after": {
-   "measured": "2026-11-25T13:53:44.140Z",
+   "measured": "2026-11-26T06:22:07.436Z",
    "viewport": "1920x1080",
+   "headed": true,
+   "uncapped": false,
+   "base": "http://localhost:3000",
    "rows": [
     {
      "from": "intro",
      "to": "problem",
-     "frames": 28,
-     "ms": 467,
+     "frames": 41,
+     "ms": 541,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
+     "p95": 18.6,
+     "max": 50,
+     "dropped": 2,
      "over50": 0
     },
     {
      "from": "problem",
      "to": "how-it-works",
-     "frames": 28,
-     "ms": 459,
+     "frames": 41,
+     "ms": 671,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
+     "p95": 16.9,
+     "max": 18.4,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "how-it-works",
-     "to": "assam",
-     "frames": 196,
-     "ms": 3273,
+     "to": "chapter-1",
+     "frames": 188,
+     "ms": 3449,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
+     "p95": 18.7,
+     "max": 83.4,
+     "dropped": 8,
+     "over50": 3
+    },
+    {
+     "from": "chapter-1",
+     "to": "assam",
+     "frames": 135,
+     "ms": 2260,
+     "p50": 16.7,
+     "p95": 17.7,
+     "max": 18.7,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "assam",
      "to": "assam-radar",
-     "frames": 124,
-     "ms": 2064,
+     "frames": 126,
+     "ms": 2497,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
+     "p95": 34.8,
+     "max": 51.5,
+     "dropped": 16,
+     "over50": 2
     },
     {
      "from": "assam-radar",
      "to": "assam-model",
-     "frames": 124,
-     "ms": 2067,
+     "frames": 111,
+     "ms": 2239,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
+     "p95": 34.1,
+     "max": 68.6,
+     "dropped": 15,
+     "over50": 3
     },
     {
      "from": "assam-model",
      "to": "unit-bug",
      "frames": 124,
-     "ms": 2074,
+     "ms": 2270,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
-     "dropped": 0,
+     "p95": 33.3,
+     "max": 50,
+     "dropped": 7,
      "over50": 0
     },
     {
      "from": "unit-bug",
      "to": "response-scene",
-     "frames": 124,
-     "ms": 2075,
+     "frames": 119,
+     "ms": 2230,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
+     "p95": 33.4,
+     "max": 99,
+     "dropped": 10,
+     "over50": 2
     },
     {
      "from": "response-scene",
      "to": "depth",
-     "frames": 124,
-     "ms": 2074,
+     "frames": 131,
+     "ms": 2246,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
-     "dropped": 0,
+     "p95": 18.6,
+     "max": 33.4,
+     "dropped": 2,
      "over50": 0
     },
     {
      "from": "depth",
      "to": "zones",
-     "frames": 58,
-     "ms": 968,
+     "frames": 69,
+     "ms": 1141,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
+     "p95": 18.6,
+     "max": 18.7,
      "dropped": 0,
      "over50": 0
     },
     {
      "from": "zones",
      "to": "shortest-trap",
-     "frames": 438,
-     "ms": 7313,
+     "frames": 418,
+     "ms": 7531,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
+     "p95": 31.9,
+     "max": 68.6,
+     "dropped": 19,
+     "over50": 2
     },
     {
      "from": "shortest-trap",
      "to": "savior-route",
-     "frames": 1220,
-     "ms": 20353,
+     "frames": 486,
+     "ms": 8151,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
-    },
-    {
-     "from": "savior-route",
-     "to": "all-zones",
-     "frames": 1222,
-     "ms": 20354,
-     "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
-    },
-    {
-     "from": "all-zones",
-     "to": "cut-off",
-     "frames": 132,
-     "ms": 2168,
-     "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
-    },
-    {
-     "from": "cut-off",
-     "to": "trade-off",
-     "frames": 1222,
-     "ms": 20395,
-     "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
-    },
-    {
-     "from": "trade-off",
-     "to": "what-if",
-     "frames": 56,
-     "ms": 889,
-     "p50": 16.7,
-     "p95": 16.8,
-     "max": 100,
-     "dropped": 1,
-     "over50": 1
-    },
-    {
-     "from": "what-if",
-     "to": "chapter-2",
-     "frames": 333,
-     "ms": 5642,
-     "p50": 16.7,
-     "p95": 16.8,
-     "max": 50,
-     "dropped": 4,
-     "over50": 0
-    },
-    {
-     "from": "chapter-2",
-     "to": "wayanad",
-     "frames": 144,
-     "ms": 2414,
-     "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
-    },
-    {
-     "from": "wayanad",
-     "to": "wayanad-landsat",
-     "frames": 133,
-     "ms": 2284,
-     "p50": 16.7,
-     "p95": 16.8,
+     "p95": 18.6,
      "max": 49.9,
      "dropped": 3,
      "over50": 0
     },
     {
-     "from": "wayanad-landsat",
-     "to": "wayanad-model",
-     "frames": 143,
-     "ms": 2399,
+     "from": "savior-route",
+     "to": "all-zones",
+     "frames": 110,
+     "ms": 1783,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
+     "p95": 18.4,
+     "max": 18.7,
      "dropped": 0,
      "over50": 0
     },
     {
+     "from": "all-zones",
+     "to": "cut-off",
+     "frames": 125,
+     "ms": 2257,
+     "p50": 16.7,
+     "p95": 33.3,
+     "max": 48.6,
+     "dropped": 8,
+     "over50": 0
+    },
+    {
+     "from": "cut-off",
+     "to": "trade-off",
+     "frames": 134,
+     "ms": 2265,
+     "p50": 16.7,
+     "p95": 18.6,
+     "max": 32.3,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "trade-off",
+     "to": "what-if",
+     "frames": 64,
+     "ms": 1106,
+     "p50": 16.7,
+     "p95": 33.3,
+     "max": 35.3,
+     "dropped": 6,
+     "over50": 0
+    },
+    {
+     "from": "what-if",
+     "to": "chapter-2",
+     "frames": 345,
+     "ms": 6613,
+     "p50": 16.7,
+     "p95": 33.4,
+     "max": 66.3,
+     "dropped": 31,
+     "over50": 7
+    },
+    {
+     "from": "chapter-2",
+     "to": "wayanad",
+     "frames": 40,
+     "ms": 657,
+     "p50": 16.7,
+     "p95": 18.3,
+     "max": 18.6,
+     "dropped": 0,
+     "over50": 0
+    },
+    {
+     "from": "wayanad",
+     "to": "wayanad-landsat",
+     "frames": 41,
+     "ms": 696,
+     "p50": 16.7,
+     "p95": 18.6,
+     "max": 33.4,
+     "dropped": 1,
+     "over50": 0
+    },
+    {
+     "from": "wayanad-landsat",
+     "to": "wayanad-model",
+     "frames": 92,
+     "ms": 2636,
+     "p50": 18.3,
+     "p95": 51.7,
+     "max": 131.6,
+     "dropped": 36,
+     "over50": 8
+    },
+    {
      "from": "wayanad-model",
      "to": "ndvi",
-     "frames": 136,
-     "ms": 2292,
+     "frames": 132,
+     "ms": 2599,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 33.3,
-     "dropped": 1,
+     "p95": 33.3,
+     "max": 35.4,
+     "dropped": 21,
      "over50": 0
     },
     {
      "from": "ndvi",
      "to": "runout",
-     "frames": 331,
-     "ms": 5623,
+     "frames": 304,
+     "ms": 5734,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 33.4,
-     "dropped": 5,
-     "over50": 0
+     "p95": 33.4,
+     "max": 51.9,
+     "dropped": 30,
+     "over50": 1
     },
     {
      "from": "runout",
      "to": "refuge",
-     "frames": 221,
-     "ms": 3730,
+     "frames": 128,
+     "ms": 2253,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 66.6,
-     "dropped": 5,
+     "p95": 33.3,
+     "max": 51.9,
+     "dropped": 8,
      "over50": 1
     },
     {
      "from": "refuge",
      "to": "debris-routes",
-     "frames": 511,
-     "ms": 8633,
+     "frames": 485,
+     "ms": 8816,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 66.8,
-     "dropped": 8,
-     "over50": 2
+     "p95": 31.8,
+     "max": 116.7,
+     "dropped": 24,
+     "over50": 3
     },
     {
      "from": "debris-routes",
      "to": "28-events",
-     "frames": 124,
-     "ms": 2056,
+     "frames": 160,
+     "ms": 3212,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 33.4,
-     "dropped": 2,
-     "over50": 0
+     "p95": 49.6,
+     "max": 66.7,
+     "dropped": 18,
+     "over50": 4
     },
     {
      "from": "28-events",
      "to": "honest-wayanad",
-     "frames": 194,
-     "ms": 3295,
+     "frames": 228,
+     "ms": 4881,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 50.1,
-     "dropped": 2,
-     "over50": 1
+     "p95": 49.9,
+     "max": 67.3,
+     "dropped": 37,
+     "over50": 8
     },
     {
      "from": "honest-wayanad",
      "to": "side-by-side",
-     "frames": 196,
-     "ms": 3248,
-     "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
+     "frames": 182,
+     "ms": 4099,
+     "p50": 16.8,
+     "p95": 50,
+     "max": 114.8,
+     "dropped": 43,
+     "over50": 6
     },
     {
      "from": "side-by-side",
      "to": "live",
-     "frames": 1220,
-     "ms": 20382,
-     "p50": 16.7,
-     "p95": 16.7,
-     "max": 50,
-     "dropped": 1,
-     "over50": 0
+     "frames": 126,
+     "ms": 3073,
+     "p50": 17.1,
+     "p95": 51.9,
+     "max": 200.1,
+     "dropped": 24,
+     "over50": 8
     },
     {
      "from": "live",
      "to": "limits",
-     "frames": 120,
-     "ms": 2008,
+     "frames": 102,
+     "ms": 2317,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 100,
-     "dropped": 2,
-     "over50": 1
+     "p95": 50,
+     "max": 83.4,
+     "dropped": 21,
+     "over50": 5
     },
     {
      "from": "limits",
      "to": "india-next",
-     "frames": 27,
-     "ms": 452,
+     "frames": 42,
+     "ms": 714,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
+     "p95": 18.7,
+     "max": 33.2,
+     "dropped": 2,
      "over50": 0
     },
     {
      "from": "india-next",
      "to": "thanks",
-     "frames": 27,
-     "ms": 451,
+     "frames": 49,
+     "ms": 841,
      "p50": 16.7,
-     "p95": 16.7,
-     "max": 16.8,
+     "p95": 18.7,
+     "max": 18.7,
      "dropped": 0,
      "over50": 0
     }
    ],
    "slowest": [
     {
-     "from": "intro",
-     "to": "problem",
-     "frames": 28,
-     "ms": 467,
-     "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
+     "from": "side-by-side",
+     "to": "live",
+     "frames": 126,
+     "ms": 3073,
+     "p50": 17.1,
+     "p95": 51.9,
+     "max": 200.1,
+     "dropped": 24,
+     "over50": 8
     },
     {
-     "from": "problem",
-     "to": "how-it-works",
-     "frames": 28,
-     "ms": 459,
-     "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
+     "from": "wayanad-landsat",
+     "to": "wayanad-model",
+     "frames": 92,
+     "ms": 2636,
+     "p50": 18.3,
+     "p95": 51.7,
+     "max": 131.6,
+     "dropped": 36,
+     "over50": 8
     },
     {
-     "from": "assam",
-     "to": "assam-radar",
-     "frames": 124,
-     "ms": 2064,
-     "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
+     "from": "honest-wayanad",
+     "to": "side-by-side",
+     "frames": 182,
+     "ms": 4099,
+     "p50": 16.8,
+     "p95": 50,
+     "max": 114.8,
+     "dropped": 43,
+     "over50": 6
     },
     {
-     "from": "unit-bug",
-     "to": "response-scene",
-     "frames": 124,
-     "ms": 2075,
+     "from": "live",
+     "to": "limits",
+     "frames": 102,
+     "ms": 2317,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
+     "p95": 50,
+     "max": 83.4,
+     "dropped": 21,
+     "over50": 5
     },
     {
-     "from": "depth",
-     "to": "zones",
-     "frames": 58,
-     "ms": 968,
+     "from": "28-events",
+     "to": "honest-wayanad",
+     "frames": 228,
+     "ms": 4881,
      "p50": 16.7,
-     "p95": 16.8,
-     "max": 16.8,
-     "dropped": 0,
-     "over50": 0
+     "p95": 49.9,
+     "max": 67.3,
+     "dropped": 37,
+     "over50": 8
     }
    ]
   },
@@ -3743,6 +5261,358 @@
      "over50": 0
     }
    ]
+  },
+  "wayanad_before_uncapped": {
+   "measured": "2026-11-26T06:18:52.534Z",
+   "viewport": "1920x1080",
+   "headed": true,
+   "uncapped": true,
+   "base": "http://localhost:3001",
+   "rows": [
+    {
+     "from": "what-if",
+     "to": "chapter-2",
+     "frames": 840,
+     "ms": 6820,
+     "p50": 0.4,
+     "p95": 39.8,
+     "max": 318.1,
+     "dropped": 58,
+     "over50": 29
+    },
+    {
+     "from": "chapter-2",
+     "to": "wayanad",
+     "frames": 569,
+     "ms": 2272,
+     "p50": 0.7,
+     "p95": 27.7,
+     "max": 69,
+     "dropped": 20,
+     "over50": 4
+    },
+    {
+     "from": "wayanad",
+     "to": "wayanad-landsat",
+     "frames": 350,
+     "ms": 2587,
+     "p50": 1.6,
+     "p95": 42.5,
+     "max": 117.2,
+     "dropped": 28,
+     "over50": 10
+    },
+    {
+     "from": "wayanad-landsat",
+     "to": "wayanad-model",
+     "frames": 859,
+     "ms": 2710,
+     "p50": 0.4,
+     "p95": 24.7,
+     "max": 53,
+     "dropped": 17,
+     "over50": 2
+    },
+    {
+     "from": "wayanad-model",
+     "to": "ndvi",
+     "frames": 604,
+     "ms": 2599,
+     "p50": 1.1,
+     "p95": 26,
+     "max": 59.2,
+     "dropped": 11,
+     "over50": 2
+    },
+    {
+     "from": "ndvi",
+     "to": "runout",
+     "frames": 7257,
+     "ms": 5809,
+     "p50": 0.3,
+     "p95": 1,
+     "max": 68.2,
+     "dropped": 25,
+     "over50": 6
+    },
+    {
+     "from": "runout",
+     "to": "refuge",
+     "frames": 523,
+     "ms": 4247,
+     "p50": 2,
+     "p95": 41.7,
+     "max": 69.4,
+     "dropped": 53,
+     "over50": 11
+    },
+    {
+     "from": "refuge",
+     "to": "debris-routes",
+     "frames": 1017,
+     "ms": 9307,
+     "p50": 3.8,
+     "p95": 34.2,
+     "max": 92,
+     "dropped": 53,
+     "over50": 19
+    },
+    {
+     "from": "debris-routes",
+     "to": "28-events",
+     "frames": 1091,
+     "ms": 2713,
+     "p50": 0.7,
+     "p95": 10.6,
+     "max": 291.3,
+     "dropped": 19,
+     "over50": 9
+    },
+    {
+     "from": "28-events",
+     "to": "honest-wayanad",
+     "frames": 1009,
+     "ms": 3461,
+     "p50": 0.5,
+     "p95": 20.6,
+     "max": 72.2,
+     "dropped": 22,
+     "over50": 7
+    }
+   ],
+   "slowest": [
+    {
+     "from": "wayanad",
+     "to": "wayanad-landsat",
+     "frames": 350,
+     "ms": 2587,
+     "p50": 1.6,
+     "p95": 42.5,
+     "max": 117.2,
+     "dropped": 28,
+     "over50": 10
+    },
+    {
+     "from": "runout",
+     "to": "refuge",
+     "frames": 523,
+     "ms": 4247,
+     "p50": 2,
+     "p95": 41.7,
+     "max": 69.4,
+     "dropped": 53,
+     "over50": 11
+    },
+    {
+     "from": "what-if",
+     "to": "chapter-2",
+     "frames": 840,
+     "ms": 6820,
+     "p50": 0.4,
+     "p95": 39.8,
+     "max": 318.1,
+     "dropped": 58,
+     "over50": 29
+    },
+    {
+     "from": "refuge",
+     "to": "debris-routes",
+     "frames": 1017,
+     "ms": 9307,
+     "p50": 3.8,
+     "p95": 34.2,
+     "max": 92,
+     "dropped": 53,
+     "over50": 19
+    },
+    {
+     "from": "chapter-2",
+     "to": "wayanad",
+     "frames": 569,
+     "ms": 2272,
+     "p50": 0.7,
+     "p95": 27.7,
+     "max": 69,
+     "dropped": 20,
+     "over50": 4
+    }
+   ]
+  },
+  "wayanad_after_uncapped": {
+   "measured": "2026-11-26T06:19:46.497Z",
+   "viewport": "1920x1080",
+   "headed": true,
+   "uncapped": true,
+   "base": "http://localhost:3000",
+   "rows": [
+    {
+     "from": "what-if",
+     "to": "chapter-2",
+     "frames": 797,
+     "ms": 7368,
+     "p50": 2,
+     "p95": 39.1,
+     "max": 152.4,
+     "dropped": 55,
+     "over50": 24
+    },
+    {
+     "from": "chapter-2",
+     "to": "wayanad",
+     "frames": 276,
+     "ms": 645,
+     "p50": 1.5,
+     "p95": 9,
+     "max": 62.1,
+     "dropped": 5,
+     "over50": 5
+    },
+    {
+     "from": "wayanad",
+     "to": "wayanad-landsat",
+     "frames": 201,
+     "ms": 2434,
+     "p50": 3.6,
+     "p95": 46.6,
+     "max": 94.3,
+     "dropped": 33,
+     "over50": 8
+    },
+    {
+     "from": "wayanad-landsat",
+     "to": "wayanad-model",
+     "frames": 629,
+     "ms": 2715,
+     "p50": 0.5,
+     "p95": 39.5,
+     "max": 159.5,
+     "dropped": 39,
+     "over50": 16
+    },
+    {
+     "from": "wayanad-model",
+     "to": "ndvi",
+     "frames": 758,
+     "ms": 2772,
+     "p50": 0.5,
+     "p95": 27.2,
+     "max": 73.3,
+     "dropped": 25,
+     "over50": 10
+    },
+    {
+     "from": "ndvi",
+     "to": "runout",
+     "frames": 11457,
+     "ms": 5801,
+     "p50": 0.3,
+     "p95": 0.6,
+     "max": 119.4,
+     "dropped": 20,
+     "over50": 4
+    },
+    {
+     "from": "runout",
+     "to": "refuge",
+     "frames": 409,
+     "ms": 2356,
+     "p50": 1.6,
+     "p95": 33.6,
+     "max": 228.3,
+     "dropped": 21,
+     "over50": 6
+    },
+    {
+     "from": "refuge",
+     "to": "debris-routes",
+     "frames": 1100,
+     "ms": 9450,
+     "p50": 3.2,
+     "p95": 35.5,
+     "max": 103.6,
+     "dropped": 64,
+     "over50": 12
+    },
+    {
+     "from": "debris-routes",
+     "to": "28-events",
+     "frames": 491,
+     "ms": 2899,
+     "p50": 0.8,
+     "p95": 37.2,
+     "max": 94.5,
+     "dropped": 29,
+     "over50": 16
+    },
+    {
+     "from": "28-events",
+     "to": "honest-wayanad",
+     "frames": 1019,
+     "ms": 4876,
+     "p50": 0.6,
+     "p95": 28.2,
+     "max": 70.3,
+     "dropped": 35,
+     "over50": 9
+    }
+   ],
+   "slowest": [
+    {
+     "from": "wayanad",
+     "to": "wayanad-landsat",
+     "frames": 201,
+     "ms": 2434,
+     "p50": 3.6,
+     "p95": 46.6,
+     "max": 94.3,
+     "dropped": 33,
+     "over50": 8
+    },
+    {
+     "from": "wayanad-landsat",
+     "to": "wayanad-model",
+     "frames": 629,
+     "ms": 2715,
+     "p50": 0.5,
+     "p95": 39.5,
+     "max": 159.5,
+     "dropped": 39,
+     "over50": 16
+    },
+    {
+     "from": "what-if",
+     "to": "chapter-2",
+     "frames": 797,
+     "ms": 7368,
+     "p50": 2,
+     "p95": 39.1,
+     "max": 152.4,
+     "dropped": 55,
+     "over50": 24
+    },
+    {
+     "from": "debris-routes",
+     "to": "28-events",
+     "frames": 491,
+     "ms": 2899,
+     "p50": 0.8,
+     "p95": 37.2,
+     "max": 94.5,
+     "dropped": 29,
+     "over50": 16
+    },
+    {
+     "from": "refuge",
+     "to": "debris-routes",
+     "frames": 1100,
+     "ms": 9450,
+     "p50": 3.2,
+     "p95": 35.5,
+     "max": 103.6,
+     "dropped": 64,
+     "over50": 12
+    }
+   ]
   }
  },
  "live": {
@@ -3872,7 +5742,7 @@
   "console_errors": [],
   "failed_requests": [],
   "failures": [],
-  "measured": "2026-11-25T16:36:23.582Z"
+  "measured": "2026-11-26T06:25:19.661Z"
  },
  "scroll": {
   "after": {
@@ -5092,6 +6962,973 @@
     }
    ],
    "page_errors": []
+  },
+  "current": {
+   "measured": "2026-11-26T06:36:16.660Z",
+   "headless": false,
+   "gestures": 65,
+   "failed": 0,
+   "rows": [
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "map",
+     "dir": "down",
+     "from": "intro",
+     "to": "problem",
+     "steps": 1,
+     "settle_ms": 375,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "card",
+     "dir": "down",
+     "from": "problem",
+     "to": "how-it-works",
+     "steps": 1,
+     "settle_ms": 443,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "map",
+     "dir": "down",
+     "from": "how-it-works",
+     "to": "chapter-1",
+     "steps": 1,
+     "settle_ms": 384,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "card",
+     "dir": "down",
+     "from": "chapter-1",
+     "to": "assam",
+     "steps": 1,
+     "settle_ms": 423,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flight",
+     "where": "map",
+     "dir": "down",
+     "from": "assam",
+     "to": "assam-model",
+     "steps": 2,
+     "settle_ms": 405,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "key+wheel",
+     "where": "map",
+     "dir": "down",
+     "from": "assam-model",
+     "to": "unit-bug",
+     "steps": 1,
+     "settle_ms": 267,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "map",
+     "dir": "down",
+     "from": "unit-bug",
+     "to": "response-scene",
+     "steps": 1,
+     "settle_ms": 456,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "card",
+     "dir": "down",
+     "from": "response-scene",
+     "to": "depth",
+     "steps": 1,
+     "settle_ms": 332,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "map",
+     "dir": "down",
+     "from": "depth",
+     "to": "zones",
+     "steps": 1,
+     "settle_ms": 442,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "card",
+     "dir": "down",
+     "from": "zones",
+     "to": "shortest-trap",
+     "steps": 1,
+     "settle_ms": 391,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flight",
+     "where": "map",
+     "dir": "down",
+     "from": "shortest-trap",
+     "to": "savior-route",
+     "steps": 1,
+     "settle_ms": 9,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "key+wheel",
+     "where": "map",
+     "dir": "down",
+     "from": "savior-route",
+     "to": "all-zones",
+     "steps": 1,
+     "settle_ms": 151,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "map",
+     "dir": "down",
+     "from": "all-zones",
+     "to": "cut-off",
+     "steps": 1,
+     "settle_ms": 204,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "card",
+     "dir": "down",
+     "from": "cut-off",
+     "to": "trade-off",
+     "steps": 1,
+     "settle_ms": 463,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "map",
+     "dir": "down",
+     "from": "trade-off",
+     "to": "what-if",
+     "steps": 1,
+     "settle_ms": 435,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "card",
+     "dir": "down",
+     "from": "what-if",
+     "to": "chapter-2",
+     "steps": 1,
+     "settle_ms": 479,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flight",
+     "where": "map",
+     "dir": "down",
+     "from": "chapter-2",
+     "to": "wayanad",
+     "steps": 1,
+     "settle_ms": 2,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "key+wheel",
+     "where": "map",
+     "dir": "down",
+     "from": "wayanad",
+     "to": "wayanad-landsat",
+     "steps": 1,
+     "settle_ms": 369,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "map",
+     "dir": "down",
+     "from": "wayanad-landsat",
+     "to": "wayanad-model",
+     "steps": 1,
+     "settle_ms": 468,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "card",
+     "dir": "down",
+     "from": "wayanad-model",
+     "to": "ndvi",
+     "steps": 1,
+     "settle_ms": 338,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "map",
+     "dir": "down",
+     "from": "ndvi",
+     "to": "runout",
+     "steps": 1,
+     "settle_ms": 718,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "card",
+     "dir": "down",
+     "from": "runout",
+     "to": "refuge",
+     "steps": 1,
+     "settle_ms": 478,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flight",
+     "where": "map",
+     "dir": "down",
+     "from": "refuge",
+     "to": "debris-routes",
+     "steps": 1,
+     "settle_ms": 48,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "key+wheel",
+     "where": "map",
+     "dir": "down",
+     "from": "debris-routes",
+     "to": "28-events",
+     "steps": 1,
+     "settle_ms": 66,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "map",
+     "dir": "down",
+     "from": "28-events",
+     "to": "honest-wayanad",
+     "steps": 1,
+     "settle_ms": 602,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "card",
+     "dir": "down",
+     "from": "honest-wayanad",
+     "to": "side-by-side",
+     "steps": 1,
+     "settle_ms": 559,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "map",
+     "dir": "down",
+     "from": "side-by-side",
+     "to": "live",
+     "steps": 1,
+     "settle_ms": 416,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "card",
+     "dir": "down",
+     "from": "live",
+     "to": "limits",
+     "steps": 1,
+     "settle_ms": 483,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flight",
+     "where": "map",
+     "dir": "down",
+     "from": "limits",
+     "to": "india-next",
+     "steps": 1,
+     "settle_ms": 4,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "key+wheel",
+     "where": "map",
+     "dir": "down",
+     "from": "india-next",
+     "to": "thanks",
+     "steps": 1,
+     "settle_ms": 259,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "map",
+     "dir": "up",
+     "from": "thanks",
+     "to": "india-next",
+     "steps": -1,
+     "settle_ms": 328,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "card",
+     "dir": "up",
+     "from": "india-next",
+     "to": "limits",
+     "steps": -1,
+     "settle_ms": 633,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "flick",
+     "where": "map",
+     "dir": "up",
+     "from": "limits",
+     "to": "live",
+     "steps": -1,
+     "settle_ms": 455,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "down",
+     "kind": "trackpad",
+     "where": "card",
+     "dir": "up",
+     "from": "live",
+     "to": "side-by-side",
+     "steps": -1,
+     "settle_ms": 498,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "wayanad-up",
+     "kind": "trackpad",
+     "where": "map",
+     "dir": "up",
+     "from": "honest-wayanad",
+     "to": "28-events",
+     "steps": -1,
+     "settle_ms": 251,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "wayanad-up",
+     "kind": "trackpad",
+     "where": "card",
+     "dir": "up",
+     "from": "28-events",
+     "to": "debris-routes",
+     "steps": -1,
+     "settle_ms": 341,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "wayanad-up",
+     "kind": "flick",
+     "where": "map",
+     "dir": "up",
+     "from": "debris-routes",
+     "to": "refuge",
+     "steps": -1,
+     "settle_ms": 396,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "wayanad-up",
+     "kind": "flick",
+     "where": "card",
+     "dir": "up",
+     "from": "refuge",
+     "to": "runout",
+     "steps": -1,
+     "settle_ms": 398,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "wayanad-up",
+     "kind": "trackpad",
+     "where": "map",
+     "dir": "up",
+     "from": "runout",
+     "to": "ndvi",
+     "steps": -1,
+     "settle_ms": 337,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "wayanad-up",
+     "kind": "trackpad",
+     "where": "card",
+     "dir": "up",
+     "from": "ndvi",
+     "to": "wayanad-model",
+     "steps": -1,
+     "settle_ms": 333,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "wayanad-up",
+     "kind": "flick",
+     "where": "map",
+     "dir": "up",
+     "from": "wayanad-model",
+     "to": "wayanad-landsat",
+     "steps": -1,
+     "settle_ms": 438,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "wayanad-up",
+     "kind": "flick",
+     "where": "card",
+     "dir": "up",
+     "from": "wayanad-landsat",
+     "to": "wayanad",
+     "steps": -1,
+     "settle_ms": 444,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "wayanad-up",
+     "kind": "trackpad",
+     "where": "map",
+     "dir": "up",
+     "from": "wayanad",
+     "to": "chapter-2",
+     "steps": -1,
+     "settle_ms": 336,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "wayanad-up",
+     "kind": "trackpad",
+     "where": "card",
+     "dir": "up",
+     "from": "chapter-2",
+     "to": "what-if",
+     "steps": -1,
+     "settle_ms": 329,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "chapter-flight",
+     "kind": "flick+trackpad",
+     "where": "map",
+     "dir": "down",
+     "from": "what-if",
+     "to": "wayanad",
+     "steps": 2,
+     "settle_ms": 344,
+     "one_active": true,
+     "in_view": true,
+     "map": {
+      "terrain": true,
+      "camera": "wayanad-3d",
+      "pitch": 55
+     },
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "intro",
+     "to": "intro",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 6,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "intro",
+     "to": "problem",
+     "steps": 1,
+     "inner_scroll": false,
+     "settle_ms": 2,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "problem",
+     "to": "how-it-works",
+     "steps": 1,
+     "inner_scroll": false,
+     "settle_ms": 169,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "how-it-works",
+     "to": "how-it-works",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 2,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "how-it-works",
+     "to": "chapter-1",
+     "steps": 1,
+     "inner_scroll": false,
+     "settle_ms": 161,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "chapter-1",
+     "to": "assam",
+     "steps": 1,
+     "inner_scroll": false,
+     "settle_ms": 2,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "assam",
+     "to": "assam-radar",
+     "steps": 1,
+     "inner_scroll": false,
+     "settle_ms": 2,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "assam-radar",
+     "to": "assam-radar",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 2,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "assam-radar",
+     "to": "assam-radar",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 1,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "assam-radar",
+     "to": "assam-model",
+     "steps": 1,
+     "inner_scroll": false,
+     "settle_ms": 268,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "assam-model",
+     "to": "assam-model",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 3,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "assam-model",
+     "to": "assam-model",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 2,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "assam-model",
+     "to": "assam-model",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 1,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "assam-model",
+     "to": "assam-model",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 3,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "up",
+     "from": "assam-model",
+     "to": "assam-model",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 2,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "up",
+     "from": "assam-model",
+     "to": "assam-model",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 2,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "up",
+     "from": "assam-model",
+     "to": "assam-model",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 3,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "up",
+     "from": "assam-model",
+     "to": "assam-radar",
+     "steps": -1,
+     "inner_scroll": false,
+     "settle_ms": 111,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "up",
+     "from": "assam-radar",
+     "to": "assam",
+     "steps": -1,
+     "inner_scroll": false,
+     "settle_ms": 1,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "up",
+     "from": "assam",
+     "to": "chapter-1",
+     "steps": -1,
+     "inner_scroll": false,
+     "settle_ms": 2,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    }
+   ],
+   "page_errors": []
+  }
+ },
+ "framescan": {
+  "current": {
+   "measured": "2026-11-26T06:30:19.411Z",
+   "rule": "> 80% of the map area within 6 of #0A0D12, after 1.5 s, 5 fps",
+   "videos": {
+    "b_what-if-to-wayanad-model.webm": {
+     "video": "b_what-if-to-wayanad-model.webm",
+     "fps": 5,
+     "frames": 109,
+     "timeline": true,
+     "skipped_dimmed": 0,
+     "loader_frames": 6,
+     "loader_until_s": 3.33,
+     "flagged": 2,
+     "flagged_frames": [
+      {
+       "t": 1.6,
+       "black": 0.958,
+       "beat": "what-if",
+       "map": null
+      },
+      {
+       "t": 1.8,
+       "black": 0.957,
+       "beat": "what-if",
+       "map": null
+      }
+     ],
+     "worst": 0.958
+    },
+    "c_runout-to-debris-routes.webm": {
+     "video": "c_runout-to-debris-routes.webm",
+     "fps": 5,
+     "frames": 133,
+     "timeline": true,
+     "skipped_dimmed": 0,
+     "loader_frames": 9,
+     "loader_until_s": 3.52,
+     "flagged": 0,
+     "flagged_frames": [],
+     "worst": 0.976
+    },
+    "e_wheel-scroll-whole-page.webm": {
+     "video": "e_wheel-scroll-whole-page.webm",
+     "fps": 5,
+     "frames": 350,
+     "timeline": true,
+     "skipped_dimmed": 73,
+     "loader_frames": 3,
+     "loader_until_s": 2.72,
+     "flagged": 3,
+     "flagged_frames": [
+      {
+       "t": 8.4,
+       "black": 0.915,
+       "beat": "problem",
+       "map": "india"
+      },
+      {
+       "t": 8.6,
+       "black": 0.953,
+       "beat": "problem",
+       "map": "india"
+      },
+      {
+       "t": 55.6,
+       "black": 0.927,
+       "beat": "honest-wayanad",
+       "map": "wayanad-top"
+      }
+     ],
+     "worst": 0.999
+    },
+    "f_cold-refuge-to-side-by-side.webm": {
+     "video": "f_cold-refuge-to-side-by-side.webm",
+     "fps": 5,
+     "frames": 163,
+     "timeline": true,
+     "skipped_dimmed": 22,
+     "loader_frames": 6,
+     "loader_until_s": 3.04,
+     "flagged": 0,
+     "flagged_frames": [],
+     "worst": 0.966
+    }
+   }
   }
  }
 }
