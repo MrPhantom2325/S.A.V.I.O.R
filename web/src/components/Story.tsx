@@ -36,11 +36,14 @@ function transitionFor(prev: Beat | undefined, next: Beat): Transition {
   return "short";
 }
 
-// images shown in DOM visuals: decoded during idle time so a swipe never pops in
+// images shown in DOM visuals and on the map: decoded during idle time so nothing pops in
 const PREFETCH = [
   "data/assam/sar_pre.jpg", "data/assam/sar_post.jpg", "data/wayanad/landsat_pre.webp", "data/wayanad/landsat_post.webp",
   "data/assam/assam2024_panel_0.jpg", "data/assam/assam2024_panel_1.jpg", "data/assam/assam2024_panel_2.jpg", "data/assam/assam2024_panel_3.jpg",
   "data/unitbug/input_old.png", "data/unitbug/input_fixed.png", "data/unitbug/pred_old.png", "data/unitbug/pred_fixed.png", "data/unitbug/label.png",
+  // map rasters (MapLibre fetches them again: this warms the HTTP cache before their beats)
+  "data/assam/sar_2016.webp", "data/assam/depth.png", "data/assam/depth_display.webp",
+  "data/wayanad/landsat_map.webp", "data/wayanad/ndvi_loss.png", "data/wayanad/runout.png",
 ];
 
 export default function Story() {
@@ -59,6 +62,9 @@ export default function Story() {
   const beat = BEATS[active];
   const scene = BEATS[view.i].scene;
   const chapterTitle = useStory((st) => st.chapterTitle);
+  // overlays (DOM visual, date ticker, chapter title) belong to the beat the map has taken: they
+  // appear after the outgoing card has gone, never next to it
+  const landed = view.i === active;
 
   // width of the card column -> map padding and visual area
   useEffect(() => {
@@ -277,18 +283,24 @@ export default function Story() {
       {/* DOM visuals over the map area */}
       <div className="pointer-events-none fixed top-14 right-0 bottom-0 z-10 hidden lg:block" style={{ left: padLeft }}>
         <AnimatePresence mode="wait">
-          {beat.visual && desktop && (
+          {beat.visual && desktop && landed && (
             <motion.div key={beat.id} className="h-full w-full" exit={{ opacity: 0 }} transition={{ duration: animationsOff() ? 0 : 0.25 }}>
               {beat.visual}
             </motion.div>
           )}
         </AnimatePresence>
-        {beat.overlay && <div className="absolute inset-x-0 top-5 flex justify-center">{beat.overlay}</div>}
+        <AnimatePresence>
+          {beat.overlay && landed && (
+            <motion.div key={`ov-${beat.id}`} className="absolute inset-x-0 top-5 flex justify-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: animationsOff() ? 0 : 0.25 }}>
+              {beat.overlay}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* chapter title card (interstitial beats): fades in while the camera travels */}
       <AnimatePresence>
-        {beat.interstitial && desktop && chapterTitle && (
+        {beat.interstitial && desktop && chapterTitle && landed && (
           <motion.div
             key={`title-${beat.id}`}
             className="pointer-events-none fixed inset-x-0 top-[30vh] z-20 flex justify-center px-6"
@@ -350,7 +362,7 @@ function Card({ beat, active, desktop }: { beat: Beat; active: boolean; desktop:
   if (beat.interstitial) {
     // desktop: the chapter title is drawn full width over the map; phones keep it in the card
     return (
-      <article className={cn("glass rounded-3xl p-6 text-center lg:invisible", !active && "opacity-30")} data-beat={beat.id} data-active={active || undefined}>
+      <article className={cn("glass rounded-3xl p-6 text-center lg:invisible", !active && "opacity-0")} data-beat={beat.id} data-active={active || undefined}>
         {!desktop && beat.title}
       </article>
     );
@@ -359,8 +371,9 @@ function Card({ beat, active, desktop }: { beat: Beat; active: boolean; desktop:
   return (
     <motion.article
       initial={false}
-      animate={{ opacity: active ? 1 : 0.32, y: active ? 0 : 12 }}
-      transition={{ duration: animationsOff() ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
+      // one card at a time: the outgoing card fades out in 150 ms, then the incoming one enters
+      animate={{ opacity: active ? 1 : 0, y: active ? 0 : 12 }}
+      transition={animationsOff() ? { duration: 0 } : active ? { duration: 0.35, delay: 0.15, ease: [0.16, 1, 0.3, 1] } : { duration: 0.15, ease: "easeIn" }}
       className="glass max-h-[calc(52svh-24px)] space-y-4 overflow-y-auto overscroll-contain rounded-3xl p-6 lg:max-h-[calc(100svh-96px)] lg:p-7"
       data-beat={beat.id}
       data-active={active || undefined}

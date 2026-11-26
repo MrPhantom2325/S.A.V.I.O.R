@@ -158,7 +158,7 @@ export function ImageCompare({ before, after, beforeId, afterId, note }: { befor
       <div className="flex max-h-full w-full max-w-[1100px] flex-col items-center gap-3">
         <div
           ref={box}
-          className="relative cursor-ew-resize touch-none overflow-hidden rounded-2xl border border-white/10 shadow-2xl select-none"
+          className="relative cursor-ew-resize touch-pan-y overflow-hidden rounded-2xl border border-white/10 shadow-2xl select-none"
           onPointerDown={(e) => {
             dragging.current = true;
             e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -168,6 +168,11 @@ export function ImageCompare({ before, after, beforeId, afterId, note }: { befor
             if (dragging.current) move(e.clientX);
           }}
           onPointerUp={() => {
+            dragging.current = false;
+          }}
+          // touch-pan-y: a vertical swipe over the images still scrolls the card or steps the story
+          // (touch-none blocked it, and a phone could not get past this beat); a sideways drag compares
+          onPointerCancel={() => {
             dragging.current = false;
           }}
           role="slider"
@@ -359,7 +364,7 @@ function ProfileChart({ series, yMax, yLabel, xLabel, refs, height: h0 = 170, an
   return (
     <div ref={ref} className="w-full" data-chart>
       {header}
-      <svg ref={svg} width={width} height={height} role="img" aria-label={`${yLabel} against ${xLabel}`} onPointerMove={onMove} onPointerLeave={onLeave} className="touch-none">
+      <svg ref={svg} width={width} height={height} role="img" aria-label={`${yLabel} against ${xLabel}`} onPointerMove={onMove} onPointerLeave={onLeave} className="touch-pan-y">
         <defs>
           {series.map((s) => (
             <clipPath key={s.key} id={`${uid}-${s.key}`}>

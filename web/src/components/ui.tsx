@@ -5,7 +5,7 @@ import * as SliderP from "@radix-ui/react-slider";
 import { animate, useInView } from "framer-motion";
 import { Info } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { animationsOff, cn, getMetric, unitSuffix, type Metric } from "@/lib/core";
+import { animationsOff, cn, getMetric, unitSuffix, useStory, type Metric } from "@/lib/core";
 import { sound } from "@/lib/sound";
 
 // ------------------------------------------------------------------ tooltip
@@ -92,17 +92,23 @@ const NUM = /^([+−-]?)(\d[\d,]*(?:\.\d+)?)$/;
 
 /** A big number that counts up once when it first comes into view (static when motion is off).
  *  The count writes the text node directly (no React state per frame) and ticks softly. */
+/** metrics that have counted up already this session */
+const COUNTED = new Set<string>();
+
 export function Stat({ id, unit = true, className }: { id: string; unit?: boolean; className?: string }) {
   const m = getMetric(id);
   const ref = useRef<HTMLSpanElement>(null);
   const num = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const done = useRef(false);
+  const beat = useStory((st) => st.beat);
 
   useEffect(() => {
     const match = NUM.exec(m.display);
-    if (!inView || done.current || !match || animationsOff()) return;
-    done.current = true;
+    if (!inView || COUNTED.has(id) || !match || animationsOff()) return;
+    // in a card: only once that card is the active beat (not while it scrolls past)
+    const host = ref.current?.closest("[data-beat]");
+    if (host && !host.hasAttribute("data-active")) return;
+    COUNTED.add(id); // once per session: a revisit shows the final value at once
     const [, sign, digits] = match;
     const decimals = digits.includes(".") ? digits.split(".")[1].length : 0;
     const grouped = digits.includes(",");
@@ -131,7 +137,7 @@ export function Stat({ id, unit = true, className }: { id: string; unit?: boolea
       ctl.stop();
       if (el) el.textContent = m.display;
     };
-  }, [inView, m.display]);
+  }, [inView, beat, id, m.display]);
 
   const u = unit ? unitSuffix(m.unit) : "";
   return (
@@ -180,7 +186,7 @@ export function Swatch({ color, dashed, label }: { color: string; dashed?: boole
 // ------------------------------------------------------------------ slider (shadcn-style)
 export function Slider({ className, ...props }: SliderP.SliderProps) {
   return (
-    <SliderP.Root className={cn("relative flex w-full touch-none select-none items-center", className)} {...props}>
+    <SliderP.Root className={cn("relative flex w-full touch-pan-y select-none items-center", className)} {...props}>
       <SliderP.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-white/10">
         <SliderP.Range className="absolute h-full bg-savior/70" />
       </SliderP.Track>
