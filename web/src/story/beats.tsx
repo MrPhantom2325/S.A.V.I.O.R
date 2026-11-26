@@ -375,7 +375,9 @@ export const BEATS: Beat[] = [
         <P>The after image is the clearest scene of the next dry season, so both images share a season and the valley is free of cloud.</P>
       </>
     ),
-    scene: { camera: "wayanad-top", layers: ["w-hillshade"], dim: true, terrain: true },
+    // the valley stays draped under the swipe (when the swipe leaves, the map is already there) and
+    // the camera stays where the previous beat left it: no 3D frames under a full-screen visual
+    scene: { camera: "wayanad-3d", layers: ["w-hillshade", "w-landsat"], dim: true, terrain: true },
     optional: true,
     visual: (
       <ImageCompare before="data/wayanad/landsat_pre.png" after="data/wayanad/landsat_post.png" beforeId="ls.landsat_pre" afterId="ls.landsat_post"

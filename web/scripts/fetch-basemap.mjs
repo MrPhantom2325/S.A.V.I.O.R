@@ -22,9 +22,13 @@ const SRC = `https://build.protomaps.com/${BUILD}.pmtiles`;
 const ASSETS = "https://protomaps.github.io/basemaps-assets";
 
 const EXTRACTS = [
-  // name, [W, S, E, N], maxzoom
+  // name, [W, S, E, N], maxzoom, minzoom
   ["world", [-180, -85, 180, 85], 3],
   ["india", [66.0, 5.5, 99.0, 37.5], 6],
+  // mid zooms around both chapters: a camera flying in or out passes z7-11 over the surroundings
+  // of the two small detailed extracts; without these the map there is empty during the flight
+  ["ne", [90.4, 24.7, 95.1, 28.3], 10, 7],
+  ["kerala", [73.9, 9.5, 78.4, 13.5], 10, 7],
   ["assam", [92.55, 26.35, 93.2, 26.9], 14],
   ["wayanad", [75.95, 11.3, 76.32, 11.65], 15],
 ];
@@ -126,11 +130,11 @@ async function pool(items, n, fn) {
   }));
 }
 
-async function extract(pm, meta, name, bbox, maxzoom) {
+async function extract(pm, meta, name, bbox, maxzoom, minzoom = 0) {
   const file = path.join(OUT, "tiles", `${name}.pmtiles`);
   if (fs.existsSync(file) && fs.statSync(file).size > 0) { console.log(`keep ${name}`); return; }
   const jobs = [];
-  for (let z = 0; z <= maxzoom; z++) {
+  for (let z = minzoom; z <= maxzoom; z++) {
     const [x0, x1] = [clampT(lon2x(bbox[0], z), z), clampT(lon2x(bbox[2], z), z)];
     const [y0, y1] = [clampT(lat2y(bbox[3], z), z), clampT(lat2y(bbox[1], z), z)];
     for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) jobs.push([z, x, y]);
@@ -150,7 +154,7 @@ async function extract(pm, meta, name, bbox, maxzoom) {
     }
     if (++done % 500 === 0) console.log(`  ${name}: ${done}/${jobs.length}`);
   });
-  writePmtiles(file, tiles, { ...meta, savior_extract: { name, bbox, maxzoom, build: BUILD } }, bbox, 0, maxzoom);
+  writePmtiles(file, tiles, { ...meta, savior_extract: { name, bbox, minzoom, maxzoom, build: BUILD } }, bbox, minzoom, maxzoom);
   console.log(`${name}: ${tiles.length} tiles, ${(fs.statSync(file).size / 1e6).toFixed(1)} MB`);
 }
 
@@ -175,7 +179,7 @@ async function main() {
   const header = await pm.getHeader();
   const meta = await pm.getMetadata();
   console.log(`source ${SRC}: z${header.minZoom}-${header.maxZoom}`);
-  for (const [name, bbox, maxzoom] of EXTRACTS) await extract(pm, meta, name, bbox, maxzoom);
+  for (const [name, bbox, maxzoom, minzoom] of EXTRACTS) await extract(pm, meta, name, bbox, maxzoom, minzoom);
 
   for (const s of ["dark", "dark@2x"]) for (const ext of ["json", "png"])
     await download(`${ASSETS}/sprites/v4/${s}.${ext}`, path.join(OUT, "sprites", `${s}.${ext}`));

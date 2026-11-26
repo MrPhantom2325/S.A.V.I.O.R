@@ -24,7 +24,7 @@ import {
 } from "@/lib/core";
 import { C, TIER, cutZone, heroZone } from "@/lib/zones";
 import { EventDot, MapPill, SafePin, StopMark, ZoneBadge, puckElement } from "@/components/marks";
-import { M, TipProvider } from "@/components/ui";
+import { M, TipProvider, Wordmark } from "@/components/ui";
 import { sound } from "@/lib/sound";
 import type { LiveScene } from "@/lib/live";
 
@@ -39,7 +39,7 @@ export type Group =
   | "sites" | "arc" | "a-sar2016-all" | "a-chips" | "a-window" | "a-sar2016-win" | "a-depth" | "a-water" | "a-roads" | "a-roads-wet"
   | "a-zones" | "a-zone-num" | "a-safe" | "a-routes" | "a-routes-naive" | "a-whatif" | "a-cutoff" | "a-focus"
   | "w-landsat" | "w-hillshade" | "w-slides" | "w-slides-line" | "w-ndvi" | "w-ndvi-fp" | "w-runout" | "w-runout-cells" | "w-runout-nodes"
-  | "w-blocked" | "w-roads" | "w-zones" | "w-zone-num" | "w-places" | "w-safe-old" | "w-safe-new" | "w-move" | "w-routes"
+  | "w-blocked" | "w-roads" | "w-zones" | "w-zone-num" | "w-places" | "w-safe-old" | "w-safe-new" | "w-move" | "w-move-head" | "w-routes"
   | "ls28";
 
 export type CameraKey =
@@ -73,35 +73,57 @@ const OCEAN = "#0a1826";
 const EASE = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const FLIGHT_MS = { none: 1600, short: 2400, chapter: 3200 } as const;
 const TERRAIN_EXAGGERATION = 1.5;
+/** one bearing for the whole Wayanad chapter */
+const W_BEARING = 170;
 
 // ------------------------------------------------------------------ basemap style
 const BANDS: [string, number, number][] = [
   // source, minzoom, maxzoom (exclusive) of the layers drawn from it
   ["world", 0, 4.5],
   ["india", 4.5, 8.5],
+  // mid zooms (tiles z7-10) around both chapters, under the detailed extracts: flights into and out
+  // of a chapter cross z7-11 over the surroundings, which the small detailed extracts do not cover
+  ["ne", 7, 24],
+  ["kerala", 7, 24],
   ["assam", 8.5, 24],
   ["wayanad", 8.5, 24],
 ];
 
+const MID_LAYERS = ["earth", "landcover", "water", "water_river", "roads_major", "roads_highway", "places_locality"];
+
 function baseStyle(): maplibregl.StyleSpecification {
   const flavor = {
     ...namedFlavor("dark"),
-    background: "#06080c", earth: "#0c1016", water: OCEAN, park_a: "#0f1a16", park_b: "#0f1a16",
+    // land a step above the page background (#06080c): a sparse view must not read as a blank map
+    background: "#06080c", earth: "#121822", water: OCEAN, park_a: "#0f1a16", park_b: "#0f1a16",
     wood_a: "#0e1814", wood_b: "#0e1814", scrub_a: "#10161a", scrub_b: "#10161a",
   };
   const sources: Record<string, SourceSpecification> = {};
   const layers: LayerSpecification[] = [];
   BANDS.forEach(([name, zmin, zmax], bi) => {
+    // labels read their own copy of the source: hiding them in 3D (a layout change) reloads that
+    // source's tiles, and a reload must not take the land, water and roads with it
     sources[`pm-${name}`] = { type: "vector", url: `pmtiles://${absAsset(`basemap/tiles/${name}.pmtiles`)}` };
-    for (const l of pmLayers(`pm-${name}`, flavor, { lang: "en" }) as LayerSpecification[]) {
+    sources[`pm-${name}-lbl`] = sources[`pm-${name}`];
+    for (const l0 of pmLayers(`pm-${name}`, flavor, { lang: "en" }) as LayerSpecification[]) {
+      const l = (l0.type === "symbol" ? { ...l0, source: `pm-${name}-lbl` } : l0) as LayerSpecification;
       if (l.type === "background") {
         if (bi === 0) layers.push({ ...l, id: "bg" });
         continue;
       }
       if (["pois", "roads_shields", "roads_oneway", "address_label"].includes(l.id)) continue;
+      // the mid-zoom bands are context around the detailed extracts during a flight: land, water,
+      // rivers, major roads (inside the detailed boxes they are fully covered, so keep them light)
+      if ((name === "ne" || name === "kerala") && !MID_LAYERS.includes(l.id)) continue;
       const lz = (l as { minzoom?: number }).minzoom ?? 0;
       const hz = (l as { maxzoom?: number }).maxzoom ?? 24;
-      const spec = { ...l, id: `${name}-${l.id}`, minzoom: Math.max(lz, zmin), maxzoom: Math.min(hz, zmax) } as LayerSpecification;
+      // the world and India fills (land, water, landcover) stay under the detailed bands at every
+      // zoom: over-zoomed they are one or two tiles for a whole flight, so a camera descending
+      // faster than detailed tiles load always has land and water under it, never a black frame
+      const underlay = (name === "world" || name === "india") && (l.id === "earth" || l.id === "water");
+      // the mid-zoom bands label only above the India band's labels (no doubled place names)
+      const from = (name === "ne" || name === "kerala") && l.type === "symbol" ? 8.5 : zmin;
+      const spec = { ...l, id: `${name}-${l.id}`, minzoom: Math.max(lz, from), maxzoom: underlay ? hz : Math.min(hz, zmax) } as LayerSpecification;
       if (spec.type === "symbol") spec.paint = { ...(spec.paint ?? {}), "text-opacity": 0.6 } as typeof spec.paint;
       if ((spec.minzoom ?? 0) < (spec.maxzoom ?? 24)) layers.push(spec);
     }
@@ -258,13 +280,14 @@ function wayanadOverlays(): Overlay[] {
     // the runout path in buckets of descent steps: the animation only changes constant paint values
     ...Array.from({ length: RUNOUT_BUCKETS }, (_, k) =>
       circle(`w-runout-cells-${k}`, "w-runout-cells", "w-runout-cells",
-        { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 2.2, 15, 6], "circle-color": "#6ec8ff", "circle-blur": 0.4 },
+        { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 2.2, 15, 6], "circle-color": ["interpolate", ["linear"], ["coalesce", ["get", "fade"], 1], 0, "rgba(110,200,255,0)", 1, "#6ec8ff"], "circle-blur": 0.4 },
         ["==", ["get", "bucket"], k], 0.9)),
     line("w-blocked", "w-blocked", "w-blocked", { "line-color": C.danger, "line-width": 3.4, "line-dasharray": [1.2, 1] }, 0.95),
     fill("w-zones-fill", "w-zones", "w-zones", { "fill-color": tierExpr }, 0.2),
     line("w-zones-line", "w-zones", "w-zones", { "line-color": tierExpr, "line-width": 1.4 }, 0.9),
     ...routeStack("w-route", "w-routes", "w-routes", ["==", ["get", "kind"], "savior"], false),
     line("w-move", "w-move", "w-move", { "line-color": "#5ee6d4", "line-width": 3.6 }, 1),
+    fill("w-move-head", "w-move-head", "w-move-head", { "fill-color": "#5ee6d4", "fill-outline-color": "#05070b" }, 1),
     symbol("w-places", "w-places", "w-places", { "text-field": ["get", "name"], "text-size": 11.5, "text-variable-anchor": ["top", "bottom", "right", "left"], "text-radial-offset": 1, "symbol-sort-key": ["get", "prio"] },
       { "text-color": "#b9c3d3", "text-halo-color": "#05070b", "text-halo-width": 1.4 }),
   ];
@@ -384,6 +407,10 @@ interface Ctx {
   pad: Pad;
   whatif: number | null;
   moved: boolean; // the refuge arrow has reached the new safe point
+  closedRoads: LonLat[][];            // closed road lines (cut-off framing)
+  moveArc: LonLat[];                  // the refuge arrow (pin labels keep off it)
+  atCamera: CameraKey | null;         // camera of the last scene that landed (null while flying)
+  ramping: boolean;                   // terrain rising: HTML marks stay hidden until it is final
   onReady?: () => void;
 }
 type Pad = { left: number; bottom: number };
@@ -421,6 +448,21 @@ export default function StoryMap({ scene, transition, padLeft }: { scene: Scene;
   }, [loaded, block, scene.layers]);
 
   return (
+    <>
+    {/* cold load: a small branded loader where the map will be, never a black screen */}
+    <div
+      className={cn("pointer-events-none absolute inset-y-0 right-0 z-[1] flex items-center justify-center transition-opacity duration-500", ready ? "opacity-0" : "opacity-100")}
+      style={{ left: padLeft }}
+      aria-hidden={ready}
+      data-loader={ready ? undefined : ""}
+    >
+      <div className="flex w-48 flex-col items-center gap-4">
+        <Wordmark size={30} />
+        <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/10">
+          <div className="map-loader-bar h-full rounded-full bg-savior" />
+        </div>
+      </div>
+    </div>
     <div className={cn("absolute inset-0 transition-[filter,opacity] duration-700", scene.dim && "brightness-[0.35] saturate-50", !ready && "opacity-0")} data-map>
       <Map
         mapLib={maplibregl}
@@ -434,6 +476,12 @@ export default function StoryMap({ scene, transition, padLeft }: { scene: Scene;
         maxPitch={70}
         pixelRatio={typeof window === "undefined" ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)}
         fadeDuration={0}
+        // MapLibre 6 cuts a new sub-tile for every zoom level above a source's max zoom (default 4
+        // levels below maxZoom). During a flight every level then needs fresh tiles from every
+        // basemap source and none finish before the next level: the map is black until the camera
+        // stops (measured: 0 tiles with data from z7 to z12 in the chapter flight). 22 = maxZoom
+        // turns it off: one loaded tile serves every zoom above its own.
+        zoomLevelsToOverscale={22}
         style={{ position: "absolute", inset: 0 }}
         onLoad={async (e) => {
           const map = e.target as unknown as MLMap;
@@ -444,6 +492,7 @@ export default function StoryMap({ scene, transition, padLeft }: { scene: Scene;
         }}
       />
     </div>
+    </>
   );
 }
 
@@ -466,13 +515,22 @@ async function setup(map: MLMap, pad: Pad): Promise<Ctx> {
   const ctx: Ctx = {
     map, token: 0, raf: 0, timers: [], wayanad: null, vehicles, overlays: [], scene: null, shown: new Set(), marks: [], temp: [],
     cursorMk: null, zoneOnly: null, cutZones: null, routes, original: { "a-zones": zones, "a-routes": routes }, ls28Lons: lons,
-    live: null, liveMarks: [], flow: 0, terrainOn: false, pad, whatif: null, moved: false,
+    live: null, liveMarks: [], flow: 0, terrainOn: false, pad, whatif: null, moved: false, atCamera: null, ramping: false,
+    moveArc: [], closedRoads: wet.features.filter((f) => f.properties?.closed && f.geometry.type === "LineString").map((f) => (f.geometry as GeoJSON.LineString).coordinates as LonLat[]),
     bounds: {
       window: bb(win), chips: bb(chips),
       ls28: [Math.min(...lons) - 4, Math.min(...lats) - 4, Math.max(...lons) + 4, Math.max(...lats) + 4],
       india: [68.0, 7.0, 97.5, 35.5],
     },
   };
+  // The world and India extracts are the base under every flight. MapLibre re-parses an over-zoomed
+  // vector tile for every zoom level by default, so during a flight each level is a new tile that
+  // is aborted before it loads, and the base is never drawn (measured: 0 tiles with data from z7
+  // to z12 in the chapter flight). Not re-parsed, one loaded tile serves every zoom above its own.
+  for (const id of ["pm-world", "pm-india"]) {
+    const src = map.getSource(id) as unknown as { reparseOverscaled?: boolean } | undefined;
+    if (src) src.reparseOverscaled = false;
+  }
   const [w, s, e, n] = ctx.bounds.window;
   const add = (id: string, src: SourceSpecification) => {
     if (!map.getSource(id)) map.addSource(id, src);
@@ -554,6 +612,18 @@ async function setup(map: MLMap, pad: Pad): Promise<Ctx> {
   cursor.subscribe(() => moveCursor(ctx));
   // load chapter 2 (sources, terrain tiles, images) while the first beats play
   const idle = (window as unknown as { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 400));
+  // the world view of the 28 events needs world tiles z0-z2, which nothing before it shows
+  idle(() => preloadTiles(map, "pm-world", [[0, 0, 0], ...[0, 1].flatMap((x) => [0, 1].map((y) => [1, x, y] as [number, number, number])),
+    ...[0, 1, 2, 3].flatMap((x) => [0, 1, 2, 3].map((y) => [2, x, y] as [number, number, number]))]));
+  // the chapter flights cross India at z4-6: its z4-z5 tiles (one is enough for every zoom above)
+  idle(() => preloadTiles(map, "pm-india", [4, 5].flatMap((z) => {
+    const [w, sth, e, nth] = ctx.bounds.india, n = 2 ** z;
+    const tx = (lon: number) => Math.floor(((lon + 180) / 360) * n);
+    const ty = (lat: number) => Math.floor(((1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2) * n);
+    const out: [number, number, number][] = [];
+    for (let x = tx(w); x <= tx(e); x++) for (let y = ty(nth); y <= ty(sth); y++) out.push([z, x, y]);
+    return out;
+  })));
   idle(() => {
     void ensureWayanad(ctx).then(() => {
       // compile the terrain shaders now, while a still beat is read, not during the chapter flight
@@ -747,13 +817,32 @@ async function ensureWayanad(ctx: Ctx): Promise<void> {
     };
     add("w-dem", dem());
     add("w-dem-hs", dem());
+    prefetchDem(terrainCfg);
     add("w-landsat", imgSrc("data/wayanad/landsat_map.webp", ls));
     add("w-ndvi", imgSrc("data/wayanad/ndvi_loss.png", ndvi));
     add("w-runout", imgSrc("data/wayanad/runout.png", runout));
     const maxStep = Math.max(1, ...cells.features.map((f) => Number(f.properties?.step ?? 0)));
+    // the runout path is drawn only over the scene: inside the opaque part of the Landsat image
+    // (its edges are feathered over 14 of 273 px), fading out over the last 300 m before that edge
+    const [lw, ls_, le, ln] = ctx.bounds.wayanad;
+    const fx = ((le - lw) * 14) / ls.size_px[0], fy = ((ln - ls_) * 14) / ls.size_px[1];
+    const mPerDeg = 111320, kx = Math.cos((((ls_ + ln) / 2) * Math.PI) / 180);
+    const edgeM = (c: LonLat) => Math.min((c[0] - lw - fx) * kx, (le - fx - c[0]) * kx, c[1] - ls_ - fy, ln - fy - c[1]) * mPerDeg;
     add("w-runout-cells", {
       type: "geojson",
-      data: { ...cells, features: cells.features.map((f) => ({ ...f, properties: { ...f.properties, bucket: Math.min(RUNOUT_BUCKETS - 1, Math.floor((Number(f.properties?.step ?? 0) / maxStep) * RUNOUT_BUCKETS)) } })) },
+      data: {
+        ...cells,
+        features: cells.features
+          .filter((f) => f.geometry.type === "Point" && edgeM(f.geometry.coordinates as LonLat) > 0)
+          .map((f) => ({
+            ...f,
+            properties: {
+              ...f.properties,
+              bucket: Math.min(RUNOUT_BUCKETS - 1, Math.floor((Number(f.properties?.step ?? 0) / maxStep) * RUNOUT_BUCKETS)),
+              fade: Math.min(1, edgeM((f.geometry as GeoJSON.Point).coordinates as LonLat) / 300),
+            },
+          })),
+      },
     });
     add("w-slides", { type: "geojson", data: slides });
     add("w-zones", { type: "geojson", data: wzones });
@@ -785,15 +874,20 @@ async function ensureWayanad(ctx: Ctx): Promise<void> {
     });
     const old = safe.features.find((f) => f.properties?.role === "without_guard")?.geometry as GeoJSON.Point | undefined;
     const nw = safe.features.find((f) => f.properties?.role === "with_guard")?.geometry as GeoJSON.Point | undefined;
-    add("w-move", { type: "geojson", lineMetrics: true, data: old && nw ? arrow(old.coordinates as LonLat, nw.coordinates as LonLat) : empty });
+    // the new safe point's pin stands where the discussed zone's route ends; the arrow ends there too
+    const wzEnd = ctx.vehicles?.wayanad[wayanadZone(ctx) ?? ""]?.savior?.coords.at(-1);
+    const newAt = (wzEnd ?? nw?.coordinates) as LonLat | undefined;
+    const arr = old && newAt ? arrow(old.coordinates as LonLat, newAt) : null;
+    add("w-move", { type: "geojson", lineMetrics: true, data: arr?.arc ?? empty });
+    ctx.moveArc = arr ? ((arr.arc.geometry as GeoJSON.LineString).coordinates as LonLat[]) : [];
+    add("w-move-head", { type: "geojson", data: arr?.head ?? empty });
     const ov = wayanadOverlays();
     for (const o of ov) map.addLayer(o.layer, o.layer.type === "hillshade" || o.layer.type === "raster" ? "a-sar2016-all" : "veh-ghost");
     ctx.overlays.push(...ov);
     // marks: the two safe points (the refuge without the guard is on the valley floor, east of the new
     // one; its label starts on the side away from the routes, so it does not jump after landing)
     if (old) ctx.marks.push(mountMark(map, "w-safe-old", old.coordinates as LonLat, <SafePin old side="left" label={<>Without the guard: <M id="ls.safe_old" className="no-underline" /></>} />, ["w-safe-old"], { anchor: "bottom", z: 4 }));
-    const wzEnd = ctx.vehicles?.wayanad[wayanadZone(ctx) ?? ""]?.savior?.coords.at(-1);
-    if (nw) ctx.marks.push(mountMark(map, "w-safe-new", (wzEnd ?? nw.coordinates) as LonLat, <SafePin side="left" label={<>Safe point: <M id="ls.safe_new" className="no-underline" /></>} />, ["w-safe-new"], { anchor: "bottom", z: 4 }));
+    if (newAt) ctx.marks.push(mountMark(map, "w-safe-new", newAt, <SafePin side="left" label={<>Safe point: <M id="ls.safe_new" className="no-underline" /></>} />, ["w-safe-new"], { anchor: "bottom", z: 4 }));
     // Wayanad zone badges sit at the start of each zone's route
     for (const f of wzones.features) {
       const z = Number(f.properties?.zone);
@@ -805,20 +899,82 @@ async function ensureWayanad(ctx: Ctx): Promise<void> {
   return ctx.wayanad;
 }
 
-/** Curved arrow (arc + head) from a to b as one feature; the arc is revealed with line-gradient. */
-function arrow(a: LonLat, b: LonLat): GeoJSON.Feature {
-  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-  const dx = b[0] - a[0], dy = b[1] - a[1];
-  const c: LonLat = [mx - dy * 0.6, my + dx * 0.6];
-  const pts: LonLat[] = [];
-  for (let i = 0; i <= 40; i++) {
-    const t = i / 40;
-    pts.push([(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1]]);
+/** Load basemap tiles for a view the camera has not been to yet and keep them in the source's
+ *  tile cache, where MapLibre takes them from when a flight needs them (instead of a blank frame
+ *  while they load). Uses MapLibre's tile manager internals (maplibre-gl 6.19, pinned). */
+function preloadTiles(map: MLMap, id: string, zxy: [number, number, number][], tries = 0) {
+  type TileLike = { tileID: { key: string; overscaleFactor: () => number; constructor: new (...a: number[]) => unknown }; state: string; constructor: new (...a: unknown[]) => TileLike };
+  type TM = {
+    _inViewTiles: { getAllTiles: () => TileLike[]; getTileById: (k: string) => unknown };
+    _outOfViewCache: { add: (id: unknown, t: unknown) => void; has?: (id: unknown) => boolean };
+    _source: { tileSize: number; loaded: () => boolean; loadTile: (t: unknown) => Promise<unknown> };
+    _tileLoaded: (t: unknown, key: string, state: string, had: boolean, r: unknown) => void;
+  };
+  const all = (map as unknown as { style?: { tileManagers?: Record<string, TM> } }).style?.tileManagers ?? {};
+  const tm = all[id];
+  // the tile classes come from any loaded tile (the same classes serve every vector source)
+  const sample = Object.keys(all).filter((k) => k.startsWith("pm-")).map((k) => all[k]._inViewTiles.getAllTiles()[0]).find(Boolean);
+  if (!tm) return;
+  if (!sample || !tm._source.loaded()) {
+    if (tries < 20) window.setTimeout(() => preloadTiles(map, id, zxy, tries + 1), 500);
+    return;
   }
-  const h = pts[pts.length - 1], q = pts[pts.length - 3];
-  const L = Math.hypot(dx, dy) * 0.22, ang = Math.atan2(h[1] - q[1], h[0] - q[0]);
-  const head = [0.5, -0.5].map((sg) => [[h[0] - L * Math.cos(ang + sg), h[1] - L * Math.sin(ang + sg)], h] as LonLat[]);
-  return { type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: [pts, ...head] } };
+  const TileC = sample.constructor, TID = sample.tileID.constructor as unknown as new (...a: number[]) => { key: string; overscaleFactor: () => number };
+  for (const [z, x, y] of zxy) {
+    const tid = new TID(z, 0, z, x, y);
+    if (tm._inViewTiles.getTileById(tid.key) || tm._outOfViewCache.has?.(tid)) continue;
+    const tile = new TileC(tid, tm._source.tileSize * tid.overscaleFactor());
+    tm._source.loadTile(tile).then((r) => {
+      if (tile.state !== "loaded") return;
+      tm._tileLoaded(tile, tid.key, tile.state, false, r);
+      tm._outOfViewCache.add(tid, tile);
+    }, () => {});
+  }
+}
+
+/** Warm the HTTP cache with every elevation tile of the scene (a few dozen small PNGs), so terrain
+ *  tiles load at once when the chapter starts instead of during its first frames. */
+function prefetchDem(cfg: { tiles: string; minzoom: number; maxzoom: number; bounds: [number, number, number, number] }) {
+  const [w, s, e, n] = cfg.bounds;
+  const tx = (lon: number, z: number) => Math.floor(((lon + 180) / 360) * 2 ** z);
+  const ty = (lat: number, z: number) => {
+    const r = (lat * Math.PI) / 180;
+    return Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * 2 ** z);
+  };
+  const urls: string[] = [];
+  for (let z = cfg.minzoom; z <= cfg.maxzoom; z++) {
+    for (let x = tx(w, z); x <= tx(e, z); x++) for (let y = ty(n, z); y <= ty(s, z); y++) urls.push(absAsset(cfg.tiles.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y))));
+  }
+  let i = 0;
+  const next = (): Promise<void> | undefined => (i < urls.length ? fetch(urls[i++]).then((r) => r.arrayBuffer()).catch(() => {}).then(() => next()) : undefined);
+  for (let k = 0; k < 4; k++) void next();
+}
+
+/** Curved arrow from a to b: the arc (one line, revealed with line-gradient) stops where the head
+ *  begins; the head is one filled triangle whose tip is exactly b. Built in a local metric frame
+ *  (longitude scaled by cos(latitude)) so the head is not skewed. */
+function arrow(a: LonLat, b: LonLat): { arc: GeoJSON.Feature; head: GeoJSON.Feature } {
+  const k = Math.cos((((a[1] + b[1]) / 2) * Math.PI) / 180);
+  const P = (p: LonLat): [number, number] => [p[0] * k, p[1]];
+  const G = (x: number, y: number): LonLat => [x / k, y];
+  const [ax, ay] = P(a), [bx, by] = P(b);
+  const dx = bx - ax, dy = by - ay, D = Math.hypot(dx, dy);
+  const c = [(ax + bx) / 2 - dy * 0.3, (ay + by) / 2 + dx * 0.3];
+  const at = (t: number) => [(1 - t) ** 2 * ax + 2 * (1 - t) * t * c[0] + t * t * bx, (1 - t) ** 2 * ay + 2 * (1 - t) * t * c[1] + t * t * by];
+  const L = Math.min(D * 0.2, 0.004); // head length (~440 m at most)
+  // the arc ends where the head's base is, so no line cap pokes out past the head
+  const pts: LonLat[] = [];
+  let end = 1;
+  while (end > 0.5 && Math.hypot(at(end)[0] - bx, at(end)[1] - by) < L * 0.85) end -= 0.005;
+  for (let i = 0; i <= 48; i++) pts.push(G(...(at((i / 48) * end) as [number, number])));
+  const [tx, ty] = [bx - at(0.97)[0], by - at(0.97)[1]];
+  const tl = Math.hypot(tx, ty) || 1;
+  const ux = tx / tl, uy = ty / tl, W = L * 0.55;
+  const head: LonLat[] = [b, G(bx - ux * L - uy * W, by - uy * L + ux * W), G(bx - ux * L * 0.72, by - uy * L * 0.72), G(bx - ux * L + uy * W, by - uy * L - ux * W), b];
+  return {
+    arc: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: pts } },
+    head: { type: "Feature", properties: { tip: b }, geometry: { type: "Polygon", coordinates: [head] } },
+  };
 }
 
 // ------------------------------------------------------------------ scene application
@@ -863,7 +1019,7 @@ function updateMarks(ctx: Ctx) {
   }
   const cutList = ctx.cutZones ?? (cutZone() != null ? [cutZone() as number] : []);
   for (const m of ctx.marks) {
-    let on = !ctx.live && m.groups.some((g) => ctx.shown.has(g));
+    let on = !ctx.live && !ctx.ramping && m.groups.some((g) => ctx.shown.has(g));
     if (on && m.zone != null && m.groups.includes("a-zone-num") && ctx.zoneOnly != null) on = m.zone === ctx.zoneOnly;
     // refuge: the new safe point appears when the arrow reaches it, not as the camera lands
     if (on && m.id === "w-safe-new" && scene?.anim === "safe-move" && !ctx.moved && !animationsOff()) on = false;
@@ -942,21 +1098,35 @@ function cameraFor(ctx: Ctx, scene: Scene): { bounds?: [number, number, number, 
       return { bounds: routeBounds([r?.naive, r?.savior]) ?? B.window, pitch: 35, bearing: alongBearing(r?.savior ?? r?.naive) };
     }
     case "assam-cut": {
+      // the cut-off zone with its nearest closed roads (not just the short blocked path: framed that
+      // tightly the camera hits its zoom cap and the smoothed water turns into blobs)
       const z = cutZone();
       const r = z != null ? ctx.vehicles?.assam[String(z)] : undefined;
-      return { bounds: routeBounds([r?.naive]) ?? B.window, pitch: 35, bearing: alongBearing(r?.naive) };
+      return { bounds: cutBounds(ctx, z, r?.naive) ?? B.window, pitch: 35, bearing: alongBearing(r?.naive) };
     }
-    case "wayanad-3d": return { bounds: B.wayanad, pitch: 58, bearing: 200 };
-    case "wayanad-valley": return { bounds: B.valley ?? B.wayanad, pitch: 55, bearing: 200 };
-    case "wayanad-top": return { bounds: B.wayanad, pitch: 0, bearing: 0 };
-    case "wayanad-runout": return { bounds: B.wayanad, pitch: 62, bearing: 190 };
+    // the Wayanad chapter stays in one camera mode: one bearing, pitch 45-55, <= 10 degrees between beats
+    case "wayanad-3d": return { bounds: B.wayanad, pitch: 55, bearing: W_BEARING };
+    case "wayanad-valley": return { bounds: B.valley ?? B.wayanad, pitch: 52, bearing: W_BEARING };
+    case "wayanad-top": return { bounds: B.wayanad, pitch: 45, bearing: W_BEARING };
+    case "wayanad-runout": return { bounds: B.wayanad, pitch: 55, bearing: W_BEARING };
     case "wayanad-zone": {
       const z = wayanadZone(ctx);
       const r = z ? ctx.vehicles?.wayanad[z] : undefined;
-      // bearing 150: the scene's feathered west edge falls behind the card, not across the frame
-      return { bounds: routeBounds([r?.naive, r?.savior]) ?? B.wayanad, pitch: 42, bearing: 150 };
+      return { bounds: routeBounds([r?.naive, r?.savior]) ?? B.wayanad, pitch: 45, bearing: W_BEARING };
     }
   }
+}
+
+/** Bounds of a zone's polygon, its blocked path and the closed roads within ~1.5 km of the zone. */
+function cutBounds(ctx: Ctx, zone: number | null, naive: RouteRun | undefined): [number, number, number, number] | null {
+  const f = ctx.original["a-zones"]?.features.find((x) => Number(x.properties?.zone) === zone);
+  if (!f) return routeBounds([naive]);
+  const ring = (f.geometry.type === "Polygon" ? f.geometry.coordinates[0] : f.geometry.type === "MultiPolygon" ? f.geometry.coordinates.flatMap((p) => p[0]) : []) as LonLat[];
+  const pts: LonLat[] = [...ring, ...(naive?.coords ?? [])];
+  const [w, s, e, n] = routeBounds([{ coords: pts } as RouteRun]) ?? [0, 0, 0, 0];
+  const m = 0.015;
+  for (const c of ctx.closedRoads) if (c.some(([x, y]) => x > w - m && x < e + m && y > s - m && y < n + m)) pts.push(...c);
+  return routeBounds([{ coords: pts } as RouteRun]);
 }
 
 function shrink(b: [number, number, number, number], k: number): [number, number, number, number] {
@@ -995,7 +1165,8 @@ function targetFor(ctx: Ctx, scene: Scene, p: Pad): Target {
   // fitting under pitch leaves the far side empty; frame the terrain a little tighter
   const b = cam.pitch > 40 && !["wayanad-zone", "wayanad-valley"].includes(scene.camera) ? shrink(cam.bounds, 0.88) : cam.bounds;
   // the chips view stays below z8.5, where the India basemap band covers every chip
-  const maxZoom = scene.camera === "assam-chips" ? 8.45 : scene.camera.startsWith("assam-") ? 13 : scene.camera === "wayanad-zone" ? 13.3 : 15;
+  // zone views stop at ~12.5: the smoothed water (~19 m pixels) turns into blobs further in
+  const maxZoom = scene.camera === "assam-chips" ? 8.45 : scene.camera === "assam-cut" ? 12.3 : scene.camera.startsWith("assam-") ? 12.6 : scene.camera === "wayanad-zone" ? 13.3 : 15;
   if (map.getPadding().left || map.getPadding().bottom || map.getPadding().top) map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
   const c = map.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad, pitch: cam.pitch, bearing: cam.bearing, maxZoom });
   return { center: (c?.center as LonLat) ?? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], zoom: c?.zoom ?? map.getZoom(), pitch: cam.pitch, bearing: cam.bearing };
@@ -1023,7 +1194,7 @@ function fly(ctx: Ctx, t: Target, ms: number, curve = 1.42): Promise<void> {
  *  p50 39 -> 24 ms with them off, measured uncapped): the 3D chapter uses its own place names. */
 function basemapLabels(map: MLMap, on: boolean) {
   for (const l of map.getStyle().layers) {
-    if (l.type === "symbol" && /^(world|india|assam|wayanad)-/.test(l.id)) map.setLayoutProperty(l.id, "visibility", on ? "visible" : "none");
+    if (l.type === "symbol" && /^(world|india|ne|kerala|assam|wayanad)-/.test(l.id)) map.setLayoutProperty(l.id, "visibility", on ? "visible" : "none");
   }
 }
 
@@ -1033,22 +1204,70 @@ function basemapLabels(map: MLMap, on: boolean) {
  *  while the GPU reads terrain.exaggeration each frame. Easing the exaggeration by writing that field
  *  drew the valley at 1.5x while markers were projected onto almost flat ground (80-127 px off).
  *  The "rising" feel comes from the camera tilt after the flat chapter flight instead. */
-function terrain(ctx: Ctx, on: boolean): Promise<void> {
+async function terrain(ctx: Ctx, on: boolean, rampMs = 0): Promise<void> {
   const { map } = ctx;
+  const ramp = rampMs > 0 && !animationsOff();
   if (!on) {
-    if (map.getTerrain()) map.setTerrain(null);
+    if (map.getTerrain()) {
+      if (ramp && ctx.terrainOn) await rampTerrain(map, TERRAIN_EXAGGERATION, 0.01, rampMs); // the valley settles flat first
+      map.setTerrain(null);
+    }
     if (ctx.terrainOn) basemapLabels(map, true); // the pixel ratio comes back once the camera has landed
     ctx.terrainOn = false;
-    return Promise.resolve();
+    return;
   }
-  if (ctx.terrainOn) return Promise.resolve();
+  if (ctx.terrainOn) return;
   ctx.terrainOn = true;
   basemapLabels(map, false);
   // the 3D valley renders at 1x: on a Retina projector laptop 1.5x is 2.25x the fill for 30 m imagery
-  map.setPixelRatio(1);
+  pixelRatioNow(map, 1);
+  // setTerrain at the final exaggeration (the height sampler for markers copies it here); the rise
+  // below only animates what the GPU draws, with every HTML mark hidden until it is final again
   map.setTerrain({ source: "w-dem", exaggeration: TERRAIN_EXAGGERATION });
+  if (ramp) {
+    ctx.ramping = true;
+    updateMarks(ctx);
+    await rampTerrain(map, 0.01, TERRAIN_EXAGGERATION, rampMs);
+    ctx.ramping = false;
+    updateMarks(ctx);
+  }
   refreshMarks(ctx);
-  return Promise.resolve();
+}
+
+/** Animate the drawn exaggeration (GPU only) and always finish at `to`: an interrupted ramp would
+ *  leave the drawn valley and the marker heights apart. */
+function rampTerrain(map: MLMap, from: number, to: number, ms: number): Promise<void> {
+  const t = (map as unknown as { terrain?: { exaggeration: number } }).terrain;
+  if (!t) return Promise.resolve();
+  return new Promise((res) => {
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const f = Math.min(1, (now - t0) / ms);
+      t.exaggeration = from + (to - from) * EASE(f);
+      map.triggerRepaint();
+      if (f < 1) requestAnimationFrame(step);
+      else res();
+    };
+    t.exaggeration = from;
+    requestAnimationFrame(step);
+  });
+}
+
+/** Change the pixel ratio and redraw in the same frame: a resized canvas is blank until it is drawn. */
+function pixelRatioNow(map: MLMap, r: number) {
+  if (map.getPixelRatio() === r) return;
+  map.setPixelRatio(r);
+  (map as unknown as { redraw?: () => void }).redraw?.();
+}
+
+/** Resolve when the given sources and the basemap tiles in view are loaded (or after maxMs). */
+function sourcesReady(map: MLMap, ids: string[], maxMs: number): Promise<void> {
+  const t0 = performance.now();
+  const ok = () => ids.every((id) => !map.getSource(id) || map.isSourceLoaded(id)) && map.areTilesLoaded();
+  return new Promise((res) => {
+    const check = () => (ok() || performance.now() - t0 > maxMs ? res() : window.setTimeout(check, 60));
+    check();
+  });
 }
 
 function stopAnims(ctx: Ctx) {
@@ -1087,7 +1306,8 @@ async function applyScene(ctx: Ctx, scene: Scene, p: Pad, transition: Transition
   ctx.zoneOnly = scene.camera === "assam-zone" ? heroZone() : scene.camera === "assam-cut" ? cutZone() : null;
   if (scene.layers.includes("a-focus")) {
     const r = ctx.zoneOnly != null ? ctx.vehicles?.assam[String(ctx.zoneOnly)] : undefined;
-    setFocusMask(ctx, routeBounds(scene.camera === "assam-cut" ? [r?.naive] : [r?.naive, r?.savior]));
+    // the focus follows what the camera frames (for the cut-off: the zone and its closed roads)
+    setFocusMask(ctx, scene.camera === "assam-cut" ? cutBounds(ctx, ctx.zoneOnly, r?.naive) : routeBounds([r?.naive, r?.savior]));
   }
   // the Wayanad route that is not being discussed is dimmed
   if (map.getLayer("w-route-core")) {
@@ -1099,11 +1319,17 @@ async function applyScene(ctx: Ctx, scene: Scene, p: Pad, transition: Transition
     if (!ctx.live) map.setFilter("w-route-chev", ["all", ["==", ["get", "kind"], "savior"], isWz] as FilterSpecification);
     else map.setFilter("w-route-chev", ["==", ["get", "kind"], "savior"]);
   }
-  map.setPaintProperty("bg", "background-color", scene.camera === "ls28" ? OCEAN : "#06080c");
+  // the refuge arrow starts undrawn (it may still be drawn from an earlier visit)
+  if (scene.anim === "safe-move" && !off && map.getLayer("w-move")) map.setPaintProperty("w-move", "line-gradient", ["step", ["line-progress"], "#5ee6d4", 0.001, "rgba(0,0,0,0)"]);
+  // the ocean background of the world view arrives with it (not over the outgoing map)
+  const bg = scene.camera === "ls28" ? OCEAN : "#06080c";
+  if (bg !== OCEAN) map.setPaintProperty("bg", "background-color", bg);
 
   const target = targetFor(ctx, scene, p);
   const first = !prev; // first scene after load: jump there (no flight from the world view)
-  const moving = !off && !first && prev.camera !== scene.camera;
+  // moving = the camera is not already at this scene's camera (an interrupted flight never landed)
+  const moving = !off && !first && ctx.atCamera !== scene.camera;
+  ctx.atCamera = null;
   if (scene.title) story.set({ chapterTitle: true });
   const ms = FLIGHT_MS[transition];
   const wantTerrain = Boolean(scene.terrain);
@@ -1119,11 +1345,16 @@ async function applyScene(ctx: Ctx, scene: Scene, p: Pad, transition: Transition
       if (token !== ctx.token) return;
     }
   }
-  if (!wantTerrain && ctx.terrainOn) await terrain(ctx, false);
+  if (!wantTerrain && ctx.terrainOn) {
+    await terrain(ctx, false, moving ? 500 : 0);
+    if (token !== ctx.token) return;
+  }
 
   // 2. the camera moves; incoming layers arrive in the last 40 % of the flight
-  if (transition === "chapter" && moving && wantTerrain && !ctx.terrainOn) {
-    // fly flat, draw the arc between the two sites on the way, then tilt into the valley
+  if (moving && wantTerrain && !ctx.terrainOn) {
+    // entering the 3D chapter: fly flat (drawing the arc between the two sites on a chapter change),
+    // land, let the flat drape and the basemap load, then raise the terrain while tilting into the
+    // valley. The terrain mesh is never drawn without its drape, and never mid-flight.
     const flat: Target = { ...target, pitch: 0, bearing: 0, zoom: target.zoom - 0.4 };
     if (scene.layers.includes("arc")) {
       setGroups(ctx, [...keep, "arc"], "fade");
@@ -1132,12 +1363,12 @@ async function applyScene(ctx: Ctx, scene: Scene, p: Pad, transition: Transition
     await fly(ctx, flat, ms, 1.6);
     if (token !== ctx.token) return;
     // landed: the title card and the arc give way before the camera tilts into the valley
-    story.set({ chapterTitle: false });
+    if (scene.title) story.set({ chapterTitle: false });
     map.setPaintProperty("arc", "line-opacity-transition", { duration: 600, delay: 0 });
     setGroups(ctx, scene.layers.filter((g) => g !== "arc"), "fade");
-    await wait(ctx, 600);
+    await Promise.all([wait(ctx, 650), sourcesReady(map, ["w-landsat", "w-dem-hs"], 2500)]);
     if (token !== ctx.token) return;
-    await Promise.all([terrain(ctx, true), fly(ctx, target, 1200)]);
+    await Promise.all([terrain(ctx, true, 1000), fly(ctx, target, 1400)]);
   } else {
     if (moving) ctx.timers.push(window.setTimeout(() => token === ctx.token && setGroups(ctx, scene.layers, mode()), ms * 0.6));
     else setGroups(ctx, scene.layers, mode());
@@ -1149,9 +1380,13 @@ async function applyScene(ctx: Ctx, scene: Scene, p: Pad, transition: Transition
     setGroups(ctx, scene.layers, mode());
   }
   if (token !== ctx.token) return;
+  ctx.atCamera = scene.camera;
+  if (bg === OCEAN) {
+    map.setPaintProperty("bg", "background-color-transition", { duration: off ? 0 : 500, delay: 0 });
+    map.setPaintProperty("bg", "background-color", bg);
+  }
   // back on flat maps, restore the full pixel ratio at rest (a canvas resize mid-flight would stall it)
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  if (!ctx.terrainOn && map.getPixelRatio() !== dpr) map.setPixelRatio(dpr);
+  if (!ctx.terrainOn) pixelRatioNow(map, Math.min(window.devicePixelRatio || 1, 1.5));
   if (scene.camera === "ls28") pinToView(ctx);
   refreshMarks(ctx);
   sidePills(ctx);
@@ -1197,7 +1432,8 @@ function sidePills(ctx: Ctx) {
   const runs = Object.values(ctx.vehicles?.assam ?? {}).concat(Object.values(ctx.vehicles?.wayanad ?? {}))
     .flatMap((r) => [r.savior, r.naive]).filter((r): r is RouteRun => !!r);
   const c = map.getContainer();
-  const pts = runs.flatMap((r) => r.coords).map((ll) => map.project(ll)).filter((q) => q.x > -50 && q.y > -50 && q.x < c.clientWidth + 50 && q.y < c.clientHeight + 50);
+  const lines = [...runs.map((r) => r.coords), ...(ctx.shown.has("w-move") ? [ctx.moveArc] : [])];
+  const pts = lines.flat().map((ll) => map.project(ll)).filter((q) => q.x > -50 && q.y > -50 && q.x < c.clientWidth + 50 && q.y < c.clientHeight + 50);
   for (const m of [...ctx.marks, ...ctx.liveMarks]) {
     const pin = m.el.querySelector(".pin");
     if (!pin || m.el.dataset.hidden !== undefined) continue;
@@ -1298,6 +1534,7 @@ export async function showLive(live: LiveScene) {
   stopAnims(ctx);
   (window as unknown as { __saviorSettled?: boolean }).__saviorSettled = false;
   const switching = !!ctx.live && ctx.live.kind !== live.kind;
+  ctx.atCamera = null;
   if (live.kind === "wayanad") await ensureWayanad(ctx);
   if (token !== ctx.token) return;
   clearLive(ctx, false);
@@ -1357,6 +1594,7 @@ export async function showLive(live: LiveScene) {
   layoutZones(ctx);
   refreshMarks(ctx);
   sidePills(ctx);
+  ctx.atCamera = scene.camera;
   settleThen(ctx, token, () => startFlow(ctx));
 }
 
@@ -1546,14 +1784,14 @@ async function runAnim(ctx: Ctx, scene: Scene, token: number) {
       let n = 0;
       await tween(ctx, token, 1600, (f) => {
         // a few gradient steps: each one refreshes the draped terrain texture
-        if (f === 1 || n++ % 4 === 0) map.setPaintProperty("w-move", "line-gradient", ["step", ["line-progress"], "#5ee6d4", Math.max(0.001, f), "rgba(0,0,0,0)"]);
+        if (f === 1 || n++ % 4 === 0) map.setPaintProperty("w-move", "line-gradient", ["step", ["line-progress"], "#5ee6d4", Math.max(0.001, EASE(f)), "rgba(0,0,0,0)"]);
       });
       if (token !== ctx.token) return;
+      // the arrowhead and the new safe point's pin arrive together
       ctx.moved = true;
-      if (newMk) {
-        setMarkVisible(newMk, true);
-        refreshMarks(ctx);
-      }
+      setGroups(ctx, [...ctx.shown, "w-move-head"], off ? "instant" : "steps");
+      if (newMk) refreshMarks(ctx);
+      sidePills(ctx); // the pin was hidden at landing: its label side is chosen as it appears
       break;
     }
     default:

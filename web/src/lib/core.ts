@@ -83,6 +83,7 @@ export function useJSON<T>(p: string | null): T | null {
 export type LonLat = [number, number];
 export interface Bounds {
   bounds: [[number, number], [number, number]]; // [[S, W], [N, E]]
+  size_px: [number, number];                    // image width, height
 }
 export interface RouteRun {
   coords: LonLat[];
