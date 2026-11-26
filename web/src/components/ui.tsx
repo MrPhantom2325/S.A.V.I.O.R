@@ -5,7 +5,7 @@ import * as SliderP from "@radix-ui/react-slider";
 import { animate, useInView } from "framer-motion";
 import { Info } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { animationsOff, cn, getMetric, unitSuffix, useStory, type Metric } from "@/lib/core";
+import { animationsOff, asset, cn, getMetric, unitSuffix, useStory, type Metric } from "@/lib/core";
 import { sound } from "@/lib/sound";
 
 // ------------------------------------------------------------------ tooltip
@@ -26,10 +26,10 @@ export function Tip({ content, children, side = "top" }: { content: ReactNode; c
           side={side}
           sideOffset={6}
           collisionPadding={12}
-          className="z-[100] max-w-[340px] rounded-lg border border-white/10 bg-[#0d121b]/95 px-3 py-2.5 text-[12px] leading-snug text-ink-2 shadow-2xl backdrop-blur"
+          className="z-[100] max-w-[340px] rounded-lg border border-white/10 bg-[#0e0f12]/95 px-3 py-2.5 text-[12px] leading-snug text-ink-2 shadow-2xl backdrop-blur"
         >
           {content}
-          <TooltipP.Arrow className="fill-[#0d121b]" />
+          <TooltipP.Arrow className="fill-[#0e0f12]" />
         </TooltipP.Content>
       </TooltipP.Portal>
     </TooltipP.Root>
@@ -188,11 +188,11 @@ export function Slider({ className, ...props }: SliderP.SliderProps) {
   return (
     <SliderP.Root className={cn("relative flex w-full touch-pan-y select-none items-center", className)} {...props}>
       <SliderP.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-white/10">
-        <SliderP.Range className="absolute h-full bg-savior/70" />
+        <SliderP.Range className="absolute h-full bg-brand" />
       </SliderP.Track>
       <SliderP.Thumb
         aria-label="Block depth"
-        className="block size-5 rounded-full border-2 border-savior bg-bg shadow focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-savior/30"
+        className="block size-5 rounded-full border-2 border-brand-hi bg-bg shadow focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/40"
       />
     </SliderP.Root>
   );
@@ -200,40 +200,26 @@ export function Slider({ className, ...props }: SliderP.SliderProps) {
 
 // ------------------------------------------------------------------ wordmark
 /** S.A.V.I.O.R wordmark: a route (teal) threading between water (blue) and a slope (orange). */
+/* eslint-disable @next/next/no-img-element -- static export: the brand images are plain files */
+/** The S.A.V.I.O.R emblem (globe, peak and the person in the red frame), from the project logo. */
 export function Mark({ size = 32, className }: { size?: number; className?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 48 48" className={className} aria-hidden>
-      <defs>
-        <linearGradient id="wm-g" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#19b8a6" />
-          <stop offset="1" stopColor="#5ee6d4" />
-        </linearGradient>
-      </defs>
-      <rect x="1" y="1" width="46" height="46" rx="12" fill="#0d131c" stroke="rgba(255,255,255,0.12)" />
-      <path d="M8 34c4-3 8-3 12 0s8 3 12 0" fill="none" stroke="#3d93ea" strokeWidth="3" strokeLinecap="round" />
-      <path d="M24 30 32 13l8 17" fill="none" stroke="#e07b30" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-      <path d="M9 22c6 0 7-9 14-9s6 18 15 17" fill="none" stroke="url(#wm-g)" strokeWidth="3.4" strokeLinecap="round" />
-      <circle cx="38.5" cy="30" r="3.4" fill="#19b8a6" stroke="#0d131c" strokeWidth="1.5" />
-    </svg>
-  );
+  return <img src={asset("brand/mark.webp")} width={size} height={size} alt="" aria-hidden className={cn("shrink-0 select-none", className)} draggable={false} />;
 }
 
+/** Emblem + "S.A.V.I.O.R" letters (the top bar, the loader); `large`: the full logo with its tagline. */
 export function Wordmark({ size = 30, className, large = false }: { size?: number; className?: string; large?: boolean }) {
-  const letters = ["S", "A", "V", "I", "O", "R"];
+  if (large) {
+    return (
+      <img src={asset("brand/logo.webp")} alt="S.A.V.I.O.R: Strategic AI for Vision-based Observation and Rescue"
+        width={1120} height={224} className={cn("h-auto w-full max-w-[560px] select-none", className)} draggable={false} />
+    );
+  }
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)} aria-label="S.A.V.I.O.R">
+    <span className={cn("inline-flex items-center gap-2", className)} aria-label="S.A.V.I.O.R" role="img">
       <Mark size={size} />
-      <span
-        aria-hidden
-        className={cn("font-semibold tracking-[0.08em] text-ink", large ? "text-5xl md:text-6xl" : "text-[17px]")}
-      >
-        {letters.map((l, i) => (
-          <span key={l}>
-            {l}
-            {i < letters.length - 1 && <span className="text-savior">.</span>}
-          </span>
-        ))}
-      </span>
+      <img src={asset("brand/letters.webp")} alt="" aria-hidden height={Math.round(size * 0.42)} width={Math.round(size * 0.42 * (640 / 63))}
+        className="select-none" style={{ height: Math.round(size * 0.42), width: "auto" }} draggable={false} />
     </span>
   );
 }
+/* eslint-enable @next/next/no-img-element */

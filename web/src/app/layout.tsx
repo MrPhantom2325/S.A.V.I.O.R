@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "How S.A.V.I.O.R turns flood and landslide maps into priority zones and hazard-aware rescue routes: Assam floods and the Wayanad landslide.",
 };
 
-export const viewport: Viewport = { themeColor: "#06080c", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#05070a", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

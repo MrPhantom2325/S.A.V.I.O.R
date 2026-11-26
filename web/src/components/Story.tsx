@@ -276,7 +276,7 @@ export default function Story() {
         {/* the 3D valley sits in the page: a soft vignette around it */}
         <div
           className={cn("pointer-events-none absolute inset-0 transition-opacity duration-700", scene.terrain ? "opacity-100" : "opacity-0")}
-          style={{ background: "radial-gradient(ellipse 70% 75% at 62% 55%, transparent 55%, rgb(6 8 12 / 0.75) 100%)" }}
+          style={{ background: "radial-gradient(ellipse 70% 75% at 62% 55%, transparent 55%, rgb(5 7 10 / 0.75) 100%)" }}
         />
       </div>
 
@@ -418,8 +418,8 @@ function TopBar({ active, onChapter, onStep }: { active: number; onChapter: (c: 
     <header className="fixed inset-x-0 top-0 z-30 h-14 border-b border-white/[0.06] bg-gradient-to-b from-bg/90 to-bg/60 backdrop-blur-md">
       <div className="flex h-full items-center gap-3 px-4 lg:px-8">
         <button type="button" onClick={() => onChapter("intro")} className="shrink-0" aria-label="Back to the start">
-          <Mark size={26} className="sm:hidden" />
-          <Wordmark size={26} className="hidden sm:inline-flex" />
+          <Mark size={34} className="sm:hidden" />
+          <Wordmark size={34} className="hidden sm:inline-flex" />
         </button>
         {/* phones: current chapter with previous/next */}
         <div className="ml-auto flex items-center gap-1 sm:hidden">
@@ -434,7 +434,7 @@ function TopBar({ active, onChapter, onStep }: { active: number; onChapter: (c: 
               type="button"
               onClick={() => onChapter(c.id)}
               aria-current={ch === c.id ? "step" : undefined}
-              className={cn("rounded-full px-2.5 py-1 whitespace-nowrap transition-colors sm:px-3", ch === c.id ? "bg-white/10 text-ink" : "text-ink-3 hover:text-ink-2")}
+              className={cn("rounded-full px-2.5 py-1 whitespace-nowrap transition-colors sm:px-3", ch === c.id ? "bg-white/10 text-ink shadow-[inset_0_-2px_0_var(--color-brand)]" : "text-ink-3 hover:text-ink-2")}
             >
               {c.label}
             </button>
@@ -443,7 +443,7 @@ function TopBar({ active, onChapter, onStep }: { active: number; onChapter: (c: 
         <SoundToggle />
       </div>
       <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/[0.04]">
-        <div className="h-full bg-savior transition-[width] duration-500" style={{ width: `${((active + 1) / BEATS.length) * 100}%` }} data-progress />
+        <div className="h-full bg-brand transition-[width] duration-500" style={{ width: `${((active + 1) / BEATS.length) * 100}%` }} data-progress />
       </div>
     </header>
   );

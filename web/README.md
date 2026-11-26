@@ -84,6 +84,15 @@ come from the recorded scene data (the card says so). If the API is not reachabl
 deployed build or with `?replay`, the beat replays the API's recorded responses
 (`tests/fixtures/live_*.json`, copied to `public/data/live/`) through the same path.
 
+## Logo and colours
+
+The logo is `S.A.V.I.O.R. Strategic Rescue Logo.png`. `scripts/brand-assets.sh` cuts the page's
+images from it into `public/brand/` (full logo, emblem, letters) and `src/app/icon.png`. The
+interface follows its colours: near-black, white and neutral silver greys, and one red (`brand`)
+for the wordmark, progress bar, controls and kickers. Map data keeps its own colours by role
+(S.A.V.I.O.R routes teal, hazard-blind violet, flood blue, landslide orange, danger red-pink);
+the brand red never encodes data.
+
 ## Data and the numbers rule
 
 `npm run data` (run automatically by `dev` and `build`) copies `../story/data/` into

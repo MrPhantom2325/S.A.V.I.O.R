@@ -2,14 +2,18 @@
 @import "maplibre-gl/dist/maplibre-gl.css";
 
 /* S.A.V.I.O.R design tokens. One theme (dark): the page is a projected presentation.
-   Hazard colours are fixed by role: flood = water blue, landslide = earth orange,
-   S.A.V.I.O.R routes = teal, hazard-blind routes = violet (always dashed as well). */
+   Interface colours follow the project logo: near-black, white and neutral silver greys, one red
+   (brand) for the wordmark, progress, controls and kickers. Map data keeps fixed colours by role:
+   flood = water blue, landslide = earth orange, S.A.V.I.O.R routes = teal, hazard-blind routes =
+   violet (always dashed as well), danger = red-pink. The brand red never encodes data. */
 @theme {
-  --color-bg: #06080c;
-  --color-surface: #0b0f16;
-  --color-ink: #e9eef6;
-  --color-ink-2: #a9b3c4;
-  --color-ink-3: #93a0b6;
+  --color-bg: #05070a;
+  --color-surface: #0c0d10;
+  --color-ink: #f1f2f4;
+  --color-ink-2: #b8bcc3;
+  --color-ink-3: #8e949c;
+  --color-brand: #c41815;
+  --color-brand-hi: #ec3a2f;
   --color-line: rgb(255 255 255 / 0.09);
   --color-flood: #3d93ea;
   --color-slide: #e07b30;
@@ -42,7 +46,7 @@ body {
 
 /* translucent glass panel */
 .glass {
-  background: rgb(13 17 25 / 0.68);
+  background: rgb(14 15 18 / 0.7);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid var(--color-line);
@@ -58,16 +62,34 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* kickers: the logo's red, widely tracked capitals */
 .kicker {
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-ink-3);
+  color: var(--color-brand-hi);
   font-weight: 600;
+}
+/* chapter titles: the kicker between two red rules, as in the logo's tagline */
+.kicker-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+.kicker-rule::before,
+.kicker-rule::after {
+  content: "";
+  height: 1.5px;
+  width: 3.5rem;
+  background: linear-gradient(90deg, transparent, var(--color-brand));
+}
+.kicker-rule::after {
+  background: linear-gradient(90deg, var(--color-brand), transparent);
 }
 
 .maplibregl-ctrl-attrib {
-  background: rgb(6 8 12 / 0.6) !important;
+  background: rgb(5 7 10 / 0.6) !important;
   color: var(--color-ink-3) !important;
   font-size: 10px;
 }
@@ -112,7 +134,7 @@ kbd {
 html[data-moving] .glass {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  background: rgb(12 16 22 / 0.88);
+  background: rgb(13 14 17 / 0.9);
 }
 /* no CSS scroll snap: wheel/touch/keys step one beat at a time (Story.tsx) */
 
@@ -126,7 +148,7 @@ html[data-moving] .glass {
   padding: 0.2rem 0.6rem;
   font: 500 12.5px/1.25 var(--font-sans);
   color: var(--color-ink);
-  background: rgb(13 17 25 / 0.82);
+  background: rgb(14 15 18 / 0.84);
   border: 1px solid rgb(255 255 255 / 0.12);
   box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.7);
   pointer-events: auto;
@@ -161,7 +183,7 @@ html[data-moving] .glass {
   width: 100%;
   height: 100%;
   border-radius: 9999px;
-  background: rgb(13 18 25 / 0.92);
+  background: rgb(14 15 18 / 0.92);
   border: 2px solid var(--tier);
   color: #fff;
   font: 700 calc(var(--zb) * 0.47) / 1 var(--font-sans);
@@ -195,7 +217,7 @@ html[data-moving] .glass {
   padding: 0.22rem 0.65rem;
   font: 500 12.5px/1.25 var(--font-sans);
   color: var(--color-ink);
-  background: rgb(13 17 25 / 0.92);
+  background: rgb(14 15 18 / 0.92);
   border: 1px solid var(--tier);
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
@@ -231,7 +253,7 @@ html[data-moving] .glass {
 /* vehicle pucks */
 .puck {
   width: 24px; height: 24px; border-radius: 9999px; display: flex; align-items: center; justify-content: center;
-  color: #fff; background: rgb(13 17 25 / 0.85); border: 2px solid var(--c);
+  color: #fff; background: rgb(14 15 18 / 0.85); border: 2px solid var(--c);
   box-shadow: 0 0 12px -2px var(--c), 0 3px 8px rgb(0 0 0 / 0.6);
 }
 

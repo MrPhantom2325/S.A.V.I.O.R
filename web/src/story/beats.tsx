@@ -81,7 +81,6 @@ export const BEATS: Beat[] = [
     title: <Wordmark large size={56} />,
     body: (
       <>
-        <p className="-mt-1 text-[13px] tracking-wide text-ink-3">Strategic AI for Vision-based Incident Observation &amp; Rescue</p>
         <p className="text-[22px] leading-snug font-medium text-ink">When disaster strikes, where do rescuers go, and how do they get there safely?</p>
         <div className="grid grid-cols-3 gap-2.5">
           <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
@@ -142,7 +141,7 @@ export const BEATS: Beat[] = [
     id: "chapter-1", chapter: "assam", kicker: "", interstitial: true,
     title: (
       <div className="space-y-2">
-        <p className="kicker">Chapter 1</p>
+        <p className="kicker kicker-rule">Chapter 1</p>
         <p className="text-[clamp(28px,2.6vw,44px)] leading-tight font-semibold tracking-tight text-ink">Assam floods, <M id="a24.post_date" /></p>
         <p className="text-[15px] text-ink-2">Monsoon floods on the Brahmaputra: radar through the cloud, a flood map, then zones and routes to safe ground.</p>
       </div>
@@ -340,7 +339,7 @@ export const BEATS: Beat[] = [
     id: "chapter-2", chapter: "wayanad", kicker: "", interstitial: true,
     title: (
       <div className="space-y-2">
-        <p className="kicker">Chapter 2</p>
+        <p className="kicker kicker-rule">Chapter 2</p>
         <p className="text-[clamp(28px,2.6vw,44px)] leading-tight font-semibold tracking-tight text-ink">Wayanad landslide, <M id="ls.wayanad_date" /></p>
         <p className="text-[15px] text-ink-2">From floodwater in the Brahmaputra valley to debris in the Western Ghats: the same routing layer, a different hazard.</p>
       </div>
@@ -521,7 +520,12 @@ export const BEATS: Beat[] = [
   },
   {
     id: "thanks", chapter: "close", kicker: "Credits", title: "Thank you",
-    body: <P>Every number in this story is read from metrics.json, with its source file and status a hover away.</P>,
+    body: (
+      <>
+        <Wordmark large className="max-w-[420px]" />
+        <P>Every number in this story is read from metrics.json, with its source file and status a hover away.</P>
+      </>
+    ),
     scene: { camera: "india", layers: ["sites"], dim: true },
     visual: <Credits />,
   },

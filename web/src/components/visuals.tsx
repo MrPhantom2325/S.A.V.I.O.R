@@ -554,7 +554,7 @@ export function WhatIfControl() {
           {BLOCKS.map((o) => (
             <button key={o} type="button" onClick={() => story.set({ block: o })} className={cn("tnum rounded px-1", o === b && "font-semibold text-ink")}>
               <M id={`whatif.b${o}.block_m`} />
-              {o === 250 && <span className="block text-[10px] font-normal text-savior">published setting</span>}
+              {o === 250 && <span className="block text-[10px] font-normal text-brand-hi">published setting</span>}
             </button>
           ))}
         </div>
@@ -727,7 +727,7 @@ export function LiveDemo() {
         <select value={scene} onChange={(e) => void run(e.target.value)} disabled={busy} className="flex-1 rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-ink" data-live-scene>
           {LIVE_OPTIONS.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
         </select>
-        <button type="button" onClick={() => void run()} disabled={busy} className="rounded-lg bg-savior px-3 py-1.5 font-semibold text-[#05070b] disabled:opacity-50" data-live-run>
+        <button type="button" onClick={() => void run()} disabled={busy} className="rounded-lg bg-brand px-3 py-1.5 font-semibold text-white disabled:opacity-50" data-live-run>
           {busy ? "Running…" : "Run"}
         </button>
       </div>

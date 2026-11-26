@@ -94,8 +94,9 @@ const MID_LAYERS = ["earth", "landcover", "water", "water_river", "roads_major",
 function baseStyle(): maplibregl.StyleSpecification {
   const flavor = {
     ...namedFlavor("dark"),
-    // land a step above the page background (#06080c): a sparse view must not read as a blank map
-    background: "#06080c", earth: "#121822", water: OCEAN, park_a: "#0f1a16", park_b: "#0f1a16",
+    // neutral, like the logo; land a step above the page background (#05070a): a sparse view must
+    // not read as a blank map
+    background: "#05070a", earth: "#15171b", water: OCEAN, park_a: "#0f1a16", park_b: "#0f1a16",
     wood_a: "#0e1814", wood_b: "#0e1814", scrub_a: "#10161a", scrub_b: "#10161a",
   };
   const sources: Record<string, SourceSpecification> = {};
@@ -457,9 +458,9 @@ export default function StoryMap({ scene, transition, padLeft }: { scene: Scene;
       data-loader={ready ? undefined : ""}
     >
       <div className="flex w-48 flex-col items-center gap-4">
-        <Wordmark size={30} />
+        <Wordmark size={40} />
         <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/10">
-          <div className="map-loader-bar h-full rounded-full bg-savior" />
+          <div className="map-loader-bar h-full rounded-full bg-brand" />
         </div>
       </div>
     </div>
@@ -1322,7 +1323,7 @@ async function applyScene(ctx: Ctx, scene: Scene, p: Pad, transition: Transition
   // the refuge arrow starts undrawn (it may still be drawn from an earlier visit)
   if (scene.anim === "safe-move" && !off && map.getLayer("w-move")) map.setPaintProperty("w-move", "line-gradient", ["step", ["line-progress"], "#5ee6d4", 0.001, "rgba(0,0,0,0)"]);
   // the ocean background of the world view arrives with it (not over the outgoing map)
-  const bg = scene.camera === "ls28" ? OCEAN : "#06080c";
+  const bg = scene.camera === "ls28" ? OCEAN : "#05070a";
   if (bg !== OCEAN) map.setPaintProperty("bg", "background-color", bg);
 
   const target = targetFor(ctx, scene, p);

@@ -4,7 +4,7 @@ import { getMetric, hasMetric } from "@/lib/core";
 
 export const C = {
   flood: "#3d93ea", slide: "#e07b30", savior: "#19b8a6", blind: "#d46ae8", danger: "#ff5468", amber: "#f2b544",
-  ink: "#e9eef6", ink3: "#6f7b91", bg: "#06080c",
+  ink: "#f1f2f4", ink3: "#6f7b91", bg: "#05070a",
 };
 export const TIER: Record<string, string> = { Critical: "#ff5468", High: "#f29a4a", Moderate: "#e9c46a", Low: "#8b97ab" };
 
