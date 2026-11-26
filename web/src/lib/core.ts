@@ -118,7 +118,12 @@ export interface StoryState {
   liveScene: string;
   /** chapter title card: shown until the chapter flight lands */
   chapterTitle: boolean;
+  /** the intro (src/intro): loader -> start page -> Enter transition -> the story */
+  gate: Gate;
+  /** performance.now() when the gate last changed (the Enter transition has a 2 s input guard) */
+  gateAt: number;
 }
+export type Gate = "loading" | "start" | "entering" | "app";
 type Listener = () => void;
 
 function createStore<S extends object>(init: S) {
@@ -139,7 +144,13 @@ function createStore<S extends object>(init: S) {
   };
 }
 
-export const story = createStore<StoryState>({ beat: 0, zone: null, block: 250, liveScene: "sar_assam_model", chapterTitle: true });
+export const story = createStore<StoryState>({ beat: 0, zone: null, block: 250, liveScene: "sar_assam_model", chapterTitle: true, gate: "loading", gateAt: 0 });
+
+/** Wheel and keys reach the story: the intro is over, or the Enter transition has run for 2 s. */
+export function storyInputOpen(): boolean {
+  const { gate, gateAt } = story.get();
+  return gate === "app" || (gate === "entering" && performance.now() - gateAt > 2000);
+}
 export function useStory<T>(sel: (s: StoryState) => T): T {
   return useSyncExternalStore(story.subscribe, () => sel(story.get()), () => sel(story.get()));
 }

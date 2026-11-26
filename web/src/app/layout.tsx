@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import type { ReactNode } from "react";
 import { TipProvider } from "@/components/ui";
 import "./globals.css";
+import "@/intro/intro.css";
 
 export const metadata: Metadata = {
   title: "S.A.V.I.O.R · from satellite maps to safe routes",
