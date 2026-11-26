@@ -93,7 +93,7 @@ async function run() {
   cdp = await ctx.newCDPSession(page);
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(`${BASE}/?mute=1#intro`, { waitUntil: "load" });
+  await page.goto(`${BASE}/?mute=1&intro=0#intro`, { waitUntil: "load" });
   await page.waitForFunction(() => !!window.__savior, null, { timeout: 20000 });
   await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 30000 }).catch(() => {});
   await sleep(800);
@@ -175,7 +175,7 @@ async function run() {
     const mp = await mctx.newPage();
     mp.on("pageerror", (e) => errors.push(`mobile: ${e}`));
     const mcdp = await mctx.newCDPSession(mp);
-    await mp.goto(`${BASE}/?mute=1#intro`, { waitUntil: "load" });
+    await mp.goto(`${BASE}/?mute=1&intro=0#intro`, { waitUntil: "load" });
     await mp.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 30000 }).catch(() => {});
     await sleep(800);
     const one = async (dir) => {

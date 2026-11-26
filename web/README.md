@@ -84,6 +84,34 @@ come from the recorded scene data (the card says so). If the API is not reachabl
 deployed build or with `?replay`, the beat replays the API's recorded responses
 (`tests/fixtures/live_*.json`, copied to `public/data/live/`) through the same path.
 
+## Intro (loader, start page, Enter)
+
+`src/intro/` puts the team's logo in front of the story. `IntroGate` runs `loading -> start ->
+entering -> app`, with the story mounted underneath from the start (hidden), so the map and data
+load behind the loader.
+
+- **Loader:** `LogoMotion` builds the logo from 13 layers in `public/intro/`, placed from
+  `layers.json`. The loading bar follows `public/data/intro-manifest.json`, written by
+  `scripts/sync-data.mjs` and weighted by bytes. It covers:
+  - the intro layers;
+  - the Assam rasters of the first beats;
+  - the routing data;
+  - the map's first idle at the hero camera;
+  - fonts and sound.
+
+  The loader leaves when both the animation (about 3.9 s) and the manifest are done. After 20 s a
+  "Continue anyway" link appears. Esc skips the animation, but the loader still waits for the
+  manifest.
+- **Start page:** Enter, Space or the button enters; `M` toggles sound and `F` fullscreen. A
+  reload in the same tab shows it without the loader animation. "Replay intro" in the `P` overlay
+  plays everything again.
+- **Enter transition:** the four brackets fly to the corners of the map frame and the emblem
+  dives into the reticle. The story then resolves out of a blur while the map flies to the hero
+  camera.
+- **Reduced motion:** a fade-in, then a 400 ms cross-fade.
+- **Skipping the intro:** `?intro=0` (and `?static`) goes straight to the story. The test scripts
+  use `?mute=1&intro=0`.
+
 ## Logo and colours
 
 The logo is `S.A.V.I.O.R. Strategic Rescue Logo.png`. `scripts/brand-assets.sh` cuts the page's

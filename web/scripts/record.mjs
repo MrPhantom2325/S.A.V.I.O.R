@@ -12,6 +12,7 @@
  *   d  the live beat switching Assam -> Wayanad (needs story/live_server.py; else the replay)
  *   e  a wheel scroll through the whole page, cursor over the map, trackpad streams and fast flicks
  *   f  a cold load of #refuge, then refuge -> debris-routes -> 28-events -> honest-wayanad -> side-by-side
+ *   g  the intro: cold load -> loader -> start page -> Enter -> the first 3 s of the story
  * `--only b,c,e` records a subset. Each video gets a beat timeline (<name>.timeline.json: active
  * beat, the map's beat, dimmed or not, every 100 ms) and the blank-map frame scan
  * (scripts/framescan.mjs) runs on every recorded video; results -> report.json ("framescan").
@@ -41,7 +42,7 @@ async function step(page, id, key = "ArrowRight") {
 
 async function audio(browser) {
   const page = await browser.newPage();
-  await page.goto(`${BASE}/?mute=1#intro`, { waitUntil: "load" });
+  await page.goto(`${BASE}/?mute=1&intro=0#intro`, { waitUntil: "load" });
   await page.waitForFunction(() => !!window.__saviorSound, null, { timeout: 20000 });
   const { wav, cues } = await page.evaluate(() => window.__saviorSound.renderCueSheet());
   const dir = path.join(OUT, "audio");
@@ -67,7 +68,9 @@ async function record(browser, name, start, fn, query = "") {
   });
   const t0 = Date.now();
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/?mute=1${query}#${start}`, { waitUntil: "load" });
+  // the intro is skipped (intro=0) unless the video asks for it (query "&intro=1")
+  const q = query.includes("intro=") ? query : `&intro=0${query}`;
+  await page.goto(`${BASE}/?mute=1${q}#${start}`, { waitUntil: "load" });
   await page.waitForFunction(() => !!window.__savior, null, { timeout: 20000 });
   await settle(page, 1500);
   await fn(page);
@@ -130,6 +133,13 @@ async function run() {
     if (want("f")) await record(browser, "f_cold-refuge-to-side-by-side", "refuge", async (p) => {
       for (const id of ["debris-routes", "28-events", "honest-wayanad", "side-by-side"]) await step(p, id);
     });
+    if (want("g")) await record(browser, "g_intro-cold-to-story", "intro", async (p) => {
+      await p.waitForSelector('[data-gate="start"]', { timeout: 30000 });
+      await p.waitForTimeout(1800);
+      await p.keyboard.press("Enter");
+      await p.waitForFunction(() => document.querySelector("[data-intro-app]")?.getAttribute("data-intro-app") === "app", null, { timeout: 8000 });
+      await p.waitForTimeout(3000);
+    }, "&intro=1");
     const live = await fetch("http://127.0.0.1:5001/").then((r) => r.ok).catch(() => false);
     if (want("d")) await record(browser, `d_live-assam-to-wayanad${live ? "" : "-replay"}`, "live", async (p) => {
       await p.waitForSelector("[data-live-scene]", { timeout: 20000 });

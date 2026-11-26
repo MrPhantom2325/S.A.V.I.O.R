@@ -14,6 +14,10 @@
  *  - headline numbers appear in story/AUDIT.md or story/AUDIT_landslide_region.md
  *  - an offline pass (all non-localhost requests blocked) loads basemap, glyphs, fonts and terrain
  *  - time to the first interactive beat
+ *  - the intro (src/intro), cold, at 1920x1080, 1366x768 and 390x844: screenshots intro-loader,
+ *    intro-start, intro-entering; every logo layer inside the logo frame; nothing on the start page
+ *    overlaps (and it fits the screen); after Enter the story opens with exactly one active beat
+ *    (intro) within 3 s
  * Writes screenshots/report.json and exits 1 on any failure.
  */
 import fs from "node:fs";
@@ -361,7 +365,7 @@ async function run() {
     await ctx.addInitScript(installRouteCheck);
     const page = await ctx.newPage();
     watch(page, "animated");
-    await page.goto(`${BASE}/?mute=1#what-if`, { waitUntil: "load" });
+    await page.goto(`${BASE}/?mute=1&intro=0#what-if`, { waitUntil: "load" });
     await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 30000 }).catch(() => {});
     const all = await page.$$eval("[data-beat]", (els) => els.map((e) => e.getAttribute("data-beat")));
     const anim = {};
@@ -455,6 +459,61 @@ async function run() {
     }
     await ctx.close();
   }
+  // ---- the intro: loader -> start page -> Enter, cold, at three sizes
+  if (!ONLY) {
+    report.checks.intro = {};
+    for (const [w, h, mobile] of [[1920, 1080, false], [1366, 768, false], [390, 844, true]]) {
+      const tag = `${w}x${h}`;
+      const dir = path.join(OUT, tag);
+      fs.mkdirSync(dir, { recursive: true });
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...(mobile ? { deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { deviceScaleFactor: 1 }) });
+      const page = await ctx.newPage();
+      watch(page, `intro ${tag}`);
+      const issues = [];
+      await page.goto(`${BASE}/?mute=1`, { waitUntil: "load" });
+      await page.waitForTimeout(2200);
+      await page.screenshot({ path: path.join(dir, "intro-loader.jpg"), quality: 80, type: "jpeg" });
+      await page.waitForSelector('[data-gate="start"]', { timeout: 30000 }).catch(() => issues.push("the start page did not appear within 30 s"));
+      await page.waitForTimeout(1800); // the start page's staggered entrance
+      const geo = await page.evaluate(() => {
+        const R = (el) => el.getBoundingClientRect();
+        const frame = R(document.querySelector("[data-logo-frame]"));
+        const outside = [...document.querySelectorAll("[data-layer]")].filter((el) => {
+          const r = R(el);
+          return r.left < frame.left - 1 || r.top < frame.top - 1 || r.right > frame.right + 1 || r.bottom > frame.bottom + 1;
+        }).map((el) => el.getAttribute("data-layer"));
+        const items = [...document.querySelectorAll("[data-start-page] > .S")].map((el) => ({ cls: el.className, r: R(el).toJSON() }));
+        const overlaps = [];
+        const all = [{ cls: "logo", r: frame.toJSON() }, ...items];
+        for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+          const a = all[i].r, b = all[j].r;
+          const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (ox > 1 && oy > 1) overlaps.push(`${all[i].cls} / ${all[j].cls}`);
+        }
+        const off = items.filter((it) => it.r.top < 0 || it.r.bottom > window.innerHeight + 1 || it.r.left < 0 || it.r.right > window.innerWidth + 1).map((it) => it.cls);
+        return { layers: document.querySelectorAll("[data-layer]").length, outside, overlaps, off, logo_w: Math.round(frame.width) };
+      });
+      if (geo.layers !== 13) issues.push(`${geo.layers} logo layers drawn (13 expected)`);
+      for (const k of geo.outside) issues.push(`logo layer ${k} outside the logo frame`);
+      for (const o of geo.overlaps) issues.push(`start page overlap: ${o}`);
+      for (const o of geo.off) issues.push(`start page item off screen: ${o}`);
+      await page.screenshot({ path: path.join(dir, "intro-start.jpg"), quality: 80, type: "jpeg" });
+      const t0 = Date.now();
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: path.join(dir, "intro-entering.jpg"), quality: 80, type: "jpeg" });
+      const open = await page.waitForFunction(() => document.querySelector("[data-intro-app]")?.getAttribute("data-intro-app") === "app"
+        && document.querySelectorAll("[data-beat][data-active]").length === 1 && !!document.querySelector('[data-beat="intro"][data-active]'), null, { timeout: Math.max(100, 3000 - (Date.now() - t0)) })
+        .then(() => Date.now() - t0).catch(() => null);
+      if (open == null) issues.push("after Enter the story did not open on the intro beat within 3 s");
+      report.checks.intro[tag] = { ...geo, open_ms: open, issues };
+      for (const msg of issues) fail.push(`intro ${tag}: ${msg}`);
+      console.log(`intro ${tag}: ${issues.length ? issues.join("; ") : `ok (story open ${open} ms after Enter)`}`);
+      await ctx.close();
+    }
+  }
+
+
 
   await browser.close();
   if (report.console_errors.length) fail.push(`${report.console_errors.length} console error(s): ${report.console_errors.slice(0, 5).map((e) => e.text).join(" | ")}`);
@@ -497,16 +556,48 @@ async function runPerf() {
       "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--disable-background-timer-throttling",
       ...(uncapped ? ["--disable-gpu-vsync", "--disable-frame-rate-limit"] : [])],
   });
+  const rows = [];
+  // the intro's Enter transition (start page -> story), on a fresh page with the intro on
+  if ((process.env.PERF_START || "intro") === "intro") {
+    const ictx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+    const ip = await ictx.newPage();
+    watch(ip, "perf intro");
+    await ip.goto(`${BASE}/?mute=1`, { waitUntil: "load" });
+    await ip.waitForSelector('[data-gate="start"]', { timeout: 30000 });
+    await ip.waitForTimeout(2500);
+    await ip.evaluate(() => {
+      const d = (window.__perf = { t: [], last: performance.now(), on: true });
+      const tick = (now) => {
+        if (!d.on) return;
+        d.t.push(now - d.last);
+        d.last = now;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    const t0 = Date.now();
+    await ip.keyboard.press("Enter");
+    await ip.waitForFunction(() => !document.querySelector(".intro"), null, { timeout: 10000 }).catch(() => {});
+    const t = await ip.evaluate(() => {
+      window.__perf.on = false;
+      return window.__perf.t.slice(1);
+    });
+    const sorted = [...t].sort((a, b) => a - b);
+    const q = (f) => (sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(f * sorted.length))] : 0);
+    rows.push({ from: "start-page", to: "intro (Enter transition)", frames: t.length, ms: Date.now() - t0, p50: +q(0.5).toFixed(1), p95: +q(0.95).toFixed(1),
+      max: +(sorted.at(-1) ?? 0).toFixed(1), dropped: t.filter((x) => x > 33).length, over50: t.filter((x) => x > 50).length });
+    process.stdout.write(`Enter transition: p95 ${rows[0].p95} ms, max ${rows[0].max} ms, dropped ${rows[0].dropped}/${rows[0].frames}\n`);
+    await ictx.close();
+  }
   const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   watch(page, "perf");
   const start = process.env.PERF_START || "intro";
-  await page.goto(`${BASE}/?mute=1&replay#${start}`, { waitUntil: "load" });
+  await page.goto(`${BASE}/?mute=1&intro=0&replay#${start}`, { waitUntil: "load" });
   await page.waitForFunction(() => !!window.__savior, null, { timeout: 20000 });
   await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(1500);
   const ids = await page.$$eval("[data-beat]", (els) => els.map((e) => e.getAttribute("data-beat")));
-  const rows = [];
   const i0 = Math.max(0, ids.indexOf(start));
   const iEnd = process.env.PERF_STEPS ? Math.min(ids.length - 1, i0 + Number(process.env.PERF_STEPS)) : ids.length - 1;
   for (let i = i0; i < iEnd; i++) {
