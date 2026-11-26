@@ -4,11 +4,17 @@
  *
  *   node scripts/scroll.mjs              # headed (default); SCROLL_HEADLESS=1 for CI
  *
- * Gestures, through the whole story and back: trackpad-like streams (many 4-12 px deltas) and
- * fast flicks (deltaY 800), with the cursor over the card and over the map; wheel input during a
- * camera flight; a keyboard step immediately followed by wheel input. After each gesture the page
- * must settle within 1.5 s with exactly one active beat, its card fully in view, and the active
- * beat moved in the direction of the scroll. Results -> screenshots/report.json ("scroll").
+ * Passes:
+ *  - down: through the whole story, cycling trackpad-like streams (many 4-12 px deltas) and fast
+ *    flicks (deltaY 800), cursor over the card and over the map, wheel input during a camera flight,
+ *    a keyboard step immediately followed by wheel input; then four gestures back up;
+ *  - wayanad-up: upward gestures across the whole Wayanad chapter (honest-wayanad -> what-if);
+ *  - chapter-flight: a step into chapter 2, then a wheel gesture 1.2 s into its 3.2 s flight; the
+ *    map must still land in 3D on the Wayanad camera;
+ *  - mobile: touch swipes at 390x844 over the card (down through Assam, then back up).
+ * After each gesture the page must settle within 1.5 s with exactly one active beat, its card fully
+ * in view, and the active beat moved in the direction of the gesture.
+ * Results -> screenshots/report.json ("scroll").
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -31,7 +37,7 @@ async function state(page) {
     const r = a?.getBoundingClientRect();
     const hidden = a ? getComputedStyle(a).visibility === "hidden" : false; // chapter title card (drawn full width instead)
     const inView = !!r && (hidden || (r.top >= 54 && r.bottom <= window.innerHeight + 1));
-    return { n: act.length, id: a?.getAttribute("data-beat") ?? null, i: a ? ids.indexOf(a.getAttribute("data-beat")) : -1, inView, y: Math.round(window.scrollY), last: ids.length - 1 };
+    return { n: act.length, id: a?.getAttribute("data-beat") ?? null, i: a ? ids.indexOf(a.getAttribute("data-beat")) : -1, inView, y: Math.round(window.scrollY), last: ids.length - 1, inner: a ? Math.round(a.scrollTop) : 0 };
   });
 }
 
@@ -67,6 +73,17 @@ async function flick(page, where, dir) {
   await wheel(page, ...OVER[where], [dir * 800]);
 }
 
+/** Touch swipe through CDP (finger down, 8 moves over ~130 ms, up). */
+async function swipe(cdp, x, y0, y1) {
+  const pts = (y) => [{ x, y, id: 1, radiusX: 4, radiusY: 4, force: 1 }];
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: pts(y0) });
+  for (let k = 1; k <= 8; k++) {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: pts(y0 + ((y1 - y0) * k) / 8) });
+    await sleep(16);
+  }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+}
+
 async function run() {
   const headless = process.env.SCROLL_HEADLESS === "1";
   const browser = await chromium.launch({ headless, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", `--window-size=${W},${H + 90}`,
@@ -81,6 +98,7 @@ async function run() {
   await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 30000 }).catch(() => {});
   await sleep(800);
   const rows = [];
+  let pass = "down";
   const kinds = [["trackpad", "map"], ["trackpad", "card"], ["flick", "map"], ["flick", "card"], ["flight", "map"], ["key+wheel", "map"]];
   const test = async (kind, where, dir) => {
     const before = await state(page);
@@ -100,8 +118,8 @@ async function run() {
     const moved = dir > 0 ? after.i > before.i : after.i < before.i;
     const atEdge = dir > 0 ? before.i === before.last : before.i === 0;
     const ok = !after.timeout && after.n === 1 && after.inView && (moved || atEdge);
-    rows.push({ kind, where, dir: dir > 0 ? "down" : "up", from: before.id, to: after.id, steps: after.i - before.i, settle_ms: after.ms, one_active: after.n === 1, in_view: after.inView, ok });
-    process.stdout.write(`${ok ? "ok  " : "FAIL"} ${kind.padEnd(9)} over ${where.padEnd(4)} ${dir > 0 ? "down" : "up  "} ${before.id} -> ${after.id} (${after.i - before.i} step${Math.abs(after.i - before.i) === 1 ? "" : "s"}, ${after.ms} ms${after.timeout ? ", did not settle" : ""}${after.inView ? "" : ", card not in view"})\n`);
+    rows.push({ pass, kind, where, dir: dir > 0 ? "down" : "up", from: before.id, to: after.id, steps: after.i - before.i, settle_ms: after.ms, one_active: after.n === 1, in_view: after.inView, ok });
+    process.stdout.write(`${ok ? "ok  " : "FAIL"} ${pass.padEnd(14)} ${kind.padEnd(9)} over ${where.padEnd(4)} ${dir > 0 ? "down" : "up  "} ${before.id} -> ${after.id} (${after.i - before.i} step${Math.abs(after.i - before.i) === 1 ? "" : "s"}, ${after.ms} ms${after.timeout ? ", did not settle" : ""}${after.inView ? "" : ", card not in view"})\n`);
     // let the beat's camera and animations finish before the next gesture
     await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 12000 }).catch(() => {});
     await sleep(250);
@@ -114,7 +132,70 @@ async function run() {
     await test(kind, where, 1);
   }
   for (const [kind, where] of [["trackpad", "map"], ["flick", "card"], ["flick", "map"], ["trackpad", "card"]]) await test(kind, where, -1);
+
+  // upward across the whole Wayanad chapter
+  pass = "wayanad-up";
+  const jump = async (id) => {
+    await page.evaluate((h) => { window.__saviorSettled = false; window.location.hash = h; }, id);
+    await page.waitForSelector(`[data-beat="${id}"][data-active]`, { state: "attached" });
+    await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 15000 }).catch(() => {});
+    await sleep(400);
+  };
+  await jump("honest-wayanad");
+  const ids = await page.$$eval("[data-beat]", (els) => els.map((e) => e.getAttribute("data-beat")));
+  for (let k = 0; (await state(page)).i > ids.indexOf("what-if") && k < 20; k++) {
+    const [kind, where] = kinds[k % 4];
+    await test(kind, where, -1);
+  }
+
+  // a wheel gesture during the chapter-2 flight: the map must still land in 3D on the Wayanad camera
+  pass = "chapter-flight";
+  await jump("what-if");
+  {
+    const before = await state(page);
+    await page.evaluate(() => (window.__saviorSettled = false));
+    await flick(page, "map", 1);
+    await sleep(1200);
+    await trackpad(page, "map", 1);
+    const after = await settle(page);
+    await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 15000 }).catch(() => {});
+    const map = await page.evaluate(() => ({ terrain: window.__savior.ctx.terrainOn, camera: window.__savior.ctx.atCamera, pitch: Math.round(window.__savior.map.getPitch()) }));
+    const ok = !after.timeout && after.n === 1 && after.inView && after.i === before.i + 2 && map.terrain && map.camera === "wayanad-3d";
+    rows.push({ pass, kind: "flick+trackpad", where: "map", dir: "down", from: before.id, to: after.id, steps: after.i - before.i, settle_ms: after.ms, one_active: after.n === 1, in_view: after.inView, map, ok });
+    process.stdout.write(`${ok ? "ok  " : "FAIL"} ${pass.padEnd(14)} ${before.id} -> ${after.id} (${after.i - before.i} steps, ${after.ms} ms; map ${map.camera}, terrain ${map.terrain}, pitch ${map.pitch})\n`);
+  }
   await browser.close();
+
+  // phone: touch swipes over the card
+  pass = "mobile";
+  {
+    const mb = await chromium.launch({ headless, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "--window-size=420,940",
+      "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--disable-background-timer-throttling"] });
+    const mctx = await mb.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    const mp = await mctx.newPage();
+    mp.on("pageerror", (e) => errors.push(`mobile: ${e}`));
+    const mcdp = await mctx.newCDPSession(mp);
+    await mp.goto(`${BASE}/?mute=1#intro`, { waitUntil: "load" });
+    await mp.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 30000 }).catch(() => {});
+    await sleep(800);
+    const one = async (dir) => {
+      const before = await state(mp);
+      await mp.evaluate(() => (window.__saviorSettled = false));
+      await swipe(mcdp, 195, dir > 0 ? 720 : 560, dir > 0 ? 560 : 720);
+      const after = await settle(mp);
+      // a card taller than its area scrolls its own content first (by design): that swipe is
+      // correct when the card moved in the swipe's direction and the beat stayed
+      const innerScroll = after.i === before.i && (dir > 0 ? after.inner > before.inner : after.inner < before.inner);
+      const ok = !after.timeout && after.n === 1 && after.inView && ((dir > 0 ? after.i === before.i + 1 : after.i === before.i - 1) || innerScroll);
+      rows.push({ pass, kind: "swipe", where: "card", dir: dir > 0 ? "down" : "up", from: before.id, to: after.id, steps: after.i - before.i, inner_scroll: innerScroll, settle_ms: after.ms, one_active: after.n === 1, in_view: after.inView, ok });
+      process.stdout.write(`${ok ? "ok  " : "FAIL"} ${pass.padEnd(14)} swipe     ${dir > 0 ? "down" : "up  "} ${before.id} -> ${after.id} (${innerScroll ? `card scrolled ${before.inner} -> ${after.inner} px` : `${after.i - before.i} steps`}, ${after.ms} ms${after.inView ? "" : ", card not in view"})\n`);
+      await mp.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 12000 }).catch(() => {});
+      await sleep(250);
+    };
+    for (let k = 0; k < 14; k++) await one(1);
+    for (let k = 0; k < 6; k++) await one(-1);
+    await mb.close();
+  }
   const failed = rows.filter((r) => !r.ok);
   const file = path.join(OUT, "report.json");
   let rep = {};

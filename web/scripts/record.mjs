@@ -11,12 +11,16 @@
  *   c  runout -> refuge -> debris-routes
  *   d  the live beat switching Assam -> Wayanad (needs story/live_server.py; else the replay)
  *   e  a wheel scroll through the whole page, cursor over the map, trackpad streams and fast flicks
- * `--only b,c,e` records a subset.
+ *   f  a cold load of #refuge, then refuge -> debris-routes -> 28-events -> honest-wayanad -> side-by-side
+ * `--only b,c,e` records a subset. Each video gets a beat timeline (<name>.timeline.json: active
+ * beat, the map's beat, dimmed or not, every 100 ms) and the blank-map frame scan
+ * (scripts/framescan.mjs) runs on every recorded video; results -> report.json ("framescan").
  * Audio (screenshots/audio/cue_sheet.wav + .json): every cue in sequence, rendered offline.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
+import { scanAll } from "./framescan.mjs";
 
 const WEB = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const BASE = (process.env.BASE || "http://localhost:3000").replace(/\/$/, "");
@@ -52,18 +56,31 @@ async function record(browser, name, start, fn, query = "") {
   const dir = path.join(OUT, "videos", `.tmp-${name}`);
   fs.mkdirSync(dir, { recursive: true });
   const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, recordVideo: { dir, size: { width: 1920, height: 1080 } } });
+  // beat timeline, sampled in the page on the wall clock (the video starts with the page)
+  await ctx.addInitScript(() => {
+    window.__timeline = [];
+    setInterval(() => {
+      const a = document.querySelector("[data-beat][data-active]");
+      const map = document.querySelector("[data-map]");
+      window.__timeline.push({ at: Date.now(), beat: a?.getAttribute("data-beat") ?? null, map: window.__savior?.ctx?.scene?.camera ?? null, dim: !!map?.className.includes("brightness"), loader: !!document.querySelector("[data-loader]") });
+    }, 100);
+  });
+  const t0 = Date.now();
   const page = await ctx.newPage();
   await page.goto(`${BASE}/?mute=1${query}#${start}`, { waitUntil: "load" });
   await page.waitForFunction(() => !!window.__savior, null, { timeout: 20000 });
   await settle(page, 1500);
   await fn(page);
+  const tl = await page.evaluate(() => window.__timeline).catch(() => []);
   const video = page.video();
   await ctx.close();
   const src = await video.path();
   const dst = path.join(OUT, "videos", `${name}.webm`);
   fs.renameSync(src, dst);
   fs.rmSync(dir, { recursive: true, force: true });
+  fs.writeFileSync(dst.replace(/\.webm$/, ".timeline.json"), JSON.stringify(tl.map((e) => ({ t: +((e.at - t0) / 1000).toFixed(2), beat: e.beat, map: e.map, dim: e.dim, loader: e.loader }))));
   console.log(`video: screenshots/videos/${name}.webm`);
+  recorded.push(dst);
 }
 
 const ONLY = (() => {
@@ -71,6 +88,7 @@ const ONLY = (() => {
   return i > 0 ? process.argv[i + 1].split(",") : null;
 })();
 const want = (k) => !ONLY || ONLY.includes(k);
+const recorded = [];
 
 async function run() {
   const browser = await chromium.launch({ args: ARGS });
@@ -109,6 +127,9 @@ async function run() {
         await p.waitForTimeout(1500);
       }
     });
+    if (want("f")) await record(browser, "f_cold-refuge-to-side-by-side", "refuge", async (p) => {
+      for (const id of ["debris-routes", "28-events", "honest-wayanad", "side-by-side"]) await step(p, id);
+    });
     const live = await fetch("http://127.0.0.1:5001/").then((r) => r.ok).catch(() => false);
     if (want("d")) await record(browser, `d_live-assam-to-wayanad${live ? "" : "-replay"}`, "live", async (p) => {
       await p.waitForSelector("[data-live-scene]", { timeout: 20000 });
@@ -124,6 +145,10 @@ async function run() {
     });
   }
   await browser.close();
+  if (recorded.length) {
+    const rows = await scanAll(recorded);
+    if (rows.some((r) => r.flagged)) process.exitCode = 1;
+  }
 }
 
 run().catch((e) => {

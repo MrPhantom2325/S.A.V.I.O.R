@@ -16,7 +16,7 @@ Clustering/.venv/bin/python story/build_story_data.py          # or --offline to
 
 cd web
 npm install
-npm run basemap      # once, while online: Protomaps extracts + glyphs + sprites (~33 MB, git-ignored)
+npm run basemap      # once, while online: Protomaps extracts + glyphs + sprites (~45 MB, git-ignored)
 npm run present      # build + serve out/ on http://localhost:3000
 ```
 
@@ -58,6 +58,15 @@ Motion follows one grammar: outgoing layers fade first, the camera flies (one ea
 about 1.6 s within a chapter and 3.2 s for Assam to Wayanad), incoming layers arrive in the last 40 % of
 the flight. Charts and map keys live in the card; every map label is an HTML mark (zone badges,
 safe-point pins, stop marks, event dots), and vehicles are HTML pucks.
+
+One card is on screen at a time: the outgoing card fades out in 150 ms, then the incoming one
+enters; DOM visuals, the date ticker and chapter titles appear once the map has taken the beat.
+Big numbers count up once per session. Entering the 3D Wayanad chapter, the camera lands flat,
+waits for the Landsat drape and the basemap, then raises the terrain while it tilts; the whole
+chapter keeps one bearing and a pitch of 45-55°. The basemap never leaves a flight black: the
+world and India land and water stay under every zoom, two mid-zoom extracts surround the
+detailed ones, over-zoomed tiles are not re-cut per zoom level (`zoomLevelsToOverscale`), and the
+world/India tiles a later flight needs are loaded into MapLibre's tile cache at idle.
 
 ## Try it live
 
@@ -113,6 +122,12 @@ npm run verify
   from where the GPU draws its ground point, or a ground point hidden behind a ridge. A small
   coloured square is drawn on the terrain at each mark's true location and the frame's pixels are
   read back, so the check does not reuse `map.project()`, which places the marks itself;
+- on the refuge beat, an arrowhead more than 6 px from the Puthumala pin (the head is recoloured
+  for one frame and its pixels read back from WebGL);
+- on the Wayanad and Assam routing beats, any zone's trail (or the vehicle run a trail is drawn
+  from) more than 3 px from the base route drawn for that zone, for both route kinds;
+- an animated pass (keyboard steps from what-if through debris-routes, terrain rising, refuge
+  arrow) that fails any of the checks above;
 - an offline pass (every non-localhost request blocked) that fails to load the basemap, glyphs,
   sprites, fonts or terrain.
 
@@ -129,12 +144,20 @@ Two more modes merge their results into `report.json`:
 `node scripts/scroll.mjs` drives the page in a headed browser with real wheel input (trackpad
 streams and fast flicks, over the card and over the map, during camera flights, after key
 steps) and checks that every gesture settles within 1.5 s on exactly one active beat, fully in
-view, one step in the scroll direction. For `--perf`, `PERF_HEADED=1` uses a real window and
+view, one step in the scroll direction. It also scrolls up through the whole Wayanad chapter,
+scrolls during the chapter-2 flight (the map must still land in 3D on the Wayanad camera), and
+swipes through the first beats on a 390×844 touch screen (a tall card scrolling its own content
+first counts as correct). For `--perf`, `PERF_HEADED=1` uses a real window and
 `PERF_UNCAPPED=1` removes the vsync/frame-rate cap, so frame times are real costs rather than
 16.7 ms ticks.
 
-`node scripts/record.mjs` records five 1920×1080 videos (sound muted) into `screenshots/videos/`
+`node scripts/record.mjs` records six 1920×1080 videos (sound muted) into `screenshots/videos/`
 and renders every sound cue into `screenshots/audio/cue_sheet.wav` (`--audio` for only the WAV).
+Video f is a cold load of `#refuge` followed by the end of the Wayanad chapter. Each video gets a
+beat timeline (`<name>.timeline.json`), and `scripts/framescan.mjs` then flags every frame after
+the first 1.5 s where more than 80 % of the map area is near-black (no channel more than 6 above
+#0A0D12): a blank map. Frames of dimmed beats are skipped and frames under the cold-load loader are
+counted separately. `node scripts/framescan.mjs` rescans existing videos.
 
 It also times the first beat and checks five beats at 390×844 (no horizontal overflow, top bar fits,
 card below the map and within the screen). Tile requests that MapLibre itself cancels when the

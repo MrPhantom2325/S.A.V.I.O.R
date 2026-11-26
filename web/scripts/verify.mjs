@@ -60,6 +60,46 @@ async function gotoBeat(page, id) {
   await page.waitForTimeout(450);
 }
 
+/** Page-side: every zone's trail (or, when no trail is drawn for it, the vehicle run a trail would
+ *  be drawn from) against the base route drawn for that zone, 10 samples each, screen distance to
+ *  the base polyline with the terrain (both projected the same way). Installed as an init script. */
+function installRouteCheck() {
+  window.__saviorRouteCheck = async (src, region) => {
+    const { map, ctx } = window.__savior;
+    const data = (sid) => { const dd = map.getSource(sid)?.serialize?.().data; return typeof dd === "object" && dd ? dd.features ?? [] : []; };
+    const base = data(src), trail = data("veh-trail");
+    const segDist = (p, a, b) => {
+      const dx = b.x - a.x, dy = b.y - a.y, L = dx * dx + dy * dy;
+      const t = L ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / L)) : 0;
+      return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+    };
+    const rows = [];
+    for (const [z, runs] of Object.entries(ctx.vehicles[region] ?? {})) {
+      for (const kind of ["savior", "naive"]) {
+        const run = runs[kind];
+        const b = run && base.find((f) => f.properties.kind === kind && String(f.properties.zone) === String(z));
+        if (!b) continue;
+        const lines = b.geometry.type === "MultiLineString" ? b.geometry.coordinates : [b.geometry.coordinates];
+        const bp = lines.map((l) => l.map((c) => map.project(c)));
+        const key = (c) => `${c[0].toFixed(7)},${c[1].toFixed(7)}`;
+        const own = new Set(run.coords.map(key));
+        const segs = trail.filter((f) => !!f.properties.dashed === (kind === "naive") && own.has(key(f.geometry.coordinates[0])) && own.has(key(f.geometry.coordinates[1])));
+        const pts = segs.length ? segs.map((f) => f.geometry.coordinates[0]) : run.coords;
+        let worst = 0, n = 0;
+        for (let k = 0; k < 10 && pts.length; k++) {
+          const q = map.project(pts[Math.floor((k / 10) * pts.length)]);
+          let d = Infinity;
+          for (const l of bp) for (let i = 1; i < l.length; i++) d = Math.min(d, segDist(q, l[i - 1], l[i]));
+          worst = Math.max(worst, d);
+          n++;
+        }
+        rows.push({ zone: z, kind, from: segs.length ? "trail" : "run", samples: n, worst_px: +worst.toFixed(1) });
+      }
+    }
+    return rows;
+  };
+}
+
 async function checkBeat(page, id, w) {
   const issues = [];
   // numbers: active card + everything outside the cards (visuals, panel, overlays)
@@ -192,38 +232,66 @@ async function checkBeat(page, id, w) {
           marks.push({ id: it.id, gpu: g ? g.map(Math.round) : null, dpx: g ? +Math.hypot(it.dom[0] - g[0], it.dom[1] - g[1]).toFixed(1) : null, x: Math.round(it.dom[0]), y: Math.round(it.dom[1]), onScreen });
         });
       }
-      // trail vs draped base route (same zone), projected with the terrain
-      const data = (sid) => { const dd = map.getSource(sid)?.serialize?.().data; return typeof dd === "object" && dd ? dd.features ?? [] : []; };
-      const trail = data("veh-trail");
-      const base = data("w-routes").filter((f) => f.properties.kind === "savior");
-      const routes = [];
-      if (trail.length && base.length) {
-        const zb = base.find((f) => String(f.properties.zone) === String(wz)) ?? base[0];
-        const bp = zb.geometry.coordinates.map((c) => map.project(c));
-        const solid = trail.filter((f) => !f.properties.dashed);
-        let worst = 0;
-        for (let k = 0; k < 10 && solid.length; k++) {
-          const f = solid[Math.floor((k / 10) * solid.length)];
-          const q = map.project(f.geometry.coordinates[0]);
-          worst = Math.max(worst, Math.min(...bp.map((b) => Math.hypot(b.x - q.x, b.y - q.y))));
-        }
-        routes.push({ zone: wz, samples: Math.min(10, solid.length), worst_px: +worst.toFixed(1) });
+      // the refuge arrow: its head (recoloured for one frame) must touch the new safe point's pin
+      let arrow = null;
+      const pin = ctx.marks.find((m) => m.id === "w-safe-new" && m.el.dataset.hidden === undefined);
+      if (map.getLayer("w-move-head") && map.getPaintProperty("w-move-head", "fill-opacity") > 0 && pin) {
+        const at = anchorPx(pin.el, "bottom", pin.marker.getOffset());
+        const col = map.getPaintProperty("w-move-head", "fill-color");
+        // no paint transition: the draped terrain texture is refreshed on a change, not during a transition
+        map.setPaintProperty("w-move-head", "fill-color-transition", { duration: 0, delay: 0 });
+        map.setPaintProperty("w-move-head", "fill-color", "rgb(255,0,128)");
+        const markerEls = [...document.querySelectorAll(".maplibregl-marker")];
+        markerEls.forEach((e) => (e.style.visibility = "hidden"));
+        await new Promise((r) => { map.once("idle", r); map.triggerRepaint(); setTimeout(r, 4000); });
+        arrow = await new Promise((res) => {
+          map.once("render", () => {
+            const gl = map.painter.context.gl;
+            const ratio = map.getPixelRatio(), H = gl.drawingBufferHeight, R = 80;
+            const x0 = Math.round((at[0] - R) * ratio), y0 = Math.round(H - (at[1] + R) * ratio), w = Math.round(2 * R * ratio);
+            const buf = new Uint8Array(w * w * 4);
+            gl.readPixels(x0, y0, w, w, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+            let best = null, n = 0;
+            for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) {
+              const o = (j * w + i) * 4;
+              if (Math.abs(buf[o] - 255) + buf[o + 1] + Math.abs(buf[o + 2] - 128) < 60) {
+                n++;
+                const d = Math.hypot((x0 + i) / ratio - at[0], (H - (y0 + j)) / ratio - at[1]);
+                if (best == null || d < best) best = d;
+              }
+            }
+            res({ head_px: n, tip_to_pin_px: best == null ? null : +best.toFixed(1), pin: at.map(Math.round) });
+          });
+          map.triggerRepaint();
+        });
+        markerEls.forEach((e) => (e.style.visibility = ""));
+        map.setPaintProperty("w-move-head", "fill-color", col);
       }
-      return { marks, routes };
+      // trail (or the vehicle run a trail is drawn from) vs the draped base route, every zone
+      const routes = await window.__saviorRouteCheck("w-routes", "wayanad");
+      return { marks, routes, arrow };
     });
     for (const m of geoW.marks) {
       if (!m.onScreen) continue;
       if (m.dpx == null) issues.push(`${m.id}: its ground point is not visible (behind a ridge from this camera)`);
       else if (m.dpx > 6) issues.push(`${m.id} is ${m.dpx} px from where its point is drawn (> 6 px)`);
     }
-    for (const r of geoW.routes) if (r.worst_px > 3) issues.push(`zone ${r.zone}: trail ${r.worst_px} px off the draped route (> 3 px)`);
+    for (const r of geoW.routes) if (r.worst_px > 3) issues.push(`zone ${r.zone} ${r.kind}: ${r.from} ${r.worst_px} px off the draped route (> 3 px)`);
     if (id === "refuge") {
+      if (!geoW.arrow) issues.push("refuge: the arrowhead is not drawn");
+      else if (geoW.arrow.tip_to_pin_px == null || geoW.arrow.tip_to_pin_px > 6) issues.push(`refuge: arrowhead ${geoW.arrow.tip_to_pin_px} px from the Puthumala pin (> 6 px)`);
       for (const need of ["w-safe-old", "w-safe-new"]) {
         const m = geoW.marks.find((x) => x.id === need);
         if (!m || !(m.x > (geo.card?.right ?? 0) && m.y > 56 && m.x < w.w && m.y < w.h)) issues.push(`refuge: ${need} not in the frame clear of the card`);
       }
     }
-    (report.checks.wayanad_geometry ??= {})[`${id}@${w.w}`] = geoW;
+    (report.checks.wayanad_geometry ??= {})[`${id}@${w.tag ?? w.w}`] = geoW;
+  }
+  // Assam routing beats: the same trail/base check for every zone
+  if (["shortest-trap", "savior-route", "all-zones", "trade-off"].includes(id)) {
+    const routes = await page.evaluate(() => window.__saviorRouteCheck("a-routes", "assam"));
+    for (const r of routes) if (r.worst_px > 3) issues.push(`zone ${r.zone} ${r.kind}: ${r.from} ${r.worst_px} px off the drawn route (> 3 px)`);
+    (report.checks.route_geometry ??= {})[`${id}@${w.tag ?? w.w}`] = routes;
   }
   if (["what-if", "ndvi", "india-next"].includes(id)) {
     const n = await page.$$eval("[data-exploratory]", (els) => els.filter((e) => e.getClientRects().length).length);
@@ -261,6 +329,7 @@ async function run() {
     if (!ONLY) fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+    await ctx.addInitScript(installRouteCheck);
     const page = await ctx.newPage();
     watch(page, tag);
     await page.goto(`${BASE}/?static&replay#intro`, { waitUntil: "load" });
@@ -288,6 +357,32 @@ async function run() {
   };
   report.checks.whatif_250_equals_published = wi;
   for (const [k, ok] of Object.entries(wi)) if (!ok) fail.push(`what-if: ${k} is false`);
+
+  // ---- animated pass (what a viewer sees: flights, the terrain rising, the refuge arrow): step
+  // with the keyboard from what-if through the Wayanad chapter; marks, arrow and routes on the GPU
+  if (!ONLY) {
+    const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+    await ctx.addInitScript(installRouteCheck);
+    const page = await ctx.newPage();
+    watch(page, "animated");
+    await page.goto(`${BASE}/?mute=1#what-if`, { waitUntil: "load" });
+    await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 30000 }).catch(() => {});
+    const all = await page.$$eval("[data-beat]", (els) => els.map((e) => e.getAttribute("data-beat")));
+    const anim = {};
+    for (let i = all.indexOf("what-if") + 1; i <= all.indexOf("debris-routes"); i++) {
+      const id = all[i];
+      await page.evaluate(() => (window.__saviorSettled = false));
+      await page.keyboard.press("ArrowRight");
+      await page.waitForSelector(`[data-beat="${id}"][data-active]`, { state: "attached", timeout: 15000 });
+      await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(600);
+      const res = await checkBeat(page, id, { w: 1920, h: 1080, tag: "animated" });
+      anim[id] = res.issues;
+      for (const msg of res.issues) fail.push(`animated ${id}: ${msg}`);
+    }
+    report.checks.animated_wayanad = anim;
+    await ctx.close();
+  }
 
   // ---- headline numbers also stated in the audit files
   const audit = ["story/AUDIT.md", "story/AUDIT_landslide_region.md"].map((p) => fs.readFileSync(path.join(REPO, p), "utf8")).join("\n");
@@ -373,7 +468,7 @@ async function run() {
   // keep the sections written by --perf and --live
   try {
     const prev = JSON.parse(fs.readFileSync(path.join(OUT, "report.json"), "utf8"));
-    if (!ONLY) for (const k of ["perf_transitions", "live", "scroll"]) if (prev[k]) report[k] = prev[k];
+    if (!ONLY) for (const k of ["perf_transitions", "live", "scroll", "framescan"]) if (prev[k]) report[k] = prev[k];
   } catch { /* no earlier report */ }
   fs.writeFileSync(path.join(OUT, ONLY ? "report.partial.json" : "report.json"), JSON.stringify(report, null, 1));
   const nShots = Object.values(report.beats).reduce((a, b) => a + Object.keys(b).length, 0);
