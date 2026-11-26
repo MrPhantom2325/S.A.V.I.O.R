@@ -46,6 +46,17 @@ peak is measured from the rendered cue sheet: full scale is 1.0.
 | `rumble` | The debris runout animation | Low-passed noise at 150 → 90 Hz, plus a 46 Hz sub sine | 0.75 | 0.15 | 1.5 s |
 | `move` | The safe point moves from Chooralmala to Puthumala | Small whoosh (dropped with reduced motion), then the chime | 0.45 | 0.13 | 1.4 s |
 | `pop` | The 28 event dots appear, 45 ms apart | Sine pop, 900 → 320 Hz | 0.3 (× 0.8) | 0.07 | 0.08 s |
+| `tick` (intro) | Each corner bracket of the logo lands (loader and Enter transition) | The same 25 ms click | 0.32 | 0.03 | 0.03 s |
+| `scan` | The scan line passes over the emblem (loader) | Band-passed noise, 900 → 3200 Hz | 0.4 | – | 0.7 s |
+| `lock` | The reticle locks onto the person (loader) | Two square blips, 880 then 1320 Hz | 0.3 | – | 0.26 s |
+| `shimmer` | The sheen crosses the wordmark (loader) | Two sines gliding up, 2600 → 3400 and 1950 → 2600 Hz | 0.3 | – | 0.6 s |
+| `whoosh` (intro) | Enter on the start page | The flight whoosh, 1.1 s | 0.5 | 0.06 | 1.1 s |
+| `arrive` | The story appears after the Enter transition | C5 then G5, sine | 0.5 | – | 0.8 s |
+
+The loader is silent on a cold load: the browser allows audio only after the first click or key
+press. Enter (or any key or click before it) unlocks it, so the transition and the story have
+sound. The output peaks of the new cues are measured by re-rendering the cue sheet
+(`node scripts/record.mjs --audio`).
 
 Levels are set for a projector room. Story cues (0.08–0.16) sit clearly above the UI ticks
 (0.03–0.07), and no cue peaks above 0.16 of full scale, so nothing should startle. The swell sums three

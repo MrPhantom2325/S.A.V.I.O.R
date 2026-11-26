@@ -9,15 +9,18 @@
 
 export type Cue =
   | "tick" | "whoosh" | "swell" | "count" | "countEnd" | "radar" | "water"
-  | "stop" | "chime" | "cutoff" | "rumble" | "move" | "pop";
+  | "stop" | "chime" | "cutoff" | "rumble" | "move" | "pop"
+  // the intro: a scan line, the reticle lock-on, the wordmark sheen, the story arriving
+  | "scan" | "lock" | "shimmer" | "arrive";
 
 /** Relative gain of each cue (the master is 0.25). Tuned for a projector room. */
 export const CUE_GAIN: Record<Cue, number> = {
   tick: 0.32, whoosh: 0.5, swell: 0.5, count: 0.22, countEnd: 0.32, radar: 0.45, water: 0.95,
   stop: 0.6, chime: 0.5, cutoff: 0.5, rumble: 0.75, move: 0.45, pop: 0.3,
+  scan: 0.4, lock: 0.3, shimmer: 0.3, arrive: 0.5,
 };
 const STORY_CUES = new Set<Cue>(["swell", "radar", "water", "stop", "chime", "cutoff", "rumble", "move"]);
-const SHORT_CUES = new Set<Cue>(["tick", "count", "countEnd", "pop"]);
+const SHORT_CUES = new Set<Cue>(["tick", "count", "countEnd", "pop", "lock"]);
 const MASTER = 0.25;
 const MAX_CUE_S = 2.5;
 const LS_KEY = "savior-muted";
@@ -159,6 +162,14 @@ const BUILD: Record<Cue, (o: Out, t: number, g: number, x: Opts) => number> = {
   },
   // soft pop (each 28-event dot)
   pop: (o, t, g) => (osc(o, "sine", 900, t, 0.07, g, 320, 0.003), 0.08),
+  // intro: band-passed noise rising 900 -> 3200 Hz as the scan line passes the emblem
+  scan: (o, t, g) => (noiseBurst(o, t, 0.7, g, "bandpass", 900, 3200, 0.9, 0.3), 0.7),
+  // intro: two short square blips, 880 then 1320 Hz (the reticle locks on)
+  lock: (o, t, g) => (osc(o, "square", 880, t, 0.09, g), osc(o, "square", 1320, t + 0.11, 0.14, g * 0.85), 0.26),
+  // intro: two high sines gliding up (the metal sheen on the wordmark)
+  shimmer: (o, t, g) => (osc(o, "sine", 2600, t, 0.5, g, 3400), osc(o, "sine", 1950, t, 0.6, g * 0.8, 2600), 0.6),
+  // intro: C5 then G5 (the story appears after the Enter transition)
+  arrive: (o, t, g) => (osc(o, "sine", 523.25, t, 0.5, g), osc(o, "sine", 784, t + 0.09, 0.7, g * 0.85), 0.8),
 };
 
 // ------------------------------------------------------------------ the live engine
@@ -246,7 +257,7 @@ export const sound = {
 // ------------------------------------------------------------------ offline audio check
 const LENS: Record<Cue, number> = {
   tick: 0.03, whoosh: 1.6, swell: 1.5, count: 0.025, countEnd: 0.08, radar: 1.05, water: 1.2, stop: 0.4, chime: 0.9,
-  cutoff: 0.55, rumble: 1.5, move: 1.4, pop: 0.08,
+  cutoff: 0.55, rumble: 1.5, move: 1.4, pop: 0.08, scan: 0.7, lock: 0.26, shimmer: 0.6, arrive: 0.8,
 };
 
 /** Render every cue in sequence into a 16-bit mono WAV (base64), for review without the page. */
@@ -254,7 +265,7 @@ export async function renderCueSheet(): Promise<{ wav: string; cues: { cue: Cue;
   const order: [Cue, Opts][] = [
     ["tick", {}], ["whoosh", { dur: 1.6 }], ["swell", {}], ["count", {}], ["count", {}], ["count", {}], ["count", {}],
     ["countEnd", {}], ["radar", {}], ["water", {}], ["stop", {}], ["chime", {}], ["cutoff", {}], ["rumble", {}],
-    ["move", {}], ["pop", {}], ["pop", {}], ["pop", {}],
+    ["move", {}], ["pop", {}], ["pop", {}], ["pop", {}], ["scan", {}], ["lock", {}], ["shimmer", {}], ["arrive", {}],
   ];
   const gap = (c: Cue) => (c === "count" || c === "pop" ? 0.09 : 0.7);
   const total = order.reduce((a, [c]) => a + LENS[c] + gap(c), 0.3) + 0.6;
