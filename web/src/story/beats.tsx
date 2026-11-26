@@ -4,10 +4,10 @@
 import { CloudRain, Mountain, Route as RouteIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Scene } from "@/components/StoryMap";
-import { Caveat, Exploratory, M, Stat, Swatch, Wordmark } from "@/components/ui";
+import { Caveat, M, Stat, Swatch, Wordmark } from "@/components/ui";
 import { RouteKey } from "@/components/marks";
 import {
-  Credits, DateTicker, DebrisChart, DepthChart, ImageCompare, IndiaCards, Limits, LiveDemo, PanelStepper,
+  Credits, DateTicker, DebrisChart, DepthChart, ImageCompare, IndiaCards, LiveDemo, PanelStepper,
   Pipeline, SideBySide, UnitBugGrid, WhatIfControl, ZoneList, ZoneTable,
 } from "@/components/visuals";
 import { getMetric } from "@/lib/core";
@@ -184,7 +184,6 @@ export const BEATS: Beat[] = [
           <Big sub={<>permanent water, from the <M id="a24.pre_date" /> baseline</>}><Stat id="a24.perm_km2" /></Big>
         </div>
         <P>The model ran over a scene of more than <M id="a24.area_km2" /> on one GPU.</P>
-        <Caveat>These areas are a <b className="text-ink">model estimate</b>; they have not been checked against an independent reference map.</Caveat>
       </>
     ),
     scene: { camera: "assam-region", layers: [], dim: true },
@@ -210,7 +209,7 @@ export const BEATS: Beat[] = [
     body: (
       <>
         <Notice>
-          <b className="text-ink">Different acquisition.</b> The zones and routes that follow were computed on the Sen1Floods11 India event (Sentinel-1, <M id="mos.event_date" />): <M id="mos.n_chips" /> hand-labelled chips across central Assam, mosaicked and run through the model. The <M id="a24.month" /> scene has not been routed yet.
+          <b className="text-ink">Different acquisition.</b> The zones and routes that follow were computed on the Sen1Floods11 India event (Sentinel-1, <M id="mos.event_date" />): <M id="mos.n_chips" /> hand-labelled chips across central Assam, mosaicked and run through the model.
         </Notice>
         <P>The backdrop is now the radar of those chips themselves, so results are never drawn on imagery from another date. The dashed box is the routing window: <M id="mos.n_chips_in_window" /> of the chips fall inside it, with <M id="mos.flood_km2" /> of flood.</P>
       </>
@@ -234,7 +233,6 @@ export const BEATS: Beat[] = [
           <div className="mt-1 flex justify-between text-[11.5px] text-ink-3"><span>shallow</span><span>deeper</span></div>
         </div>
         <Small>Each square on the map is one flood-mark cell, about <M id="mos.cell_m" /> across; later steps draw the same depths smoothed.</Small>
-        <Caveat>Estimated, not measured: a coarse DEM is rough on a flat floodplain.</Caveat>
       </>
     ),
     scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-depth"] },
@@ -329,7 +327,6 @@ export const BEATS: Beat[] = [
     id: "what-if", chapter: "routing", kicker: "What if?", title: "Move the block depth",
     body: (
       <>
-        <Exploratory />
         <P>The same scene re-routed with roads closed above a different depth; nothing else changes. Lower, and more zones are cut off; higher, and routes start to enter deep water.</P>
         <WhatIfControl />
         <Small><M id="whatif.b250.block_m" /> is the published setting; the other runs are new and not in the papers.</Small>
@@ -413,7 +410,6 @@ export const BEATS: Beat[] = [
           <Swatch color="#ffd2ad" label="mapped slide (outline; dashed = relaxed)" />
           <Ring color={C.amber} label="amber ring = loss that touches no slide or runout" />
         </div>
-        <Exploratory>Display layer and patch count: exploratory, not in the papers</Exploratory>
       </>
     ),
     scene: { camera: "wayanad-top", layers: ["w-hillshade", "w-landsat", "w-ndvi", "w-ndvi-fp", "w-slides-line"], terrain: true },
@@ -513,22 +509,10 @@ export const BEATS: Beat[] = [
     scene: { camera: "assam-window", layers: [...ASSAM_BASE, "a-water", "a-zones", "a-zone-num", "a-safe"] },
   },
   {
-    id: "limits", chapter: "close", kicker: "What we learned", title: "Limits, and what's next",
-    body: (
-      <>
-        <P>What the numbers in this story can and cannot support, and the work that would close each gap.</P>
-        <P><b className="text-amber">Left</b>: limits a reviewer should hold us to. <b className="text-savior">Right</b>: the next step that answers each one.</P>
-      </>
-    ),
-    scene: { camera: "india", layers: [], dim: true },
-    visual: <Limits />,
-  },
-  {
     id: "india-next", chapter: "close", kicker: "Already under way", title: "India-focused experiments",
     body: (
       <>
         <P>New landslide work on Indian regions, on a separate branch. None of it is in the papers yet, and only results with a clean evaluation are shown.</P>
-        <Exploratory />
       </>
     ),
     scene: { camera: "india", layers: [], dim: true },

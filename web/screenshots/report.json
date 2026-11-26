@@ -1,6 +1,6 @@
 {
  "base": "http://localhost:3000",
- "started": "2026-11-26T06:22:32.148Z",
+ "started": "2026-11-26T12:04:08.703Z",
  "sizes": [
   "1920x1080",
   "1366x768"
@@ -141,14 +141,14 @@
   "response-scene": {
    "1920x1080": {
     "issues": [],
-    "numbers": 75,
+    "numbers": 74,
     "zones": 0,
     "labels": 0,
     "screenshot": "screenshots/1920x1080/08_response-scene.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 75,
+    "numbers": 74,
     "zones": 0,
     "labels": 0,
     "screenshot": "screenshots/1366x768/08_response-scene.jpg"
@@ -490,36 +490,20 @@
     "screenshot": "screenshots/1366x768/28_live.jpg"
    }
   },
-  "limits": {
-   "1920x1080": {
-    "issues": [],
-    "numbers": 73,
-    "zones": 0,
-    "labels": 0,
-    "screenshot": "screenshots/1920x1080/29_limits.jpg"
-   },
-   "1366x768": {
-    "issues": [],
-    "numbers": 73,
-    "zones": 0,
-    "labels": 0,
-    "screenshot": "screenshots/1366x768/29_limits.jpg"
-   }
-  },
   "india-next": {
    "1920x1080": {
     "issues": [],
     "numbers": 76,
     "zones": 0,
     "labels": 0,
-    "screenshot": "screenshots/1920x1080/30_india-next.jpg"
+    "screenshot": "screenshots/1920x1080/29_india-next.jpg"
    },
    "1366x768": {
     "issues": [],
     "numbers": 76,
     "zones": 0,
     "labels": 0,
-    "screenshot": "screenshots/1366x768/30_india-next.jpg"
+    "screenshot": "screenshots/1366x768/29_india-next.jpg"
    }
   },
   "thanks": {
@@ -528,14 +512,14 @@
     "numbers": 67,
     "zones": 0,
     "labels": 2,
-    "screenshot": "screenshots/1920x1080/31_thanks.jpg"
+    "screenshot": "screenshots/1920x1080/30_thanks.jpg"
    },
    "1366x768": {
     "issues": [],
     "numbers": 67,
     "zones": 0,
     "labels": 2,
-    "screenshot": "screenshots/1366x768/31_thanks.jpg"
+    "screenshot": "screenshots/1366x768/30_thanks.jpg"
    }
   }
  },
@@ -2294,14 +2278,14 @@
   "geist_font_loaded": true
  },
  "perf": {
-  "first_card_ms": 338,
-  "map_ready_ms": 1585,
-  "dom_interactive_ms": 138,
-  "load_ms": 257
+  "first_card_ms": 430,
+  "map_ready_ms": 1506,
+  "dom_interactive_ms": 268,
+  "load_ms": 338
  },
- "cancelled_requests": 162,
+ "cancelled_requests": 96,
  "failures": [],
- "finished": "2026-11-26T06:24:56.191Z",
+ "finished": "2026-11-26T12:06:13.132Z",
  "perf_transitions": {
   "before": {
    "measured": "2026-11-26T06:12:40.335Z",

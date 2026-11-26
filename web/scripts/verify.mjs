@@ -293,10 +293,6 @@ async function checkBeat(page, id, w) {
     for (const r of routes) if (r.worst_px > 3) issues.push(`zone ${r.zone} ${r.kind}: ${r.from} ${r.worst_px} px off the drawn route (> 3 px)`);
     (report.checks.route_geometry ??= {})[`${id}@${w.tag ?? w.w}`] = routes;
   }
-  if (["what-if", "ndvi", "india-next"].includes(id)) {
-    const n = await page.$$eval("[data-exploratory]", (els) => els.filter((e) => e.getClientRects().length).length);
-    if (!n) issues.push("missing 'exploratory, not in the papers' label");
-  }
   return { issues, numbers: nums.length, zones: zs.length, labels: pills.length };
 }
 

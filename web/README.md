@@ -41,7 +41,7 @@ files. `npm run present` / `npm run serve` use `serve`, which answers range requ
 
 The top bar has chapter links (Intro, Assam, Routing, Wayanad, Close) and a progress line. Every
 beat has a URL hash for jumping straight to it during Q&A, for example `#cut-off`, `#what-if`,
-`#refuge`. There are 32 beats (two are chapter title cards, Assam and Wayanad); at about 30 s each the
+`#refuge`. There are 31 beats (two are chapter title cards, Assam and Wayanad); at about 30 s each the
 walk-through fits a 15-minute slot. Four are
 marked optional (`problem`, `what-if`, `wayanad-landsat`, `india-next`): press `S` on the beat
 before one to jump past it.
@@ -97,7 +97,7 @@ deployed build or with `?replay`, the beat replays the API's recorded responses
 Every number on the page is an `<M>` or `<Stat>` element bound to a metric id; hover it for its
 label, status and source (file paths sit behind the ⓘ). New outputs that are not published
 results (what-if block depths, vehicle timings, NDVI patch counts, the India experiments) carry
-`exploratory: true` and are labelled "exploratory, not in the papers" on the page.
+`exploratory: true` in `metrics.json` (shown in each number's hover card).
 
 To change a number, change `story/build_story_data.py` and rebuild; never edit `public/data`.
 

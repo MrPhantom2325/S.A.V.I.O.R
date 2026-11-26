@@ -13,7 +13,7 @@ import {
   type DebrisProfiles, type DepthProfiles,
 } from "@/lib/core";
 import { C, heroZone, zoneIds } from "@/lib/zones";
-import { Exploratory, M, Slider, SourceCard, Stat, Swatch, Tip } from "@/components/ui";
+import { M, Slider, SourceCard, Stat, Swatch, Tip } from "@/components/ui";
 import { ZoneBadge } from "@/components/marks";
 import { sound } from "@/lib/sound";
 
@@ -753,42 +753,6 @@ export function LiveDemo() {
   );
 }
 
-// ------------------------------------------------------------------ 27. limits
-export function Limits() {
-  const lim: ReactNode[] = [
-    <>Assam flood IoU is moderate: <M id="mos.iou_all68" /> (<M id="mos.iou_test14" /> on unseen chips). The weights predate the unit fix.</>,
-    <>Depth is estimated from a <M id="ls.dem_res_m" /> DEM, not measured.</>,
-    <>Tiers are relative within a scene, so every scene has a Critical zone.</>,
-    <>The landslide model learns from pseudo-labels and overfits: F1 <M id="ls.event_train_f1" /> in training, <M id="ls.event_val_f1" /> on held-out events.</>,
-    <>Safe points are geometric (high or stable road junctions), not relief camps.</>,
-    <>Assam routes use the <M id="mos.event_date" /> mosaic, not the July 2024 scene.</>,
-  ];
-  const next: ReactNode[] = [
-    <>Retrain the flood model on correctly scaled inputs.</>,
-    <>Route the July 2024 scene end to end.</>,
-    <>Check safe points against official relief camps.</>,
-    <>A region-held-out landslide benchmark.</>,
-    <>Shorter post-event windows, and radar, for landslides.</>,
-  ];
-  const cols: [string, ReactNode[], string][] = [["What we can't claim yet", lim, C.amber], ["What's next", next, C.savior]];
-  return (
-    <Stage className="justify-start p-6 pl-2">
-      <div className="grid w-[min(96%,1000px)] grid-cols-1 gap-5 md:grid-cols-2">
-        {cols.map(([t, items, color]) => (
-          <div key={t} className="glass rounded-3xl p-6">
-            <div className="mb-3 text-[15px] font-semibold" style={{ color }}>{t}</div>
-            <ul className="space-y-2.5 text-[14.5px] leading-relaxed text-ink-2">
-              {items.map((it, i) => (
-                <li key={i} className="flex gap-2.5"><span className="mt-2 size-1.5 shrink-0 rounded-full" style={{ background: color }} /><span>{it}</span></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </Stage>
-  );
-}
-
 // ------------------------------------------------------------------ 28. India experiments
 export function IndiaCards() {
   const cards: { title: string; body: ReactNode; stat: ReactNode }[] = [
@@ -811,7 +775,6 @@ export function IndiaCards() {
   return (
     <Stage className="p-6">
       <div className="w-[min(94%,1100px)] space-y-4">
-        <Exploratory>Exploratory · branch landslide-management · not in the papers</Exploratory>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {cards.map((c) => (
             <div key={c.title} className="glass flex flex-col rounded-3xl p-5">
