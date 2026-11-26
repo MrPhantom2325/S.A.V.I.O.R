@@ -9,7 +9,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { BEATS, CHAPTERS, type Beat } from "@/story/beats";
 import { Mark, Wordmark } from "@/components/ui";
 import type { Transition } from "@/components/StoryMap";
-import { animationsOff, asset, cn, story, useStory } from "@/lib/core";
+import { animationsOff, asset, cn, story, storyInputOpen, useStory } from "@/lib/core";
 import { sound } from "@/lib/sound";
 
 const StoryMap = dynamic(() => import("@/components/StoryMap"), { ssr: false, loading: () => null });
@@ -109,9 +109,13 @@ export default function Story() {
     activeRef.current = active;
     story.set({ beat: active });
     const id = BEATS[active].id;
+    // the first run leaves the URL alone: a deep link is read (and jumped to) by the effect below
+    if (first.current) {
+      first.current = false;
+      return;
+    }
     if (window.location.hash.slice(1) !== id) history.replaceState(null, "", `${window.location.search}#${id}`);
-    if (first.current) first.current = false;
-    else sound.play("tick");
+    sound.play("tick");
   }, [active]);
 
   // time-based scroll (420 ms, ease-out): it always lands on time, even while the map drops frames
@@ -140,16 +144,27 @@ export default function Story() {
     scrollAnim.current = requestAnimationFrame(tick);
   }, []);
 
-  // deep link: #beat-id (also when the hash is edited during Q&A)
+  // deep link: #beat-id (also when the hash is edited during Q&A). Behind the intro the page
+  // cannot scroll yet: the linked beat is remembered and scrolled to once the gate opens.
+  const linked = useRef<number | null>(null);
   useEffect(() => {
     const jump = () => {
       const i = BEATS.findIndex((b) => b.id === decodeURIComponent(window.location.hash.slice(1)));
       if (i >= 0 && i !== activeRef.current) go(i, true);
+      return i;
     };
-    jump();
+    // on load the page is always still inside the intro's fixed wrapper (it cannot scroll yet)
+    linked.current = jump();
     window.addEventListener("hashchange", jump);
     return () => window.removeEventListener("hashchange", jump);
   }, [go]);
+  // a store subscription, not useStory: re-rendering the whole story for this cost 150 ms
+  useEffect(() => story.subscribe(() => {
+    if (story.get().gate !== "app" || linked.current == null) return;
+    const i = linked.current;
+    linked.current = null;
+    if (i > 0) requestAnimationFrame(() => go(i, true)); // after the wrapper has left the intro's fixed layout
+  }), [go]);
 
   // Scrolling: the page never scrolls natively between beats. A wheel or swipe gesture steps exactly
   // one beat; inner scrollers (a tall card, the zone table) keep the wheel while they can still
@@ -176,6 +191,11 @@ export default function Story() {
     const onWheel = (e: WheelEvent) => {
       const s = input.current;
       const t = e.target as HTMLElement;
+      // the intro is still up (or its Enter transition is running, at most 2 s)
+      if (!storyInputOpen()) {
+        e.preventDefault();
+        return;
+      }
       // live beat: Ctrl/Cmd + wheel zooms the map (MapLibre handles it); elsewhere it stays browser zoom
       if (e.ctrlKey || e.metaKey) return;
       if (t.closest("select")) return;
@@ -199,6 +219,7 @@ export default function Story() {
       input.current.stepped = performance.now() < input.current.lock;
     };
     const onTouchMove = (e: TouchEvent) => {
+      if (!storyInputOpen()) return;
       const y0 = input.current.touchY;
       const y = e.touches[0]?.clientY;
       if (y0 == null || y == null || (e.target as HTMLElement).closest("[data-map], select, input")) return;
@@ -229,6 +250,7 @@ export default function Story() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (!storyInputOpen()) return; // the intro handles its own keys
       const t = e.target as HTMLElement;
       if (t.closest("input, select, textarea, [role=slider]") || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key;
@@ -324,6 +346,9 @@ export default function Story() {
           {active + 1} / {BEATS.length}
           {beat.optional && <span className="ml-2 text-amber">optional</span>}
           {BEATS[active + 1]?.optional && <span className="ml-2 text-ink-3">next optional · S skips</span>}
+          <button type="button" className="ml-3 text-ink-3 underline decoration-dotted underline-offset-4 hover:text-ink" onClick={replayIntro} data-replay-intro>
+            Replay intro
+          </button>
         </div>
       )}
 
@@ -387,6 +412,20 @@ function Card({ beat, active, desktop }: { beat: Beat; active: boolean; desktop:
       {!desktop && beat.visual && active && <div className="-mx-3 overflow-hidden [&>div]:h-auto">{beat.visual}</div>}
     </motion.article>
   );
+}
+
+/** The P overlay's "Replay intro": forget that this tab saw the loader and reload at the start. */
+function replayIntro() {
+  try {
+    window.sessionStorage.removeItem("savior-intro");
+  } catch {
+    /* storage blocked: the full intro plays anyway */
+  }
+  const q = new URLSearchParams(window.location.search);
+  q.delete("intro");
+  // a full reload (not a client navigation): the intro runs from the very start
+  window.history.replaceState(null, "", `${window.location.pathname}${q.toString() ? `?${q}` : ""}`);
+  window.location.reload();
 }
 
 function SoundToggle() {

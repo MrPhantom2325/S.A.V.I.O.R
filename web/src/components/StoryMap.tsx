@@ -408,6 +408,7 @@ interface Ctx {
   pad: Pad;
   whatif: number | null;
   moved: boolean; // the refuge arrow has reached the new safe point
+  introPending: boolean; // the first scene waits, zoomed out, for the intro's hand-off flight
   closedRoads: LonLat[][];            // closed road lines (cut-off framing)
   moveArc: LonLat[];                  // the refuge arrow (pin labels keep off it)
   atCamera: CameraKey | null;         // camera of the last scene that landed (null while flying)
@@ -516,7 +517,7 @@ async function setup(map: MLMap, pad: Pad): Promise<Ctx> {
   const ctx: Ctx = {
     map, token: 0, raf: 0, timers: [], wayanad: null, vehicles, overlays: [], scene: null, shown: new Set(), marks: [], temp: [],
     cursorMk: null, zoneOnly: null, cutZones: null, routes, original: { "a-zones": zones, "a-routes": routes }, ls28Lons: lons,
-    live: null, liveMarks: [], flow: 0, terrainOn: false, pad, whatif: null, moved: false, atCamera: null, ramping: false,
+    live: null, liveMarks: [], flow: 0, terrainOn: false, pad, whatif: null, moved: false, introPending: false, atCamera: null, ramping: false,
     moveArc: [], closedRoads: wet.features.filter((f) => f.properties?.closed && f.geometry.type === "LineString").map((f) => (f.geometry as GeoJSON.LineString).coordinates as LonLat[]),
     bounds: {
       window: bb(win), chips: bb(chips),
@@ -590,6 +591,8 @@ async function setup(map: MLMap, pad: Pad): Promise<Ctx> {
   });
 
   CTX = ctx;
+  // the intro's Enter transition reveals the story: the dive continues into the hero flight
+  window.addEventListener("savior:intro-flight", () => introFlight());
   map.on("move", () => layoutZones(ctx));
   map.on("movestart", () => document.documentElement.setAttribute("data-moving", ""));
   map.on("moveend", () => {
@@ -1374,7 +1377,11 @@ async function applyScene(ctx: Ctx, scene: Scene, p: Pad, transition: Transition
     if (moving) ctx.timers.push(window.setTimeout(() => token === ctx.token && setGroups(ctx, scene.layers, mode()), ms * 0.6));
     else setGroups(ctx, scene.layers, mode());
     if (wantTerrain && !ctx.terrainOn && !moving) await terrain(ctx, true);
-    await fly(ctx, target, first ? 0 : ms, transition === "none" ? 1.42 : 1.6);
+    // behind the intro the first scene starts slightly zoomed out: the intro's dive hands off
+    // into the flight to the hero camera (introFlight)
+    const behindIntro = first && ["loading", "start"].includes(story.get().gate);
+    ctx.introPending = behindIntro;
+    await fly(ctx, behindIntro ? { ...target, zoom: introStartZoom(target.zoom) } : target, first ? 0 : ms, transition === "none" ? 1.42 : 1.6);
     if (token !== ctx.token) return;
     if (scene.title && moving) story.set({ chapterTitle: false }); // landed: the title gives way
     if (wantTerrain && !ctx.terrainOn) await terrain(ctx, true);
@@ -1523,6 +1530,30 @@ function runByKey(ctx: Ctx, key: string): RouteRun | null {
   const m = /^(assam|wayanad)-(\d+)-(naive|savior)$/.exec(key);
   if (!m || !ctx.vehicles) return null;
   return ctx.vehicles[m[1] as "assam" | "wayanad"][m[2]]?.[m[3] as "naive" | "savior"] ?? null;
+}
+
+/** The intro hands off: fly from the slightly zoomed-out start to the hero camera (the India
+ *  overview closing in on the two sites), continuing the dive's zoom. The start stays inside the
+ *  hero camera's whole zoom level: crossing one loads and lays out new tiles mid-flight, during the
+ *  reveal (measured: 100-118 ms MapLibre frames). */
+const INTRO_ZOOM_OUT = 0.7;
+const introStartZoom = (z: number) => Math.max(z - INTRO_ZOOM_OUT, Math.floor(z) + 0.02);
+const INTRO_FLIGHT_MS = 2400;
+export function introFlight() {
+  const ctx = CTX;
+  if (!ctx || !ctx.introPending || !ctx.scene) return;
+  ctx.introPending = false;
+  const map = ctx.map;
+  const t = targetFor(ctx, ctx.scene, ctx.pad);
+  if (animationsOff()) {
+    map.jumpTo({ center: t.center, zoom: t.zoom, pitch: t.pitch, bearing: t.bearing, ...(t.padding ? { padding: t.padding } : {}) });
+    return;
+  }
+  map.easeTo({ center: t.center, zoom: t.zoom, pitch: t.pitch, bearing: t.bearing, ...(t.padding ? { padding: t.padding } : {}), duration: INTRO_FLIGHT_MS, easing: (x) => 1 - Math.pow(1 - x, 3), essential: true });
+  map.once("moveend", () => {
+    refreshMarks(ctx);
+    placePills();
+  });
 }
 
 // ------------------------------------------------------------------ live run
