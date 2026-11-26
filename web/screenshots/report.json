@@ -5854,7 +5854,7 @@
   "console_errors": [],
   "failed_requests": [],
   "failures": [],
-  "measured": "2026-11-26T06:25:19.661Z"
+  "measured": "2026-11-26T17:04:34.793Z"
  },
  "scroll": {
   "after": {
@@ -7957,9 +7957,64 @@
  },
  "framescan": {
   "current": {
-   "measured": "2026-11-26T12:53:41.888Z",
+   "measured": "2026-11-26T17:07:42.445Z",
    "rule": "> 80% of the map area within 6 of #0A0D12, after 1.5 s, 5 fps",
    "videos": {
+    "b_what-if-to-wayanad-model.webm": {
+     "video": "b_what-if-to-wayanad-model.webm",
+     "fps": 5,
+     "frames": 87,
+     "timeline": true,
+     "skipped_dimmed": 0,
+     "loader_frames": 9,
+     "loader_until_s": 3.2,
+     "flagged": 0,
+     "flagged_frames": [],
+     "worst": 0.962
+    },
+    "c_runout-to-debris-routes.webm": {
+     "video": "c_runout-to-debris-routes.webm",
+     "fps": 5,
+     "frames": 108,
+     "timeline": true,
+     "skipped_dimmed": 0,
+     "loader_frames": 5,
+     "loader_until_s": 2.55,
+     "flagged": 0,
+     "flagged_frames": [],
+     "worst": 0.976
+    },
+    "e_wheel-scroll-whole-page.webm": {
+     "video": "e_wheel-scroll-whole-page.webm",
+     "fps": 5,
+     "frames": 330,
+     "timeline": true,
+     "skipped_dimmed": 64,
+     "loader_frames": 10,
+     "loader_until_s": 3.43,
+     "flagged": 1,
+     "flagged_frames": [
+      {
+       "t": 30.8,
+       "black": 0.8,
+       "beat": "cut-off",
+       "map": "assam-cut"
+      }
+     ],
+     "worst": 1
+    },
+    "f_cold-refuge-to-side-by-side.webm": {
+     "video": "f_cold-refuge-to-side-by-side.webm",
+     "fps": 5,
+     "frames": 151,
+     "timeline": true,
+     "skipped_dimmed": 23,
+     "loader_frames": 4,
+     "loader_until_s": 2.37,
+     "flagged": 0,
+     "flagged_frames": [],
+     "worst": 0.968
+    },
     "g_intro-cold-to-story.webm": {
      "video": "g_intro-cold-to-story.webm",
      "fps": 5,
