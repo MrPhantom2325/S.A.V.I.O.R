@@ -834,7 +834,7 @@ def mosaic_chips(A, offline):
     ub = (min(b[0] for _, b in have), min(b[1] for _, b in have), max(b[2] for _, b in have), max(b[3] for _, b in have))
     w, s, e, n = A["bbox"]
 
-    def backdrop(name, bbox, px):
+    def backdrop(name, bbox, px, edge):
         hh, ww = grid_shape(bbox, px)
         tr = from_bounds(*bbox, ww, hh)
         acc = np.full((hh, ww), np.nan, np.float32)
@@ -848,12 +848,14 @@ def mosaic_chips(A, offline):
             acc = np.where(np.isnan(acc), part, acc)
         v = np.clip((acc + 25.0) / 22.0, 0, 1)             # S1Hand VV is already dB; same -25..-3 dB stretch
         grey8 = (np.nan_to_num(v) * 255).astype(np.uint8)
-        a8 = (feather(np.isfinite(acc), 20) * 255).astype(np.uint8)  # ~20 px soft edge on every chip
+        # soft chip edges, narrow next to the chip size: a 20 px ramp on a ~50 px chip leaves only the
+        # diagonal ridges of the distance field, and each chip reads as a broken-image glyph
+        a8 = (feather(np.isfinite(acc), edge) * 255).astype(np.uint8)
         write_png(name, np.dstack([grey8] * 3 + [a8]), bbox)
         return float(np.isfinite(acc).mean())
 
-    cover_all = backdrop("assam/sar_2016.webp", ub, 1800)                 # all 68 chips (overview)
-    cover_win = backdrop("assam/sar_2016_window.webp", (w, s, e, n), 1600)  # the 30 km routing window
+    cover_all = backdrop("assam/sar_2016.webp", ub, 1800, 3)              # all 68 chips (overview)
+    cover_win = backdrop("assam/sar_2016_window.webp", (w, s, e, n), 1600, 20)  # the 30 km routing window
     inside = sum(1 for _, b in have if b[0] < e and b[2] > w and b[1] < n and b[3] > s)
     return dict(n=len(feats), bbox=ub, cover=round(cover_all, 3), cover_window=round(cover_win, 3), n_in_window=inside)
 
