@@ -45,9 +45,16 @@ const CZ = cutZone() ?? HZ;
 const P = ({ children }: { children: ReactNode }) => <p className="text-[clamp(15px,0.95vw,18px)] leading-relaxed text-ink-2">{children}</p>;
 const Small = ({ children }: { children: ReactNode }) => <p className="text-[13.5px] leading-relaxed text-ink-3">{children}</p>;
 const Big = ({ children, sub, tone = "ink" }: { children: ReactNode; sub: ReactNode; tone?: "ink" | "blind" | "savior" }) => (
-  <div className="my-1">
-    <div className={`text-[44px] leading-none font-semibold tracking-tight ${tone === "blind" ? "text-blind" : tone === "savior" ? "text-savior" : "text-ink"}`}>{children}</div>
+  <div className="my-1 min-w-0">
+    <div className={`text-[length:var(--big,44px)] leading-none font-semibold tracking-tight whitespace-nowrap ${tone === "blind" ? "text-blind" : tone === "savior" ? "text-savior" : "text-ink"}`}>{children}</div>
     <div className="mt-1.5 text-[clamp(13.5px,0.8vw,15px)] leading-snug text-ink-3">{sub}</div>
+  </div>
+);
+/** Two big numbers side by side: they scale with the card's width (container query), so a long
+ *  value with its unit never runs into its neighbour on a narrower window. */
+const Pair = ({ children }: { children: ReactNode }) => (
+  <div className="@container">
+    <div className="grid grid-cols-2 gap-4 [--big:clamp(26px,8.4cqi,44px)]">{children}</div>
   </div>
 );
 const Notice = ({ children }: { children: ReactNode }) => (
@@ -178,10 +185,10 @@ export const BEATS: Beat[] = [
     id: "assam-model", chapter: "assam", kicker: "What the model found", title: <>One full scene, in <M id="a24.inference_s" /></>,
     body: (
       <>
-        <div className="grid grid-cols-2 gap-4">
+        <Pair>
           <Big sub="mapped as active flood"><Stat id="a24.flood_km2" /></Big>
           <Big sub={<>permanent water, from the <M id="a24.pre_date" /> baseline</>}><Stat id="a24.perm_km2" /></Big>
-        </div>
+        </Pair>
         <P>The model ran over a scene of more than <M id="a24.area_km2" /> on one GPU.</P>
       </>
     ),
@@ -208,7 +215,7 @@ export const BEATS: Beat[] = [
     body: (
       <>
         <Notice>
-          <b className="text-ink">Different acquisition.</b> The zones and routes that follow were computed on the Sen1Floods11 India event (Sentinel-1, <M id="mos.event_date" />): <M id="mos.n_chips" /> hand-labelled chips across central Assam, mosaicked and run through the model.
+          <b className="text-ink">Different acquisition.</b> The zones and routes that follow were computed on the Sen1Floods11 India event (Sentinel-1, <M id="mos.event_date" />): <M id="mos.n_chips" status={false} /> hand-labelled chips across central Assam, mosaicked and run through the model.
         </Notice>
         <P>The backdrop is now the radar of those chips themselves, so results are never drawn on imagery from another date. The dashed box is the routing window: <M id="mos.n_chips_in_window" /> of the chips fall inside it, with <M id="mos.flood_km2" /> of flood.</P>
       </>
@@ -217,7 +224,6 @@ export const BEATS: Beat[] = [
     overlay: (
       <div className="flex flex-col items-center gap-2">
         <DateTicker />
-        <span className="glass rounded-full px-3 py-1 text-[12px] text-ink-2">The model ran only on these <M id="mos.n_chip_footprints" /> labelled chips</span>
       </div>
     ),
   },
@@ -312,10 +318,10 @@ export const BEATS: Beat[] = [
         <Big tone="savior" sub={<>km driven through water deeper than <M id="route.wet_m" /> (<M id="route.wet100_change_pct" />)</>}>
           <Stat id="route.wet100_sp_km" unit={false} className="text-ink-3" /> <span className="text-ink-3">→</span> <Stat id="route.wet100_da_km" unit={false} />
         </Big>
-        <div className="grid grid-cols-2 gap-4">
+        <Pair>
           <Big sub="longer routes overall"><Stat id="route.len_change_pct" /></Big>
           <Big sub="zoning + routing, this scene, on a CPU"><Stat id="speed.zoning_routing_s" /></Big>
-        </div>
+        </Pair>
         <Small>Over the <M id="route.n_common" /> zones both methods route. Some wet distance remains because each route starts inside the flood; that first leg may need a boat.</Small>
       </>
     ),
@@ -354,10 +360,10 @@ export const BEATS: Beat[] = [
     body: (
       <>
         <P>On <b className="text-ink"><M id="ls.wayanad_date" /></b> a debris flow started above Punchirimattam in Wayanad, Kerala, and ran down the valley through Mundakkai and Chooralmala.</P>
-        <div className="grid grid-cols-2 gap-4">
+        <Pair>
           <Big sub="bodies found"><Stat id="ls.wayanad_dead" /></Big>
           <Big sub="reported missing"><Stat id="ls.wayanad_missing" /></Big>
-        </div>
+        </Pair>
         <Small>As on <M id="ls.toll_date" />, Kerala State Disaster Management Authority.</Small>
       </>
     ),
@@ -445,10 +451,10 @@ export const BEATS: Beat[] = [
     id: "debris-routes", chapter: "wayanad", kicker: "Getting people out", title: "Debris-blind vs S.A.V.I.O.R",
     body: (
       <>
-        <div className="grid grid-cols-2 gap-4">
+        <Pair>
           <Big tone="blind" sub="debris-blind routes cross mapped debris"><M id="ls.wayanad_blind_cross" /></Big>
           <Big tone="savior" sub="S.A.V.I.O.R routes do"><M id="ls.wayanad_aware_cross" /></Big>
-        </div>
+        </Pair>
         <P>The debris-blind route starts on the debris itself, so its vehicle never gets out. S.A.V.I.O.R moves the start to the nearest junction off the debris and keeps the whole route outside the <M id="ls.block_buffer_m" /> buffer.</P>
         <Illustration />
       </>
@@ -461,10 +467,10 @@ export const BEATS: Beat[] = [
     id: "28-events", chapter: "wayanad", kicker: "Not just Wayanad", title: <><M id="ls28.n_scenes" /> landslide events worldwide</>,
     body: (
       <>
-        <div className="grid grid-cols-2 gap-4">
+        <Pair>
           <Big tone="blind" sub={<>debris-blind routes through debris (<M id="ls28.blind_pct" />)</>}><Stat id="ls28.blind_cross" /> <span className="text-[22px] text-ink-3">of <M id="ls28.blind_routes" /></span></Big>
           <Big tone="savior" sub="S.A.V.I.O.R routes through debris"><Stat id="ls28.aware_cross" /> <span className="text-[22px] text-ink-3">of <M id="ls28.aware_routes" /></span></Big>
-        </div>
+        </Pair>
         <P>Avoiding debris made routes only <b className="text-ink"><M id="ls28.len_change_pct" /></b> longer. Hover a dot for its numbers; dot size grows with the number of routes.</P>
         <div className="flex flex-wrap gap-x-5 gap-y-1.5">
           <Dot color={C.blind} label="a debris-blind route crossed debris" />
@@ -523,7 +529,6 @@ export const BEATS: Beat[] = [
     body: (
       <>
         <Wordmark large className="max-w-[420px]" />
-        <P>Every number in this story is read from metrics.json, with its source file and status a hover away.</P>
       </>
     ),
     scene: { camera: "india", layers: ["sites"], dim: true },

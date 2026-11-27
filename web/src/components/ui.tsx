@@ -44,12 +44,12 @@ function hostOf(url: string) {
   }
 }
 
-export function SourceCard({ m }: { m: Metric }) {
+export function SourceCard({ m, status = true }: { m: Metric; status?: boolean }) {
   const s = m.source;
   return (
     <div className="space-y-1.5">
       <div className="font-medium text-ink">{m.label}</div>
-      <div className="flex flex-wrap items-center gap-1.5">
+      {status && <div className="flex flex-wrap items-center gap-1.5">
         <span
           className={cn(
             "rounded px-1.5 py-px text-[10px] font-semibold tracking-wide",
@@ -59,7 +59,7 @@ export function SourceCard({ m }: { m: Metric }) {
           {m.status}
         </span>
         {m.exploratory && <span className="rounded bg-amber/15 px-1.5 py-px text-[10px] font-semibold text-amber">EXPLORATORY</span>}
-      </div>
+      </div>}
       {m.note && <p className="text-ink-3">{m.note}</p>}
       {(s.path || s.url || s.command) && (
         <div className="flex items-start gap-1.5 border-t border-white/10 pt-1.5 font-mono text-[10.5px] text-ink-3">
@@ -75,11 +75,12 @@ export function SourceCard({ m }: { m: Metric }) {
 }
 
 // ------------------------------------------------------------------ numbers
-/** An inline number from metrics.json; hover shows label, status and source. */
-export function M({ id, unit = true, className }: { id: string; unit?: boolean; className?: string }) {
+/** An inline number from metrics.json; hover shows label, status and source (`status={false}`
+ *  leaves the status tag out of the hover). */
+export function M({ id, unit = true, className, status = true }: { id: string; unit?: boolean; className?: string; status?: boolean }) {
   const m = getMetric(id);
   return (
-    <Tip content={<SourceCard m={m} />}>
+    <Tip content={<SourceCard m={m} status={status} />}>
       <span tabIndex={0} className={cn("metric", className)} data-m={id} data-u={unit ? 1 : 0}>
         {m.display}
         {unit ? unitSuffix(m.unit) : ""}
