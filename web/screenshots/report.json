@@ -1,6 +1,6 @@
 {
  "base": "http://localhost:3000",
- "started": "2026-11-27T12:17:58.647Z",
+ "started": "2026-11-27T12:54:22.920Z",
  "sizes": [
   "1920x1080",
   "1366x768"
@@ -141,14 +141,14 @@
   "response-scene": {
    "1920x1080": {
     "issues": [],
-    "numbers": 74,
+    "numbers": 73,
     "zones": 0,
     "labels": 0,
     "screenshot": "screenshots/1920x1080/08_response-scene.jpg"
    },
    "1366x768": {
     "issues": [],
-    "numbers": 74,
+    "numbers": 73,
     "zones": 0,
     "labels": 0,
     "screenshot": "screenshots/1366x768/08_response-scene.jpg"
@@ -2272,7 +2272,7 @@
     "overlaps": [],
     "off": [],
     "logo_w": 672,
-    "open_ms": 2220,
+    "open_ms": 2186,
     "issues": []
    },
    "1366x768": {
@@ -2281,7 +2281,7 @@
     "overlaps": [],
     "off": [],
     "logo_w": 672,
-    "open_ms": 2191,
+    "open_ms": 2212,
     "issues": []
    },
    "390x844": {
@@ -2290,7 +2290,7 @@
     "overlaps": [],
     "off": [],
     "logo_w": 220,
-    "open_ms": 2172,
+    "open_ms": 2208,
     "issues": []
    }
   }
@@ -2307,14 +2307,14 @@
   "geist_font_loaded": true
  },
  "perf": {
-  "first_card_ms": 326,
-  "map_ready_ms": 912,
-  "dom_interactive_ms": 196,
-  "load_ms": 197
+  "first_card_ms": 316,
+  "map_ready_ms": 1340,
+  "dom_interactive_ms": 91,
+  "load_ms": 236
  },
- "cancelled_requests": 27,
+ "cancelled_requests": 19,
  "failures": [],
- "finished": "2026-11-27T12:20:09.092Z",
+ "finished": "2026-11-27T12:56:36.277Z",
  "perf_transitions": {
   "before": {
    "measured": "2026-11-26T06:12:40.335Z",
@@ -5854,7 +5854,7 @@
   "console_errors": [],
   "failed_requests": [],
   "failures": [],
-  "measured": "2026-11-27T12:20:21.790Z"
+  "measured": "2026-11-27T12:56:44.674Z"
  },
  "scroll": {
   "after": {
@@ -7076,7 +7076,7 @@
    "page_errors": []
   },
   "current": {
-   "measured": "2026-11-27T12:25:32.238Z",
+   "measured": "2026-11-27T13:01:51.302Z",
    "headless": false,
    "gestures": 65,
    "failed": 0,
@@ -7089,7 +7089,7 @@
      "from": "intro",
      "to": "problem",
      "steps": 1,
-     "settle_ms": 333,
+     "settle_ms": 327,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7102,7 +7102,7 @@
      "from": "problem",
      "to": "how-it-works",
      "steps": 1,
-     "settle_ms": 324,
+     "settle_ms": 329,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7115,7 +7115,7 @@
      "from": "how-it-works",
      "to": "chapter-1",
      "steps": 1,
-     "settle_ms": 431,
+     "settle_ms": 432,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7128,7 +7128,7 @@
      "from": "chapter-1",
      "to": "assam",
      "steps": 1,
-     "settle_ms": 387,
+     "settle_ms": 428,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7141,7 +7141,7 @@
      "from": "assam",
      "to": "assam-radar",
      "steps": 1,
-     "settle_ms": 6,
+     "settle_ms": 5,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7154,7 +7154,7 @@
      "from": "assam-radar",
      "to": "assam-model",
      "steps": 1,
-     "settle_ms": 272,
+     "settle_ms": 214,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7180,7 +7180,7 @@
      "from": "unit-bug",
      "to": "response-scene",
      "steps": 1,
-     "settle_ms": 327,
+     "settle_ms": 326,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7206,7 +7206,7 @@
      "from": "depth",
      "to": "zones",
      "steps": 1,
-     "settle_ms": 396,
+     "settle_ms": 429,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7232,7 +7232,7 @@
      "from": "shortest-trap",
      "to": "savior-route",
      "steps": 1,
-     "settle_ms": 141,
+     "settle_ms": 279,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7245,7 +7245,7 @@
      "from": "savior-route",
      "to": "all-zones",
      "steps": 1,
-     "settle_ms": 305,
+     "settle_ms": 332,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7258,7 +7258,7 @@
      "from": "all-zones",
      "to": "cut-off",
      "steps": 1,
-     "settle_ms": 339,
+     "settle_ms": 324,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7271,7 +7271,7 @@
      "from": "cut-off",
      "to": "trade-off",
      "steps": 1,
-     "settle_ms": 404,
+     "settle_ms": 395,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7284,7 +7284,7 @@
      "from": "trade-off",
      "to": "what-if",
      "steps": 1,
-     "settle_ms": 439,
+     "settle_ms": 387,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7297,7 +7297,7 @@
      "from": "what-if",
      "to": "chapter-2",
      "steps": 1,
-     "settle_ms": 4,
+     "settle_ms": 3,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7310,7 +7310,7 @@
      "from": "chapter-2",
      "to": "wayanad",
      "steps": 1,
-     "settle_ms": 97,
+     "settle_ms": 179,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7323,7 +7323,7 @@
      "from": "wayanad",
      "to": "wayanad-landsat",
      "steps": 1,
-     "settle_ms": 373,
+     "settle_ms": 453,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7336,7 +7336,7 @@
      "from": "wayanad-landsat",
      "to": "wayanad-model",
      "steps": 1,
-     "settle_ms": 355,
+     "settle_ms": 468,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7349,7 +7349,7 @@
      "from": "wayanad-model",
      "to": "ndvi",
      "steps": 1,
-     "settle_ms": 459,
+     "settle_ms": 414,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7362,7 +7362,7 @@
      "from": "ndvi",
      "to": "runout",
      "steps": 1,
-     "settle_ms": 394,
+     "settle_ms": 404,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7375,7 +7375,7 @@
      "from": "runout",
      "to": "refuge",
      "steps": 1,
-     "settle_ms": 2,
+     "settle_ms": 20,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7388,7 +7388,7 @@
      "from": "refuge",
      "to": "debris-routes",
      "steps": 1,
-     "settle_ms": 317,
+     "settle_ms": 304,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7401,7 +7401,7 @@
      "from": "debris-routes",
      "to": "28-events",
      "steps": 1,
-     "settle_ms": 158,
+     "settle_ms": 582,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7414,7 +7414,7 @@
      "from": "28-events",
      "to": "honest-wayanad",
      "steps": 1,
-     "settle_ms": 339,
+     "settle_ms": 322,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7427,7 +7427,7 @@
      "from": "honest-wayanad",
      "to": "side-by-side",
      "steps": 1,
-     "settle_ms": 456,
+     "settle_ms": 500,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7440,7 +7440,7 @@
      "from": "side-by-side",
      "to": "live",
      "steps": 1,
-     "settle_ms": 399,
+     "settle_ms": 395,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7453,7 +7453,7 @@
      "from": "live",
      "to": "india-next",
      "steps": 1,
-     "settle_ms": 7,
+     "settle_ms": 8,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7466,7 +7466,7 @@
      "from": "india-next",
      "to": "thanks",
      "steps": 1,
-     "settle_ms": 226,
+     "settle_ms": 267,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7479,7 +7479,7 @@
      "from": "thanks",
      "to": "india-next",
      "steps": -1,
-     "settle_ms": 325,
+     "settle_ms": 376,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7492,7 +7492,7 @@
      "from": "india-next",
      "to": "live",
      "steps": -1,
-     "settle_ms": 389,
+     "settle_ms": 444,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7505,7 +7505,7 @@
      "from": "live",
      "to": "side-by-side",
      "steps": -1,
-     "settle_ms": 389,
+     "settle_ms": 403,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7518,7 +7518,7 @@
      "from": "side-by-side",
      "to": "honest-wayanad",
      "steps": -1,
-     "settle_ms": 326,
+     "settle_ms": 323,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7531,7 +7531,7 @@
      "from": "honest-wayanad",
      "to": "28-events",
      "steps": -1,
-     "settle_ms": 251,
+     "settle_ms": 24,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7544,7 +7544,7 @@
      "from": "28-events",
      "to": "debris-routes",
      "steps": -1,
-     "settle_ms": 329,
+     "settle_ms": 322,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7557,7 +7557,7 @@
      "from": "debris-routes",
      "to": "refuge",
      "steps": -1,
-     "settle_ms": 414,
+     "settle_ms": 423,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7570,7 +7570,7 @@
      "from": "refuge",
      "to": "runout",
      "steps": -1,
-     "settle_ms": 392,
+     "settle_ms": 421,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7583,7 +7583,7 @@
      "from": "runout",
      "to": "ndvi",
      "steps": -1,
-     "settle_ms": 295,
+     "settle_ms": 340,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7596,7 +7596,7 @@
      "from": "ndvi",
      "to": "wayanad-model",
      "steps": -1,
-     "settle_ms": 330,
+     "settle_ms": 335,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7609,7 +7609,7 @@
      "from": "wayanad-model",
      "to": "wayanad-landsat",
      "steps": -1,
-     "settle_ms": 522,
+     "settle_ms": 411,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7622,7 +7622,7 @@
      "from": "wayanad-landsat",
      "to": "wayanad",
      "steps": -1,
-     "settle_ms": 1206,
+     "settle_ms": 399,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7635,7 +7635,7 @@
      "from": "wayanad",
      "to": "chapter-2",
      "steps": -1,
-     "settle_ms": 371,
+     "settle_ms": 337,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7648,7 +7648,7 @@
      "from": "chapter-2",
      "to": "what-if",
      "steps": -1,
-     "settle_ms": 403,
+     "settle_ms": 326,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7661,7 +7661,7 @@
      "from": "what-if",
      "to": "wayanad",
      "steps": 2,
-     "settle_ms": 328,
+     "settle_ms": 324,
      "one_active": true,
      "in_view": true,
      "map": {
@@ -7680,7 +7680,7 @@
      "to": "problem",
      "steps": 1,
      "inner_scroll": false,
-     "settle_ms": 391,
+     "settle_ms": 382,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7694,7 +7694,7 @@
      "to": "how-it-works",
      "steps": 1,
      "inner_scroll": false,
-     "settle_ms": 168,
+     "settle_ms": 208,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7722,7 +7722,7 @@
      "to": "chapter-1",
      "steps": 1,
      "inner_scroll": false,
-     "settle_ms": 2,
+     "settle_ms": 165,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7736,7 +7736,7 @@
      "to": "assam",
      "steps": 1,
      "inner_scroll": false,
-     "settle_ms": 2,
+     "settle_ms": 1,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7764,7 +7764,7 @@
      "to": "assam-radar",
      "steps": 0,
      "inner_scroll": true,
-     "settle_ms": 1,
+     "settle_ms": 3,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7792,7 +7792,21 @@
      "to": "assam-model",
      "steps": 1,
      "inner_scroll": false,
-     "settle_ms": 111,
+     "settle_ms": 80,
+     "one_active": true,
+     "in_view": true,
+     "ok": true
+    },
+    {
+     "pass": "mobile",
+     "kind": "swipe",
+     "where": "card",
+     "dir": "down",
+     "from": "assam-model",
+     "to": "assam-model",
+     "steps": 0,
+     "inner_scroll": true,
+     "settle_ms": 3,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7820,20 +7834,6 @@
      "to": "assam-model",
      "steps": 0,
      "inner_scroll": true,
-     "settle_ms": 6,
-     "one_active": true,
-     "in_view": true,
-     "ok": true
-    },
-    {
-     "pass": "mobile",
-     "kind": "swipe",
-     "where": "card",
-     "dir": "down",
-     "from": "assam-model",
-     "to": "assam-model",
-     "steps": 0,
-     "inner_scroll": true,
      "settle_ms": 3,
      "one_active": true,
      "in_view": true,
@@ -7848,7 +7848,7 @@
      "to": "unit-bug",
      "steps": 1,
      "inner_scroll": false,
-     "settle_ms": 219,
+     "settle_ms": 229,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7862,7 +7862,7 @@
      "to": "unit-bug",
      "steps": 0,
      "inner_scroll": true,
-     "settle_ms": 4,
+     "settle_ms": 2,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7876,7 +7876,7 @@
      "to": "assam-model",
      "steps": -1,
      "inner_scroll": false,
-     "settle_ms": 394,
+     "settle_ms": 327,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7918,7 +7918,7 @@
      "to": "chapter-1",
      "steps": -1,
      "inner_scroll": false,
-     "settle_ms": 57,
+     "settle_ms": 1,
      "one_active": true,
      "in_view": true,
      "ok": true
@@ -7946,7 +7946,7 @@
      "to": "problem",
      "steps": -1,
      "inner_scroll": false,
-     "settle_ms": 13,
+     "settle_ms": 2,
      "one_active": true,
      "in_view": true,
      "ok": true
