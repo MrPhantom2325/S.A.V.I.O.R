@@ -90,6 +90,10 @@ laptop, Run first looks for the API again, so starting the server after the page
 without a reload. If a live call fails (server stopped, an error status, a malformed response), the
 card says so and draws the recorded response instead.
 
+Each run arrives with a vehicle driving every returned route from its zone to the safe point (the
+trail lights up behind it, at the story's nominal vehicle speed, sped up); the full route styling
+fades in once they arrive.
+
 ## Intro (loader, start page, Enter)
 
 `src/intro/` puts the team's logo in front of the story. `IntroGate` runs `loading -> start ->

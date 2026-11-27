@@ -1285,6 +1285,8 @@ function stopAnims(ctx: Ctx) {
   const { map } = ctx;
   const trail = map.getSource("veh-trail") as GeoJSONSource | undefined;
   if ((trail as unknown as { _data?: { features?: unknown[] } })?._data?.features?.length !== 0) trail?.setData(empty);
+  // feature-state outlives setData: without this the next drive's segments that reuse an id start lit
+  if (trail) map.removeFeatureState({ source: "veh-trail" });
   (map.getSource("veh-ghost") as GeoJSONSource | undefined)?.setData(empty);
   progress.set({ v: {} });
 }
@@ -1618,7 +1620,10 @@ export async function showLive(live: LiveScene) {
   // the live beat may be explored: Ctrl/Cmd + wheel zooms (MapLibre shows the hint on a plain wheel)
   map.scrollZoom.enable();
   map.cooperativeGestures.enable();
-  setGroups(ctx, groups, ctx.terrainOn ? "steps" : animationsOff() ? "instant" : "fade");
+  // the routes arrive with a vehicle driving each one from its zone to the safe point (the trail
+  // lights up behind it); the full route styling fades in once they have arrived
+  const routeGroup: Group = live.kind === "wayanad" ? "w-routes" : "a-routes";
+  setGroups(ctx, groups.filter((g) => g !== routeGroup), ctx.terrainOn ? "steps" : animationsOff() ? "instant" : "fade");
   if (live.kind === "wayanad") for (let k = 0; k < RUNOUT_BUCKETS; k++) map.setPaintProperty(`w-runout-cells-${k}`, "circle-opacity", 0.9);
   // the refuge the runout guard rejected comes from the recorded data (the API does not return it)
   for (const m of ctx.marks) if (m.id === "w-safe-old") setMarkVisible(m, live.kind === "wayanad");
@@ -1627,7 +1632,37 @@ export async function showLive(live: LiveScene) {
   refreshMarks(ctx);
   sidePills(ctx);
   ctx.atCamera = scene.camera;
+  const runs = liveRuns(live, (ctx.vehicles?.speed_kmh ?? 30) / 3.6);
+  if (runs.length) {
+    if (!animationsOff()) await wait(ctx, 350); // the zones and pins land first
+    if (token !== ctx.token) return;
+    await drive(ctx, runs, token, live.kind === "wayanad" ? 5200 : 5600);
+    if (token !== ctx.token) return;
+  }
+  setGroups(ctx, groups, ctx.terrainOn ? "steps" : animationsOff() ? "instant" : "fade");
+  // setGroups re-applies the scene's own mark rules: put the live marks back on top of them
+  for (const m of ctx.marks) if (m.id === "w-safe-old") setMarkVisible(m, live.kind === "wayanad");
+  ctx.liveMarks.forEach((m) => setMarkVisible(m, true));
+  refreshMarks(ctx);
   settleThen(ctx, token, () => startFlow(ctx));
+}
+
+/** One vehicle run per live route: the API's LineString, timed by distance at the story's nominal
+ *  vehicle speed (the same speed as the recorded routing beats). */
+function liveRuns(live: LiveScene, speedMs: number): Run[] {
+  return live.routes.features.flatMap((f, i) => {
+    if (f.geometry.type !== "LineString" || f.geometry.coordinates.length < 2) return [];
+    const coords = f.geometry.coordinates as LonLat[];
+    const t_s = [0];
+    for (let k = 1; k < coords.length; k++) t_s.push(t_s[k - 1] + haversineM(coords[k - 1], coords[k]) / speedMs);
+    return [{ key: `live-${live.kind}-${f.properties?.zone ?? i}`, run: { coords, t_s, stop: null }, color: C.savior, dashed: false }];
+  });
+}
+
+function haversineM(a: LonLat, b: LonLat): number {
+  const r = Math.PI / 180, dl = (b[1] - a[1]) * r, dn = (b[0] - a[0]) * r;
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dn / 2) ** 2;
+  return 2 * 6371000 * Math.asin(Math.sqrt(h));
 }
 
 function clearLive(ctx: Ctx, restore = true) {
