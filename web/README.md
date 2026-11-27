@@ -84,6 +84,11 @@ come from the recorded scene data (the card says so). If the API is not reachabl
 deployed build or with `?replay`, the beat replays the API's recorded responses
 (`tests/fixtures/live_*.json`, copied to `public/data/live/`) through the same path.
 
+Picking a scene only selects it; Run runs it (one API call per press). In replay mode on this
+laptop, Run first looks for the API again, so starting the server after the page loaded works
+without a reload. If a live call fails (server stopped, an error status, a malformed response), the
+card says so and draws the recorded response instead.
+
 ## Intro (loader, start page, Enter)
 
 `src/intro/` puts the team's logo in front of the story. `IntroGate` runs `loading -> start ->

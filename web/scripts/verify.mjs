@@ -713,7 +713,7 @@ async function runLive() {
     for (const [key, kind] of [scenes[1], scenes[0]]) {
       await page.evaluate(() => (window.__saviorSettled = false));
       await page.selectOption("[data-live-scene]", key);
-      if (mode === "live") await page.click("[data-live-run]").catch(() => {});
+      await page.click("[data-live-run]").catch(() => {}); // picking a scene only selects it; Run runs it
       await page.waitForSelector(`[data-live-done="${key}"]`, { timeout: 30000 }).catch(() => {});
       await page.waitForFunction(() => window.__saviorSettled === true, null, { timeout: 30000 }).catch(() => {});
       await page.waitForTimeout(800);

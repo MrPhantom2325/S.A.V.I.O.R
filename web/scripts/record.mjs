@@ -155,6 +155,7 @@ async function run() {
     });
   }
   await browser.close();
+      await p.click("[data-live-run]"); // picking a scene only selects it; Run runs it
   if (recorded.length) {
     const rows = await scanAll(recorded);
     if (rows.some((r) => r.flagged)) process.exitCode = 1;

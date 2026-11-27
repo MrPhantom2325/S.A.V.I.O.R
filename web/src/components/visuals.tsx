@@ -663,49 +663,77 @@ const LIVE_OPTIONS = [
 
 /** Live: call the running API; replay: the recorded responses of the same API (data/live/*.json).
  *  Both go through liveToScene() and draw with the recorded beats' layers and marks. */
+/** Is the local API answering? (a short probe; any failure counts as no) */
+async function probeApi(ms = 2500): Promise<boolean> {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try {
+    return (await fetch(`${API}/`, { signal: ctl.signal, mode: "cors", cache: "no-store" })).ok;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
 export function LiveDemo() {
   const [state, setState] = useState<LiveState>("checking");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<string | null>(null);
   const [missing, setMissing] = useState<string[]>([]);
+  const [error, setError] = useState<string | null>(null);
   const scene = useStory((s) => s.liveScene);
   const root = useRef<HTMLDivElement>(null);
   const seen = useInView(root, { once: true, amount: 0.5 });
-  const run = async (key = scene, mode: LiveState = state) => {
+  const canGoLive = () => ["localhost", "127.0.0.1"].includes(window.location.hostname) && !new URLSearchParams(window.location.search).has("replay");
+  const draw = async (key: string, mode: "live" | "replay") => {
+    const opt = LIVE_OPTIONS.find((o) => o.key === key) ?? LIVE_OPTIONS[0];
+    const url = mode === "live" ? `${API}/api/flood?city=${encodeURIComponent(key)}` : asset(`data/live/live_${opt.rec}.json`);
+    const [res, mod, live] = await Promise.all([fetch(url, { cache: "no-store" }), import("@/components/StoryMap"), import("@/lib/live")]);
+    if (!res.ok) throw new Error(`the server answered ${res.status}`);
+    const sc = live.liveToScene(await res.json());
+    setMissing(sc.fromRecording);
+    await mod.showLive(sc);
+    setDone(key);
+  };
+  const run = async (key = scene, mode: LiveState = state, probe = true) => {
     setBusy(true);
+    setError(null);
     story.set({ liveScene: key });
     try {
-      const opt = LIVE_OPTIONS.find((o) => o.key === key) ?? LIVE_OPTIONS[0];
-      const url = mode === "live" ? `${API}/api/flood?city=${encodeURIComponent(key)}` : asset(`data/live/live_${opt.rec}.json`);
-      const [res, mod, live] = await Promise.all([fetch(url), import("@/components/StoryMap"), import("@/lib/live")]);
-      const sc = live.liveToScene(await res.json());
-      setMissing(sc.fromRecording);
-      await mod.showLive(sc);
-      setDone(key);
-    } catch {
-      if (mode === "live") setState("replay");
+      // the API may have been started after the page loaded: look again before replaying
+      if (probe && mode !== "live" && canGoLive() && (await probeApi(1500))) {
+        mode = "live";
+        setState("live");
+      }
+      if (mode === "live") {
+        try {
+          await draw(key, "live");
+          return;
+        } catch (e) {
+          // the server went away or answered badly: say so, and draw the recorded response instead
+          setState("replay");
+          setError(`The server did not answer (${e instanceof Error && e.message.startsWith("the server") ? e.message : "connection failed"}), so this is the recorded response.`);
+        }
+      }
+      await draw(key, "replay").catch(() => setError("Could not load the recorded response."));
     } finally {
       setBusy(false);
     }
   };
   useEffect(() => {
     if (!seen) return;
-    const local = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-    const ctl = new AbortController();
+    let alive = true;
     const replay = () => {
+      if (!alive) return;
       setState("replay");
-      void run("sar_assam_model", "replay"); // the replay draws the recorded Assam run straight away
+      void run("sar_assam_model", "replay", false); // the replay draws the recorded Assam run straight away
     };
-    if (!local || new URLSearchParams(window.location.search).has("replay")) {
-      queueMicrotask(replay);
-      return () => ctl.abort();
-    }
-    const t = setTimeout(() => ctl.abort(), 2500);
-    fetch(`${API}/`, { signal: ctl.signal, mode: "cors" })
-      .then((r) => (r.ok ? setState("live") : replay()))
-      .catch(() => replay())
-      .finally(() => clearTimeout(t));
-    return () => ctl.abort();
+    if (!canGoLive()) queueMicrotask(replay);
+    else void probeApi().then((up) => (up ? alive && setState("live") : replay()));
+    return () => {
+      alive = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seen]);
   if (state === "checking") {
@@ -724,7 +752,7 @@ export function LiveDemo() {
         <p className="flex items-start gap-2 text-ink-2"><Radio className="mt-0.5 size-4 shrink-0 text-amber" /> Server not reachable, so this replays the API&rsquo;s recorded responses, drawn exactly as a live run would be.</p>
       )}
       <div className="flex items-center gap-2">
-        <select value={scene} onChange={(e) => void run(e.target.value)} disabled={busy} className="flex-1 rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-ink" data-live-scene>
+        <select value={scene} onChange={(e) => story.set({ liveScene: e.target.value })} disabled={busy} aria-label="Scene to run" className="flex-1 rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-ink" data-live-scene>
           {LIVE_OPTIONS.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
         </select>
         <button type="button" onClick={() => void run()} disabled={busy} className="rounded-lg bg-brand px-3 py-1.5 font-semibold text-white disabled:opacity-50" data-live-run>
@@ -737,12 +765,14 @@ export function LiveDemo() {
           <div className="shimmer h-3 w-3/5" />
         </div>
       )}
-      {done && !busy && (
+      {error && !busy && <p className="text-[12.5px] text-amber" role="status" data-live-error>{error}</p>}
+      {done && !busy && done === scene && (
         <p className="text-ink-2" data-live-done={done}>
           Zones, routes and safe points drawn from the {state === "live" ? "API response" : "recorded response"}.
           {missing.length > 0 && <span className="block text-[12.5px] text-ink-3">Not in the API response, drawn from the recorded scene: {missing.join(", ")}.</span>}
         </p>
       )}
+      {!busy && done !== scene && <p className="text-[12.5px] text-ink-3" data-live-pending>Press Run to {state === "live" ? "ask the server for" : "replay"} this scene.</p>}
       {state === "replay" && (
         <>
           <p className="text-[12.5px] text-ink-3">To run it live on this laptop, start the API from the repo root and come back to this step:</p>
