@@ -16,7 +16,8 @@
  * `--only b,c,e` records a subset. Each video gets a beat timeline (<name>.timeline.json: active
  * beat, the map's beat, dimmed or not, every 100 ms) and the blank-map frame scan
  * (scripts/framescan.mjs) runs on every recorded video; results -> report.json ("framescan").
- * Audio (screenshots/audio/cue_sheet.wav + .json): every cue in sequence, rendered offline.
+ * Audio (screenshots/audio/cue_sheet.wav + .json): every cue in sequence, rendered offline; and
+ * music.wav + .json: one 32 s cycle of the background music at its playing level.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -49,8 +50,12 @@ async function audio(browser) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "cue_sheet.wav"), Buffer.from(wav, "base64"));
   fs.writeFileSync(path.join(dir, "cue_sheet.json"), JSON.stringify({ sample_rate: 44100, master_gain: 0.25, cues }, null, 1));
+  // one cycle of the background music at its playing level
+  const music = await page.evaluate(() => window.__saviorSound.renderMusic());
+  fs.writeFileSync(path.join(dir, "music.wav"), Buffer.from(music.wav, "base64"));
+  fs.writeFileSync(path.join(dir, "music.json"), JSON.stringify({ seconds: music.seconds, peak: music.peak, rms: music.rms }, null, 1));
   await page.close();
-  console.log(`audio: ${cues.length} cues -> screenshots/audio/cue_sheet.wav`);
+  console.log(`audio: ${cues.length} cues -> screenshots/audio/cue_sheet.wav; music ${music.seconds} s, peak ${music.peak}, rms ${music.rms} -> music.wav`);
 }
 
 async function record(browser, name, start, fn, query = "") {
@@ -150,12 +155,12 @@ async function run() {
       await settle(p, 2500);
       await p.evaluate(() => (window.__saviorSettled = false));
       await p.selectOption("[data-live-scene]", "ls_wayanad_in_2024");
+      await p.click("[data-live-run]"); // picking a scene only selects it; Run runs it
       await p.waitForSelector('[data-live-done="ls_wayanad_in_2024"]', { timeout: 30000 });
       await settle(p, 2500);
     });
   }
   await browser.close();
-      await p.click("[data-live-run]"); // picking a scene only selects it; Run runs it
   if (recorded.length) {
     const rows = await scanAll(recorded);
     if (rows.some((r) => r.flagged)) process.exitCode = 1;

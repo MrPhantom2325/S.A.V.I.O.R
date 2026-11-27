@@ -4,7 +4,7 @@
 // navigation and URL hashes. Scene changes are debounced (fast scrolling applies one scene).
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
+import { ChevronLeft, ChevronRight, Music, Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { BEATS, CHAPTERS, type Beat } from "@/story/beats";
 import { Mark, Wordmark } from "@/components/ui";
@@ -261,6 +261,7 @@ export default function Story() {
       else if (k === "End") go(BEATS.length - 1);
       else if (k === "p" || k === "P") setCounter((c) => !c);
       else if (k === "m" || k === "M") sound.toggleMute();
+      else if (k === "b" || k === "B") sound.toggleMusic();
       else if (k === "s" || k === "S") {
         // skip the optional beats that follow the current one
         let j = activeRef.current + 1;
@@ -428,6 +429,27 @@ function replayIntro() {
   window.location.reload();
 }
 
+function MusicToggle() {
+  const on = useSyncExternalStore(sound.subscribe, sound.musicOn, () => true);
+  const available = useSyncExternalStore(sound.subscribe, sound.available, () => true);
+  if (!available) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        sound.unlock();
+        sound.toggleMusic();
+      }}
+      className={cn("rounded-full p-1.5 hover:text-ink-2", on ? "text-ink-3" : "text-ink-3/40")}
+      aria-label={on ? "Music on (B to turn off)" : "Music off (B to turn on)"}
+      aria-pressed={on}
+      data-music
+    >
+      <Music className="size-4" />
+    </button>
+  );
+}
+
 function SoundToggle() {
   const muted = useSyncExternalStore(sound.subscribe, sound.muted, () => true);
   // server render: shown; client with ?mute=1: hidden (no hydration mismatch: same markup, then hidden)
@@ -479,6 +501,7 @@ function TopBar({ active, onChapter, onStep }: { active: number; onChapter: (c: 
             </button>
           ))}
         </nav>
+        <MusicToggle />
         <SoundToggle />
       </div>
       <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/[0.04]">

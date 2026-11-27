@@ -28,7 +28,7 @@ export default function StartPage({ onEnter, buttonRef, rootRef, on }: {
           </span>
         </button>
       </div>
-      <div className="S intro-hint">Press <kbd>Enter</kbd> · arrow keys step through the story · <kbd>M</kbd> sound · <kbd>F</kbd> fullscreen</div>
+      <div className="S intro-hint">Press <kbd>Enter</kbd> · arrow keys step through the story · <kbd>M</kbd> sound · <kbd>B</kbd> music · <kbd>F</kbd> fullscreen</div>
       <div className="S intro-team"><b>{authors.filter((a) => a !== guide).join(" · ")}</b><br />Guide: {guide}</div>
     </section>
   );

@@ -152,6 +152,9 @@ export default function IntroGate({ children }: { children: ReactNode }) {
       } else if (e.key === "m" || e.key === "M") {
         sound.unlock();
         sound.toggleMute();
+      } else if (e.key === "b" || e.key === "B") {
+        sound.unlock();
+        sound.toggleMusic();
       } else if (e.key === "f" || e.key === "F") {
         if (document.fullscreenElement) void document.exitFullscreen();
         else void document.documentElement.requestFullscreen?.().catch(() => {});

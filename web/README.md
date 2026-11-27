@@ -37,6 +37,7 @@ files. `npm run present` / `npm run serve` use `serve`, which answers range requ
 | `S` | skip the optional beats that follow (for a short slot) |
 | `P` | step counter on/off (also marks optional beats) |
 | `M` | sound on/off (speaker icon in the top bar; see [SOUND.md](SOUND.md)) |
+| `B` | background music on/off (note icon in the top bar) |
 | `F` | fullscreen |
 
 The top bar has chapter links (Intro, Assam, Routing, Wayanad, Close) and a progress line. Every
@@ -107,7 +108,7 @@ load behind the loader.
   The loader leaves when both the animation (about 3.9 s) and the manifest are done. After 20 s a
   "Continue anyway" link appears. Esc skips the animation, but the loader still waits for the
   manifest.
-- **Start page:** Enter, Space or the button enters; `M` toggles sound and `F` fullscreen. A
+- **Start page:** Enter, Space or the button enters; `M` toggles sound, `B` music and `F` fullscreen. A
   reload in the same tab shows it without the loader animation. "Replay intro" in the `P` overlay
   plays everything again.
 - **Enter transition:** the four brackets fly to the corners of the map frame and the emblem
@@ -194,7 +195,8 @@ first counts as correct). For `--perf`, `PERF_HEADED=1` uses a real window and
 16.7 ms ticks.
 
 `node scripts/record.mjs` records six 1920×1080 videos (sound muted) into `screenshots/videos/`
-and renders every sound cue into `screenshots/audio/cue_sheet.wav` (`--audio` for only the WAV).
+and renders every sound cue into `screenshots/audio/cue_sheet.wav` and one cycle of the background
+music into `music.wav` (`--audio` for only the audio).
 Video f is a cold load of `#refuge` followed by the end of the Wayanad chapter. Each video gets a
 beat timeline (`<name>.timeline.json`), and `scripts/framescan.mjs` then flags every frame after
 the first 1.5 s where more than 80 % of the map area is near-black (no channel more than 6 above

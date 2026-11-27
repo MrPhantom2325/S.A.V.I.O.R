@@ -172,24 +172,126 @@ const BUILD: Record<Cue, (o: Out, t: number, g: number, x: Opts) => number> = {
   arrive: (o, t, g) => (osc(o, "sine", 523.25, t, 0.5, g), osc(o, "sine", 784, t + 0.09, 0.7, g * 0.85), 0.8),
 };
 
+// ------------------------------------------------------------------ background music
+// A slow ambient loop: four chords in A minor (Am - F - C - G), 8 s each (a 32 s cycle). Each chord
+// is a soft pad (detuned triangles through a low-pass) over a sine bass; a sparse bell note from the
+// A minor pentatonic sounds on some 2 s steps, from a fixed pattern so every cycle is the same.
+// It plays on its own bus, well under the cues, and ducks further while a story cue sounds.
+const CHORD_S = 8;
+const CHORDS: { bass: number; pad: number[] }[] = [
+  { bass: 110, pad: [220, 261.63, 329.63, 493.88] },       // Am(add9): A2 | A3 C4 E4 B4
+  { bass: 87.31, pad: [174.61, 220, 261.63, 329.63] },     // Fmaj7: F2 | F3 A3 C4 E4
+  { bass: 65.41, pad: [196, 261.63, 329.63, 293.66] },     // C(add9): C2 | G3 C4 E4 D4
+  { bass: 98, pad: [196, 246.94, 293.66, 440] },           // G(add9): G2 | G3 B3 D4 A4
+];
+const BELLS = [440, 523.25, 587.33, 659.25, 783.99, 880];  // A minor pentatonic, A4-A5
+// one cycle of bell steps (4 per chord, 2 s apart): -1 is a rest
+const BELL_STEPS = [-1, 3, -1, -1, 2, -1, 4, -1, -1, 1, -1, 3, 0, -1, -1, 2];
+/** the music bus level, relative to the master (0.25) */
+export const MUSIC_GAIN = 0.4;
+const MUSIC_LS_KEY = "savior-music";
+
+function musicChord(o: Out, t: number, i: number) {
+  const { ctx, dest } = o;
+  const c = CHORDS[i % CHORDS.length];
+  const len = CHORD_S + 2.5; // overlaps the next chord while that one fades in
+  const lp = ctx.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.Q.value = 0.5;
+  lp.frequency.setValueAtTime(700, t);
+  lp.frequency.linearRampToValueAtTime(1100, t + CHORD_S * 0.5);
+  lp.frequency.linearRampToValueAtTime(650, t + len);
+  const e = ctx.createGain();
+  e.gain.setValueAtTime(0.0001, t);
+  e.gain.linearRampToValueAtTime(0.11, t + 2.5);
+  e.gain.setValueAtTime(0.11, t + CHORD_S - 0.5);
+  e.gain.linearRampToValueAtTime(0.0001, t + len);
+  lp.connect(e).connect(dest);
+  for (const f of c.pad) {
+    for (const det of [-7, 6]) {
+      const s = ctx.createOscillator();
+      s.type = "triangle";
+      s.frequency.value = f;
+      s.detune.value = det;
+      s.connect(lp);
+      s.start(t);
+      s.stop(t + len + 0.05);
+    }
+  }
+  // the bass: a plain sine under the pad
+  const b = ctx.createOscillator();
+  b.type = "sine";
+  b.frequency.value = c.bass;
+  const be = ctx.createGain();
+  be.gain.setValueAtTime(0.0001, t);
+  be.gain.linearRampToValueAtTime(0.16, t + 1.5);
+  be.gain.setValueAtTime(0.16, t + CHORD_S - 0.5);
+  be.gain.linearRampToValueAtTime(0.0001, t + len);
+  b.connect(be).connect(dest);
+  b.start(t);
+  b.stop(t + len + 0.05);
+  // the bells on this chord's four steps
+  for (let k = 0; k < 4; k++) {
+    const n = BELL_STEPS[(i % CHORDS.length) * 4 + k];
+    if (n < 0) continue;
+    const bt = t + k * 2 + 0.4;
+    osc(o, "sine", BELLS[n], bt, 2.2, 0.05, undefined, 0.01);
+    osc(o, "sine", BELLS[n] * 2, bt, 0.9, 0.012, undefined, 0.01);
+  }
+}
+
+/** Keep the music scheduled about one chord ahead on a running context. */
+function startMusicLoop(c: AudioContext, dest: AudioNode) {
+  let i = 0;
+  let next = c.currentTime + 0.1;
+  const tick = () => {
+    // timers are throttled in a hidden tab: skip the chords that were missed, never bunch them up
+    if (next < c.currentTime) next = c.currentTime + 0.1;
+    while (next < c.currentTime + CHORD_S + 1) {
+      musicChord({ ctx: c, dest }, next, i++);
+      next += CHORD_S;
+    }
+  };
+  tick();
+  window.setInterval(tick, 2000);
+}
+
 // ------------------------------------------------------------------ the live engine
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let uiBus: GainNode | null = null;
 let storyBus: GainNode | null = null;
+let musicBus: GainNode | null = null;
+let musicStarted = false;
 let muted = false;
+let musicOn = true;
 let disabled = false;
 const active: { end: number; story: boolean }[] = [];
 const listeners = new Set<() => void>();
 let lastCount = 0;
 
 if (typeof window !== "undefined") {
-  disabled = new URLSearchParams(window.location.search).get("mute") === "1" || typeof window.AudioContext === "undefined";
+  const q = new URLSearchParams(window.location.search);
+  disabled = q.get("mute") === "1" || typeof window.AudioContext === "undefined";
   try {
     muted = window.localStorage.getItem(LS_KEY) === "1";
+    musicOn = window.localStorage.getItem(MUSIC_LS_KEY) !== "0";
   } catch {
     muted = false;
   }
+  if (q.get("music") === "0") musicOn = false;
+}
+
+/** The music bus follows the music toggle and the tab's visibility (it fades, it never cuts). */
+function syncMusic(fade = 1.5) {
+  if (!ctx || !musicBus) return;
+  const want = musicOn && !document.hidden ? MUSIC_GAIN : 0;
+  if (want > 0 && !musicStarted) {
+    musicStarted = true;
+    startMusicLoop(ctx, musicBus);
+  }
+  musicBus.gain.cancelScheduledValues(ctx.currentTime);
+  musicBus.gain.setTargetAtTime(want, ctx.currentTime, fade / 3);
 }
 
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -198,11 +300,13 @@ export const sound = {
   /** sound is possible here (not ?mute=1, Web Audio present) */
   available: () => !disabled,
   muted: () => muted || disabled,
+  /** the background music is on (it is still silent while everything is muted) */
+  musicOn: () => musicOn && !disabled,
   subscribe(l: () => void) {
     listeners.add(l);
     return () => void listeners.delete(l);
   },
-  /** create / resume the context on the first gesture */
+  /** create / resume the context on the first gesture; the music fades in from here */
   unlock() {
     if (disabled) return;
     if (!ctx) {
@@ -212,10 +316,26 @@ export const sound = {
       master.connect(ctx.destination);
       uiBus = ctx.createGain();
       storyBus = ctx.createGain();
+      musicBus = ctx.createGain();
+      musicBus.gain.value = 0;
       uiBus.connect(master);
       storyBus.connect(master);
+      musicBus.connect(master);
+      syncMusic(4);
+      document.addEventListener("visibilitychange", () => syncMusic(document.hidden ? 0.6 : 2));
     }
     if (ctx.state === "suspended") void ctx.resume();
+  },
+  /** B: background music on or off (stored in localStorage; M still mutes everything) */
+  toggleMusic() {
+    musicOn = !musicOn;
+    try {
+      window.localStorage.setItem(MUSIC_LS_KEY, musicOn ? "1" : "0");
+    } catch {
+      /* private mode: the toggle still works for this visit */
+    }
+    syncMusic(musicOn ? 2 : 0.8);
+    listeners.forEach((l) => l());
   },
   toggleMute() {
     muted = !muted;
@@ -247,9 +367,14 @@ export const sound = {
     const len = BUILD[cue]({ ctx, dest: bus }, now + 0.005, CUE_GAIN[cue] * (o.gain ?? 1), x);
     if (!short) active.push({ end: now + len, story });
     if (story) {
-      // duck UI sounds under story cues
+      // duck UI sounds and the music under story cues
       uiBus.gain.setTargetAtTime(0.35, now, 0.04);
       uiBus.gain.setTargetAtTime(1, now + len, 0.15);
+      if (musicBus && musicOn && !document.hidden) {
+        musicBus.gain.cancelScheduledValues(now);
+        musicBus.gain.setTargetAtTime(MUSIC_GAIN * 0.45, now, 0.08);
+        musicBus.gain.setTargetAtTime(MUSIC_GAIN, now + len, 0.5);
+      }
     }
   },
 };
@@ -281,7 +406,29 @@ export async function renderCueSheet(): Promise<{ wav: string; cues: { cue: Cue;
     cues.push({ cue: c, at: +t.toFixed(3), dur: +d.toFixed(3), gain: +(CUE_GAIN[c] * MASTER).toFixed(3) });
     t += d + gap(c);
   }
+  return { wav: toWav((await off.startRendering()).getChannelData(0), sr), cues };
+}
+
+/** Render one full cycle of the background music (32 s, plus the last chord's tail) at its playing
+ *  level into a WAV, with its peak and RMS, for review and for balancing against the cues. */
+export async function renderMusic(): Promise<{ wav: string; seconds: number; peak: number; rms: number }> {
+  const sr = 44100;
+  const seconds = CHORDS.length * CHORD_S + 3;
+  const off = new OfflineAudioContext(1, Math.ceil(seconds * sr), sr);
+  const m = off.createGain();
+  m.gain.value = MASTER * MUSIC_GAIN;
+  m.connect(off.destination);
+  for (let i = 0; i < CHORDS.length; i++) musicChord({ ctx: off, dest: m }, 0.1 + i * CHORD_S, i);
   const pcm = (await off.startRendering()).getChannelData(0);
+  let peak = 0, sq = 0;
+  for (const x of pcm) {
+    peak = Math.max(peak, Math.abs(x));
+    sq += x * x;
+  }
+  return { wav: toWav(pcm, sr), seconds, peak: +peak.toFixed(4), rms: +Math.sqrt(sq / pcm.length).toFixed(4) };
+}
+
+function toWav(pcm: Float32Array, sr: number): string {
   const bytes = new Uint8Array(44 + pcm.length * 2);
   const v = new DataView(bytes.buffer);
   const str = (at: number, s: string) => [...s].forEach((ch, i) => v.setUint8(at + i, ch.charCodeAt(0)));
@@ -292,7 +439,13 @@ export async function renderCueSheet(): Promise<{ wav: string; cues: { cue: Cue;
   for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 0x7fff, true);
   let bin = "";
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return { wav: btoa(bin), cues };
+  return btoa(bin);
 }
 
-if (typeof window !== "undefined") (window as unknown as { __saviorSound?: unknown }).__saviorSound = { sound, renderCueSheet };
+if (typeof window !== "undefined") {
+  (window as unknown as { __saviorSound?: unknown }).__saviorSound = {
+    sound, renderCueSheet, renderMusic,
+    /** read-only levels for the checks: context state and the master and music bus gains */
+    levels: () => ({ ctx: ctx?.state ?? null, master: master?.gain.value ?? null, music: musicBus?.gain.value ?? null, musicStarted }),
+  };
+}

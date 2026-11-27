@@ -2,7 +2,8 @@
 
 The story has procedural sound: UI ticks and whooshes plus a few story cues. There are no audio
 files. Every cue is built in `src/lib/sound.ts` from Web Audio oscillators, filtered noise and
-gain envelopes, so it works offline and needs no licences. There is no music and no ambient bed.
+gain envelopes, so it works offline and needs no licences. A quiet background music loop, built the
+same way, plays under it (see [Background music](#background-music)).
 
 ## Controls
 
@@ -10,6 +11,9 @@ gain envelopes, so it works offline and needs no licences. There is no music and
   key press or click.
 - **`M` mutes and unmutes.** The speaker icon at the right of the top bar does the same. The setting
   is stored in `localStorage` (`savior-muted`), and the toggle still works if storage is blocked.
+- **`B` turns the background music on and off.** The note icon next to the speaker does the same.
+  It is stored in `localStorage` (`savior-music`); `?music=0` starts with it off. `M` still mutes
+  everything, music included.
 - **`?mute=1` turns sound off completely.** Playwright and the screen recordings use it.
 - **`prefers-reduced-motion` drops the whooshes.** The story cues stay.
 
@@ -63,9 +67,28 @@ Levels are set for a projector room. Story cues (0.08–0.16) sit clearly above 
 tones, so its envelope is scaled by 0.4 to keep it level with the others. To adjust a level, change `CUE_GAIN` and
 re-render the audio check.
 
+## Background music
+
+A slow ambient loop in A minor, `musicChord()` in `src/lib/sound.ts`:
+
+- **Chords:** Am(add9) → Fmaj7 → C(add9) → G(add9), 8 s each, so one cycle is 32 s. Each chord is a
+  pad of four notes, each played by two triangle oscillators detuned −7 and +6 cents, through a soft
+  low-pass that opens 700 → 1100 Hz and closes again. A sine bass sits under it. Chords fade in over
+  2.5 s and overlap the next one by 2.5 s, so there are no gaps or clicks.
+- **Bells:** a sparse sine bell (with a quiet octave) from the A minor pentatonic, A4–A5, on 8 of the
+  16 two-second steps in a cycle. The pattern is fixed, so every cycle sounds the same.
+- **Level:** the music bus is **0.4** of the master (`MUSIC_GAIN`). One cycle measures peak **0.083**
+  and RMS **0.020** of full scale; the story cues peak at 0.08–0.16 and are short, so they stand out.
+- **Start:** with the first key press or click (the browser rule), fading in over about 4 s. On the
+  intro this is usually Enter on the start page, so the music rises with the transition.
+- **Ducking:** while a story cue sounds, the music drops to 45% and comes back over about 1.5 s.
+- **Hidden tab:** the music fades out in 0.6 s and back in over 2 s when the tab is shown again.
+  Chords missed while the tab was hidden are skipped, never played late.
+
 ## Audio check
 
 `node scripts/record.mjs --audio` renders every cue in sequence through an `OfflineAudioContext`.
 It writes `screenshots/audio/cue_sheet.wav` (mono, 44.1 kHz) and `cue_sheet.json`, which lists
 when each cue starts in the file, its length and its gain. You can review the whole set without
-opening the page.
+opening the page. It also writes `music.wav`, one full 32 s cycle of the background music at its
+playing level, and `music.json` with its length, peak and RMS.
