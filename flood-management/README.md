@@ -43,8 +43,13 @@ uv run python sen1floods11.py --download --workers 16
 
 ### 2. Train the model
 The paper model: ResNet-34 U-Net with 3 input channels, the permanent-water chips and the
-Focal-Tversky loss, trained on the official Sen1Floods11 train split (252 chips) with validation
-(89 chips) and a final evaluation on the test set (90 chips):
+Focal-Tversky loss (alpha 0.3, beta 0.7, exponent 1.33), trained on the official Sen1Floods11
+train split with validation (89 chips) and a final evaluation on the test set (90 chips).
+
+Resubmission protocol: the 15 Bolivia chips are held out of training (`--bolivia holdout`, the
+default) and scored as Sen1Floods11's out-of-region test, and every run is repeated with
+`--seed 0`, `1`, `2`. The first submission trained on them (`--bolivia train`). The loss
+exponent can be changed with `--ft-gamma` (0.75 is the value in the original focal Tversky paper).
 ```bash
 uv run python train_cnn.py \
     --arch resnet34 \
@@ -74,6 +79,14 @@ uv run python train_cnn.py \
 - `models/final_model.pth`: Final trained weights.
 - `models/training_curves.png`: Training & validation loss and IoU curves.
 - `models/training_history.json`: Epoch-by-epoch metric logs.
+- `models/test_results.json`: pooled and per-chip mean IoU on the test set and, when held out, Bolivia.
+- `models/test_per_chip.csv`, `models/bolivia_per_chip.csv`: per-chip confusion counts.
+- `models/last.pt`: resumable state, saved every epoch (`--resume models/last.pt`).
+
+Threshold baselines (per-chip Otsu, global Otsu, fixed dB; thresholds fitted on validation):
+```bash
+uv run python baselines.py --data-dir data/sen1floods11 --download
+```
 
 ### 3. Run Inference & Visualization
 Run inference on any test chip or external Sentinel-1 GeoTIFF:

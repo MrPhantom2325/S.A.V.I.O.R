@@ -88,6 +88,17 @@ def main():
     parser.add_argument("--workers", type=int, default=4, help="DataLoader workers (default: 4)")
     parser.add_argument("--output-dir", default="models", help="Directory to save checkpoints and plots")
     parser.add_argument("--seed", type=int, default=42, help="Random seed (default: 42)")
+    parser.add_argument("--bolivia", choices=["holdout", "train"], default="holdout",
+                        help="holdout (default, resubmission): keep the 15 Bolivia chips out of "
+                             "training and score them as the out-of-region test; train: add them "
+                             "to training, as in the first submission")
+    parser.add_argument("--ft-alpha", type=float, default=0.3,
+                        help="focal Tversky weight on false positives (default 0.3)")
+    parser.add_argument("--ft-beta", type=float, default=0.7,
+                        help="focal Tversky weight on false negatives (default 0.7)")
+    parser.add_argument("--ft-gamma", type=float, default=1.33,
+                        help="focal Tversky exponent: loss = (1 - TI) ** gamma. 1.33 is what the "
+                             "submitted model used; 0.75 is the value in Abraham & Khan (2019)")
     parser.add_argument("--resume", default=None,
                         help="Resume from a last.pt written by an earlier run (use the same --epochs)")
     args = parser.parse_args()
@@ -112,7 +123,8 @@ def main():
     print("\nLoading dataset splits:")
     train_ds = Sen1Floods11Dataset(
         data_dir=args.data_dir, split="train", in_channels=args.in_channels,
-        include_perm=args.include_perm, augment=True
+        include_perm=args.include_perm, augment=True,
+        bolivia_in_train=(args.bolivia == "train"),
     )
     val_ds = Sen1Floods11Dataset(
         data_dir=args.data_dir, split="val", in_channels=args.in_channels,
@@ -127,7 +139,8 @@ def main():
         print(f"[Error] No training chips found in {args.data_dir}. Please run with `--download` flag.", file=sys.stderr)
         sys.exit(1)
 
-    print(f"  Train: {len(train_ds)} chips (Include Permanent Water: {args.include_perm})")
+    print(f"  Train: {len(train_ds)} chips (Include Permanent Water: {args.include_perm}, "
+          f"Bolivia: {args.bolivia})")
     print(f"  Val:   {len(val_ds)} chips")
     print(f"  Test:  {len(test_ds)} chips")
 
@@ -154,9 +167,10 @@ def main():
     print(f"\nModel: {args.arch.upper()} (in_channels={args.in_channels}, params={n_params:,})")
 
     if args.loss == "focal_tversky":
-        # alpha=0.3, beta=0.7 puts high penalty on false negatives -> boosts recall
-        criterion = MaskedFocalTverskyLoss(alpha=0.3, beta=0.7, gamma=1.33)
-        print("Loss: Masked Focal Tversky Loss (alpha=0.3, beta=0.7, gamma=1.33 - Optimized for High Recall)")
+        # beta > alpha puts the higher penalty on false negatives -> boosts recall
+        criterion = MaskedFocalTverskyLoss(alpha=args.ft_alpha, beta=args.ft_beta, gamma=args.ft_gamma)
+        print(f"Loss: Masked Focal Tversky Loss (alpha={args.ft_alpha}, beta={args.ft_beta}, "
+              f"gamma={args.ft_gamma}; loss = (1 - TI) ** gamma)")
     else:
         criterion = MaskedBCEDiceLoss(bce_weight=0.5, dice_weight=0.5)
         print("Loss: Masked BCE + Dice Loss (50/50)")
@@ -288,11 +302,29 @@ def main():
     torch.save(model.state_dict(), os.path.join(args.output_dir, "final_model.pth"))
     with open(os.path.join(args.output_dir, "training_history.json"), "w") as f:
         json.dump(dict(history, runinfo=run), f, indent=2)
+    # Pooled and per-chip-mean scores (plan 1a), on the test split and, when held
+    # out, the 15 Bolivia chips; the per-chip counts go to CSV for the figures.
+    import eval_test
+    model.eval()
+    split_scores = {}
+    for split in (["test", "bolivia"] if args.bolivia == "holdout" else ["test"]):
+        scores, chips = eval_test.evaluate(model, args.data_dir, args.in_channels, "fixed",
+                                           device, batch_size=args.batch_size, split=split)
+        if not scores["n_chips"]:
+            print(f"  [{split}] no chips found - skipped")
+            continue
+        split_scores[split] = scores
+        print(f"  [{split}] {scores['n_chips']} chips: pooled IoU {scores['iou'] * 100:.2f}%, "
+              f"per-chip mean IoU {scores['chip_mean_iou'] * 100:.2f}% "
+              f"({scores['n_empty']} chips with no water left out)")
+        with open(os.path.join(args.output_dir, f"{split}_per_chip.csv"), "w") as f:
+            f.write("chip,region,tp,fp,fn,tn\n")
+            for c in chips:
+                f.write(f"{c['chip']},{c['region']},{c['tp']},{c['fp']},{c['fn']},{c['tn']}\n")
     with open(os.path.join(args.output_dir, "test_results.json"), "w") as f:
         json.dump({"best_epoch": best_checkpoint.get("epoch"),
                    "best_val_iou": best_val_iou, "test_loss": test_loss,
-                   "test": {k: (int(v) if k in ("tp", "fp", "fn", "tn") else float(v))
-                            for k, v in test_metrics.items()},
+                   **split_scores,
                    "runinfo": run}, f, indent=2)
 
     try:

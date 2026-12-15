@@ -222,7 +222,11 @@ class Sen1Floods11Dataset(Dataset):
                  split: str = "train",
                  in_channels: int = 2,
                  include_perm: bool = False,
-                 augment: bool = False):
+                 augment: bool = False,
+                 bolivia_in_train: bool = True):
+        """bolivia_in_train: add the 15 Bolivia chips to the train split. True
+        reproduces the first submission; the resubmission holds them out
+        (train_cnn.py --bolivia holdout) and scores them with split="bolivia"."""
         super().__init__()
         self.data_dir = data_dir
         self.split = split
@@ -245,7 +249,7 @@ class Sen1Floods11Dataset(Dataset):
                     self.samples.append((s1_p, lbl_p))
 
         # Also include Bolivia event in train/test if requested
-        if split == "train":
+        if split == "train" and bolivia_in_train:
             bolivia_csv = os.path.join(data_dir, SPLIT_FILES["bolivia"])
             if os.path.exists(bolivia_csv):
                 for s1_f, lbl_f in parse_split_csv(bolivia_csv):
@@ -255,7 +259,7 @@ class Sen1Floods11Dataset(Dataset):
                         self.samples.append((s1_p, lbl_p))
 
         # 2. Load Permanent Water split (if requested)
-        if include_perm:
+        if include_perm and split != "bolivia":   # no permanent-water chips for Bolivia
             perm_key = f"perm_{split}" if f"perm_{split}" in SPLIT_FILES else "perm_train"
             perm_csv = os.path.join(data_dir, SPLIT_FILES[perm_key])
             s1_perm_dir = os.path.join(data_dir, "v1.1", "data", "perm_water", "S1Perm")

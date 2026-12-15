@@ -29,9 +29,9 @@ paper1: dirs
 	@if [ -f flood-management/best_model.pth ] && [ -d $(S1F_DATA)/v1.1 ]; then \
 	  cd flood-management && $(PYABS) eval_test.py --data-dir $(abspath $(S1F_DATA)); \
 	else echo "SKIP eval_test.py: needs flood-management/best_model.pth (SETUP.md) and test chips (python flood-management/eval_test.py --download)"; fi
-	@echo "== Otsu per-chip baseline (sanity check, not yet a paper number)"
-	@if [ -d $(S1F_DATA)/v1.1 ]; then cd flood-management && $(PYABS) baselines_otsu.py --data-dir $(abspath $(S1F_DATA)); \
-	else echo "SKIP baselines_otsu.py: no test chips under $(S1F_DATA)"; fi
+	@echo "== Baselines: per-chip Otsu, global Otsu, fixed dB (thresholds fitted on val; needs val, test, Bolivia chips)"
+	@if [ -d $(S1F_DATA)/v1.1 ]; then cd flood-management && $(PYABS) baselines.py --data-dir $(abspath $(S1F_DATA)); \
+	else echo "SKIP baselines.py: no chips under $(S1F_DATA)"; fi
 	@echo "== Table V: routing ablation (Assam)"
 	cd Clustering && $(PYABS) ../paper/flood/analysis/ablate_routing.py
 	@echo "== Table VI: zoning sensitivity (DBSCAN eps, weights, exposure filter)"
