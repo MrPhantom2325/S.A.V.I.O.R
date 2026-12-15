@@ -275,7 +275,9 @@ def main():
             "history": history,
             "rng": rng_state(loader_gen),
             "runinfo": run,
-        }, os.path.join(args.output_dir, "last.pt"))
+        }, os.path.join(args.output_dir, "last.pt.tmp"))
+        # write then rename, so a runtime killed mid-save never leaves a truncated last.pt
+        os.replace(os.path.join(args.output_dir, "last.pt.tmp"), os.path.join(args.output_dir, "last.pt"))
 
     total_time = time.time() - t_start
     print("-" * 88)
