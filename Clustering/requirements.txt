@@ -1,8 +1,56 @@
-numpy>=1.22.0
-pandas>=1.4.0
-scikit-learn>=1.0.0
-scipy>=1.8.0
-flask>=3.0.0
-rasterio>=1.3        # only for `python sar_scenes.py ingest`
-# to run ../flood-management/predict_cnn.py from this venv as well:
-#   torch>=2.0  torchvision>=0.15  matplotlib>=3.7
+# Pinned export of the uv lock (root pyproject.toml, group routing). Regenerate with:
+#   uv export --only-group routing --no-hashes -o Clustering/requirements.txt
+# Python 3.12 (Colab runtime 2026.07). Unpinned originals: see git history.
+affine==3.0.1
+    # via rasterio
+attrs==26.1.0
+    # via
+    #   affine
+    #   rasterio
+blinker==1.9.0
+    # via flask
+certifi==2026.11.20
+    # via rasterio
+click==8.5.1
+    # via
+    #   flask
+    #   rasterio
+cloudpickle==3.1.3
+    # via joblib
+flask==3.1.3
+itsdangerous==2.2.0
+    # via flask
+jinja2==3.1.6
+    # via flask
+joblib==1.6.0
+    # via scikit-learn
+markupsafe==3.0.4
+    # via
+    #   flask
+    #   jinja2
+    #   werkzeug
+narwhals==2.31.0
+    # via scikit-learn
+numpy==2.5.5
+    # via
+    #   pandas
+    #   rasterio
+    #   scikit-learn
+    #   scipy
+pandas==3.1.2
+pyparsing==3.3.3
+    # via rasterio
+python-dateutil==4.0.0
+    # via pandas
+rasterio==1.5.2
+scikit-learn==1.10.0
+scipy==1.18.1
+    # via scikit-learn
+threadpoolctl==3.8.0
+    # via scikit-learn
+tzdata==2026.6
+    # via
+    #   pandas
+    #   python-dateutil
+werkzeug==3.1.9
+    # via flask

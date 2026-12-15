@@ -1,6 +1,115 @@
-rasterio>=1.3
-numpy>=1.24
-scipy>=1.10
-matplotlib>=3.7
-torch>=2.0
-torchvision>=0.15
+# Pinned export of the uv lock (root pyproject.toml, group flood). Regenerate with:
+#   uv export --only-group flood --no-hashes -o flood-management/requirements.txt
+# Python 3.12 (Colab runtime 2026.07). Unpinned originals: see git history.
+affine==3.0.1
+    # via rasterio
+attrs==26.1.0
+    # via
+    #   affine
+    #   rasterio
+certifi==2026.11.20
+    # via rasterio
+click==8.5.1
+    # via rasterio
+contourpy==1.4.0
+    # via matplotlib
+cuda-bindings==13.5.1 ; sys_platform == 'linux'
+    # via torch
+cuda-pathfinder==1.10.0 ; sys_platform == 'linux'
+    # via cuda-bindings
+cuda-toolkit==13.2.2 ; sys_platform == 'linux'
+    # via torch
+cycler==0.12.1
+    # via matplotlib
+filelock==4.6.1
+    # via torch
+fonttools==4.69.1
+    # via matplotlib
+fsspec==2026.9.0
+    # via torch
+jinja2==3.1.6
+    # via torch
+kiwisolver==1.5.1
+    # via matplotlib
+markupsafe==3.0.4
+    # via jinja2
+matplotlib==3.11.2
+mpmath==1.3.0
+    # via sympy
+networkx==3.7
+    # via torch
+numpy==2.5.5
+    # via
+    #   contourpy
+    #   matplotlib
+    #   rasterio
+    #   scipy
+    #   torchvision
+nvidia-cublas==13.4.1.3 ; sys_platform == 'linux'
+    # via
+    #   cuda-toolkit
+    #   nvidia-cudnn-cu13
+    #   nvidia-cusolver
+nvidia-cuda-cccl==13.3.5.0.6 ; sys_platform == 'linux'
+    # via nvidia-nvshmem-cu13
+nvidia-cuda-cupti==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+    # via cuda-toolkit
+nvidia-cuda-nvrtc==13.2.86 ; sys_platform == 'linux'
+    # via
+    #   cuda-toolkit
+    #   nvidia-cublas
+nvidia-cuda-runtime==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+    # via cuda-toolkit
+nvidia-cudnn-cu13==9.26.0.51 ; sys_platform == 'linux'
+    # via torch
+nvidia-cufft==12.2.0.57 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+    # via cuda-toolkit
+nvidia-cufile==1.17.1.22 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+    # via cuda-toolkit
+nvidia-cusolver==12.2.0.11 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+    # via cuda-toolkit
+nvidia-cusparse==12.7.10.12 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+    # via
+    #   cuda-toolkit
+    #   nvidia-cusolver
+nvidia-cusparselt-cu13==0.8.1 ; sys_platform == 'linux'
+    # via torch
+nvidia-nccl-cu13==2.30.7 ; sys_platform == 'linux'
+    # via torch
+nvidia-nvjitlink==13.5.79 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+    # via
+    #   cuda-toolkit
+    #   nvidia-cufft
+    #   nvidia-cusolver
+    #   nvidia-cusparse
+nvidia-nvshmem-cu13==3.7.2 ; sys_platform == 'linux'
+    # via torch
+nvidia-nvtx==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+    # via cuda-toolkit
+packaging==26.4
+    # via matplotlib
+pillow==13.0.0
+    # via
+    #   matplotlib
+    #   torchvision
+pyparsing==3.3.3
+    # via
+    #   matplotlib
+    #   rasterio
+python-dateutil==4.0.0
+    # via matplotlib
+rasterio==1.5.2
+scipy==1.18.1
+setuptools==84.2.1
+    # via torch
+sympy==1.14.0
+    # via torch
+torch==2.15.0
+    # via torchvision
+torchvision==0.29.2
+triton==3.9.0 ; sys_platform == 'linux'
+    # via torch
+typing-extensions==4.16.0
+    # via torch
+tzdata==2026.6
+    # via python-dateutil

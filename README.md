@@ -29,7 +29,7 @@ The weights are too large for git. They are assets of the GitHub release `assets
 
 ## Environment and tests
 
-One Python version (3.12) and one locked environment, managed by [uv](https://docs.astral.sh/uv/):
+One Python version (3.12) and one locked environment (`pyproject.toml`, `uv.lock`), managed by [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync --group dev --group routing      # add --group flood / --group landslide as needed
@@ -38,7 +38,7 @@ uv run pytest -q
 
 The pinned `requirements.txt` files in each folder are exports of the same lock, for `pip install -r`
 on Colab. See [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md). A Colab runner for the GPU training jobs is in
-`notebooks/colab_runner.ipynb`.
+`notebooks/colab_runner.ipynb`; pin Colab to runtime version 2026.07 (Python 3.12).
 
 ## Demo scenes
 

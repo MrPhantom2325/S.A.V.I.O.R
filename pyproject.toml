@@ -1,0 +1,50 @@
+[project]
+name = "savior-resubmission"
+version = "0.1.0"
+description = "Code for the S.A.V.I.O.R flood and landslide papers (see README.md)"
+readme = "README.md"
+license = "MIT"
+# One Python for everything: Colab runtime 2026.07 runs 3.12.13 (docs/ENVIRONMENT.md).
+requires-python = "==3.12.*"
+dependencies = []
+
+[dependency-groups]
+# flood-management/: Sen1Floods11 model (merged from flood-management/requirements.txt)
+flood = [
+    "numpy>=2.5.4",
+    "scipy>=1.10",
+    "matplotlib>=3.11.2",
+    "rasterio>=1.5.2",
+    "torch>=2.14.1",
+    "torchvision>=0.29.1",
+]
+# Clustering/: zoning and routing (merged from Clustering/requirements.txt)
+routing = [
+    "numpy>=2.5.4",
+    "pandas>=1.4.0",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.10",
+    "flask>=3.0.0",
+    "rasterio>=1.5.2",
+]
+# landslide-management-landsat-col-2/: Landsat mapping and L4S (from its pyproject.toml)
+landslide = [
+    "earthengine-api>=1.7.48",
+    "geopandas>=1.2.0",
+    "h5py>=3.16.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "rasterio>=1.5.2",
+    "scikit-image>=0.26.0",
+    "scikit-learn>=1.9.1",
+    "shapely>=2.2.0",
+    "torch>=2.14.1",
+    "torchvision>=0.29.1",
+]
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]

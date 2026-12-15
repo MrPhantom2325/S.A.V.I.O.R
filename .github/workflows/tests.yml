@@ -13,14 +13,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
-      - name: Install (routing + dev)
-        run: |
-          if [ -f pyproject.toml ]; then
-            uv sync --group dev --group routing
-          else
-            # until the root pyproject.toml exists (Phase 0 T4 is waiting on the Python version)
-            uv venv --python 3.12
-            uv pip install -r Clustering/requirements.txt pytest
-          fi
+      - name: Install (routing + dev, locked)
+        run: uv sync --locked --group dev --group routing
       - name: pytest
         run: uv run --no-sync pytest -q

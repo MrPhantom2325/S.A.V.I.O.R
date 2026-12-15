@@ -16,7 +16,7 @@ HAVE_LATEX := $(shell command -v latex 2>/dev/null)
 test:
 	$(PY) -m pytest -q
 
-repro-routing:
+repro-routing: dirs
 	cd Clustering && $(PYABS) ../story/audit/assam_routing_repro.py
 	cd Clustering && $(PYABS) ../story/audit/landslide_ablation_repro.py $(ROOTDIR)/results/landslide/ls_ablation_repro.json
 	cd Clustering && $(PYABS) ../story/audit/wayanad_safepoint_repro.py
