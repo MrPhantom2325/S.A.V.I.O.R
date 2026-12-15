@@ -7,9 +7,10 @@
    "value": [
     "Shriyans Nayak",
     "Priyam Sarkar",
-    "Chethana V"
+    "Chethana V",
+   "Riya Kumari"
    ],
-   "display": "Shriyans Nayak \u00b7 Priyam Sarkar \u00b7 Chethana V",
+   "display": "Shriyans Nayak \u00b7 Priyam Sarkar \u00b7 Chethana V \u00b7 Riya Kumari",
    "label": "Authors",
    "unit": null,
    "status": "sourced",
@@ -18,7 +19,7 @@
     "line": 25,
     "command": null
    },
-   "note": "Resubmission author list (three authors); the first submission listed five"
+   "note": "Resubmission author list (four authors); the first submission listed five"
   },
   "team.dept": {
    "value": "Department of Machine Learning, B.M.S. College of Engineering, Bengaluru",

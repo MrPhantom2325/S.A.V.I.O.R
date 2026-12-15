@@ -1388,10 +1388,10 @@ def build_metrics(A, U, W, T, X=None, C=None, TR=None):
     V = dict(command=CMD, status="verified")
 
     # project / hero
-    metric("team.authors", ["Shriyans Nayak", "Priyam Sarkar", "Chethana V"],
+    metric("team.authors", ["Shriyans Nayak", "Priyam Sarkar", "Chethana V", "Riya Kumari"],
            "Authors", FJ, "Shriyans~Nayak",
-           display="Shriyans Nayak · Priyam Sarkar · Chethana V",
-           note="Resubmission author list (three authors); the first submission listed five")
+           display="Shriyans Nayak · Priyam Sarkar · Chethana V · Riya Kumari",
+           note="Resubmission author list (four authors); the first submission listed five")
     metric("team.dept", "Department of Machine Learning, B.M.S. College of Engineering, Bengaluru",
            "Department and college", FJ, "Department of Machine Learning, B.M.S. College of Engineering, Bengaluru")
     metric("team.guide", "Chethana V", "Project guide", FJ, "Chethana~V",
