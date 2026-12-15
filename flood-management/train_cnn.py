@@ -19,6 +19,7 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -32,6 +33,12 @@ from cnn_model import (
     ConfusionMatrixTracker,
 )
 from sen1floods11 import Sen1Floods11Dataset, download_sen1floods11
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, for common/
+from common.runinfo import runinfo  # noqa: E402
+from common.seeding import (  # noqa: E402
+    make_generator, rng_state, seed_everything, set_rng_state, worker_init_fn,
+)
 
 
 def evaluate(model, loader, criterion, device):
@@ -80,8 +87,13 @@ def main():
     parser.add_argument("--weight-decay", type=float, default=1e-4, help="Weight decay (default: 1e-4)")
     parser.add_argument("--workers", type=int, default=4, help="DataLoader workers (default: 4)")
     parser.add_argument("--output-dir", default="models", help="Directory to save checkpoints and plots")
+    parser.add_argument("--seed", type=int, default=42, help="Random seed (default: 42)")
+    parser.add_argument("--resume", default=None,
+                        help="Resume from a last.pt written by an earlier run (use the same --epochs)")
     args = parser.parse_args()
 
+    seed_everything(args.seed)
+    run = runinfo(args)
     os.makedirs(args.output_dir, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("=" * 70)
@@ -119,17 +131,21 @@ def main():
     print(f"  Val:   {len(val_ds)} chips")
     print(f"  Test:  {len(test_ds)} chips")
 
+    loader_gen = make_generator(args.seed)
     train_loader = DataLoader(
         train_ds, batch_size=args.batch_size, shuffle=True,
-        num_workers=args.workers, pin_memory=(device.type == "cuda"), drop_last=(len(train_ds) > args.batch_size)
+        num_workers=args.workers, pin_memory=(device.type == "cuda"), drop_last=(len(train_ds) > args.batch_size),
+        worker_init_fn=worker_init_fn, generator=loader_gen,
     )
     val_loader = DataLoader(
         val_ds, batch_size=args.batch_size, shuffle=False,
-        num_workers=args.workers, pin_memory=(device.type == "cuda")
+        num_workers=args.workers, pin_memory=(device.type == "cuda"),
+        worker_init_fn=worker_init_fn, generator=make_generator(args.seed),
     )
     test_loader = DataLoader(
         test_ds, batch_size=args.batch_size, shuffle=False,
-        num_workers=args.workers, pin_memory=(device.type == "cuda")
+        num_workers=args.workers, pin_memory=(device.type == "cuda"),
+        worker_init_fn=worker_init_fn, generator=make_generator(args.seed),
     )
 
     # --- 2. Build Model & Loss ---
@@ -149,7 +165,7 @@ def main():
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs, eta_min=1e-6)
 
     # --- 3. Training Loop ---
-    best_val_iou = 0.0
+    best_val_iou = -1.0  # so a best checkpoint exists even if val IoU stays 0
     history = {
         "train_loss": [],
         "val_loss": [],
@@ -159,12 +175,24 @@ def main():
         "val_recall": [],
     }
 
+    start_epoch = 1
+    if args.resume:
+        state = torch.load(args.resume, map_location=device, weights_only=False)
+        model.load_state_dict(state["model_state_dict"])
+        optimizer.load_state_dict(state["optimizer_state_dict"])
+        scheduler.load_state_dict(state["scheduler_state_dict"])
+        best_val_iou = state["best_val_iou"]
+        history = state["history"]
+        set_rng_state(state["rng"], loader_gen)
+        start_epoch = state["epoch"] + 1
+        print(f"\nResumed from {args.resume}: epoch {state['epoch']} done, best val IoU {best_val_iou * 100:.2f}%")
+
     print("\nStarting training:")
     print(f"{'Epoch':>6} | {'Train Loss':>10} | {'Val Loss':>9} | {'Val IoU':>8} | {'Val F1':>8} | {'Precision':>9} | {'Recall':>8} | {'Time':>6}")
     print("-" * 88)
 
     t_start = time.time()
-    for epoch in range(1, args.epochs + 1):
+    for epoch in range(start_epoch, args.epochs + 1):
         t0 = time.time()
         model.train()
         train_loss = 0.0
@@ -218,7 +246,22 @@ def main():
                 "val_f1": val_f1,
                 "val_precision": val_prec,
                 "val_recall": val_rec,
+                "runinfo": run,
             }, best_path)
+
+        # Resumable state, every epoch (a Colab disconnect loses at most one epoch)
+        torch.save({
+            "arch": args.arch,
+            "in_channels": args.in_channels,
+            "epoch": epoch,
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "scheduler_state_dict": scheduler.state_dict(),
+            "best_val_iou": best_val_iou,
+            "history": history,
+            "rng": rng_state(loader_gen),
+            "runinfo": run,
+        }, os.path.join(args.output_dir, "last.pt"))
 
     total_time = time.time() - t_start
     print("-" * 88)
@@ -244,7 +287,13 @@ def main():
     # --- 5. Save Final History & Plot Curves ---
     torch.save(model.state_dict(), os.path.join(args.output_dir, "final_model.pth"))
     with open(os.path.join(args.output_dir, "training_history.json"), "w") as f:
-        json.dump(history, f, indent=2)
+        json.dump(dict(history, runinfo=run), f, indent=2)
+    with open(os.path.join(args.output_dir, "test_results.json"), "w") as f:
+        json.dump({"best_epoch": best_checkpoint.get("epoch"),
+                   "best_val_iou": best_val_iou, "test_loss": test_loss,
+                   "test": {k: (int(v) if k in ("tp", "fp", "fn", "tn") else float(v))
+                            for k, v in test_metrics.items()},
+                   "runinfo": run}, f, indent=2)
 
     try:
         import matplotlib

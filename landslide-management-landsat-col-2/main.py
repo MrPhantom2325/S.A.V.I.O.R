@@ -2,7 +2,8 @@
 
 Usage:
   python main.py labels          # generate pseudo-labels
-  python main.py train           # train Siamese U-Net
+  python main.py train [--seed 42] [--resume last.pt] [--help]
+                                 # train Siamese U-Net
   python main.py infer           # run inference on all events
   python main.py geocode         # vectorize + attach lat/lon + place names
   python main.py l4s [--split random3way|block] [--block-size 64] [--help]
@@ -44,8 +45,8 @@ def main() -> None:
     if cmd == "labels":
         make_labels()
     elif cmd == "train":
-        from src.train import train
-        train()
+        from src.train import main as train_main
+        train_main(sys.argv[2:])
     elif cmd == "infer":
         from src.infer import infer_all
         infer_all()

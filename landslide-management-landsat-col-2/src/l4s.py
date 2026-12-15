@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -54,6 +55,12 @@ from .model import (
     SingleUNet,
     metrics,
     tta_logits,
+)
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root, for common/
+from common.runinfo import runinfo  # noqa: E402
+from common.seeding import (  # noqa: E402
+    make_generator, rng_state, seed_everything, set_rng_state, worker_init_fn,
 )
 
 L4S_DIR = Path("data/L4S")
@@ -267,6 +274,8 @@ def train_l4s(
     block_size: int = 64,
     data_dir: Path | str = L4S_DIR,
     ckpt_dir: Path | str = CKPT_DIR,
+    resume: Path | str | None = None,
+    args: dict | None = None,
 ) -> dict:
     """Train + honestly evaluate the L4S model.
 
@@ -275,8 +284,12 @@ def train_l4s(
     improved=False -> legacy SingleUNet + official constants + DiceBCE, no TTA
                       (an honest baseline on the same split, for comparison).
     """
-    torch.manual_seed(seed)
-    np.random.seed(seed)
+    seed_everything(seed)
+    run = runinfo(args if args is not None else dict(
+        epochs=epochs, batch_size=batch_size, lr=lr, base=base,
+        num_workers=num_workers, seed=seed, improved=improved, warmup=warmup,
+        split=split, block_size=block_size, data_dir=str(data_dir),
+        ckpt_dir=str(ckpt_dir), resume=None if resume is None else str(resume)))
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     data_dir = Path(data_dir)
     ckpt_dir = Path(ckpt_dir)
@@ -293,7 +306,7 @@ def train_l4s(
         "block_size": block_size if split == "block" else None,
         "n_train": len(tr_pairs), "n_val": len(va_pairs), "n_test": len(te_pairs),
         "train": _pair_ids(tr_pairs), "val": _pair_ids(va_pairs),
-        "test": _pair_ids(te_pairs),
+        "test": _pair_ids(te_pairs), "runinfo": run,
     }
     with open(ckpt_dir / f"l4s_split{suffix}.json", "w") as f:
         json.dump(split_record, f, indent=2)
@@ -307,18 +320,22 @@ def train_l4s(
     norm_path = ckpt_dir / f"l4s_norm{suffix}.json"
     with open(norm_path, "w") as f:
         json.dump({"mean": mean.tolist(), "std": std.tolist(), "source": source,
-                   "split": split, "n_train": len(tr_pairs)}, f, indent=2)
+                   "split": split, "n_train": len(tr_pairs), "runinfo": run},
+                  f, indent=2)
     print(f"Normalization: {source} -> {norm_path}")
 
     train_ds = L4SPatches(tr_pairs, mean, std, augment=True)
     val_ds = L4SPatches(va_pairs, mean, std, augment=False)
     test_ds = L4SPatches(te_pairs, mean, std, augment=False)
-    train_dl = DataLoader(train_ds, batch_size, shuffle=True,
-                          num_workers=num_workers, pin_memory=True, drop_last=True)
+    loader_gen = make_generator(seed)
+    loader_kw = dict(num_workers=num_workers, pin_memory=True,
+                     worker_init_fn=worker_init_fn)
+    train_dl = DataLoader(train_ds, batch_size, shuffle=True, drop_last=True,
+                          generator=loader_gen, **loader_kw)
     val_dl = DataLoader(val_ds, batch_size, shuffle=False,
-                        num_workers=num_workers, pin_memory=True)
+                        generator=make_generator(seed), **loader_kw)
     test_dl = DataLoader(test_ds, batch_size, shuffle=False,
-                         num_workers=num_workers, pin_memory=True)
+                         generator=make_generator(seed), **loader_kw)
 
     if improved:
         model = DeepUNet(in_ch=14, base=base).to(device)
@@ -342,8 +359,19 @@ def train_l4s(
     ckpt = ckpt_dir / f"best_l4s{suffix}.pt"
     best = {"f1": -1.0}
     history = []
+    start_ep = 1
+    if resume:
+        st = torch.load(resume, map_location=device, weights_only=False)
+        model.load_state_dict(st["model"])
+        opt.load_state_dict(st["optimizer"])
+        sched.load_state_dict(st["scheduler"])
+        best, history = st["best"], st["history"]
+        set_rng_state(st["rng"], loader_gen)
+        start_ep = st["epoch"] + 1
+        print(f"Resumed from {resume}: epoch {st['epoch']} done, "
+              f"best val F1 {best['f1']:.3f}")
 
-    for ep in range(1, epochs + 1):
+    for ep in range(start_ep, epochs + 1):
         t0 = time.time()
         model.train()
         tr_m = []
@@ -383,8 +411,15 @@ def train_l4s(
                         "arch": type(model).__name__, "improved": improved,
                         "mean": mean.tolist(), "std": std.tolist(),
                         "split": split, "block_size": block_size,
-                        "dataset": "landslide4sense"}, ckpt)
+                        "dataset": "landslide4sense", "runinfo": run}, ckpt)
             print(f"  -> saved best (val F1 {va_s['f1']:.3f}, epoch {ep})")
+
+        # Resumable state, every epoch (a Colab disconnect loses at most one epoch)
+        torch.save({"model": model.state_dict(), "optimizer": opt.state_dict(),
+                    "scheduler": sched.state_dict(), "epoch": ep, "best": best,
+                    "history": history, "rng": rng_state(loader_gen),
+                    "improved": improved, "runinfo": run},
+                   ckpt_dir / f"last{suffix}.pt")
 
     # Reload best-epoch weights for the final honest evaluation.
     state = torch.load(ckpt, map_location=device, weights_only=False)
@@ -427,17 +462,17 @@ def train_l4s(
         "best_epoch": best["epoch"], "val_best": best_val,
         "frozen_threshold": frozen_thr,
         "test_thr050": test_050, "test_frozen": test_frozen,
-        "val_sweep": sweep,
+        "val_sweep": sweep, "runinfo": run,
     }
     with open(ckpt_dir / f"l4s_report{suffix}.json", "w") as f:
         json.dump(report, f, indent=2)
     # Val-only record: best epoch (selected on val) and the threshold frozen on val.
     with open(ckpt_dir / f"l4s_val_metrics{suffix}.json", "w") as f:
         json.dump(dict(best, split=split, frozen_threshold=frozen_thr,
-                       val_at_frozen=best_val), f, indent=2)
+                       val_at_frozen=best_val, runinfo=run), f, indent=2)
     with open(ckpt_dir / f"l4s_sweep{suffix}.json", "w") as f:
         json.dump({"val_sweep": sweep, "frozen": best_val,
-                   "test": test_frozen}, f, indent=2)
+                   "test": test_frozen, "runinfo": run}, f, indent=2)
     print(f"Artifacts -> {ckpt_dir}/l4s_report{suffix}.json "
           "(+ split/norm/val_metrics/sweep/history)")
     return report
@@ -458,6 +493,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--base", type=int, default=64)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--resume", default=None, help="Resume from a last.pt (or last_baseline.pt)")
     ap.add_argument("--data-dir", default=str(L4S_DIR))
     ap.add_argument("--output-dir", default=str(CKPT_DIR),
                     help="checkpoint and run-record directory (default checkpoints)")
@@ -467,9 +504,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> dict:
     a = build_parser().parse_args(argv)
     return train_l4s(epochs=a.epochs, batch_size=a.batch_size, lr=a.lr, base=a.base,
-                     num_workers=a.workers, improved=not a.baseline,
+                     num_workers=a.workers, seed=a.seed, improved=not a.baseline,
                      split=a.split, block_size=a.block_size,
-                     data_dir=a.data_dir, ckpt_dir=a.output_dir)
+                     data_dir=a.data_dir, ckpt_dir=a.output_dir,
+                     resume=a.resume, args=vars(a))
 
 
 if __name__ == "__main__":
