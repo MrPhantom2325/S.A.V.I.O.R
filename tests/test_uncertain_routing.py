@@ -1,0 +1,120 @@
+"""Uncertainty-aware routing (plan 1b) on the 6-node toy graph of test_routing_toy.
+
+Path A (0-1-2) is 200 m through node 1; path B (0-3-4-2) is 350 m and stays dry.
+Depth samples are given per node directly, so these tests cover the cost, the
+chance constraint and the scenario scoring without any raster.
+"""
+import numpy as np
+import pytest
+
+import routing
+import uncertain_routing as ur
+from test_routing_toy import ToyGraph
+
+A_EDGES = {(0, 1), (1, 2)}
+B_EDGES = {(0, 3), (3, 4), (2, 4)}
+
+
+@pytest.fixture
+def g(monkeypatch):
+    monkeypatch.setattr(routing, "WADE_PENALTY", 0.09)
+    monkeypatch.setattr(routing, "BLOCK_DEPTH_CM", 250.0)
+    return ToyGraph()
+
+
+def node_samples(depths_at_node1):
+    """(samples, 6) node depths: water only at node 1."""
+    nd = np.zeros((len(depths_at_node1), 6))
+    nd[:, 1] = depths_at_node1
+    return nd
+
+
+def route_pairs(g, route):
+    src = np.repeat(np.arange(g.n_nodes), np.diff(g.indptr))
+    return {tuple(sorted((int(src[e]), int(g.indices[e])))) for e in route}
+
+
+def best_route(g, kind, nd_cost, **kw):
+    ed = ur.edge_depth(g, nd_cost)
+    stats = ur.edge_stats(ed)
+    stats["ed"] = ed
+    w = ur.router_weights(g, kind, stats, ed.mean(axis=0), **kw)
+    (r,) = ur.route_edges(g, w, [0], [2])
+    return None if r is None else route_pairs(g, r)
+
+
+def test_reduces_to_todays_router_when_samples_agree(g):
+    nd = node_samples([120.0] * 8)                     # every sample the same map
+    ed = ur.edge_depth(g, nd)
+    stats = ur.edge_stats(ed)
+    stats["ed"] = ed
+    det = ed[0]
+    for tau in (0.0, 0.5, 0.99):
+        w_risk = ur.router_weights(g, "risk_aware", stats, det, lam=0.0, tau=tau)
+        w_today = ur.router_weights(g, "depth_aware", stats, det)
+        assert np.allclose(w_risk, w_today)
+    # and today's weight is routing.py's formula
+    L = g.seg_len
+    assert np.allclose(w_today, np.where(det > 250, L + routing._SENTINEL, L * (1 + 0.09 * det)))
+
+
+def test_wet_probability_term_moves_the_route(g):
+    nd = node_samples([60.0, 0.0] * 10)                # node 1 wet in half the samples
+    kw = dict(a=0.001, tau=0.99)
+    assert best_route(g, "expected", nd, **kw) == A_EDGES          # 206 < 350
+    assert best_route(g, "risk_aware", nd, lam=0.0, **kw) == A_EDGES
+    assert best_route(g, "risk_aware", nd, lam=2.0, **kw) == B_EDGES   # 206 + 200 > 350
+
+
+def test_chance_constraint_blocks_rare_deep_water(g):
+    nd = node_samples([300.0] * 2 + [0.0] * 8)         # > 2.5 m in 20 % of samples
+    kw = dict(a=0.001, lam=0.0)
+    assert best_route(g, "expected", nd, **kw) == A_EDGES           # mean 60 cm, not blocked
+    assert best_route(g, "risk_aware", nd, tau=0.1, **kw) == B_EDGES
+    assert best_route(g, "risk_aware", nd, tau=0.25, **kw) == A_EDGES
+
+
+def test_scenario_scores_on_held_out_samples(g):
+    rng = np.random.default_rng(0)
+    cost = node_samples(np.where(rng.random(200) < 0.2, 300.0, 0.0))
+    held = node_samples(np.where(rng.random(500) < 0.2, 300.0, 0.0))
+    res = ur.compare_routers(g, [0], [2], ur.edge_depth(g, cost), ur.edge_depth(g, held),
+                             det_edge_depth=np.zeros(len(g.seg_len)), lam=1.0, tau=0.1)
+    assert res["risk_aware"]["fail_share"] == 0.0 and res["risk_aware"]["route_km_mean"] == pytest.approx(0.35)
+    assert res["shortest"]["fail_share"] == pytest.approx(0.2, abs=0.05)
+    assert res["depth_aware"]["route_km_mean"] == pytest.approx(0.2)   # dry map -> path A
+    assert res["shortest"]["deep_km_mean"] == pytest.approx(0.2 * 0.2, abs=0.01)
+
+
+def test_cut_off_start_is_reported(g):
+    nd = node_samples([300.0] * 5)
+    nd[:, 3] = 300.0                                    # both ways out under deep water
+    ed = ur.edge_depth(g, nd)
+    w = ur.router_weights(g, "depth_aware", None, ed[0])
+    assert ur.route_edges(g, w, [0], [2]) == [None]
+    r = ur.evaluate_routes(g, [None], ed)
+    assert r == {"n_starts": 1, "n_cut_off": 1}
+
+
+def test_correlated_field_is_uniform_and_masks_follow_probability():
+    rng = np.random.default_rng(1)
+    u = ur.correlated_uniform((200, 200), 4.0, rng)
+    assert 0.45 < u.mean() < 0.55 and u.min() >= 0 and u.max() <= 1
+    p = np.full((60, 60), 0.3)
+    frac = np.mean([m.mean() for m in ur.sample_masks(p, 200, 3.0, rng)])
+    assert frac == pytest.approx(0.3, abs=0.03)
+    assert not any(m.any() for m in ur.sample_masks(np.zeros((10, 10)), 5, 2.0, rng))
+    assert all(m.all() for m in ur.sample_masks(np.ones((10, 10)), 5, 2.0, rng))
+
+
+def test_node_depth_from_raster_mask():
+    from affine import Affine
+    flood = np.zeros((200, 200), bool)
+    flood[20:60, 20:60] = True
+    perm = np.zeros_like(flood)
+    tr = Affine(0.0001, 0, 90.0, 0, -0.0001, 26.0)      # ~11 m pixels near 26 N
+    coords = np.array([[26.0 - 40 * 0.0001, 90.0 + 40 * 0.0001],   # centre of the flood
+                       [26.0 - 190 * 0.0001, 90.0 + 190 * 0.0001]])  # dry, ~1.6 km away
+    d = ur.node_depth_from_mask(flood, perm, None, tr, 11.0, coords, stride_m=50.0)
+    assert d[0] > 0 and d[1] == 0
+    assert ur.node_depth_from_mask(np.zeros_like(flood), perm, None, tr, 11.0, coords).sum() == 0

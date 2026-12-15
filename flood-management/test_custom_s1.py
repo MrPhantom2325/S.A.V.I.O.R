@@ -177,32 +177,45 @@ def get_hann_window_2d(patch_size: int = 512) -> np.ndarray:
     return np.maximum(w2d, 1e-4).astype(np.float32)
 
 
-def predict_patch_tta(model, patch_tensor: torch.Tensor, use_tta: bool = False) -> torch.Tensor:
-    """Run model inference with optional 4-fold Test-Time Augmentation."""
-    logits = model(patch_tensor)
-    prob = torch.sigmoid(logits)
+def predict_patch_tta(model, patch_tensor: torch.Tensor, use_tta: bool = False,
+                      temperature: float = 1.0) -> torch.Tensor:
+    """Water probability sigmoid(logits / temperature), with optional 4-fold TTA."""
+    def prob_of(x):
+        return torch.sigmoid(model(x) / temperature)
+
+    prob = prob_of(patch_tensor)
     if not use_tta:
         return prob
 
     # 1. Horizontal Flip
-    p_h = torch.flip(patch_tensor, dims=[-1])
-    prob_h = torch.flip(torch.sigmoid(model(p_h)), dims=[-1])
-
+    prob_h = torch.flip(prob_of(torch.flip(patch_tensor, dims=[-1])), dims=[-1])
     # 2. Vertical Flip
-    p_v = torch.flip(patch_tensor, dims=[-2])
-    prob_v = torch.flip(torch.sigmoid(model(p_v)), dims=[-2])
-
+    prob_v = torch.flip(prob_of(torch.flip(patch_tensor, dims=[-2])), dims=[-2])
     # 3. 90-degree Rotation
-    p_r = torch.rot90(patch_tensor, 1, dims=[-2, -1])
-    prob_r = torch.rot90(torch.sigmoid(model(p_r)), -1, dims=[-2, -1])
+    prob_r = torch.rot90(prob_of(torch.rot90(patch_tensor, 1, dims=[-2, -1])), -1, dims=[-2, -1])
 
     return (prob + prob_h + prob_v + prob_r) / 4.0
 
 
 def predict_full_raster(model, vv_db: np.ndarray, vh_db: np.ndarray, device,
                         in_channels: int = 2, patch_size: int = 512,
-                        stride: int = 256, use_tta: bool = False) -> np.ndarray:
-    """Run sliding-window inference on large SAR raster with 2D Hann blending and TTA."""
+                        stride: int = 256, use_tta: bool = False,
+                        temperature: float = 1.0, mc: int = 0, return_std: bool = False):
+    """Run sliding-window inference on large SAR raster with 2D Hann blending and TTA.
+
+    model may be one network or a list (a deep ensemble, plan 1b); with mc > 0 each
+    member is run mc times with dropout on (MC dropout). The probability is the mean
+    over members and passes of sigmoid(logits / temperature); with return_std the
+    per-pixel standard deviation across them is returned too.
+    """
+    from calibrate import enable_mc_dropout
+    members = model if isinstance(model, (list, tuple)) else [model]
+    for m in members:
+        if mc:
+            enable_mc_dropout(m)
+        else:
+            m.eval()
+    passes = [m for m in members for _ in range(max(mc, 1))]
     H, W = vv_db.shape
     vv_norm = normalize_s1_band(vv_db)
     vh_norm = normalize_s1_band(vh_db)
@@ -214,6 +227,7 @@ def predict_full_raster(model, vv_db: np.ndarray, vh_db: np.ndarray, device,
         X = np.stack([vv_norm, vh_norm], axis=0)
 
     prob_accum = np.zeros((H, W), dtype=np.float32)
+    sq_accum = np.zeros((H, W), dtype=np.float32) if return_std else None
     weight_accum = np.zeros((H, W), dtype=np.float32)
     window = get_hann_window_2d(patch_size)
 
@@ -228,15 +242,17 @@ def predict_full_raster(model, vv_db: np.ndarray, vh_db: np.ndarray, device,
     total_patches = len(y_steps) * len(x_steps)
     done = 0
 
-    model.eval()
     with torch.no_grad():
         for py in y_steps:
             for px in x_steps:
                 patch = X[:, py:py+patch_size, px:px+patch_size]
                 t_in = torch.from_numpy(patch).unsqueeze(0).to(device)
-                pred_patch = predict_patch_tta(model, t_in, use_tta=use_tta).squeeze().cpu().numpy()
-
-                prob_accum[py:py+patch_size, px:px+patch_size] += pred_patch * window
+                preds = np.stack([predict_patch_tta(m, t_in, use_tta=use_tta,
+                                                    temperature=temperature).squeeze().cpu().numpy()
+                                  for m in passes])
+                prob_accum[py:py+patch_size, px:px+patch_size] += preds.mean(axis=0) * window
+                if return_std:
+                    sq_accum[py:py+patch_size, px:px+patch_size] += preds.std(axis=0) * window
                 weight_accum[py:py+patch_size, px:px+patch_size] += window
                 done += 1
                 if done % 10 == 0 or done == total_patches:
@@ -244,7 +260,10 @@ def predict_full_raster(model, vv_db: np.ndarray, vh_db: np.ndarray, device,
 
     print(f"\n  Inference completed across {done} patches (TTA={use_tta}).")
     weight_accum = np.maximum(weight_accum, 1e-6)
-    return (prob_accum / weight_accum).astype(np.float32)
+    prob = (prob_accum / weight_accum).astype(np.float32)
+    if return_std:
+        return prob, (sq_accum / weight_accum).astype(np.float32)
+    return prob
 
 
 # ---------------------------------------------------------------------------
@@ -254,7 +273,13 @@ def main():
     parser = argparse.ArgumentParser(description="Test raw Sentinel-1 (.SAFE) from NASA Earthdata with U-Net")
     parser.add_argument("--post-flood", required=True, help="Path to post-flood .SAFE folder or .zip")
     parser.add_argument("--pre-flood", default=None, help="Path to pre-flood .SAFE folder or .zip (for permanent water baseline)")
-    parser.add_argument("--model", default="models/best_model.pth", help="Path to trained U-Net checkpoint")
+    parser.add_argument("--model", nargs="+", default=["models/best_model.pth"],
+                        help="Checkpoint(s); several make a deep ensemble (plan 1b)")
+    parser.add_argument("--temperature", type=float, default=1.0,
+                        help="Temperature from calibrate.py (calibration_<tag>.json); 1.0 = none")
+    parser.add_argument("--mc", type=int, default=0, help="MC-dropout passes per member (0: off)")
+    parser.add_argument("--save-prob", action="store_true",
+                        help="Also write the water probability (and member spread) as float GeoTIFFs")
     parser.add_argument("--tta", action="store_true", help="Enable 4-fold Test-Time Augmentation")
     parser.add_argument("--dem", default=None, help="Path to external DEM GeoTIFF (optional)")
     parser.add_argument("--max-slope", type=float, default=5.0, help="Slope threshold in degrees (default: 5.0)")
@@ -271,12 +296,16 @@ def main():
 
     # --- 1. Load Model with Auto-Architecture Detection ---
     from cnn_model import get_model
-    checkpoint = torch.load(args.model, map_location=device, weights_only=False)
-    in_channels = checkpoint.get("in_channels", 2)
-    arch = checkpoint.get("arch", "unet")
-    model = get_model(arch=arch, in_channels=in_channels, pretrained=False).to(device)
-    model.load_state_dict(checkpoint["model_state_dict"])
-    print(f"Loaded {arch.upper()} checkpoint '{args.model}' (in_channels={in_channels}, Val IoU: {checkpoint.get('val_iou', 0.0)*100:.2f}%)")
+    model = []
+    for path in args.model:
+        checkpoint = torch.load(path, map_location=device, weights_only=False)
+        in_channels = checkpoint.get("in_channels", 2)
+        arch = checkpoint.get("arch", "unet")
+        m = get_model(arch=arch, in_channels=in_channels, pretrained=False).to(device)
+        m.load_state_dict(checkpoint["model_state_dict"])
+        model.append(m)
+        print(f"Loaded {arch.upper()} checkpoint '{path}' (in_channels={in_channels}, Val IoU: {checkpoint.get('val_iou', 0.0)*100:.2f}%)")
+    want_std = args.save_prob and (len(model) > 1 or args.mc > 0)
 
     # --- 2. Process Post-Flood Scene ---
     post_safe = ensure_extracted_safe(args.post_flood)
@@ -293,8 +322,12 @@ def main():
     t0 = time.time()
     prob_map = predict_full_raster(
         model, post_vv, post_vh, device, in_channels=in_channels,
-        patch_size=512, stride=256, use_tta=args.tta
+        patch_size=512, stride=256, use_tta=args.tta,
+        temperature=args.temperature, mc=args.mc, return_std=want_std,
     )
+    prob_std = None
+    if want_std:
+        prob_map, prob_std = prob_map
     print(f"  Inference completed in {time.time() - t0:.1f}s.")
 
     # --- 4. Permanent Water Separation (if pre-flood provided) ---
@@ -306,7 +339,7 @@ def main():
         pre_vh = calibrate_safe_band(pre_safe, "vh")
         pre_prob = predict_full_raster(
             model, pre_vv, pre_vh, device, in_channels=in_channels,
-            patch_size=512, stride=256, use_tta=args.tta
+            patch_size=512, stride=256, use_tta=args.tta, temperature=args.temperature,
         )
         perm_water_mask = pre_prob > args.threshold
         print(f"  Permanent baseline water: {int(perm_water_mask.sum()):,} pixels")
@@ -347,6 +380,17 @@ def main():
     ) as dst:
         dst.write(disaster_map, 1)
     print(f"\n  Saved Disaster Map GeoTIFF: {out_tif}")
+    if args.save_prob:
+        # radar geometry like the map; geocode.py turns both into EPSG:4326
+        for suffix, arr in (("prob", prob_map), ("prob_std", prob_std)):
+            if arr is None:
+                continue
+            path = os.path.join(args.output_dir, f"{event_name}_{suffix}.tif")
+            with rasterio.open(path, "w", driver="GTiff", height=H, width=W, count=1,
+                               dtype=rasterio.float32, crs=None, transform=transform,
+                               compress="deflate") as dst:
+                dst.write(arr.astype(np.float32), 1)
+            print(f"  Saved {suffix} GeoTIFF: {path}")
 
     # Generate Visualization PNG (downsampled for fast viewing)
     vis_stride = max(H // 1000, 1)
