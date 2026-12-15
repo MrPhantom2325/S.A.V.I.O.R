@@ -15,7 +15,9 @@ been pushed, and no other branch was touched. Finding ids refer to `~/audit/CODE
 | `b3000fa` | phase0(T5): paper analysis scripts, Table II evaluation, Makefile (C5, C7, C8) |
 | `8ec2f3c` | phase0(T6): pytest suite and CI workflow (B3, E8, F8) |
 | `8e33f83` | phase0(T7): Colab runner notebook for the three trainers |
-| (this file) | phase0: report |
+| `4436faa` | phase0: report |
+| (next) | phase0(T4): Python 3.12 everywhere, root uv lock, pinned requirements (C3) |
+| (this update) | phase0: report updated after T4 |
 
 Local annotated tags: `paper-v1-submitted` (on `f2a1328`), `archive/test-accuracy`,
 `archive/flood-management-uav` and `archive/landslide-management` (on the three `origin/` branches).
@@ -52,10 +54,11 @@ All runs on CPU, macOS (Apple silicon), Python 3.12.12, torch 2.15.0.
 
 ## CANNOT DO / stopped
 
-- **T4 (one Python version, uv lock):** stopped as the task asks. Colab's newest runtime (2026.10)
-  ships **Python 3.13.18**, not 3.12 (runtime 2026.07 has 3.12.13). See `docs/ENVIRONMENT.md`. Not
-  done: root `pyproject.toml`, `uv.lock`, pinned `requirements.txt` exports. The 3.12 check of
-  `Clustering` was still run (above) and passes.
+- **T4 (one Python version, uv lock):** first stopped because Colab's newest runtime (2026.10) ships
+  Python 3.13.18. The team then chose Python 3.12 with Colab pinned to runtime 2026.07 (3.12.13),
+  and T4 was completed: root `pyproject.toml`, `uv.lock`, pinned `requirements.txt` exports. In the
+  locked environment the 20 tests pass, `make repro-routing` matches audit section 1 with no
+  differences, and Table II reproduces. See `docs/ENVIRONMENT.md`.
 - **Figures:** `paper/*/analysis/figures*.py` need a LaTeX install (`text.usetex`); none on this Mac.
   Some figure inputs are not produced by any script (`prev/*.png`, `flood_runs.json`) or live outside
   the repo (`report_materials_v2.zip`). `make paper1` / `make paper2` print a TODO line for each.
@@ -76,7 +79,8 @@ All runs on CPU, macOS (Apple silicon), Python 3.12.12, torch 2.15.0.
 
 1. **MIT licence:** `LICENSE` names "the S.A.V.I.O.R authors". All co-authors should agree before the
    branch is pushed to the public repository.
-2. **Python version:** keep 3.12 and pin Colab to runtime 2026.07, or move to 3.13. Then finish T4.
+2. **Colab runtime:** decided, Python 3.12 with runtime 2026.07. It stays selectable until about
+   mid-2027, so revisit before then.
 3. **Pushing the branch and tags.** `origin` is SSH and this Mac's key is rejected, so push over HTTPS:
 
 ```bash
