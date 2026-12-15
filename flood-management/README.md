@@ -41,16 +41,32 @@ Download the official hand-labeled SAR chips and split CSVs directly from Google
 uv run python sen1floods11.py --download --workers 16
 ```
 
-### 2. Train the U-Net Model
-Train the U-Net on the official Sen1Floods11 train split (252 chips) with real-time validation (89 chips) and final evaluation on the test set (90 chips):
+### 2. Train the model
+The paper model: ResNet-34 U-Net with 3 input channels, the permanent-water chips and the
+Focal-Tversky loss, trained on the official Sen1Floods11 train split (252 chips) with validation
+(89 chips) and a final evaluation on the test set (90 chips):
 ```bash
 uv run python train_cnn.py \
+    --arch resnet34 \
+    --in-channels 3 \
+    --include-perm \
+    --loss focal_tversky \
+    --epochs 25 \
+    --batch-size 16 \
+    --lr 3e-4 \
+    --output-dir models
+```
+
+Baseline (2-channel U-Net with BCE + Dice, not the paper model):
+```bash
+uv run python train_cnn.py \
+    --arch unet \
     --epochs 30 \
     --batch-size 16 \
     --lr 1e-3 \
     --in-channels 2 \
     --loss bce_dice \
-    --output-dir models
+    --output-dir models/unet_baseline
 ```
 
 **Training outputs**:
@@ -62,11 +78,12 @@ uv run python train_cnn.py \
 ### 3. Run Inference & Visualization
 Run inference on any test chip or external Sentinel-1 GeoTIFF:
 ```bash
+# The released paper weights live at flood-management/best_model.pth (see ../SETUP.md)
 # Evaluate on default test chip
-uv run python predict_cnn.py --model models/best_model.pth
+uv run python predict_cnn.py --model best_model.pth
 
 # Evaluate on a specific chip ID
-uv run python predict_cnn.py --model models/best_model.pth --chip-id Boliva_103757
+uv run python predict_cnn.py --model best_model.pth --chip-id Boliva_103757
 
 # A full Sentinel-1 scene (2-band VV/VH GeoTIFF), optionally cropped to a lon/lat box
 uv run python predict_cnn.py --model best_model.pth --input-s1 scene.tif --bbox 92.6 26.4 93.1 26.8
