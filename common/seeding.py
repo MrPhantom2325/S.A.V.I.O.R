@@ -56,10 +56,13 @@ def rng_state(generator: torch.Generator | None = None) -> dict:
 
 
 def set_rng_state(st: dict, generator: torch.Generator | None = None) -> None:
+    # torch.load(map_location="cuda") moves the saved RNG ByteTensors to the GPU;
+    # the setters need them on the CPU
+    cpu = lambda t: t.cpu() if isinstance(t, torch.Tensor) else t
     random.setstate(st["python"])
     np.random.set_state(st["numpy"])
-    torch.set_rng_state(st["torch"])
+    torch.set_rng_state(cpu(st["torch"]))
     if st.get("cuda") is not None and torch.cuda.is_available():
-        torch.cuda.set_rng_state_all(st["cuda"])
+        torch.cuda.set_rng_state_all([cpu(t) for t in st["cuda"]])
     if generator is not None and st.get("loader") is not None:
-        generator.set_state(st["loader"])
+        generator.set_state(cpu(st["loader"]))
