@@ -60,3 +60,15 @@
 **/*.swp
 **/*.log
 **/.crush/
+
+# ==============================================================================
+# Exceptions: small run-time caches kept in git so a fresh clone works offline
+# (model weights and the story's source imagery are GitHub Release assets: SETUP.md)
+# ==============================================================================
+# terrain tiles (AWS Terrain Tiles) used by the live API's depth and runout
+!Clustering/cache/dem/
+!Clustering/cache/dem/*.tif
+# terrain tiles used by the flood pipeline
+!flood-management/data/
+!flood-management/data/dem_cache/
+!flood-management/data/dem_cache/*.tif

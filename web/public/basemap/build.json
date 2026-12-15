@@ -1,0 +1,79 @@
+{
+ "build": "20261120",
+ "source": "https://build.protomaps.com/20261120.pmtiles",
+ "extracts": [
+  [
+   "world",
+   [
+    -180,
+    -85,
+    180,
+    85
+   ],
+   3
+  ],
+  [
+   "india",
+   [
+    66,
+    5.5,
+    99,
+    37.5
+   ],
+   6
+  ],
+  [
+   "ne",
+   [
+    90.4,
+    24.7,
+    95.1,
+    28.3
+   ],
+   10,
+   7
+  ],
+  [
+   "kerala",
+   [
+    73.9,
+    9.5,
+    78.4,
+    13.5
+   ],
+   10,
+   7
+  ],
+  [
+   "assam",
+   [
+    92.55,
+    26.35,
+    93.2,
+    26.9
+   ],
+   14
+  ],
+  [
+   "wayanad",
+   [
+    75.95,
+    11.3,
+    76.32,
+    11.65
+   ],
+   15
+  ]
+ ],
+ "fonts": [
+  "Noto Sans Regular",
+  "Noto Sans Medium",
+  "Noto Sans Italic",
+  "Noto Sans Devanagari Regular v1"
+ ],
+ "license": "Map data (c) OpenStreetMap contributors (ODbL); basemap schema and assets by Protomaps",
+ "urls": [
+  "https://www.openstreetmap.org/copyright",
+  "https://docs.protomaps.com/basemaps/downloads"
+ ]
+}
