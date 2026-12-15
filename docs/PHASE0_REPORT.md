@@ -16,8 +16,8 @@ been pushed, and no other branch was touched. Finding ids refer to `~/audit/CODE
 | `8ec2f3c` | phase0(T6): pytest suite and CI workflow (B3, E8, F8) |
 | `8e33f83` | phase0(T7): Colab runner notebook for the three trainers |
 | `4436faa` | phase0: report |
-| (next) | phase0(T4): Python 3.12 everywhere, root uv lock, pinned requirements (C3) |
-| (this update) | phase0: report updated after T4 |
+| `497e75e` | phase0(T4): Python 3.12 everywhere, root uv lock, pinned requirements (C3) |
+| `d95c256` | phase0: report updated after T4 (Python 3.12, uv lock) |
 
 Local annotated tags: `paper-v1-submitted` (on `f2a1328`), `archive/test-accuracy`,
 `archive/flood-management-uav` and `archive/landslide-management` (on the three `origin/` branches).
