@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "S.A.V.I.O.R: satellite disaster mapping and evacuation routing"
+type: software
+authors:
+  - given-names: Shriyans
+    family-names: Nayak
+    affiliation: "Department of Machine Learning, B.M.S. College of Engineering, Bengaluru"
+  - given-names: Priyam
+    family-names: Sarkar
+    affiliation: "Department of Machine Learning, B.M.S. College of Engineering, Bengaluru"
+  - given-names: Chethana
+    family-names: V
+    affiliation: "Department of Machine Learning, B.M.S. College of Engineering, Bengaluru"
+license: MIT
+repository-code: "https://github.com/priyams179/major-project-bmsce"

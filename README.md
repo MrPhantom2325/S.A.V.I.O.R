@@ -7,6 +7,9 @@ This repository holds the code behind two research papers, plus the story websit
 2. **Landslide paper.** Weakly supervised bi-temporal Landsat landslide mapping with a Siamese U-Net
    (39 events; Landslide4Sense as a human-labelled benchmark), then debris-aware evacuation routing.
 
+Authors: Shriyans Nayak, Priyam Sarkar and Chethana V (Department of Machine Learning, B.M.S. College
+of Engineering, Bengaluru). To cite the code, see [CITATION.cff](CITATION.cff).
+
 The resubmission work happens on the branch `resubmission-v2`; see [docs/BRANCHES.md](docs/BRANCHES.md).
 
 ## Entry points
