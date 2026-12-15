@@ -60,7 +60,8 @@ def find_polarization_files(safe_dir: str, pol: str):
     """Find measurement TIFF, calibration XML, and noise XML for a polarization (vv or vh)."""
     pol_lower = pol.lower()
     tiffs = glob.glob(os.path.join(safe_dir, "measurement", f"*{pol_lower}*.tiff")) + \
-            glob.glob(os.path.join(safe_dir, "measurement", f"*{pol_lower}*.tif"))
+            glob.glob(os.path.join(safe_dir, "measurement", f"*{pol_lower}*.tif")) + \
+            glob.glob(os.path.join(safe_dir, "measurement", f"*{pol_lower}*.vrt"))   # fetch_s1_pc.py --remote
     if not tiffs:
         raise FileNotFoundError(f"No {pol.upper()} measurement TIFF found in {safe_dir}/measurement/")
 
@@ -123,30 +124,40 @@ def parse_xml_lut(xml_path: str, list_tag: str, possible_tags: list):
         return None, None, None
 
 
-def interpolate_lut(lines, pixels, values, n_lines, n_pixels):
-    """Interpolate 2D LUT to full raster dimensions."""
+def interpolate_lut(lines, pixels, values, n_lines, n_pixels, row0=0, col0=0):
+    """Interpolate 2D LUT to raster dimensions (a window starting at row0, col0)."""
     interp = RegularGridInterpolator(
         (lines, pixels), values, method="linear", bounds_error=False, fill_value=None
     )
-    LL, PP = np.meshgrid(np.arange(n_lines, dtype=np.float64), np.arange(n_pixels, dtype=np.float64), indexing="ij")
+    LL, PP = np.meshgrid(np.arange(row0, row0 + n_lines, dtype=np.float64),
+                         np.arange(col0, col0 + n_pixels, dtype=np.float64), indexing="ij")
     points = np.column_stack([LL.ravel(), PP.ravel()])
     return interp(points).reshape(n_lines, n_pixels).astype(np.float32)
 
 
-def calibrate_safe_band(safe_dir: str, pol: str) -> np.ndarray:
-    """Read and radiometrically calibrate a Sentinel-1 polarization band to dB."""
+def calibrate_safe_band(safe_dir: str, pol: str, window=None) -> np.ndarray:
+    """Read and radiometrically calibrate a Sentinel-1 polarization band to dB.
+
+    window: (row0, row1, col0, col1) in the scene's radar geometry, or None for all of it.
+    """
     tiff_path, cal_xml, noise_xml = find_polarization_files(safe_dir, pol)
     print(f"  Calibrating {pol.upper()} from {os.path.basename(tiff_path)}...")
 
+    row0 = col0 = 0
     with rasterio.open(tiff_path) as ds:
-        dn = ds.read(1).astype(np.float32)
+        if window is None:
+            dn = ds.read(1).astype(np.float32)
+        else:
+            from rasterio.windows import Window
+            row0, row1, col0, col1 = window
+            dn = ds.read(1, window=Window(col0, row0, col1 - col0, row1 - row0)).astype(np.float32)
 
     n_lines, n_pixels = dn.shape
 
     if cal_xml:
         c_lines, c_pixels, c_vals = parse_xml_lut(cal_xml, "calibrationVectorList", ["sigmaNought", "betaNought", "gamma"])
         if c_lines is not None:
-            cal_lut = interpolate_lut(c_lines, c_pixels, c_vals, n_lines, n_pixels)
+            cal_lut = interpolate_lut(c_lines, c_pixels, c_vals, n_lines, n_pixels, row0, col0)
         else:
             cal_lut = np.ones((n_lines, n_pixels), dtype=np.float32)
     else:
@@ -155,7 +166,7 @@ def calibrate_safe_band(safe_dir: str, pol: str) -> np.ndarray:
     if noise_xml:
         n_lines_lut, n_pixels_lut, n_vals = parse_xml_lut(noise_xml, "noiseRangeVectorList", ["noiseRangeLut", "noiseRangeLinearValue", "noiseLut"])
         if n_lines_lut is not None:
-            noise_lut = interpolate_lut(n_lines_lut, n_pixels_lut, n_vals, n_lines, n_pixels)
+            noise_lut = interpolate_lut(n_lines_lut, n_pixels_lut, n_vals, n_lines, n_pixels, row0, col0)
         else:
             noise_lut = np.zeros((n_lines, n_pixels), dtype=np.float32)
     else:
@@ -266,6 +277,96 @@ def predict_full_raster(model, vv_db: np.ndarray, vh_db: np.ndarray, device,
     return prob
 
 
+
+# ---------------------------------------------------------------------------
+# 2b. One area of a scene, straight to EPSG:4326 (--bbox; plan 1c)
+# ---------------------------------------------------------------------------
+def _bbox_grid(bbox, px_m: float = 10.0):
+    """Output lat/lon grid over bbox (W, S, E, N): (out_h, out_w, res_lat, res_lon)."""
+    w, s, e, n = bbox
+    res_lat = px_m / 111320.0
+    res_lon = px_m / (111320.0 * math.cos(math.radians((s + n) / 2)))
+    return int(math.ceil((n - s) / res_lat)), int(math.ceil((e - w) / res_lon)), res_lat, res_lon
+
+
+def scene_prob_on_bbox(model, safe_dir, bbox, device, in_channels, args, want_std=False,
+                       margin: int = 384, px_m: float = 10.0):
+    """Calibrate only the radar-geometry window that covers bbox, run the model on it, and
+    resample the probability (and member spread) onto a regular EPSG:4326 grid over bbox.
+    Keeps memory to the window instead of the whole ~25,000 x 17,000 px scene."""
+    import geocode
+    lines, pixels, lats, lons = geocode.parse_geolocation_grid(geocode.find_annotation_xml(safe_dir))
+    il, ip = geocode.build_inverse_interpolator(lines, pixels, lats, lons)
+    w, s, e, n = bbox
+    qy, qx = np.meshgrid(np.linspace(s, n, 25), np.linspace(w, e, 25), indexing="ij")
+    q = np.column_stack([qy.ravel(), qx.ravel()])
+    ql, qp = il(q), ip(q)
+    if np.isnan(ql).any() or np.isnan(qp).any():
+        raise SystemExit(f"--bbox is not fully inside {os.path.basename(safe_dir)}")
+    tiff_path, _, _ = find_polarization_files(safe_dir, "vv")
+    with rasterio.open(tiff_path) as ds:
+        H, W = ds.height, ds.width
+    win = (max(int(ql.min()) - margin, 0), min(int(math.ceil(ql.max())) + margin, H),
+           max(int(qp.min()) - margin, 0), min(int(math.ceil(qp.max())) + margin, W))
+    print(f"  radar window rows {win[0]}-{win[1]}, cols {win[2]}-{win[3]} of {H} x {W}")
+    vv = calibrate_safe_band(safe_dir, "vv", win)
+    vh = calibrate_safe_band(safe_dir, "vh", win)
+    out = predict_full_raster(model, vv, vh, device, in_channels=in_channels, patch_size=512,
+                              stride=256, use_tta=args.tta, temperature=args.temperature,
+                              mc=args.mc if want_std else 0, return_std=want_std)
+    prob, std = out if want_std else (out, None)
+    out_h, out_w, res_lat, res_lon = _bbox_grid(bbox, px_m)
+    il_w = lambda pts: il(pts) - win[0]          # noqa: E731
+    ip_w = lambda pts: ip(pts) - win[2]          # noqa: E731
+    geo = lambda a: geocode.geocode_image(a, il_w, ip_w, out_h, out_w, res_lat, res_lon,   # noqa: E731
+                                          s, n, w, e, order=1)
+    return geo(prob), (geo(std) if std is not None else None), (res_lat, res_lon), vv, vh
+
+
+def run_bbox(args, model, in_channels, device, want_std):
+    """--bbox: post- and pre-flood scenes resampled to one EPSG:4326 grid, then the
+    disaster map (flood / permanent water / slope-masked) on that grid."""
+    import geocode
+    from postprocess import fetch_dem_on_grid
+    w, s, e, n = args.bbox
+    post_safe = ensure_extracted_safe(args.post_flood)
+    event = os.path.basename(post_safe).replace(".SAFE", "")
+    print(f"\n[1/3] Post-flood {event} over {args.bbox}")
+    prob, std, (res_lat, res_lon), vv, vh = scene_prob_on_bbox(
+        model, post_safe, args.bbox, device, in_channels, args, want_std)
+    perm = None
+    if args.pre_flood:
+        pre_safe = ensure_extracted_safe(args.pre_flood)
+        print(f"\n[2/3] Pre-flood {os.path.basename(pre_safe)}")
+        pre, _, _, _, _ = scene_prob_on_bbox(model, pre_safe, args.bbox, device, in_channels, args)
+        perm = np.nan_to_num(pre, nan=0.0) > args.threshold
+        print(f"  Permanent baseline water: {int(perm.sum()):,} pixels")
+    print("\n[3/3] Slope mask and disaster map on the EPSG:4326 grid")
+    transform = from_origin(w, s + prob.shape[0] * res_lat, res_lon, res_lat)
+    dem = fetch_dem_on_grid(transform, prob.shape, rasterio.crs.CRS.from_epsg(4326))
+    slope = None
+    if dem is not None and not np.isnan(dem).all():
+        slope = compute_terrain_slope(np.nan_to_num(dem, nan=float(np.nanmedian(dem))),
+                                      pixel_size_x_m=10.0, pixel_size_y_m=10.0)
+    disaster_map, stats = generate_disaster_response_map(
+        prob_map=np.nan_to_num(prob, nan=0.0), slope_deg=slope, max_slope=args.max_slope,
+        perm_water_mask=perm, threshold=args.threshold)
+    disaster_map = np.where(np.isnan(prob), 255, disaster_map).astype(np.uint8)
+    print(f"  Active flood: {stats['flood_area_sqkm']:.2f} km2, permanent water: "
+          f"{stats.get('permanent_water_area_sqkm', 0):.2f} km2")
+    outs = {"disaster_map_geo": (disaster_map, True), "prob_geo": (prob, False)}
+    if std is not None:
+        outs["prob_std_geo"] = (std, False)
+    for suffix, (arr, is_int) in outs.items():
+        path = os.path.join(args.output_dir, f"{event}_{suffix}.tif")
+        geocode.save_geocoded_geotiff(path, arr, res_lat, res_lon, s, w, is_integer=is_int)
+        print(f"  Saved {path}")
+    with open(os.path.join(args.output_dir, f"{event}_bbox_stats.json"), "w") as f:
+        import json
+        json.dump({"bbox": list(args.bbox), "temperature": args.temperature, "models": args.model,
+                   "mc": args.mc, "tta": args.tta, **{k: (float(v) if isinstance(v, (int, float, np.floating, np.integer)) else v)
+                                                       for k, v in stats.items()}}, f, indent=2)
+
 # ---------------------------------------------------------------------------
 # 3. Main Testing Routine
 # ---------------------------------------------------------------------------
@@ -278,6 +379,8 @@ def main():
     parser.add_argument("--temperature", type=float, default=1.0,
                         help="Temperature from calibrate.py (calibration_<tag>.json); 1.0 = none")
     parser.add_argument("--mc", type=int, default=0, help="MC-dropout passes per member (0: off)")
+    parser.add_argument("--bbox", type=float, nargs=4, metavar=("W", "S", "E", "N"),
+                        help="Only this area: window the scenes, write EPSG:4326 outputs (*_geo.tif)")
     parser.add_argument("--save-prob", action="store_true",
                         help="Also write the water probability (and member spread) as float GeoTIFFs")
     parser.add_argument("--tta", action="store_true", help="Enable 4-fold Test-Time Augmentation")
@@ -306,6 +409,9 @@ def main():
         model.append(m)
         print(f"Loaded {arch.upper()} checkpoint '{path}' (in_channels={in_channels}, Val IoU: {checkpoint.get('val_iou', 0.0)*100:.2f}%)")
     want_std = args.save_prob and (len(model) > 1 or args.mc > 0)
+    if args.bbox:
+        run_bbox(args, model, in_channels, device, want_std)
+        return
 
     # --- 2. Process Post-Flood Scene ---
     post_safe = ensure_extracted_safe(args.post_flood)

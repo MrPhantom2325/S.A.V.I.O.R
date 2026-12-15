@@ -451,7 +451,7 @@ def _load_assets(path, bbox):
 
 
 def ingest(tif, name, key=None, bbox=None, dem_path=None, threshold=0.5,
-           stride_m=STRIDE_M, exposure_m=EXPOSURE_M, safe=None, assets=None):
+           stride_m=STRIDE_M, exposure_m=EXPOSURE_M, safe=None, assets=None, roads_date=None):
     """Build and save a scene from a model GeoTIFF (+ optional UAV assets GeoJSON).
     Returns the scene key."""
     key = key or "sar_" + re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
@@ -474,6 +474,8 @@ def ingest(tif, name, key=None, bbox=None, dem_path=None, threshold=0.5,
     print(f"  {len(marks)} flood marks at {stride_used:.0f} m spacing  ({depth_source})")
 
     roads.FETCH_BBOX[key] = (bbox[1], bbox[0], bbox[3], bbox[2])        # S, W, N, E
+    if roads_date:
+        roads.FETCH_DATE[key] = roads_date
     g = roads.get_graph(key)
     if g.n_nodes == 0:
         for f in (f"graph_{key}.npz", f"roads_{key}.json"):       # don't cache an empty graph
@@ -513,6 +515,7 @@ def ingest(tif, name, key=None, bbox=None, dem_path=None, threshold=0.5,
             "flood_km2": round(flood_km2, 2),
             "perm_water_km2": round(float(perm.sum()) * px_x * px_y / 1e6, 2),
             "depth_source": depth_source,
+            "roads_date": roads_date or "download date (current OpenStreetMap)",
             "stride_m": round(stride_used),
             "exposure_m": exposure_m,
             "safe_points": safe_points,
@@ -635,6 +638,8 @@ def _main():
     ing.add_argument("--safe", action="append", metavar="NAME,LAT,LON",
                      help="a known shelter / safe point; repeatable (default: auto)")
     ing.add_argument("--assets", help="*_assets.geojson from flood-management-uav/predict_orthomosaic.py")
+    ing.add_argument("--roads-date", metavar="YYYY-MM-DDTHH:MM:SSZ",
+                     help="fetch OpenStreetMap roads as of this date (e.g. the event date)")
     sub.add_parser("list", help="show the ingested scenes")
     a = ap.parse_args()
 
@@ -655,7 +660,7 @@ def _main():
                 for n, la, lo in (s.rsplit(",", 2) for s in a.safe)]
     ingest(a.tif, a.name, key=a.key, bbox=tuple(a.bbox) if a.bbox else None,
            dem_path=a.dem, threshold=a.threshold, stride_m=a.stride_m,
-           exposure_m=a.exposure_m, safe=safe, assets=a.assets)
+           exposure_m=a.exposure_m, safe=safe, assets=a.assets, roads_date=a.roads_date)
 
 
 if __name__ == "__main__":

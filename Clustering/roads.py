@@ -38,6 +38,9 @@ FETCH_BBOX = {
     "chennai": (12.80, 80.02, 13.28, 80.36),
     "cuttack": (20.40, 85.76, 20.56, 85.99),
 }
+# OpenStreetMap as it stood on a date (Overpass [date:] query), per key; ISO 8601 UTC.
+# A flood scene should use its event date, not today's map (audit E1).
+FETCH_DATE: dict[str, str] = {}
 _HW = ("motorway|trunk|primary|secondary|tertiary|residential|unclassified|"
        "living_street|motorway_link|trunk_link|primary_link|secondary_link|"
        "tertiary_link")
@@ -57,7 +60,8 @@ _GRAPHS: dict[str, "RoadGraph"] = {}
 def fetch_roads(city_key: str) -> str:
     """Download the Overpass road dump for a city into cache/. Returns the path."""
     s, w, n, e = FETCH_BBOX[city_key]
-    q = (f"[out:json][timeout:170];"
+    date = FETCH_DATE.get(city_key)
+    q = (f"[out:json][timeout:170]" + (f'[date:"{date}"]' if date else "") + ";"
          f'way["highway"~"^({_HW})$"]({s},{w},{n},{e});(._;>;);out skel qt;')
     body = urllib.parse.urlencode({"data": q}).encode()
     os.makedirs(CACHE_DIR, exist_ok=True)
