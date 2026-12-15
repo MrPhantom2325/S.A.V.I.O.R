@@ -5,6 +5,8 @@ Usage:
   python main.py train           # train Siamese U-Net
   python main.py infer           # run inference on all events
   python main.py geocode         # vectorize + attach lat/lon + place names
+  python main.py l4s [--split random3way|block] [--block-size 64] [--help]
+                                 # Landslide4Sense benchmark, honest 70/15/15
   python main.py all             # labels + train + infer + geocode
 """
 
@@ -51,8 +53,8 @@ def main() -> None:
         from src.geocode import geocode_results
         geocode_results()
     elif cmd == "l4s":
-        from src.l4s import train_l4s
-        train_l4s()
+        from src.l4s import main as l4s_main
+        l4s_main(sys.argv[2:])
     elif cmd == "all":
         make_labels()
         from src.train import train
