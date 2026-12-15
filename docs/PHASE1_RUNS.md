@@ -48,7 +48,7 @@ patches sit on the river, where the coarse terrain tiles are noisy: check them i
 
 ## Colab runs: `notebooks/phase1_flood.ipynb`
 
-T4 GPU, runtime 2026.07. Run all cells; finished runs are skipped and an interrupted run resumes
+T4 GPU, any runtime version (cell 4 builds its own Python 3.12 with uv). Run all cells; finished runs are skipped and an interrupted run resumes
 from `last.pt`, so after a disconnect just run all cells again.
 
 | Cell | What it does | Approx. T4 time |
