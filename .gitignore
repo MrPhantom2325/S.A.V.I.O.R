@@ -75,3 +75,4 @@
 
 # Sen1Floods11 chips and split CSVs (download with eval_test.py / baselines.py --download)
 flood-management/data/sen1floods11/
+flood-management/data/ne_chips/
