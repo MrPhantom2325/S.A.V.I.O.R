@@ -76,6 +76,11 @@ def main(argv=None):
     ap.add_argument("--n-eval", type=int, default=200)
     ap.add_argument("--corr-m", type=float, default=100.0,
                     help="correlation length of the sampled flood maps, metres")
+    ap.add_argument("--dem-sigma-m", type=float, default=0.0,
+                    help="std of terrain-height error added to each sample, metres (0 = DEM taken as exact)")
+    ap.add_argument("--dem-corr-m", type=float, default=500.0,
+                    help="correlation length of that error, metres")
+    ap.add_argument("--tag", default="", help="suffix for the output file names")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-sweeps", action="store_true")
     ap.add_argument("--out-dir", default=str(ROOT / "results" / "flood"))
@@ -106,9 +111,11 @@ def main(argv=None):
     t0 = time.time()
     det_nd = ur.node_depth_from_mask(prob >= 0.5, perm, dem, tr, px_m, coords)
     corr_px = args.corr_m / px_m
-    nd_cost = ur.node_depth_samples(prob, perm, dem, tr, px_m, coords, args.n_cost, corr_px, args.seed)
+    dem_kw = {"dem_sigma_m": args.dem_sigma_m, "dem_corr_px": args.dem_corr_m / px_m}
+    nd_cost = ur.node_depth_samples(prob, perm, dem, tr, px_m, coords, args.n_cost, corr_px, args.seed,
+                                    **dem_kw)
     nd_eval = ur.node_depth_samples(prob, perm, dem, tr, px_m, coords, args.n_eval, corr_px,
-                                    args.seed + 10_000)
+                                    args.seed + 10_000, **dem_kw)
     print(f"sampled {args.n_cost} + {args.n_eval} flood maps in {time.time() - t0:.0f}s", flush=True)
     ed_cost, ed_eval, det = ur.edge_depth(g, nd_cost), ur.edge_depth(g, nd_eval), ur.edge_depth(g, det_nd)
 
@@ -133,14 +140,15 @@ def main(argv=None):
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     rec = {"key": args.key, "prob": args.prob, "perm": args.perm, "n_cost": args.n_cost,
-           "n_eval": args.n_eval, "corr_m": args.corr_m, "px_m": px_m, "defaults": DEFAULTS,
+           "n_eval": args.n_eval, "corr_m": args.corr_m, "px_m": px_m,
+           "dem_sigma_m": args.dem_sigma_m, "dem_corr_m": args.dem_corr_m, "defaults": DEFAULTS,
            "n_zones": len(starts), "mean_prob_wet": float(prob[prob >= 0.5].mean()) if (prob >= 0.5).any() else None,
            "runs": runs, "runinfo": runinfo(args)}
-    with open(out / f"uncertain_routing_{args.key}.json", "w") as f:
+    with open(out / f"uncertain_routing_{args.key}{args.tag}.json", "w") as f:
         json.dump(rec, f, indent=2)
     zcols = ["zone", "name", "cluster", "tier", "area_km2", "mean_depth_cm", "lon", "lat", "router", "status", "route_km",
              "wet_km_mean", "deep_km_mean", "fail_share"]
-    with open(out / f"uncertain_routing_{args.key}_zones.csv", "w", newline="") as f:
+    with open(out / f"uncertain_routing_{args.key}{args.tag}_zones.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=zcols)
         w.writeheader()
         for row in ur.zone_rows(g, default_routes, ed_eval, connected, block_cm=DEFAULTS["block_cm"]):
@@ -151,7 +159,7 @@ def main(argv=None):
                         **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}})
     cols = ["n_starts", "n_cut_off", "n_flood_cut", "n_disconnected", "route_km_mean", "wet_km_mean", "wet_km_p95",
             "deep_km_mean", "deep_km_p95", "fail_share", "starts_failing_any"]
-    with open(out / f"uncertain_routing_{args.key}.csv", "w", newline="") as f:
+    with open(out / f"uncertain_routing_{args.key}{args.tag}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["setting", "router"] + cols)
         w.writeheader()
         for setting, rr in runs.items():

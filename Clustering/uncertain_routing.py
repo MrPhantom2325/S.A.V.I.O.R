@@ -80,11 +80,33 @@ def node_depth_from_mask(flood, perm, dem, tr, px_m, coords, stride_m=None):
                                marks.depth_cm.to_numpy(float), mx, my)
 
 
-def node_depth_samples(prob, perm, dem, tr, px_m, coords, n, corr_px, seed, stride_m=None):
-    """(n, nodes) depth matrix from n sampled flood maps."""
+def dem_error_field(shape, sigma_m: float, corr_px: float, rng: np.random.Generator) -> np.ndarray:
+    """Gaussian elevation error (metres), standard deviation sigma_m, correlated over
+    about corr_px pixels. Drawn on a coarse grid and interpolated up, which is cheap
+    and loses nothing because the field is smooth on that scale anyway."""
+    k = max(1, int(corr_px // 4))
+    small = (max(2, -(-shape[0] // k)), max(2, -(-shape[1] // k)))
+    z = rng.standard_normal(small)
+    if corr_px > 0:
+        z = ndimage.gaussian_filter(z, sigma=corr_px / k, mode="reflect")
+        z /= max(float(z.std()), 1e-12)
+    z = ndimage.zoom(z, (shape[0] / small[0], shape[1] / small[1]), order=1)[:shape[0], :shape[1]]
+    return (sigma_m * z).astype(np.float32)
+
+
+def node_depth_samples(prob, perm, dem, tr, px_m, coords, n, corr_px, seed, stride_m=None,
+                       dem_sigma_m: float = 0.0, dem_corr_px: float = 0.0):
+    """(n, nodes) depth matrix from n sampled flood maps. With dem_sigma_m > 0 each
+    sample also gets its own terrain-height error, so depth carries DEM uncertainty
+    as well as uncertainty about which pixels are flooded."""
     rng = np.random.default_rng(seed)
-    return np.stack([node_depth_from_mask(m, perm, dem, tr, px_m, coords, stride_m)
-                     for m in sample_masks(prob, n, corr_px, rng)])
+    out = []
+    for m in sample_masks(prob, n, corr_px, rng):
+        d = dem
+        if dem is not None and dem_sigma_m > 0:
+            d = dem + dem_error_field(dem.shape, dem_sigma_m, dem_corr_px, rng)
+        out.append(node_depth_from_mask(m, perm, d, tr, px_m, coords, stride_m))
+    return np.stack(out)
 
 
 def edge_depth(g, node_depth: np.ndarray) -> np.ndarray:

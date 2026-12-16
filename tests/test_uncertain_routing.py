@@ -141,3 +141,28 @@ def test_disconnected_is_reported_apart_from_cut_off(g):
     assert status[("risk_aware", 0)] == "cut_off"
     shortest0 = next(r for r in rows if r["router"] == "shortest" and r["zone"] == 0)
     assert shortest0["fail_share"] == 1.0 and shortest0["route_km"] == pytest.approx(0.2)
+
+
+def test_dem_error_field_has_requested_spread_and_is_smooth():
+    rng = np.random.default_rng(0)
+    f = ur.dem_error_field((400, 300), 2.0, 40.0, rng)
+    assert f.shape == (400, 300)
+    assert abs(float(f.std()) - 2.0) < 0.6
+    # neighbouring pixels nearly agree; far-apart ones do not
+    assert np.abs(np.diff(f, axis=0)).mean() < 0.2
+    assert np.corrcoef(f[:, :100].ravel(), f[:, 200:].ravel())[0, 1] < 0.5
+
+
+def test_dem_error_makes_depth_samples_differ():
+    rng = np.random.default_rng(1)
+    dem = np.tile(np.linspace(10.0, 0.0, 60, dtype=np.float32), (60, 1))
+    prob = np.zeros((60, 60))
+    prob[:, 40:] = 1.0
+    perm = np.zeros((60, 60), bool)
+    import rasterio.transform
+    tr = rasterio.transform.from_origin(92.0, 26.0, 0.0001, 0.0001)
+    coords = np.array([[26.0 - 0.0001 * 30, 92.0 + 0.0001 * 50]])
+    a = ur.node_depth_samples(prob, perm, dem, tr, 10.0, coords, 4, 0.0, 0)
+    b = ur.node_depth_samples(prob, perm, dem, tr, 10.0, coords, 4, 0.0, 0, dem_sigma_m=1.0, dem_corr_px=5.0)
+    assert np.ptp(a) == 0          # exact DEM, certain map: every sample identical
+    assert np.ptp(b) > 0           # DEM error spreads the depths
