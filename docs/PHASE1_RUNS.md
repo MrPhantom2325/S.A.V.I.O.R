@@ -59,6 +59,7 @@ Mean ± standard deviation over seeds:
 | Same, gamma 0.75 (the cited value) | 3 | 65.2 ± 1.2 | 38.7 ± 1.9 | 64.8 ± 0.7 | 40.5 ± 1.3 |
 | 2-channel U-Net, BCE + Dice | 3 | 62.5 ± 0.5 | 34.2 ± 0.6 | 56.9 ± 0.9 | 32.7 ± 1.4 |
 | Submitted weights, fixed normalisation | 1 | 57.6 | 33.7 | (trained on Bolivia) | |
+| Submitted weights, old normalisation (as in the first submission) | 1 | 44.1 | 23.9 | | |
 | VH < -23.25 dB (fitted on validation) | - | 53.7 | 28.7 | 56.3 | 34.6 |
 | Global Otsu, VH | - | 48.3 | 27.9 | 66.4 | 44.2 |
 
@@ -73,7 +74,7 @@ Mean ± standard deviation over seeds:
   versus 0.025 for the ensemble, so the ensemble is the uncertainty source for routing.
 - Seeds 0 and 1 ran on Colab's own Python 3.12.13 (runtime 2026.07); the rest on the uv
   Python 3.12.3 environment, same pinned packages and torch 2.15.0+cu132.
-- Not run yet: cell 6's old-weights row (`test_pooled.json` missing) and cell 7 (Assam 2024).
+- Submitted weights scored on the Mac (they are not in git): `results/flood/phase1/submitted_weights/`. Not run yet: cell 7 (Assam 2024).
 
 ## Colab runs: `notebooks/phase1_flood.ipynb`
 
