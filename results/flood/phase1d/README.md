@@ -132,3 +132,16 @@ on the same held-out scenarios that include the town layer, and on the ASDMA-rep
 
 Depth-aware routing shows the same: 7.2% -> 1.2% failing. Knowing about the flooded streets
 steers routes off the roads ASDMA reported under water, an independent check.
+
+### 1 m canopy height instead (`canopy/chm_*`, `--veg chm`)
+Meta/WRI 1 m canopy height (from Maxar imagery): canopy where trees >= 5 m cover > 50% of the
+10 m pixel (fixed before looking; 25% / 75% as sensitivity).
+
+| flood IoU vs GFM | no check | tree map (WorldCover) | 1 m canopy height | 25% / 75% |
+|---|---|---|---|---|
+| Silchar 2022 | 0.528 | **0.572** | 0.532 | 0.534 / 0.530 |
+| Assam 2024 | 0.274 | **0.283** | 0.277 | 0.279 / 0.276 |
+
+Sharper canopy data flags far less (Silchar 23 km2, Assam 4 km2) and helps less than the
+10 m land-cover class. WorldCover's tree class also covers groves and bamboo under 5 m, where
+the radar is just as blind. The tree map stays the method.

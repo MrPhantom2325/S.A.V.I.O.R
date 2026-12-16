@@ -12,6 +12,10 @@ the same with one fixed rule, applied after the model and before anything downst
 
 Nothing is set to dry: class 3 is reported separately. Permanent water (2) is untouched.
 
+--veg chm uses Meta/WRI's 1 m global canopy height map (Tolan et al. 2024, built from Maxar
+imagery, CC BY 4.0, read over the network): a pixel is canopy when trees >= 5 m tall cover more
+than half of it (both numbers fixed before looking).
+
 --veg ndvi uses green cover instead of the land-cover classes: the median Sentinel-2 NDVI of the
 cloud-free (< 10 %, SCL cloud/shadow masked) pre-monsoon scenes in --ndvi-dates, canopy where
 NDVI >= --ndvi-min (0.6, a common dense-vegetation threshold, fixed before looking; 0.5 and 0.7
@@ -77,6 +81,45 @@ def s2_ndvi(bbox, dates: str, shape, tr, crs) -> np.ndarray:
         return np.nanmedian(np.stack(stack), axis=0), len(stack)
 
 
+CHM = "/vsicurl/https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/{}.tif"
+
+
+def _quadkey(lon, lat, z=9):
+    n = 2 ** z
+    x = int((lon + 180) / 360 * n)
+    y = int((1 - np.log(np.tan(np.radians(lat)) + 1 / np.cos(np.radians(lat))) / np.pi) / 2 * n)
+    return "".join(str(((x >> (i - 1)) & 1) + 2 * ((y >> (i - 1)) & 1)) for i in range(z, 0, -1))
+
+
+def canopy_fraction(bbox, shape, tr, crs, min_h=5.0, strips=12) -> np.ndarray:
+    """Share of each target pixel covered by trees >= min_h metres, from the 1 m canopy height map."""
+    from rasterio.warp import reproject, transform_bounds
+    from rasterio.windows import from_bounds
+    keys = sorted({_quadkey(lo, la) for lo in (bbox[0], bbox[2]) for la in (bbox[1], bbox[3])})
+    frac = np.full(shape, np.nan, np.float32)
+    for k in keys:
+        with rasterio.open(CHM.format(k)) as src:
+            l, b_, r, t = transform_bounds("EPSG:4326", src.crs, *bbox)
+            win = from_bounds(l, b_, r, t, src.transform).intersection(
+                rasterio.windows.Window(0, 0, src.width, src.height))
+            step = int(np.ceil(win.height / strips))
+            for i in range(strips):
+                w = rasterio.windows.Window(win.col_off, win.row_off + i * step, win.width,
+                                            min(step, win.row_off + win.height - (win.row_off + i * step)))
+                if w.height <= 0:
+                    continue
+                h = src.read(1, window=w, out_shape=(int(w.height // 2), int(w.width // 2)))
+                tall = np.where(h >= 0, (h >= min_h).astype(np.float32), np.nan)
+                wt = rasterio.windows.transform(w, src.transform) * rasterio.Affine.scale(
+                    w.width / tall.shape[1], w.height / tall.shape[0])
+                part = np.full(shape, np.nan, np.float32)
+                reproject(tall, part, src_transform=wt, src_crs=src.crs, src_nodata=np.nan, dst_transform=tr,
+                          dst_crs=crs, dst_nodata=np.nan, resampling=Resampling.average)
+                frac = np.where(np.isnan(frac), part, frac)
+            print(f"  canopy height tile {k} read", flush=True)
+    return frac
+
+
 def apply(cls: np.ndarray, canopy: np.ndarray) -> np.ndarray:
     out = cls.copy()
     out[(cls == 1) & canopy] = CANT_JUDGE
@@ -99,7 +142,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--gfm-time", default=None, help="post-flood acquisition time (ISO UTC) for the GFM check")
     ap.add_argument("--tag", default="scene")
-    ap.add_argument("--veg", choices=("worldcover", "ndvi"), default="worldcover")
+    ap.add_argument("--veg", choices=("worldcover", "ndvi", "chm"), default="worldcover")
     ap.add_argument("--ndvi-dates", default=None, help="pre-monsoon date range, e.g. 2022-02-01/2022-05-15")
     ap.add_argument("--ndvi-min", type=float, default=0.6)
     args = ap.parse_args(argv)
@@ -112,6 +155,14 @@ def main(argv=None):
     if args.veg == "worldcover":
         canopy = np.isin(landcover(cls.shape, tr, crs, bbox), TREE_CLASSES)
         rule = "flood on WorldCover 2021 classes 10, 95 -> 3"
+    elif args.veg == "chm":
+        cf = canopy_fraction(bbox, cls.shape, tr, crs)
+        canopy = cf > 0.5
+        rule = "flood where trees >= 5 m (Meta 1 m canopy height) cover > 50% of the pixel -> 3"
+        variants = {f"chm_share>{t}": apply(cls, cf > t) for t in (0.25, 0.75)}
+        with rasterio.open(os.path.splitext(args.out)[0] + "_canopy_share.tif", "w",
+                           **dict(prof, dtype="uint8", nodata=255, compress="deflate")) as d:
+            d.write(np.where(np.isnan(cf), 255, np.round(cf * 100)).astype("uint8"), 1)
     else:
         ndvi, n_sc = s2_ndvi(bbox, args.ndvi_dates, cls.shape, tr, crs)
         canopy = ndvi >= args.ndvi_min
