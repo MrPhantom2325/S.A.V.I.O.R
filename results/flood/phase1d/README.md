@@ -177,3 +177,19 @@ bank only-ours: 19%. So L-band independently sides with Copernicus on most of th
 flood, roughly 40% of our extra flood looks real, and on the Tezpur north bank about a third.
 Under trees (our class 3, cannot judge): brighter on 10% (Silchar) and 12% (Assam) against 5%
 and 8% on dry tree cover, so little flooded-forest signal beyond noise.
+
+### L-band as a pipeline step (`lband/pipeline_*`, `lband_check.py --index --s1-date`)
+The pipeline picks the ALOS-2 pass nearest the Sentinel-1 date within +-3 days (all frames of
+that pass mosaicked) and the same-path Jan-Apr passes as reference, and labels every flood
+pixel confirmed / unconfirmed / unchecked (`*_confidence.tif`). L-band labels, it never deletes.
+
+| | Assam 2024 (ALOS-2 8 July, 2 days after) | Silchar 2022 |
+|---|---|---|
+| flood pixels confirmed / unconfirmed / unchecked | 36% / 64% / 0% | all unchecked: nearest pass 22 June, 6 days before |
+| people on confirmed / unconfirmed flood | 4,333 / 24,944 | - |
+| share Copernicus also calls flood: confirmed / unconfirmed | **48% / 22%** | - |
+| ... north bank / south bank | 48% / 25%, 48% / 16% | - |
+
+Confirmed flood is about twice as likely to be confirmed by Copernicus too, so the label
+carries real information. (The 22 June Silchar check above was run by hand, outside the 3-day rule.)
+The Assam numbers in the section above used one of the two frames of the 8 July pass.
