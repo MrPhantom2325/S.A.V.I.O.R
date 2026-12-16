@@ -116,3 +116,19 @@ Green cover flags much less (Silchar 60 km2 vs 125 km2; Assam 2.3 km2 vs 13 km2)
 improve the match on Assam: village groves are mixed 10 m pixels whose dry-season NDVI stays
 below 0.6. The tree map stays the method; NDVI is reported as a tested alternative.
 Neither check changes routing: it applies to the map labels and people counts only.
+
+## Town test: Silchar town to hospitals (`town_hospitals/`)
+234 start points on a ~500 m grid over Silchar town (24.77-24.85 N, 92.77-92.83 E) routed to the
+nearest of the 13 OSM hospitals (as of 28 June 2022), FABDEM, town water level 20-21.5 m.
+"blind" plans on the flood map alone, "aware" plans with the town flood layer; both are scored
+on the same held-out scenarios that include the town layer, and on the ASDMA-reported roads.
+
+| risk_aware router | blind | aware |
+|---|---|---|
+| routes failing (starts both can route: 176 / 172) | 7.3% | **1.1%** |
+| wet road per route, km | 0.50 | 0.40 |
+| routes using an ASDMA-reported flooded road | 29 of 177 (14.8 km) | **16 of 173 (3.2 km)** |
+| starts with no safe route | 57 | 61 |
+
+Depth-aware routing shows the same: 7.2% -> 1.2% failing. Knowing about the flooded streets
+steers routes off the roads ASDMA reported under water, an independent check.

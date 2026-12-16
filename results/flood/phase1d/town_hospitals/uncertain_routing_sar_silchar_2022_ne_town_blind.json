@@ -1,0 +1,166 @@
+{
+  "key": "sar_silchar_2022_ne",
+  "prob": "/Users/shriyansnayak/Downloads/S1A_IW_GRDH_1SDV_20220628T115646_20220628T115711_043863_053C7E_prob_geo.tif",
+  "perm": "/private/tmp/claude-501/s/464249816868/scratchpad/silchar_ne/disaster_map_geo.tif",
+  "eval_prob": "/private/tmp/claude-501/s/464249816868/scratchpad/urban/prob_silchar2022_with_urban.tif",
+  "urban": "/private/tmp/claude-501/s/464249816868/scratchpad/urban/urban_flood_silchar2022.tif",
+  "dem": "/Users/shriyansnayak/Integration/major-project-bmsce/flood-management/data/fabdem/fabdem_N24E092.tif",
+  "starts": "/private/tmp/claude-501/s/464249816868/scratchpad/town_test/starts.json",
+  "targets": "/private/tmp/claude-501/s/464249816868/scratchpad/town_test/hospitals.json",
+  "urban_level": "20,21.5",
+  "n_cost": 50,
+  "n_eval": 200,
+  "corr_m": 100.0,
+  "px_m": 10.0,
+  "dem_sigma_m": 0.0,
+  "dem_corr_m": 500.0,
+  "defaults": {
+    "a": 0.09,
+    "block_cm": 250.0,
+    "lam": 1.0,
+    "tau": 0.1
+  },
+  "n_zones": 234,
+  "mean_prob_wet": 0.9624828387208836,
+  "runs": {
+    "default": {
+      "shortest": {
+        "n_starts": 234,
+        "n_cut_off": 0,
+        "route_km_mean": 3.316547885741434,
+        "wet_km_mean": 1.281525273912158,
+        "wet_km_p95": 6.09771102968453,
+        "deep_km_mean": 0.5120875102796845,
+        "deep_km_p95": 2.6154558378517603,
+        "fail_share": 0.21764957264957266,
+        "starts_failing_any": 125,
+        "n_disconnected": 0,
+        "n_flood_cut": 0,
+        "common": {
+          "n_starts": 176,
+          "n_cut_off": 0,
+          "route_km_mean": 2.097634378883649,
+          "wet_km_mean": 0.5696292226686481,
+          "wet_km_p95": 1.9653019235372522,
+          "deep_km_mean": 0.18455293608172713,
+          "deep_km_p95": 1.1981334903240204,
+          "fail_share": 0.0912215909090909,
+          "starts_failing_any": 67
+        }
+      },
+      "depth_aware": {
+        "n_starts": 234,
+        "n_cut_off": 48,
+        "route_km_mean": 2.2611176435966645,
+        "wet_km_mean": 0.5769773102193301,
+        "wet_km_p95": 2.104918076658248,
+        "deep_km_mean": 0.1767453915962705,
+        "deep_km_p95": 1.1838370170593262,
+        "fail_share": 0.08131720430107527,
+        "starts_failing_any": 75,
+        "n_disconnected": 0,
+        "n_flood_cut": 48,
+        "common": {
+          "n_starts": 176,
+          "n_cut_off": 0,
+          "route_km_mean": 2.1842845661267636,
+          "wet_km_mean": 0.5291469292284345,
+          "wet_km_p95": 1.9468259041309357,
+          "deep_km_mean": 0.16099434527574952,
+          "deep_km_p95": 1.1451258347034454,
+          "fail_share": 0.07173295454545454,
+          "starts_failing_any": 65
+        }
+      },
+      "expected": {
+        "n_starts": 234,
+        "n_cut_off": 6,
+        "route_km_mean": 5.852688814004785,
+        "wet_km_mean": 1.8108537430248608,
+        "wet_km_p95": 11.94331473212242,
+        "deep_km_mean": 0.6183211148072073,
+        "deep_km_p95": 4.213549567699433,
+        "fail_share": 0.18160087719298246,
+        "starts_failing_any": 117,
+        "n_disconnected": 0,
+        "n_flood_cut": 6,
+        "common": {
+          "n_starts": 176,
+          "n_cut_off": 0,
+          "route_km_mean": 2.1704985716695133,
+          "wet_km_mean": 0.5013733441720616,
+          "wet_km_p95": 1.7987723167061784,
+          "deep_km_mean": 0.1467898917057907,
+          "deep_km_p95": 0.9964662539958954,
+          "fail_share": 0.07460227272727273,
+          "starts_failing_any": 65
+        }
+      },
+      "risk_aware": {
+        "n_starts": 234,
+        "n_cut_off": 57,
+        "route_km_mean": 2.1733042371865716,
+        "wet_km_mean": 0.5069612220880373,
+        "wet_km_p95": 1.8084398410439484,
+        "deep_km_mean": 0.1479945840506298,
+        "deep_km_p95": 0.9964662539958954,
+        "fail_share": 0.07403954802259886,
+        "starts_failing_any": 66,
+        "n_disconnected": 0,
+        "n_flood_cut": 57,
+        "common": {
+          "n_starts": 176,
+          "n_cut_off": 0,
+          "route_km_mean": 2.177500160589814,
+          "wet_km_mean": 0.5040963654894551,
+          "wet_km_p95": 1.8101603944301605,
+          "deep_km_mean": 0.14653935348343441,
+          "deep_km_p95": 0.9964662539958954,
+          "fail_share": 0.07335227272727272,
+          "starts_failing_any": 65
+        }
+      }
+    }
+  },
+  "lambda_diagnostics": {
+    "share_edges_uncertain": 0.8170743714364992,
+    "corr_depth_term_vs_lambda_term": 0.7553803305077128,
+    "routes_changed_vs_lam0": {
+      "0.0": 0,
+      "1.0": 2,
+      "10.0": 54,
+      "100.0": 70
+    }
+  },
+  "runinfo": {
+    "args": {
+      "prob": "/Users/shriyansnayak/Downloads/S1A_IW_GRDH_1SDV_20220628T115646_20220628T115711_043863_053C7E_prob_geo.tif",
+      "key": "sar_silchar_2022_ne",
+      "perm": "/private/tmp/claude-501/s/464249816868/scratchpad/silchar_ne/disaster_map_geo.tif",
+      "dem": "/Users/shriyansnayak/Integration/major-project-bmsce/flood-management/data/fabdem/fabdem_N24E092.tif",
+      "urban": "/private/tmp/claude-501/s/464249816868/scratchpad/urban/urban_flood_silchar2022.tif",
+      "urban_level": "20,21.5",
+      "eval_prob": "/private/tmp/claude-501/s/464249816868/scratchpad/urban/prob_silchar2022_with_urban.tif",
+      "starts": "/private/tmp/claude-501/s/464249816868/scratchpad/town_test/starts.json",
+      "targets": "/private/tmp/claude-501/s/464249816868/scratchpad/town_test/hospitals.json",
+      "n_cost": 50,
+      "n_eval": 200,
+      "corr_m": 100.0,
+      "dem_sigma_m": 0.0,
+      "dem_corr_m": 500.0,
+      "tag": "_town_blind",
+      "seed": 0,
+      "no_sweeps": true,
+      "out_dir": "/private/tmp/claude-501/s/464249816868/scratchpad/town_test"
+    },
+    "git_commit": "358fff1db319f19be3ea7f79eb1180d4c6e602be",
+    "git_dirty": true,
+    "python": "3.12.12",
+    "platform": "macOS-27.4-arm64-arm-64bit",
+    "torch": "2.15.0",
+    "cuda": null,
+    "cudnn": null,
+    "gpu": null,
+    "utc": "2026-12-16T20:04:22+00:00"
+  }
+}

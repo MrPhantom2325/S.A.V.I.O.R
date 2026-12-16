@@ -1,0 +1,385 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-16T19:48:17Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2081913981,
+  "lat": 24.8485340,
+  "lon": 92.8114412,
+  "tags": {
+    "place": "suburb",
+    "name": "Dudpatil"
+  }
+},
+{
+  "type": "node",
+  "id": 2081913990,
+  "lat": 24.8283093,
+  "lon": 92.7873196,
+  "tags": {
+    "place": "suburb",
+    "name": "Tarapur"
+  }
+},
+{
+  "type": "node",
+  "id": 3914776960,
+  "lat": 24.8318500,
+  "lon": 92.8002640,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Vijayshree Complex, Trunk Road",
+    "addr:postcode": "788001",
+    "addr:state": "Assam",
+    "amenity": "hospital",
+    "name": "Mawsumi Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 3921072129,
+  "lat": 24.7832850,
+  "lon": 92.7958320,
+  "tags": {
+    "amenity": "hospital",
+    "name": "Valley Hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 3921072130,
+  "lat": 24.7856047,
+  "lon": 92.7955799,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Meherpur, Near Polytechnic",
+    "addr:postcode": "788015",
+    "addr:state": "Assam",
+    "amenity": "hospital",
+    "name": "South City Hospital, Cachar",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 3921072158,
+  "lat": 24.7936740,
+  "lon": 92.7928722,
+  "tags": {
+    "name": "Nightingale Hospital",
+    "amenity": "hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 3921072159,
+  "lat": 24.7921663,
+  "lon": 92.7912446,
+  "tags": {
+    "amenity": "hospital",
+    "name": "Medinova"
+  }
+},
+{
+  "type": "node",
+  "id": 6913293253,
+  "lat": 24.7785852,
+  "lon": 92.7932404,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Opposite Ghungoor Police Out Post",
+    "addr:postcode": "788001",
+    "addr:state": "Assam",
+    "amenity": "clinic",
+    "name": "R . E. Nursing Home and Diagnostic",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6913293258,
+  "lat": 24.8259318,
+  "lon": 92.8016491,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Tulapatty",
+    "addr:postcode": "788001",
+    "addr:state": "Assam",
+    "amenity": "clinic",
+    "name": "Kay Cee Clinic and Nursing Home",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6913293263,
+  "lat": 24.8290300,
+  "lon": 92.7930070,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Lions Enclave, Cachar",
+    "addr:postcode": "788001",
+    "addr:state": "Assam",
+    "amenity": "hospital",
+    "name": "Lions Eye Hospital, Cachar",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6913293268,
+  "lat": 24.8078658,
+  "lon": 92.7950697,
+  "tags": {
+    "source": "OpenGovernmentData",
+    "addr:district": "Cachar",
+    "addr:full": "N. S Avenue",
+    "addr:postcode": "788005",
+    "addr:state": "Assam",
+    "amenity": "hospital",
+    "name": "Life Line Hospital, Cachar"
+  }
+},
+{
+  "type": "node",
+  "id": 7150731794,
+  "lat": 24.8242490,
+  "lon": 92.6621686,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Salchapra Karimganj Road, Salchapra, Near Salchapra Police Out Post",
+    "addr:postcode": "788801",
+    "addr:state": "Assam",
+    "addr:subdistrict": "Silchar",
+    "amenity": "hospital",
+    "name": "Salchapra Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 7150731800,
+  "lat": 24.8699510,
+  "lon": 92.6966173,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Gonirgram Part-IV",
+    "addr:postcode": "788025",
+    "addr:state": "Assam",
+    "addr:subdistrict": "Katigora",
+    "amenity": "clinic",
+    "health_facility:type": "dispensary",
+    "healthcare": "centre",
+    "name": "State Dispensary, Gonirgram",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 7150731897,
+  "lat": 24.9447080,
+  "lon": 92.9287470,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Salganga to Nagadoom Street Via Thaligram, Thaligram Basti East, Rajani Govt Jr. Basic School",
+    "addr:postcode": "788031",
+    "addr:state": "Assam",
+    "addr:subdistrict": "Udarbond",
+    "amenity": "hospital",
+    "name": "Thaligram Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 7540578842,
+  "lat": 24.8193580,
+  "lon": 92.7957030,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Opp. Iskcon Mandir, Ambicapatty, Silchar",
+    "addr:postcode": "788004",
+    "addr:state": "Assam",
+    "amenity": "clinic",
+    "name": "Skin Care Clinic, Silchar",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7540578848,
+  "lat": 24.8109641,
+  "lon": 92.7974973,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Mizoram Road, Near Jalada Sundari Medico, Kanakpur",
+    "addr:postcode": "788005",
+    "addr:state": "Assam",
+    "amenity": "clinic",
+    "name": "Clinicare Diagnostic Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7540578851,
+  "lat": 24.8064948,
+  "lon": 92.7999839,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Sonai Road, Silchar",
+    "addr:postcode": "788001",
+    "addr:state": "Assam",
+    "amenity": "clinic",
+    "name": "Cure Up Physiotherapy Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7540578864,
+  "lat": 24.8159935,
+  "lon": 92.8006222,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Kanakpur, Silchar",
+    "addr:postcode": "788004",
+    "addr:state": "Assam",
+    "amenity": "clinic",
+    "name": "Dr. Nandi Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7540578919,
+  "lat": 24.7530205,
+  "lon": 92.8358436,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Sonabarighat",
+    "addr:postcode": "788013",
+    "addr:state": "Assam",
+    "amenity": "clinic",
+    "name": "Chiranjib Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7540578942,
+  "lat": 24.8235287,
+  "lon": 92.7975197,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Shillong Patty, Nazirpatty, Ambicapatty, Silchar",
+    "addr:postcode": "788007",
+    "addr:state": "Assam",
+    "amenity": "clinic",
+    "name": "Choudhury Eye Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7540578953,
+  "lat": 24.8190110,
+  "lon": 92.7872110,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Vivekananda Road, Silchar",
+    "addr:postcode": "788007",
+    "addr:state": "Assam",
+    "amenity": "clinic",
+    "name": "Binode Doctor's Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7540578957,
+  "lat": 24.7972471,
+  "lon": 92.7924278,
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Birbal Bazar, Silchar",
+    "addr:postcode": "788015",
+    "addr:state": "Assam",
+    "amenity": "clinic",
+    "name": "Heart Care",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "way",
+  "id": 388101403,
+  "center": {
+    "lat": 24.8182064,
+    "lon": 92.7980362
+  },
+  "tags": {
+    "amenity": "hospital",
+    "name": "Silchar Civil Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 388929567,
+  "center": {
+    "lat": 24.7753495,
+    "lon": 92.7976397
+  },
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Silchar Medical College, Ghungoor, Silchar",
+    "addr:postcode": "788014",
+    "addr:state": "Assam",
+    "amenity": "hospital",
+    "contact:phone": "3842229110",
+    "email": "smc-asm@nic.in",
+    "name": "Silchar Medical College and Hospital",
+    "operator:type": "government",
+    "source": "OpenGovernmentData",
+    "website": "www.smcassam.gov.in/",
+    "wikidata": "Q7514305"
+  }
+},
+{
+  "type": "way",
+  "id": 388929569,
+  "center": {
+    "lat": 24.7888107,
+    "lon": 92.7973903
+  },
+  "tags": {
+    "amenity": "hospital",
+    "name": "Silchar Cancer Hopspital"
+  }
+},
+{
+  "type": "way",
+  "id": 388932225,
+  "center": {
+    "lat": 24.8367344,
+    "lon": 92.8021469
+  },
+  "tags": {
+    "addr:district": "Cachar",
+    "addr:full": "Itkhola",
+    "addr:postcode": "788002",
+    "addr:state": "Assam",
+    "amenity": "hospital",
+    "name": "Mediland Hospital and Research Centre",
+    "source": "OpenGovernmentData"
+  }
+}
+
+  ]
+}
