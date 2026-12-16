@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import torch
 import torch.nn as nn
-from torch.utils.data import DataLoader
+from torch.utils.data import ConcatDataset, DataLoader
 
 from cnn_model import (
     get_model,
@@ -32,7 +32,7 @@ from cnn_model import (
     MaskedFocalTverskyLoss,
     ConfusionMatrixTracker,
 )
-from sen1floods11 import Sen1Floods11Dataset, download_sen1floods11
+from sen1floods11 import ChipFolderDataset, Sen1Floods11Dataset, download_sen1floods11
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, for common/
 from common.runinfo import runinfo  # noqa: E402
@@ -99,6 +99,13 @@ def main():
     parser.add_argument("--ft-gamma", type=float, default=1.33,
                         help="focal Tversky exponent: loss = (1 - TI) ** gamma. 1.33 is what the "
                              "submitted model used; 0.75 is the value in Abraham & Khan (2019)")
+    parser.add_argument("--init", default=None,
+                        help="Start from these weights (a best_model.pth) with a fresh optimiser: fine-tuning")
+    parser.add_argument("--ne-chips", default=None,
+                        help="build_ne_chips.py output folder: adds its train/val chips (North-East India) "
+                             "and scores its test split (2022) at the end")
+    parser.add_argument("--ne-repeat", type=int, default=1,
+                        help="list the North-East train chips this many times per epoch")
     parser.add_argument("--resume", default=None,
                         help="Resume from a last.pt written by an earlier run (use the same --epochs)")
     args = parser.parse_args()
@@ -134,6 +141,13 @@ def main():
         data_dir=args.data_dir, split="test", in_channels=args.in_channels,
         include_perm=False, augment=False
     )
+
+    if args.ne_chips:
+        ne_train = ChipFolderDataset(args.ne_chips, "train", args.in_channels, augment=True)
+        ne_val = ChipFolderDataset(args.ne_chips, "val", args.in_channels)
+        print(f"  North-East chips: {len(ne_train)} train (x{args.ne_repeat}), {len(ne_val)} val")
+        train_ds = ConcatDataset([train_ds] + [ne_train] * args.ne_repeat)
+        val_ds = ConcatDataset([val_ds, ne_val])
 
     if len(train_ds) == 0:
         print(f"[Error] No training chips found in {args.data_dir}. Please run with `--download` flag.", file=sys.stderr)
@@ -190,6 +204,10 @@ def main():
     }
 
     start_epoch = 1
+    if args.init and not args.resume:
+        init = torch.load(args.init, map_location=device, weights_only=False)
+        model.load_state_dict(init.get("model_state_dict", init))
+        print(f"\nInitialised from {args.init}")
     if args.resume:
         state = torch.load(args.resume, map_location=device, weights_only=False)
         model.load_state_dict(state["model_state_dict"])
@@ -323,6 +341,16 @@ def main():
             f.write("chip,region,tp,fp,fn,tn\n")
             for c in chips:
                 f.write(f"{c['chip']},{c['region']},{c['tp']},{c['fp']},{c['fn']},{c['tn']}\n")
+    if args.ne_chips:
+        ne_test = ChipFolderDataset(args.ne_chips, "test", args.in_channels)
+        if len(ne_test):
+            _, m = evaluate(model, DataLoader(ne_test, batch_size=args.batch_size, num_workers=args.workers),
+                            criterion, device)
+            split_scores["ne_test"] = {k: (float(v) if isinstance(v, (float, np.floating)) else int(v))
+                                       for k, v in m.items() if isinstance(v, (int, float, np.integer, np.floating))}
+            split_scores["ne_test"]["n_chips"] = len(ne_test)
+            print(f"  [ne_test] {len(ne_test)} chips (2022, GFM labels): pooled IoU {m['iou'] * 100:.2f}%, "
+                  f"precision {m['precision'] * 100:.2f}%, recall {m['recall'] * 100:.2f}%")
     with open(os.path.join(args.output_dir, "test_results.json"), "w") as f:
         json.dump({"best_epoch": best_checkpoint.get("epoch"),
                    "best_val_iou": best_val_iou, "test_loss": test_loss,

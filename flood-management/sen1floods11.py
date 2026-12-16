@@ -275,17 +275,18 @@ class Sen1Floods11Dataset(Dataset):
     def __len__(self) -> int:
         return len(self.samples)
 
-    def __getitem__(self, idx: int):
-        s1_path, label_path = self.samples[idx]
-
-        # Read S1 GeoTIFF (Band 1: VV, Band 2: VH)
+    def _read(self, s1_path: str, label_path: str):
+        """-> vv, vh (dB or linear, float32) and label (1 water, 0 dry, -1 ignore)."""
         with rasterio.open(s1_path) as ds:
             vv = ds.read(1).astype(np.float32)
             vh = ds.read(2).astype(np.float32)
-
-        # Read Label GeoTIFF (1 = water, 0 = dry, -1 = ignore)
         with rasterio.open(label_path) as ds:
             lbl = ds.read(1).astype(np.float32)
+        return vv, vh, lbl
+
+    def __getitem__(self, idx: int):
+        s1_path, label_path = self.samples[idx]
+        vv, vh, lbl = self._read(s1_path, label_path)
 
         # Align shapes if s1 and label differ slightly
         if vv.shape != lbl.shape:
@@ -349,6 +350,37 @@ class Sen1Floods11Dataset(Dataset):
             torch.from_numpy(y).unsqueeze(0).float(),
             torch.from_numpy(valid_mask).unsqueeze(0).float(),
         )
+
+
+class ChipFolderDataset(Sen1Floods11Dataset):
+    """Chips written by build_ne_chips.py: ROOT/<part>/{S1,Label}/<id>.tif listed in
+    ROOT/<part>/splits/<split>.csv (ROOT itself may be one part). VV/VH are int16 dB * 100
+    with nodata -32768; labels are 1 water, 0 dry, -1 ignore. Same normalisation, input
+    channels and augmentation as Sen1Floods11Dataset."""
+
+    def __init__(self, root: str, split: str = "train", in_channels: int = 2, augment: bool = False):
+        Dataset.__init__(self)
+        self.data_dir, self.split, self.in_channels, self.augment = root, split, in_channels, augment
+        self.samples = []
+        parts = [root] + sorted(os.path.join(root, d) for d in os.listdir(root)
+                                if os.path.isdir(os.path.join(root, d, "splits")))
+        for part in parts:
+            csv_path = os.path.join(part, "splits", f"{split}.csv")
+            if os.path.exists(csv_path):
+                for s1_f, lbl_f in parse_split_csv(csv_path):
+                    s1_p, lbl_p = os.path.join(part, s1_f), os.path.join(part, lbl_f)
+                    if os.path.exists(s1_p) and os.path.exists(lbl_p):
+                        self.samples.append((s1_p, lbl_p))
+
+    def _read(self, s1_path: str, label_path: str):
+        with rasterio.open(s1_path) as ds:
+            raw = ds.read().astype(np.float32)
+        raw[raw == -32768] = np.nan
+        vv, vh = raw[0] / 100.0, raw[1] / 100.0
+        with rasterio.open(label_path) as ds:
+            lbl = ds.read(1).astype(np.float32)
+        lbl[~np.isfinite(vv) | ~np.isfinite(vh)] = -1
+        return vv, vh, lbl
 
 
 # ---------------------------------------------------------------------------
