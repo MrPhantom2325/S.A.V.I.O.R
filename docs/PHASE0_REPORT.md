@@ -84,6 +84,6 @@ All runs on CPU, macOS (Apple silicon), Python 3.12.12, torch 2.15.0.
 3. **Pushing the branch and tags.** `origin` is SSH and this Mac's key is rejected, so push over HTTPS:
 
 ```bash
-git push -u https://github.com/MrPhantom2325/S.A.V.I.O.R..git resubmission-v2
-git push https://github.com/MrPhantom2325/S.A.V.I.O.R..git paper-v1-submitted archive/test-accuracy archive/flood-management-uav archive/landslide-management
+git push -u https://github.com/MrPhantom2325/S.A.V.I.O.R.git resubmission-v2
+git push https://github.com/MrPhantom2325/S.A.V.I.O.R.git paper-v1-submitted archive/test-accuracy archive/flood-management-uav archive/landslide-management
 ```

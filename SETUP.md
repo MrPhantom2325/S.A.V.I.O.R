@@ -10,7 +10,7 @@ Tested with Node 26 and Python 3.9 on macOS.
 ## 1. Clone
 
 ```bash
-git clone https://github.com/MrPhantom2325/S.A.V.I.O.R..git savior
+git clone https://github.com/MrPhantom2325/S.A.V.I.O.R.git savior
 cd savior
 git checkout feature/story-page
 ```
@@ -21,7 +21,7 @@ The website and the live API do **not** need these. Download them only to run or
 models, or to rebuild the story data.
 
 ```bash
-gh release download assets-v1 --repo MrPhantom2325/S.A.V.I.O.R. --dir .release
+gh release download assets-v1 --repo MrPhantom2325/S.A.V.I.O.R --dir .release
 mv .release/best_model.pth .release/final_model.pth flood-management/
 unzip -o .release/landslide-checkpoints.zip -d landslide-management-landsat-col-2/
 unzip -o .release/story-cache.zip -d story/
