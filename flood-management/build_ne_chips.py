@@ -128,6 +128,10 @@ class Scene:
         self.safe = fetch_s1_pc.fetch(scene_id, cache, remote=True)
         lines, pixels, lats, lons = geocode.parse_geolocation_grid(geocode.find_annotation_xml(self.safe))
         self.il, self.ip = geocode.build_inverse_interpolator(lines, pixels, lats, lons)
+        # scene footprint from the geolocation grid: candidate chip centres are drawn inside it
+        # (a GFM tile is 300 km and mostly outside one 250 km-wide, ~170 km-long GRD slice)
+        self.ll = np.column_stack([np.asarray(lons, float).ravel(), np.asarray(lats, float).ravel()])
+        self.bbox = (self.ll[:, 0].min(), self.ll[:, 1].min(), self.ll[:, 0].max(), self.ll[:, 1].max())
         with rasterio.open(find_polarization_files(self.safe, "vv")[0]) as ds:
             self.H, self.W = ds.height, ds.width
 
@@ -173,7 +177,7 @@ def main():
     ap.add_argument("--max-scenes-per-year", type=int, default=12,
                     help="per year and region for the monsoon; the dry season gets a third")
     ap.add_argument("--per-scene", type=int, default=8, help="chips kept per scene")
-    ap.add_argument("--tries", type=int, default=40, help="candidate centres tried per scene")
+    ap.add_argument("--tries", type=int, default=120, help="candidate centres tried per scene")
     ap.add_argument("--val-share", type=float, default=0.1)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true", help="list scenes only")
@@ -230,12 +234,16 @@ def main():
                     for _ in range(args.tries):
                         if kept >= args.per_scene:
                             break
-                        it = rng.choice(by_time[t])
-                        ib = it["bbox"]
-                        if max(ib[0], rbb[0]) >= min(ib[2], rbb[2]) or max(ib[1], rbb[1]) >= min(ib[3], rbb[3]):
+                        sb = sc.bbox
+                        box = (max(sb[0], rbb[0]), max(sb[1], rbb[1]), min(sb[2], rbb[2]), min(sb[3], rbb[3]))
+                        if box[0] >= box[2] or box[1] >= box[3]:
+                            break                                # scene does not reach the region
+                        lo, la = rng.uniform(box[0], box[2]), rng.uniform(box[1], box[3])
+                        cover = [i for i in by_time[t] if i["bbox"][0] <= lo <= i["bbox"][2]
+                                 and i["bbox"][1] <= la <= i["bbox"][3]]
+                        if not cover:
                             continue
-                        lo = rng.uniform(max(ib[0], rbb[0]), min(ib[2], rbb[2]))
-                        la = rng.uniform(max(ib[1], rbb[1]), min(ib[3], rbb[3]))
+                        it = cover[0]
                         bb, res_lat, res_lon = chip_bbox(lo, la)
                         if overlaps(bb, CASE_STUDY) or not inside(bb, rbb):
                             continue
