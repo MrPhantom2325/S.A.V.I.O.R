@@ -1,0 +1,20 @@
+{
+  "key": "sar_assam_2024_ne",
+  "router": "risk_aware",
+  "zones_csv": "results/flood/phase1d/fabdem/uncertain_routing_sar_assam_2024_ne_fabdem_zones.csv",
+  "population": "Meta/CIESIN HRSL (hrsl_general-latest), 30 m",
+  "people_in_box": 707632,
+  "people_on_flooded_ground_in_box": 35000,
+  "wet_layers": [
+    "disaster_map_geo.tif",
+    "urban_flood_assam2024.tif"
+  ],
+  "people_in_zones": 16243,
+  "expected_people_without_safe_route": 457,
+  "people_in_cut_off_zones": 381,
+  "top5_kept_by": {
+    "rank_people_only": 2,
+    "rank_access_only": 4,
+    "rank_app_severity": 2
+  }
+}

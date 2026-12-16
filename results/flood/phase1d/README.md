@@ -59,3 +59,27 @@ route the zones where the single map's route is a gamble (Chandrapur x2 80% fail
 SE sector 80%, Amjurghat 42% under depth_aware) and finds routes for the two Gonirgram
 Part-IV zones the depth-only router calls cut off (7% and 4.5% failing). The gain comes from
 blocking on P(depth > 250 cm) > tau; lambda still changes nothing (0-5 identical).
+
+## Where to send relief first (`relief/`, `paper/flood/analysis/relief_priority.py`)
+Priority = people on flooded ground in the zone (HRSL 30 m population x flooded share of each
+cell, flood map + town layer; each cell counted once) x p_strand (1 if the uncertainty-aware
+router finds no safe route on FABDEM, else its route failure share).
+
+| | Silchar 2022 | Assam 2024 |
+|---|---|---|
+| people on flooded ground in the box | 404,172 | 35,000 |
+| ... in flood zones | 391,302 | 16,243 |
+| in zones with no safe route | 287,083 | 381 |
+| expected people without a safe way out | 290,088 | 457 |
+| top-5 zones also top-5 by people alone / access alone / app severity tier | 4 / 4 / 2 | 2 / 4 / 2 |
+
+Silchar top five: E sector (186,581 people, cut off), Alambag (91,275, cut off), SW sector,
+Amjurghat (41,512, routed, 7% failing), Chandrapur. The app's severity tiers (depth and area
+only) agree on 2 of the 5; Chandrapur ranks 19th there.
+
+Cross-check against ASDMA (circle totals, no camp locations are published):
+- Silchar: ASDMA reported 725,306 people affected in Silchar circle on 29 June 2022; the circle
+  is larger than our 30 x 28 km box. Same order as our 404,172 on flooded ground.
+- Assam: our people on flooded ground split 22,653 north bank / 12,348 south bank. ASDMA on
+  7 July 2024: Tezpur circle (north) 0 affected, Kaliabor circle (south) 53,010 with 8 camps.
+  The north bank disagrees, as in the earlier ASDMA check.

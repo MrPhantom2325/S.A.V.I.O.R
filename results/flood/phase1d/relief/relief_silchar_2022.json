@@ -1,0 +1,20 @@
+{
+  "key": "sar_silchar_2022_ne",
+  "router": "risk_aware",
+  "zones_csv": "results/flood/phase1d/fabdem/uncertain_routing_sar_silchar_2022_ne_fabdem_zones.csv",
+  "population": "Meta/CIESIN HRSL (hrsl_general-latest), 30 m",
+  "people_in_box": 888273,
+  "people_on_flooded_ground_in_box": 404172,
+  "wet_layers": [
+    "disaster_map_geo.tif",
+    "urban_flood_silchar2022.tif"
+  ],
+  "people_in_zones": 391302,
+  "expected_people_without_safe_route": 290088,
+  "people_in_cut_off_zones": 287083,
+  "top5_kept_by": {
+    "rank_people_only": 4,
+    "rank_access_only": 4,
+    "rank_app_severity": 2
+  }
+}
