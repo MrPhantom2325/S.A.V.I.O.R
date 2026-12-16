@@ -78,3 +78,7 @@ flood-management/data/sen1floods11/
 flood-management/data/ne_chips/
 flood-management/data/ne_chips_v1/
 flood-management/data/ne_chips_v1.zip
+
+# result maps and the maps the analyses read (small, losslessly compressed GeoTIFFs)
+!results/**/
+!results/**/*.tif
