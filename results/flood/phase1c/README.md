@@ -44,3 +44,23 @@ Assam 2024 NE map, risk_aware with lambda 0, 1, 5, 10, 20, 50, 100: failure shar
 on these maps P(wet) is near 0 or 1 (mean 0.95 on wet pixels), so it adds a cost to wet roads
 that the depth term already adds, and the network offers no drier alternative routes.
 The uncertainty acts only through the tau block.
+
+## Terrain-height (DEM) error (`dem_error/`, Mac)
+Each depth sample also gets its own DEM error: Gaussian, standard deviation sigma, correlated
+over 500 m (`--dem-sigma-m`, `--dem-corr-m`; `uncertain_routing.dem_error_field`). NE maps only.
+Failure share on zones all four routers reach:
+
+| event, sigma | zones | shortest | depth_aware | expected | risk_aware | risk_aware cut off |
+|---|---|---|---|---|---|---|
+| Assam, 0 m | 7 | 22.3% | 2.4% | 4.4% | 4.4% | 8 |
+| Assam, 1 m | 8 | 19.8% | 3.3% | 4.2% | 3.4% | 8 |
+| Assam, 2 m | 8 | 19.9% | 3.4% | 4.6% | 3.7% | 8 |
+| Assam, 4 m | 8 | 20.7% | 4.8% | 5.9% | 5.0% | 8 |
+| Silchar, 0 m | 6 | 42.1% | 11.7% | 11.7% | 11.7% | 16 |
+| Silchar, 1 m | 4 | 50.9% | 6.2% | 6.6% | 6.6% | 18 |
+| Silchar, 2 m | 4 | 52.2% | 8.3% | 8.5% | 8.5% | 18 |
+| Silchar, 4 m | 4 | 55.9% | 13.3% | 13.8% | 12.6% | 18 |
+
+Depth-aware routing keeps its 4-8x advantage over shortest path at every sigma; the
+uncertainty-aware router is level with it. lambda still does nothing except at 4 m on Silchar
+(14.7% at lambda 0 vs 12.6% at lambda 1). tau keeps working as the safety-vs-reach dial.
