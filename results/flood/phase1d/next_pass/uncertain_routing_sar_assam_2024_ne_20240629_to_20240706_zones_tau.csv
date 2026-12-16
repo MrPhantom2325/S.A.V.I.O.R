@@ -1,0 +1,18 @@
+tau,zone,name,cluster,tier,area_km2,mean_depth_cm,lon,lat,router,status,route_km,wet_km_mean,deep_km_mean,fail_share,reachable_share
+0.2,0,Silghat,,,,,92.95023,26.59696,risk_aware@0.2,routed,3.4483,0.7461,0.1984,0.0,1.0
+0.2,1,Tezpur,,,,,92.76831,26.6234,risk_aware@0.2,routed,3.513,1.0058,0.6326,0.77,0.25
+0.2,2,Porua Chariali,,,,,92.80081,26.6593,risk_aware@0.2,routed,3.0909,1.0357,0.4799,0.015,1.0
+0.2,3,W sector,,,,,92.73789,26.6481,risk_aware@0.2,routed,1.1375,0.443,0.1856,0.04,0.965
+0.2,4,NE sector,,,,,92.99474,26.69328,risk_aware@0.2,routed,3.7176,0.9214,0.0665,0.0,1.0
+0.2,5,Batamari,,,,,92.83116,26.62864,risk_aware@0.2,routed,9.0565,1.5139,0.1893,0.015,1.0
+0.2,6,Kaliabor,,,,,92.94544,26.53357,risk_aware@0.2,routed,1.2927,0.103,0.0,0.0,1.0
+0.2,7,SE sector,,,,,92.98411,26.55612,risk_aware@0.2,routed,4.3279,0.1393,0.0014,0.0,1.0
+0.2,8,E sector,,,,,93.00806,26.68032,risk_aware@0.2,routed,7.1603,1.7752,0.1213,0.0,1.0
+0.2,9,Panpur,,,,,92.934,26.66698,risk_aware@0.2,routed,14.6718,1.554,0.1779,0.0,1.0
+0.2,10,S sector,,,,,92.86877,26.57546,risk_aware@0.2,cut_off,,,,,1.0
+0.2,11,N sector,,,,,92.85157,26.7548,risk_aware@0.2,routed,1.7682,0.3236,0.006,0.0,1.0
+0.2,12,E sector,,,,,92.99991,26.58458,risk_aware@0.2,routed,3.016,1.1138,0.2318,0.025,0.975
+0.2,13,Batamari,,,,,92.86102,26.63316,risk_aware@0.2,routed,11.9533,3.1476,0.7048,0.225,1.0
+0.2,14,E sector,,,,,92.9917,26.60163,risk_aware@0.2,routed,3.2448,0.8822,0.1211,0.135,0.865
+0.2,15,Batamari,,,,,92.85936,26.65249,risk_aware@0.2,routed,14.1644,0.385,0.0044,0.0,1.0
+0.2,16,Silghat,,,,,92.90655,26.58812,risk_aware@0.2,routed,4.259,0.8697,0.0026,0.0,1.0

@@ -67,6 +67,19 @@ def read_on_grid(path, bbox, like_shape=None, resampling="nearest"):
     return arr, tr
 
 
+def read_prob(path, bbox, like_shape=None):
+    """Flood probability in [0, 1]. uint8 files are the Colab prob_u8 format (p x 250, 255 = no data)."""
+    import rasterio
+    with rasterio.open(path) as ds:
+        u8 = ds.dtypes[0] == "uint8"
+    arr, tr = read_on_grid(path, bbox, like_shape=like_shape, resampling="nearest" if u8 else "bilinear")
+    arr = arr.astype(np.float64)
+    if u8:
+        arr[arr == 255] = np.nan
+        arr /= 250.0
+    return np.clip(np.nan_to_num(arr, nan=0.0), 0.0, 1.0), tr
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--prob", required=True)
@@ -106,8 +119,7 @@ def main(argv=None):
 
     meta = sar_scenes._load(args.key)[1]
     bbox = tuple(meta["bbox"])
-    prob, tr = read_on_grid(args.prob, bbox, resampling="bilinear")
-    prob = np.clip(np.nan_to_num(prob.astype(np.float64), nan=0.0), 0.0, 1.0)
+    prob, tr = read_prob(args.prob, bbox)
     perm = np.zeros(prob.shape, bool)
     if args.perm:
         cls, _ = read_on_grid(args.perm, bbox, like_shape=prob.shape)
@@ -118,8 +130,7 @@ def main(argv=None):
         u, _ = read_on_grid(args.urban, bbox, like_shape=prob.shape)
         urban = u == 1
     if args.eval_prob:
-        prob_eval, _ = read_on_grid(args.eval_prob, bbox, like_shape=prob.shape, resampling="bilinear")
-        prob_eval = np.clip(np.nan_to_num(prob_eval.astype(np.float64), nan=0.0), 0.0, 1.0)
+        prob_eval, _ = read_prob(args.eval_prob, bbox, like_shape=prob.shape)
     lat_c = (bbox[1] + bbox[3]) / 2
     px_m = (abs(tr.a) * sar_scenes._M_PER_DEG * math.cos(math.radians(lat_c))
             + abs(tr.e) * sar_scenes._M_PER_DEG) / 2

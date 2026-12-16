@@ -1,0 +1,23 @@
+tau,zone,name,cluster,tier,area_km2,mean_depth_cm,lon,lat,router,status,route_km,wet_km_mean,deep_km_mean,fail_share,reachable_share
+0.2,0,SW sector,,,,,92.76367,24.75765,risk_aware@0.2,routed,6.6678,1.3716,0.1824,0.04,0.96
+0.2,1,E sector,,,,,92.79265,24.87305,risk_aware@0.2,cut_off,,,,,0.92
+0.2,2,Daramkhal,,,,,92.78058,24.70566,risk_aware@0.2,routed,2.8985,0.7557,0.1753,0.055,0.99
+0.2,3,Alambag,,,,,92.69625,24.83664,risk_aware@0.2,cut_off,,,,,0.195
+0.2,4,Chandrapur,,,,,92.90803,24.79585,risk_aware@0.2,routed,6.6097,1.1168,0.2868,0.03,1.0
+0.2,5,Amjurghat,,,,,92.91506,24.74109,risk_aware@0.2,routed,5.248,1.7466,0.368,0.08,1.0
+0.2,6,Alambag,,,,,92.66851,24.76879,risk_aware@0.2,cut_off,,,,,0.95
+0.2,7,SW sector,,,,,92.66229,24.73062,risk_aware@0.2,routed,20.4457,6.807,1.6079,0.15,0.94
+0.2,8,Lamargaon,,,,,92.84891,24.70802,risk_aware@0.2,routed,6.0462,0.1932,0.0133,0.0,1.0
+0.2,9,Niz Fulabri Part-III,,,,,92.65307,24.83762,risk_aware@0.2,cut_off,,,,,0.1
+0.2,10,Jhapirband,,,,,92.87428,24.89763,risk_aware@0.2,routed,6.3587,0.7609,0.182,0.06,0.98
+0.2,11,SE sector,,,,,92.89634,24.76986,risk_aware@0.2,routed,10.4079,2.8112,1.1015,0.03,0.995
+0.2,12,Gonirgram Part-IV,,,,,92.70553,24.87335,risk_aware@0.2,cut_off,,,,,0.68
+0.2,13,SE sector,,,,,92.82371,24.79363,risk_aware@0.2,routed,7.8141,4.226,1.9375,0.325,0.725
+0.2,14,Sonabarighat,,,,,92.84917,24.73531,risk_aware@0.2,routed,8.8734,0.3101,0.0061,0.0,1.0
+0.2,15,E sector,,,,,92.84122,24.81774,risk_aware@0.2,cut_off,,,,,0.975
+0.2,16,Debpara,,,,,92.8422,24.82938,risk_aware@0.2,routed,11.811,1.4294,0.0887,0.0,1.0
+0.2,17,Sonbaraghat,,,,,92.82468,24.78059,risk_aware@0.2,routed,5.5256,0.6417,0.0951,0.0,1.0
+0.2,18,Chandrapur,,,,,92.94197,24.8143,risk_aware@0.2,routed,9.1445,1.9162,0.6579,0.415,1.0
+0.2,19,Machhughat,,,,,92.77412,24.84862,risk_aware@0.2,routed,6.8183,1.5344,0.1421,0.02,1.0
+0.2,20,Gonirgram Part-IV,,,,,92.72122,24.86938,risk_aware@0.2,cut_off,,,,,0.715
+0.2,21,Khelma,,,,,92.75528,24.83607,risk_aware@0.2,routed,3.2878,0.9687,0.1051,0.02,1.0

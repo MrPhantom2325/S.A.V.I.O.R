@@ -225,3 +225,26 @@ Town-to-hospital test (234 starts): with the town layer, ours is stuck 0.9% [0.5
 [3.4, 8.0] without it; depth-only 2.0% vs 6.5%.
 
 Figure: `bootstrap/reach_vs_stuck.png`.
+
+### Next-pass test (`next_pass/`, `next_pass_summary.py`)
+Routes planned on one Sentinel-1 pass (its flood probability and its own permanent water), then
+scored on 200 flood maps drawn from the NEXT real pass: 7 pairs for Silchar 2022 (4 Jun - 22 Jul),
+8 for Assam 2024 (17 Jun - 30 Jul). Inputs: `results/flood/inputs/passes/` (Phase 1e maps on each
+event's grid, prob stored as p x 250 in uint8). 95% intervals resample zones (each zone with all
+its pairs), 2,000 times. tau 0.2 was fixed from the single-scene curve before this test.
+
+| pooled, 15 pairs, 39 zones | reached | stuck |
+|---|---|---|
+| shortest | 73.3% | 26.7% |
+| depth-only | 72.7% | 12.2% |
+| expected depth | 78.6% | 12.8% |
+| ours, tau 0.1 | 71.8% | 9.2% |
+| ours, tau 0.2 | 74.9% | 9.5% |
+
+Ours minus depth-only: Silchar tau 0.2 reached **+5.0 [+1.5, +8.8]** and stuck **-5.0 [-8.7, -1.5]**
+(better on both); tau 0.1 stuck -5.6 [-9.1, -2.5], reached -0.2 [-3.8, +3.5]. Pooled tau 0.2:
+stuck -2.6 [-4.9, -0.7], reached +2.3 [-0.3, +4.8]. Ours minus shortest: stuck -17.6 [-27, -9.5]
+pooled, -25.8 [-40, -13] Silchar. Expected-depth reaches a few more zones than ours but gets stuck
+more (ours tau 0.2 minus expected: stuck -3.3 [-5.2, -1.5]). Assam: the depth-based routers tie.
+Planning on yesterday's map costs safety: Silchar ours stuck 16% on the next pass vs 0.8% on the
+same pass, which argues for re-planning at every pass.

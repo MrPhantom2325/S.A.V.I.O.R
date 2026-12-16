@@ -1,0 +1,23 @@
+tau,zone,name,cluster,tier,area_km2,mean_depth_cm,lon,lat,router,status,route_km,wet_km_mean,deep_km_mean,fail_share,reachable_share
+0.2,0,SW sector,,,,,92.76367,24.75765,risk_aware@0.2,routed,6.6678,1.3397,0.159,0.035,0.965
+0.2,1,E sector,,,,,92.79265,24.87305,risk_aware@0.2,routed,16.5144,2.9673,1.1419,0.875,0.145
+0.2,2,Daramkhal,,,,,92.78058,24.70566,risk_aware@0.2,routed,2.8985,1.3579,0.5388,0.39,0.61
+0.2,3,Alambag,,,,,92.69625,24.83664,risk_aware@0.2,cut_off,,,,,0.0
+0.2,4,Chandrapur,,,,,92.90803,24.79585,risk_aware@0.2,routed,6.6097,0.9459,0.2908,0.135,0.925
+0.2,5,Amjurghat,,,,,92.91506,24.74109,risk_aware@0.2,routed,3.9159,1.1831,0.367,0.155,1.0
+0.2,6,Alambag,,,,,92.66851,24.76879,risk_aware@0.2,routed,13.014,7.3989,4.5202,1.0,0.115
+0.2,7,SW sector,,,,,92.66229,24.73062,risk_aware@0.2,routed,19.7875,10.916,5.5022,1.0,0.34
+0.2,8,Lamargaon,,,,,92.84891,24.70802,risk_aware@0.2,routed,6.0462,0.3005,0.0242,0.0,1.0
+0.2,9,Niz Fulabri Part-III,,,,,92.65307,24.83762,risk_aware@0.2,cut_off,,,,,0.07
+0.2,10,Jhapirband,,,,,92.87428,24.89763,risk_aware@0.2,routed,6.3684,0.9149,0.2843,0.105,0.96
+0.2,11,SE sector,,,,,92.89634,24.76986,risk_aware@0.2,routed,10.4079,1.8435,0.4611,0.12,0.985
+0.2,12,Gonirgram Part-IV,,,,,92.70553,24.87335,risk_aware@0.2,cut_off,,,,,0.995
+0.2,13,SE sector,,,,,92.82371,24.79363,risk_aware@0.2,routed,7.9276,3.0789,0.6503,0.03,0.99
+0.2,14,Sonabarighat,,,,,92.84917,24.73531,risk_aware@0.2,routed,6.0429,0.711,0.1561,0.025,1.0
+0.2,15,E sector,,,,,92.84122,24.81774,risk_aware@0.2,routed,11.2446,1.271,0.2615,0.015,1.0
+0.2,16,Debpara,,,,,92.8422,24.82938,risk_aware@0.2,routed,11.8564,2.3547,0.6668,0.015,1.0
+0.2,17,Sonbaraghat,,,,,92.82468,24.78059,risk_aware@0.2,routed,5.5256,0.7632,0.1111,0.0,1.0
+0.2,18,Chandrapur,,,,,92.94197,24.8143,risk_aware@0.2,routed,14.3244,1.1204,0.1235,0.02,1.0
+0.2,19,Machhughat,,,,,92.77412,24.84862,risk_aware@0.2,routed,6.8046,1.0241,0.3045,0.125,1.0
+0.2,20,Gonirgram Part-IV,,,,,92.72122,24.86938,risk_aware@0.2,cut_off,,,,,0.995
+0.2,21,Khelma,,,,,92.75528,24.83607,risk_aware@0.2,routed,3.2878,0.416,0.1415,0.045,1.0
