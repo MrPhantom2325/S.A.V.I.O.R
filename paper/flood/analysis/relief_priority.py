@@ -55,8 +55,9 @@ def wet_fraction(paths_and_classes, shape, tr, crs="EPSG:4326"):
     return np.clip(frac, 0.0, 1.0)
 
 
-def zone_population(features, bbox, pop_path=HRSL, wet=()):
-    """People on flooded ground in each zone polygon; also total people in the box."""
+def zone_population(features, bbox, pop_path=HRSL, wet=(), cant_judge=()):
+    """People on flooded ground in each zone polygon; also total people in the box, people on
+    flooded ground in the box, and people on flood the radar cannot judge (canopy_check.py)."""
     import rasterio
     from rasterio.features import rasterize
     from rasterio.windows import from_bounds, transform as wtransform
@@ -70,7 +71,8 @@ def zone_population(features, bbox, pop_path=HRSL, wet=()):
     ids = rasterize([(f["geometry"], i + 1) for i, f in enumerate(features)], out_shape=pop.shape,
                     transform=tr, fill=0, dtype="int32")
     out = [float(exposed[ids == i + 1].sum()) for i in range(len(features))]
-    return out, float(pop.sum()), float(exposed.sum())
+    unsure = float((pop * wet_fraction(cant_judge, pop.shape, tr, crs)).sum()) if cant_judge else None
+    return out, float(pop.sum()), float(exposed.sum()), unsure
 
 
 def rank(values):
@@ -98,7 +100,8 @@ def main(argv=None):
     res = app.run_flood(args.key, 0.0, 42, 400.0, 8, 0.65)
     feats = [f for f in res["zones"]["features"] if f["properties"].get("hazard", "flood") == "flood"]
     wet = ([(args.flood_map, (1,))] if args.flood_map else []) + ([(args.urban, (1,))] if args.urban else [])
-    people, box_people, box_exposed = zone_population(feats, tuple(meta["bbox"]), args.pop, wet)
+    cj = [(args.flood_map, (3,))] if args.flood_map else []
+    people, box_people, box_exposed, box_unsure = zone_population(feats, tuple(meta["bbox"]), args.pop, wet, cj)
 
     rows = {int(r["zone"]): r for r in csv.DictReader(open(args.zones_csv)) if r["router"] == args.router}
     out = []
@@ -128,6 +131,7 @@ def main(argv=None):
                "population": "Meta/CIESIN HRSL (hrsl_general-latest), 30 m", "people_in_box": round(box_people),
                "people_on_flooded_ground_in_box": round(box_exposed) if wet else None,
                "wet_layers": [os.path.basename(p) for p, _ in wet],
+               "people_on_flood_radar_cannot_judge_in_box": round(box_unsure) if box_unsure is not None else None,
                "people_in_zones": round(sum(people)),
                "expected_people_without_safe_route": round(sum(o["priority"] for o in out)),
                "people_in_cut_off_zones": round(sum(o["people"] for o in out if o["status"] == "cut_off")),

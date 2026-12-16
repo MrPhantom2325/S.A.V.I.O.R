@@ -83,6 +83,10 @@ def main(argv=None):
     ap.add_argument("--eval-prob", default=None,
                     help="probability map the held-out scenarios are drawn from (default: --prob); "
                          "e.g. the map with the urban flood layer, to score routes planned without it")
+    ap.add_argument("--starts", default=None,
+                    help="JSON list of [name, lon, lat] to route from instead of the flood-zone centroids")
+    ap.add_argument("--targets", default=None,
+                    help="JSON list of [name, lon, lat] to route to instead of the scene's safe points")
     ap.add_argument("--n-cost", type=int, default=50)
     ap.add_argument("--n-eval", type=int, default=200)
     ap.add_argument("--corr-m", type=float, default=100.0,
@@ -129,8 +133,14 @@ def main(argv=None):
 
     res = app.run_flood(args.key, 0.0, 42, 400.0, 8, 0.65)
     zones = [z["properties"] for z in res["zones"]["features"] if z["properties"].get("hazard", "flood") == "flood"]
+    if args.starts:
+        zones = [{"name": n, "zone": i, "centroid_lon": lo, "centroid_lat": la}
+                 for i, (n, lo, la) in enumerate(json.load(open(args.starts)))]
     starts = [g.snap(z["centroid_lon"], z["centroid_lat"]) for z in zones]
-    safe_nodes = g.snap_many(np.array([[lo, la] for (_, la, lo) in meta["safe_points"]]))
+    if args.targets:
+        safe_nodes = g.snap_many(np.array([[lo, la] for (_, lo, la) in json.load(open(args.targets))]))
+    else:
+        safe_nodes = g.snap_many(np.array([[lo, la] for (_, la, lo) in meta["safe_points"]]))
     print(f"{args.key}: {prob.shape[1]}x{prob.shape[0]} px @ {px_m:.1f} m, {g.n_nodes} road nodes, "
           f"{len(starts)} zones, {len(safe_nodes)} safe points", flush=True)
 
@@ -159,6 +169,23 @@ def main(argv=None):
                 routers = ("risk_aware",) if name in ("lam", "tau") else ur.ROUTERS
                 runs[f"{name}={v}"] = ur.compare_routers(g, starts, safe_nodes, ed_cost, ed_eval,
                                                          det, routers=routers, connected=connected, **kw)
+    # Why lambda does (not) matter: how many edges are uncertain, how closely the lambda term
+    # follows the depth term on them, and how many risk_aware routes change with lambda
+    st = ur.edge_stats(ed_cost, block_cm=DEFAULTS["block_cm"])
+    unc = (st["p_wet"] > 0) & (st["p_wet"] < 1)
+    a_ = DEFAULTS["a"]
+    lam_diag = {"share_edges_uncertain": float(unc.mean()),
+                "corr_depth_term_vs_lambda_term": float(np.corrcoef(a_ * st["mean"][unc], st["p_wet"][unc])[0, 1])
+                if unc.sum() > 2 else None, "routes_changed_vs_lam0": {}}
+    base_routes = None
+    for lv in (0.0, 1.0, 10.0, 100.0):
+        _, rr = ur.compare_routers(g, starts, safe_nodes, ed_cost, ed_eval, det, routers=("risk_aware",),
+                                   return_routes=True, **dict(DEFAULTS, lam=lv))
+        rr = [None if x is None else tuple(map(int, np.asarray(x).ravel())) for x in rr["risk_aware"]]
+        if base_routes is None:
+            base_routes = rr
+        lam_diag["routes_changed_vs_lam0"][str(lv)] = int(sum(x != y for x, y in zip(rr, base_routes)))
+    print("  lambda diagnostics:", lam_diag)
     print(f"  {int((~connected).sum())} of {len(starts)} zones have no dry road to a safe point (disconnected)")
     for kind, r in runs["default"].items():
         print(f"  {kind:12s} cut {r['n_cut_off']} (flood {r.get('n_flood_cut')}, disconnected "
@@ -168,11 +195,11 @@ def main(argv=None):
 
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    rec = {"key": args.key, "prob": args.prob, "perm": args.perm, "eval_prob": args.eval_prob, "urban": args.urban, "dem": args.dem, "urban_level": args.urban_level, "n_cost": args.n_cost,
+    rec = {"key": args.key, "prob": args.prob, "perm": args.perm, "eval_prob": args.eval_prob, "urban": args.urban, "dem": args.dem, "starts": args.starts, "targets": args.targets, "urban_level": args.urban_level, "n_cost": args.n_cost,
            "n_eval": args.n_eval, "corr_m": args.corr_m, "px_m": px_m,
            "dem_sigma_m": args.dem_sigma_m, "dem_corr_m": args.dem_corr_m, "defaults": DEFAULTS,
            "n_zones": len(starts), "mean_prob_wet": float(prob[prob >= 0.5].mean()) if (prob >= 0.5).any() else None,
-           "runs": runs, "runinfo": runinfo(args)}
+           "runs": runs, "lambda_diagnostics": lam_diag, "runinfo": runinfo(args)}
     with open(out / f"uncertain_routing_{args.key}{args.tag}.json", "w") as f:
         json.dump(rec, f, indent=2)
     zcols = ["zone", "name", "cluster", "tier", "area_km2", "mean_depth_cm", "lon", "lat", "router", "status", "route_km",
@@ -194,6 +221,15 @@ def main(argv=None):
         for setting, rr in runs.items():
             for kind, r in rr.items():
                 w.writerow({"setting": setting, "router": kind, **{c: r.get(c) for c in cols}})
+    # routes of the default run as [lat, lon] node paths, for checks against reported roads
+    def path(r):
+        if r is None:
+            return None
+        src = np.searchsorted(g.indptr, r, side="right") - 1
+        nodes = [int(src[0])] + [int(x) for x in g.indices[r]]
+        return [[round(float(g.coords[n][0]), 6), round(float(g.coords[n][1]), 6)] for n in nodes]
+    with open(out / f"uncertain_routing_{args.key}{args.tag}_routes.json", "w") as f:
+        json.dump({k: [path(r) for r in rr] for k, rr in default_routes.items()}, f)
     print(f"Wrote {out}/uncertain_routing_{args.key}.json and .csv")
 
 

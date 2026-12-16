@@ -83,3 +83,22 @@ Cross-check against ASDMA (circle totals, no camp locations are published):
 - Assam: our people on flooded ground split 22,653 north bank / 12,348 south bank. ASDMA on
   7 July 2024: Tezpur circle (north) 0 affected, Kaliabor circle (south) 53,010 with 8 camps.
   The north bank disagrees, as in the earlier ASDMA check.
+
+## Tree-cover check (`canopy/`, `paper/flood/analysis/canopy_check.py`)
+Radar cannot see water under a canopy, so flood the model marks on ESA WorldCover 2021 tree
+cover (10) or mangroves (95) is relabelled class 3, "flood the radar cannot judge" (not dry),
+after the model and before zoning, routing and people counts. One fixed rule, as Copernicus
+GFM does with its exclusion mask.
+
+| flood IoU vs Copernicus GFM | before | after |
+|---|---|---|
+| Silchar 2022, whole box | 0.528 | 0.572 (precision 0.554 -> 0.608, recall 0.918 -> 0.906) |
+| Assam 2024, whole box | 0.274 | 0.283 (precision 0.323 -> 0.340, recall 0.645 -> 0.630) |
+| Assam 2024, north bank | 0.286 | 0.298 |
+
+People on flood (HRSL), judged flood / flood under trees the radar cannot judge:
+- Silchar: 152,359 / 251,834 (before the check all 404,172 counted as flooded). ASDMA reported
+  725,306 affected in the larger Silchar circle, so much of the flood under trees was real:
+  the check makes the count conservative, it does not make it more correct.
+- Assam north bank: 10,624 / 8,051 (before: 18,675). Copernicus puts about 500 there and
+  ASDMA reported 0 affected in Tezpur circle; the check halves the gap but does not close it.
