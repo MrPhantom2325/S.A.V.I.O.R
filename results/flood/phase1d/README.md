@@ -43,3 +43,19 @@ to the eight safe points mostly skirt the town core, so the town layer changes t
 its value is the map itself (who is flooded in town) and the honest exposure count.
 Switching the terrain model from the default tiles to FABDEM changes the routing numbers a lot
 (risk_aware 11.7% -> 2.2% failing on Silchar); see `../phase1c` for the old-terrain runs.
+
+## Both events on FABDEM terrain (`fabdem/`, Mac, full sweeps)
+FABDEM V1-0 (bare earth, buildings and forest removed; CC BY-NC-SA 4.0, not redistributed here:
+tiles N24E092, N26E092, N26E093 read from the Bristol archive into flood-management/data/fabdem/).
+
+| all zones | shortest | depth_aware | expected | risk_aware |
+|---|---|---|---|---|
+| Assam 2024 (17 zones) | 10.1% fail, 0 cut | 1.4%, 1 cut | 1.4%, 1 cut | 1.4%, 1 cut |
+| Silchar 2022 (22 zones) | 60.9%, 0 cut | 30.0%, 12 cut | 29.2%, 6 cut | 2.2%, 14 cut |
+
+Assam on bare earth is shallow (one zone cut off) and the routers agree. On Silchar the
+uncertainty-aware router does what the depth-only router cannot: it marks as having no safe
+route the zones where the single map's route is a gamble (Chandrapur x2 80% failing,
+SE sector 80%, Amjurghat 42% under depth_aware) and finds routes for the two Gonirgram
+Part-IV zones the depth-only router calls cut off (7% and 4.5% failing). The gain comes from
+blocking on P(depth > 250 cm) > tau; lambda still changes nothing (0-5 identical).
