@@ -193,3 +193,35 @@ pixel confirmed / unconfirmed / unchecked (`*_confidence.tif`). L-band labels, i
 Confirmed flood is about twice as likely to be confirmed by Copernicus too, so the label
 carries real information. (The 22 June Silchar check above was run by hand, outside the 3-day rule.)
 The Assam numbers in the section above used one of the two frames of the 8 July pass.
+
+### Error bars and a fairer routing measure (`bootstrap/`, `bootstrap_ci.py`)
+Reruns of the FABDEM and town runs from `results/flood/inputs/` (same numbers as before), now with
+`reachable_share` per zone: the share of the 200 held-out flood maps in which ANY road gets
+through (an oracle). 95% intervals come from resampling zones 2,000 times; differences are paired.
+
+"Fail share among routed zones" (2.2% vs 30%) flatters a router that refuses more zones, so the
+paper should use two per-zone measures: **reached** (trip gets through) and **stuck** (trip sent and
+blocked); a cut-off zone counts as neither. About half of the zones risk_aware calls cut off had an
+open road in the held-out maps.
+
+| Silchar 2022, 22 zones | reached | stuck |
+|---|---|---|
+| shortest | 39% | 61% |
+| depth-only | 32% | 14% |
+| expected depth | 52% | 21% |
+| ours, tau 0.1 (default) | 36% | 0.8% |
+| ours, tau 0.2 | 45% | 5% |
+| ours, tau 0.5 | 52% | 26% |
+
+Paired differences, ours minus depth-only: tau 0.1 stuck -12.8 points [-26, -2.6], reached +3.7 [-8, +18];
+tau 0.2 reached +12.8 [+0.8, +27.7], stuck -8.3 [-22, +3]. So against depth-only routing ours is
+significantly better on one measure and no worse on the other, depending on tau. Against shortest
+path, stuck is lower at every tau (-35 to -61 points, all significant). Expected-depth routing
+reaches more zones than ours at tau <= 0.3 but gets stuck 3-25x as often; at tau 0.5 the two match.
+Assam 2024: all three depth-based routers tie (reached 93%, stuck 1.4%); all beat shortest on stuck
+(-8.8 [-19, -1.1]).
+
+Town-to-hospital test (234 starts): with the town layer, ours is stuck 0.9% [0.5, 1.3] vs 5.6%
+[3.4, 8.0] without it; depth-only 2.0% vs 6.5%.
+
+Figure: `bootstrap/reach_vs_stuck.png`.

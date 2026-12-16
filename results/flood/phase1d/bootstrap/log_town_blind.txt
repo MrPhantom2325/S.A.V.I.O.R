@@ -1,0 +1,9 @@
+sar_silchar_2022_ne: 3031x2783 px @ 10.0 m, 110123 road nodes, 234 zones, 13 safe points
+sampled 50 + 200 flood maps in 661s
+  lambda diagnostics: {'share_edges_uncertain': 0.8170743714364992, 'corr_depth_term_vs_lambda_term': 0.7553803305077128, 'routes_changed_vs_lam0': {'0.0': 0, '1.0': 2, '10.0': 54, '100.0': 70}}
+  0 of 234 zones have no dry road to a safe point (disconnected)
+  shortest     cut 0 (flood 0, disconnected 0)  km 3.32  wet>30 1.282 (p95 6.098)  >1m 0.512  fail 0.218
+  depth_aware  cut 48 (flood 48, disconnected 0)  km 2.26  wet>30 0.577 (p95 2.105)  >1m 0.177  fail 0.081
+  expected     cut 6 (flood 6, disconnected 0)  km 5.85  wet>30 1.811 (p95 11.943)  >1m 0.618  fail 0.182
+  risk_aware   cut 57 (flood 57, disconnected 0)  km 2.17  wet>30 0.507 (p95 1.808)  >1m 0.148  fail 0.074
+Wrote results/flood/phase1d/bootstrap/uncertain_routing_sar_silchar_2022_ne.json and .csv

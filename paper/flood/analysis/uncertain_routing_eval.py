@@ -98,6 +98,9 @@ def main(argv=None):
     ap.add_argument("--tag", default="", help="suffix for the output file names")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-sweeps", action="store_true")
+    ap.add_argument("--zone-taus", default=None,
+                    help="comma-separated tau values: also write per-zone risk_aware results for each "
+                         "(<key><tag>_zones_tau.csv), for the reach-vs-safety trade-off with intervals")
     ap.add_argument("--out-dir", default=str(ROOT / "results" / "flood"))
     args = ap.parse_args(argv)
 
@@ -203,16 +206,30 @@ def main(argv=None):
     with open(out / f"uncertain_routing_{args.key}{args.tag}.json", "w") as f:
         json.dump(rec, f, indent=2)
     zcols = ["zone", "name", "cluster", "tier", "area_km2", "mean_depth_cm", "lon", "lat", "router", "status", "route_km",
-             "wet_km_mean", "deep_km_mean", "fail_share"]
+             "wet_km_mean", "deep_km_mean", "fail_share", "reachable_share"]
+    reach = ur.reachable_share(g, starts, safe_nodes, ed_eval, block_cm=DEFAULTS["block_cm"])
     with open(out / f"uncertain_routing_{args.key}{args.tag}_zones.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=zcols)
         w.writeheader()
-        for row in ur.zone_rows(g, default_routes, ed_eval, connected, block_cm=DEFAULTS["block_cm"]):
+        for row in ur.zone_rows(g, default_routes, ed_eval, connected, block_cm=DEFAULTS["block_cm"], reach=reach):
             z = zones[row["zone"]]
             w.writerow({"name": z.get("name"), "cluster": z.get("zone"), "tier": z.get("tier"), "area_km2": z.get("area_km2"),
                         "mean_depth_cm": z.get("mean_depth"),
                         "lon": round(z["centroid_lon"], 5), "lat": round(z["centroid_lat"], 5),
                         **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}})
+    if args.zone_taus:
+        with open(out / f"uncertain_routing_{args.key}{args.tag}_zones_tau.csv", "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["tau"] + zcols)
+            w.writeheader()
+            for tv in (float(x) for x in args.zone_taus.split(",")):
+                _, rr = ur.compare_routers(g, starts, safe_nodes, ed_cost, ed_eval, det, routers=("risk_aware",),
+                                           connected=connected, return_routes=True, **dict(DEFAULTS, tau=tv))
+                for row in ur.zone_rows(g, {f"risk_aware@{tv:g}": rr["risk_aware"]}, ed_eval, connected,
+                                        block_cm=DEFAULTS["block_cm"], reach=reach):
+                    z = zones[row["zone"]]
+                    w.writerow({"tau": tv, "name": z.get("name"), "lon": round(z["centroid_lon"], 5),
+                                "lat": round(z["centroid_lat"], 5),
+                                **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}})
     cols = ["n_starts", "n_cut_off", "n_flood_cut", "n_disconnected", "route_km_mean", "wet_km_mean", "wet_km_p95",
             "deep_km_mean", "deep_km_p95", "fail_share", "starts_failing_any"]
     with open(out / f"uncertain_routing_{args.key}{args.tag}.csv", "w", newline="") as f:

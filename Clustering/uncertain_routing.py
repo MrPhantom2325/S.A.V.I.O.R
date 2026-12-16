@@ -241,7 +241,28 @@ def connected_starts(g, starts, safe_nodes) -> np.ndarray:
                                                         starts, safe_nodes)])
 
 
-def zone_rows(g, routes: dict, ed_eval: np.ndarray, connected, block_cm=None) -> list:
+def reachable_share(g, starts, safe_nodes, ed_scen: np.ndarray, block_cm=None) -> np.ndarray:
+    """Per start: share of scenarios in which SOME road path to a safe node avoids every
+    edge deeper than block_cm (an oracle that knows the true flood). Tells whether a
+    router's "cut off" call was right and how many reachable zones a router missed."""
+    from scipy.sparse.csgraph import connected_components
+    block_cm = routing.BLOCK_DEPTH_CM if block_cm is None else block_cm
+    n = g.n_nodes
+    src = np.repeat(np.arange(n), np.diff(g.indptr))
+    hub = np.asarray(safe_nodes, int)
+    starts = np.asarray(starts, int)
+    hits = np.zeros(len(starts))
+    for s in range(ed_scen.shape[0]):
+        ok = ed_scen[s] <= block_cm
+        rows = np.concatenate([src[ok], np.full(len(hub), n)])
+        cols = np.concatenate([g.indices[ok], hub])
+        m = csr_matrix((np.ones(len(rows)), (rows, cols)), shape=(n + 1, n + 1))
+        _, lab = connected_components(m, directed=False)
+        hits += lab[starts] == lab[n]
+    return hits / ed_scen.shape[0]
+
+
+def zone_rows(g, routes: dict, ed_eval: np.ndarray, connected, block_cm=None, reach=None) -> list:
     """Per start and router: status (routed / cut_off / disconnected), route km, and
     on the held-out scenarios the mean km through water > 30 cm and > 1 m and the
     share of scenarios in which the route crosses an edge deeper than block_cm."""
@@ -251,6 +272,8 @@ def zone_rows(g, routes: dict, ed_eval: np.ndarray, connected, block_cm=None) ->
     for kind, rr in routes.items():
         for i, r in enumerate(rr):
             row = {"zone": i, "router": kind}
+            if reach is not None:
+                row["reachable_share"] = float(reach[i])
             if r is None:
                 row["status"] = "cut_off" if connected[i] else "disconnected"
             else:
