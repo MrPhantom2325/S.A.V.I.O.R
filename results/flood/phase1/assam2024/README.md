@@ -13,3 +13,18 @@ recall 0.96). Geolocation is not the cause: the scene's VV < -18 dB geocoded wit
 GFM water at IoU 0.58, best shift 50 m. Our flood pixels have VV median -12.5 dB (Sen1Floods11
 Assam land: -8.2, water: -19.8); on Sen1Floods11 India test chips the same model has precision
 0.82. Sentinel-2 is >75% cloud from 26 Jun to 19 Jul 2024, so no optical check.
+
+Threshold sweep on the saved ensemble probability (prob_geo.tif from Drive), our water = p >= t
+vs GFM observed water, same 566 km2 (GFM water 153 km2). Median p over that area is 0.974.
+  t     IoU    precision recall  our water km2
+  0.50  0.395  0.40      0.96    366
+  0.80  0.447  0.46      0.94    315
+  0.90  0.474  0.49      0.93    292
+  0.95  0.499  0.52      0.93    273
+  0.98  0.537  0.57      0.91    246
+  0.99  0.636  0.71      0.86    185
+  VV < -15 dB  0.571  0.65  0.83  194
+  VV < -18 dB  0.573  0.77  0.69  136
+The normalisation and the 3-channel input match training (sen1floods11.normalize_s1_band, same
+(VH - VV + 1)/2 channel), so the gap is the model's over-confidence on this scene, not a pipeline bug
+found so far.
