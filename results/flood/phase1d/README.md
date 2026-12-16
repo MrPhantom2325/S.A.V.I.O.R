@@ -22,3 +22,24 @@ a hit = flagged within one pixel). Control: Tezpur town (92.77-92.82 E, 26.61-26
 
 Median VV change on built-up pixels: Silchar +1.45 dB, Assam box +0.33 dB, the seven
 ASDMA roads +2.88 dB.
+
+## Routing with the town layer (`silchar_urban_routing/`, Mac)
+Silchar NE map, FABDEM bare-earth terrain (`--dem`), town pixels flagged at 3 dB added to the
+flood map at probability 0.8 (`prob_..._with_urban`, built in a scratch step) with their water
+level drawn per sample from 20.0-21.5 m (`--urban-level`), the Barak stage at Silchar that week
+as reported in the news (21.5 m on 22 June, 19.95 m on 5 July; the gauge datum against FABDEM
+is not known, hence a range). With that, the seven ASDMA roads come out at a median 0.9 m deep
+at 21.5 m (ASDMA: 0.9-1.5 m).
+
+| run (all 22 zones) | routes planned on | scored against | shortest | depth_aware | expected | risk_aware |
+|---|---|---|---|---|---|---|
+| base | map | map | 60.9% fail | 30.0% | 29.2% | 2.2% (14 cut off) |
+| blind | map | map + towns | 60.5% | 31.4% | 26.3% | 6.1% (13 cut off) |
+| aware | map + towns | map + towns | 60.5% | 32.0% | 27.2% | 7.8% (13 cut off) |
+
+Wet road on the uncertainty-aware routes: 2.20 km planned, 2.81 km once town flooding is
+counted (+28%), 2.75 km when the router knows about the towns. In Silchar the evacuation routes
+to the eight safe points mostly skirt the town core, so the town layer changes the routes little;
+its value is the map itself (who is flooded in town) and the honest exposure count.
+Switching the terrain model from the default tiles to FABDEM changes the routing numbers a lot
+(risk_aware 11.7% -> 2.2% failing on Silchar); see `../phase1c` for the old-terrain runs.
