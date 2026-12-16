@@ -102,3 +102,17 @@ People on flood (HRSL), judged flood / flood under trees the radar cannot judge:
   the check makes the count conservative, it does not make it more correct.
 - Assam north bank: 10,624 / 8,051 (before: 18,675). Copernicus puts about 500 there and
   ASDMA reported 0 affected in Tezpur circle; the check halves the gap but does not close it.
+
+### Green cover instead of the land-cover map (`canopy/ndvi_*`, `--veg ndvi`)
+Median Sentinel-2 NDVI of the low-cloud pre-monsoon scenes (Silchar Feb-mid May 2022, 7 scenes;
+Assam Feb-May 2024, 18 scenes), canopy where NDVI >= 0.6 (fixed before looking).
+
+| flood IoU vs GFM | no check | tree map (WorldCover) | green cover (NDVI >= 0.6) | NDVI 0.5 / 0.7 |
+|---|---|---|---|---|
+| Silchar 2022 | 0.528 | **0.572** | 0.536 | 0.542 / 0.529 |
+| Assam 2024 | 0.274 | **0.283** | 0.271 | 0.246 / 0.274 |
+
+Green cover flags much less (Silchar 60 km2 vs 125 km2; Assam 2.3 km2 vs 13 km2) and does not
+improve the match on Assam: village groves are mixed 10 m pixels whose dry-season NDVI stays
+below 0.6. The tree map stays the method; NDVI is reported as a tested alternative.
+Neither check changes routing: it applies to the map labels and people counts only.

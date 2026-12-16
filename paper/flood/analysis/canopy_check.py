@@ -12,6 +12,11 @@ the same with one fixed rule, applied after the model and before anything downst
 
 Nothing is set to dry: class 3 is reported separately. Permanent water (2) is untouched.
 
+--veg ndvi uses green cover instead of the land-cover classes: the median Sentinel-2 NDVI of the
+cloud-free (< 10 %, SCL cloud/shadow masked) pre-monsoon scenes in --ndvi-dates, canopy where
+NDVI >= --ndvi-min (0.6, a common dense-vegetation threshold, fixed before looking; 0.5 and 0.7
+are reported as a sensitivity check only).
+
 Optional --gfm-time scores the map against Copernicus GFM before and after the check,
 in total and on each bank of the main river (north / south of the permanent-water centre
 line), using compare_gfm.py.
@@ -46,9 +51,35 @@ def landcover(shape, tr, crs, bbox) -> np.ndarray:
     return lc
 
 
-def apply(cls: np.ndarray, lc: np.ndarray) -> np.ndarray:
+def s2_ndvi(bbox, dates: str, shape, tr, crs) -> np.ndarray:
+    """Median NDVI of the low-cloud Sentinel-2 L2A scenes over bbox in the date range."""
+    body = json.dumps({"collections": ["sentinel-2-l2a"], "bbox": list(bbox), "datetime": dates, "limit": 100,
+                       "query": {"eo:cloud_cover": {"lt": 10}}}).encode()
+    feats, seen = [], set()
+    for f in sorted(uf._get(f"{uf.STAC}/search", body)["features"], key=lambda f: f["id"], reverse=True):
+        k = (f["properties"]["datetime"][:10], f["properties"]["s2:mgrs_tile"])
+        if k not in seen:            # one processing baseline per date and tile
+            seen.add(k)
+            feats.append(f)
+    stack = []
+    for f in feats:
+        red = uf.on_grid(uf._signed(f["assets"]["B04"]["href"]), shape, tr, crs, Resampling.bilinear)
+        nir = uf.on_grid(uf._signed(f["assets"]["B08"]["href"]), shape, tr, crs, Resampling.bilinear)
+        scl = uf.on_grid(uf._signed(f["assets"]["SCL"]["href"]), shape, tr, crs, Resampling.nearest)
+        # processing baseline 04.00 and later store reflectance with a +1000 offset
+        if float(f["properties"].get("s2:processing_baseline", "0")) >= 4.0:
+            red, nir = red - 1000.0, nir - 1000.0
+        bad = ~np.isfinite(scl) | np.isin(scl, (0, 1, 3, 8, 9, 10, 11)) | ((red + nir) <= 0)
+        nd = np.where(bad, np.nan, (nir - red) / np.where(red + nir > 0, red + nir, 1))
+        stack.append(nd.astype(np.float32))
+        print(f"  NDVI {f['id']}: {np.isfinite(nd).mean():.0%} usable", flush=True)
+    with np.errstate(all="ignore"):
+        return np.nanmedian(np.stack(stack), axis=0), len(stack)
+
+
+def apply(cls: np.ndarray, canopy: np.ndarray) -> np.ndarray:
     out = cls.copy()
-    out[(cls == 1) & np.isin(lc, TREE_CLASSES)] = CANT_JUDGE
+    out[(cls == 1) & canopy] = CANT_JUDGE
     return out
 
 
@@ -68,21 +99,32 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--gfm-time", default=None, help="post-flood acquisition time (ISO UTC) for the GFM check")
     ap.add_argument("--tag", default="scene")
+    ap.add_argument("--veg", choices=("worldcover", "ndvi"), default="worldcover")
+    ap.add_argument("--ndvi-dates", default=None, help="pre-monsoon date range, e.g. 2022-02-01/2022-05-15")
+    ap.add_argument("--ndvi-min", type=float, default=0.6)
     args = ap.parse_args(argv)
 
     with rasterio.open(args.map) as src:
         cls, prof, tr, crs = src.read(1), src.profile, src.transform, src.crs
         b = src.bounds
     bbox = (b.left, b.bottom, b.right, b.top)
-    lc = landcover(cls.shape, tr, crs, bbox)
-    new = apply(cls, lc)
+    variants = {}
+    if args.veg == "worldcover":
+        canopy = np.isin(landcover(cls.shape, tr, crs, bbox), TREE_CLASSES)
+        rule = "flood on WorldCover 2021 classes 10, 95 -> 3"
+    else:
+        ndvi, n_sc = s2_ndvi(bbox, args.ndvi_dates, cls.shape, tr, crs)
+        canopy = ndvi >= args.ndvi_min
+        rule = f"flood where median Sentinel-2 NDVI ({args.ndvi_dates}, {n_sc} scenes) >= {args.ndvi_min} -> 3"
+        variants = {f"ndvi>={t}": apply(cls, ndvi >= t) for t in (0.5, 0.7)}
+    new = apply(cls, canopy)
     prof.update(compress="deflate", nodata=255)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with rasterio.open(args.out, "w", **prof) as dst:
         dst.write(new, 1)
 
     px_km2 = abs(tr.a * tr.e) * (111.32 ** 2) * np.cos(np.radians((b.bottom + b.top) / 2))
-    rec = {"map": os.path.basename(args.map), "rule": "flood on WorldCover 2021 classes 10, 95 -> 3",
+    rec = {"map": os.path.basename(args.map), "rule": rule,
            "flood_km2_before": float((cls == 1).sum() * px_km2),
            "flood_km2_after": float((new == 1).sum() * px_km2),
            "cant_judge_km2": float((new == CANT_JUDGE).sum() * px_km2)}
@@ -98,6 +140,7 @@ def main(argv=None):
             rec["gfm"][part] = {
                 "before": cg.scores((cls == 1)[v], gf[v], px_km2),
                 "after": cg.scores((new == 1)[v], gf[v], px_km2),
+                **{f"sensitivity_{k}": cg.scores((x == 1)[v], gf[v], px_km2) for k, x in variants.items()},
                 # the strictest reading: score "cannot judge" pixels as not compared at all
                 "after_cant_judge_not_scored": cg.scores((new == 1)[v & (new != CANT_JUDGE)],
                                                          gf[v & (new != CANT_JUDGE)], px_km2)}
@@ -108,7 +151,8 @@ def main(argv=None):
         print(f"  {part:5s} flood IoU vs GFM: before {r['before']['iou']:.3f}  after {r['after']['iou']:.3f}  "
               f"(cant-judge unscored {r['after_cant_judge_not_scored']['iou']:.3f}); precision "
               f"{r['before']['precision_vs_gfm']:.3f} -> {r['after']['precision_vs_gfm']:.3f}, recall "
-              f"{r['before']['recall_vs_gfm']:.3f} -> {r['after']['recall_vs_gfm']:.3f}")
+              f"{r['before']['recall_vs_gfm']:.3f} -> {r['after']['recall_vs_gfm']:.3f}"
+              + "".join(f"; {k[12:]} {x['iou']:.3f}" for k, x in r.items() if k.startswith("sensitivity_")))
 
 
 if __name__ == "__main__":
