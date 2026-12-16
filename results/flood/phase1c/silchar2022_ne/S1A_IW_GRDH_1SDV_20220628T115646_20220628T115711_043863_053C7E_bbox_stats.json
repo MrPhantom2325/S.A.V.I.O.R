@@ -1,0 +1,26 @@
+{
+  "bbox": [
+    92.65,
+    24.7,
+    92.95,
+    24.95
+  ],
+  "temperature": 1.2746597287599597,
+  "models": [
+    "/content/drive/MyDrive/savior-resubmission/runs/ne_ft_seed0/best_model.pth",
+    "/content/drive/MyDrive/savior-resubmission/runs/ne_ft_seed1/best_model.pth",
+    "/content/drive/MyDrive/savior-resubmission/runs/ne_ft_seed2/best_model.pth",
+    "/content/drive/MyDrive/savior-resubmission/runs/ne_ft_seed3/best_model.pth",
+    "/content/drive/MyDrive/savior-resubmission/runs/ne_ft_seed4/best_model.pth"
+  ],
+  "mc": 0,
+  "tta": true,
+  "dry_pixels": 2506313.0,
+  "flood_pixels": 4486083.0,
+  "permanent_water_pixels": 541831.0,
+  "slope_masked_pixels": 903829.0,
+  "nodata_pixels": 0.0,
+  "total_valid_pixels": 7534227.0,
+  "flood_area_sqkm": 448.6083,
+  "permanent_water_area_sqkm": 54.1831
+}
