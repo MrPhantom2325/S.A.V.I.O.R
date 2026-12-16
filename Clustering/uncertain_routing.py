@@ -203,13 +203,49 @@ def evaluate_routes(g, routes: list, ed_scen: np.ndarray, wet_cm=WET_CM, deep_cm
     return res
 
 
+def connected_starts(g, starts, safe_nodes) -> np.ndarray:
+    """True where a start reaches a safe node on the dry road network (lengths only).
+
+    A start that fails this is "disconnected": no road joins it to a safe point at
+    all, flood or not. A start that passes it but has no route under a router is
+    "cut off" by that router's blocked (too deep) edges.
+    """
+    return np.array([r is not None for r in route_edges(g, router_weights(g, "shortest"),
+                                                        starts, safe_nodes)])
+
+
+def zone_rows(g, routes: dict, ed_eval: np.ndarray, connected, block_cm=None) -> list:
+    """Per start and router: status (routed / cut_off / disconnected), route km, and
+    on the held-out scenarios the mean km through water > 30 cm and > 1 m and the
+    share of scenarios in which the route crosses an edge deeper than block_cm."""
+    block_cm = routing.BLOCK_DEPTH_CM if block_cm is None else block_cm
+    L = np.asarray(g.seg_len, np.float64)
+    rows = []
+    for kind, rr in routes.items():
+        for i, r in enumerate(rr):
+            row = {"zone": i, "router": kind}
+            if r is None:
+                row["status"] = "cut_off" if connected[i] else "disconnected"
+            else:
+                d = ed_eval[:, r]
+                row.update(status="routed", route_km=float(L[r].sum() / 1000.0),
+                           wet_km_mean=float(((L[r] * (d > WET_CM)).sum(axis=1) / 1000.0).mean()),
+                           deep_km_mean=float(((L[r] * (d > DEEP_CM)).sum(axis=1) / 1000.0).mean()),
+                           fail_share=float((d > block_cm).any(axis=1).mean()))
+            rows.append(row)
+    return rows
+
+
 def compare_routers(g, starts, safe_nodes, ed_cost: np.ndarray, ed_eval: np.ndarray,
                     det_edge_depth: np.ndarray, a=None, lam=1.0, tau=0.1, block_cm=None,
-                    routers=ROUTERS) -> dict:
+                    routers=ROUTERS, connected=None, return_routes=False):
     """Route every start with each router (costs from ed_cost samples), score on ed_eval.
 
     Each router's entry also has "common": the same scores over only the starts
     that every router in this call could route, so cut-offs do not bias the means.
+    n_cut_off counts every unrouted start; with `connected` (connected_starts) it is
+    split into n_disconnected (no dry road to a safe point) and n_flood_cut (the
+    router's blocked edges). return_routes=True also returns the routes per router.
     """
     stats = edge_stats(ed_cost, block_cm=block_cm)
     stats["ed"] = ed_cost
@@ -222,6 +258,10 @@ def compare_routers(g, starts, safe_nodes, ed_cost: np.ndarray, ed_eval: np.ndar
     out = {}
     for kind, r in routes.items():
         out[kind] = evaluate_routes(g, r, ed_eval, block_cm=block_cm)
+        if connected is not None:
+            none = np.array([x is None for x in r], bool)
+            out[kind]["n_disconnected"] = int((none & ~np.asarray(connected)).sum())
+            out[kind]["n_flood_cut"] = int((none & np.asarray(connected)).sum())
         out[kind]["common"] = evaluate_routes(
             g, [x for x, keep in zip(r, both) if keep], ed_eval, block_cm=block_cm)
-    return out
+    return (out, routes) if return_routes else out

@@ -112,16 +112,21 @@ def main(argv=None):
     print(f"sampled {args.n_cost} + {args.n_eval} flood maps in {time.time() - t0:.0f}s", flush=True)
     ed_cost, ed_eval, det = ur.edge_depth(g, nd_cost), ur.edge_depth(g, nd_eval), ur.edge_depth(g, det_nd)
 
-    runs = {"default": ur.compare_routers(g, starts, safe_nodes, ed_cost, ed_eval, det, **DEFAULTS)}
+    connected = ur.connected_starts(g, starts, safe_nodes)
+    default, default_routes = ur.compare_routers(g, starts, safe_nodes, ed_cost, ed_eval, det,
+                                                 connected=connected, return_routes=True, **DEFAULTS)
+    runs = {"default": default}
     if not args.no_sweeps:
         for name, values in SWEEPS.items():
             for v in values:
                 kw = dict(DEFAULTS, **{name: v})
                 routers = ("risk_aware",) if name in ("lam", "tau") else ur.ROUTERS
                 runs[f"{name}={v}"] = ur.compare_routers(g, starts, safe_nodes, ed_cost, ed_eval,
-                                                         det, routers=routers, **kw)
+                                                         det, routers=routers, connected=connected, **kw)
+    print(f"  {int((~connected).sum())} of {len(starts)} zones have no dry road to a safe point (disconnected)")
     for kind, r in runs["default"].items():
-        print(f"  {kind:12s} cut {r['n_cut_off']}  km {r.get('route_km_mean', 0):.2f}  "
+        print(f"  {kind:12s} cut {r['n_cut_off']} (flood {r.get('n_flood_cut')}, disconnected "
+              f"{r.get('n_disconnected')})  km {r.get('route_km_mean', 0):.2f}  "
               f"wet>30 {r.get('wet_km_mean', 0):.3f} (p95 {r.get('wet_km_p95', 0):.3f})  "
               f">1m {r.get('deep_km_mean', 0):.3f}  fail {r.get('fail_share', 0):.3f}")
 
@@ -133,7 +138,18 @@ def main(argv=None):
            "runs": runs, "runinfo": runinfo(args)}
     with open(out / f"uncertain_routing_{args.key}.json", "w") as f:
         json.dump(rec, f, indent=2)
-    cols = ["n_starts", "n_cut_off", "route_km_mean", "wet_km_mean", "wet_km_p95",
+    zcols = ["zone", "name", "cluster", "tier", "area_km2", "mean_depth_cm", "lon", "lat", "router", "status", "route_km",
+             "wet_km_mean", "deep_km_mean", "fail_share"]
+    with open(out / f"uncertain_routing_{args.key}_zones.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=zcols)
+        w.writeheader()
+        for row in ur.zone_rows(g, default_routes, ed_eval, connected, block_cm=DEFAULTS["block_cm"]):
+            z = zones[row["zone"]]
+            w.writerow({"name": z.get("name"), "cluster": z.get("zone"), "tier": z.get("tier"), "area_km2": z.get("area_km2"),
+                        "mean_depth_cm": z.get("mean_depth"),
+                        "lon": round(z["centroid_lon"], 5), "lat": round(z["centroid_lat"], 5),
+                        **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}})
+    cols = ["n_starts", "n_cut_off", "n_flood_cut", "n_disconnected", "route_km_mean", "wet_km_mean", "wet_km_p95",
             "deep_km_mean", "deep_km_p95", "fail_share", "starts_failing_any"]
     with open(out / f"uncertain_routing_{args.key}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["setting", "router"] + cols)

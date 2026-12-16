@@ -27,6 +27,8 @@ plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 300,
     "text.usetex": True, "text.latex.preamble": r"\usepackage{mathptmx}\usepackage[T1]{fontenc}",
 })
+if __import__("os").environ.get("FIG_NO_TEX"):          # preview without a LaTeX install
+    plt.rcParams.update({"text.usetex": False, "font.family": "serif"})
 BLUE, GREY, RED, DARK = "#1f5fa8", "#9a9a9a", "#c0392b", "#222222"
 TIER = {"Critical": "#7f0000", "High": "#d7301f", "Moderate": "#fc8d59", "Low": "#fdcc8a"}
 
@@ -172,6 +174,47 @@ def assam_routing():
     fig.savefig(OUT + "fig_assam_routing.pdf"); plt.close(fig)
 
 
+def reliability():
+    """Reliability diagram (plan 1b): water fraction against mean predicted probability
+    per bin, Sen1Floods11 test and Bolivia; Phase 1 ensemble before and after temperature
+    scaling, and the North-East fine-tuned ensemble after it."""
+    def load(path):
+        out = {}
+        for r in csv.DictReader(open(path)):
+            out.setdefault((r["split"], r["version"]), []).append(r)
+        return out
+    p1 = load(REPO + "results/flood/phase1/reliability_ens5.csv")
+    ne = load(REPO + "results/flood/phase1b/reliability_ne_ens5.csv")
+    t1 = json.load(open(REPO + "results/flood/phase1/calibration_ens5.json"))
+    tn = json.load(open(REPO + "results/flood/phase1b/calibration_ne_ens5.json"))
+    lines = [(p1, "raw", GREY, "--", "Phase 1 ensemble, raw", t1),
+             (p1, "calibrated", BLUE, "-", f"Phase 1, $T$={t1['temperature']:.2f}", t1),
+             (ne, "calibrated", RED, "-", f"North-East fine-tuned, $T$={tn['temperature']:.2f}", tn)]
+    fig, axes = plt.subplots(1, 2, figsize=(3.5, 2.0), sharey=True)
+    for ax, split, title in zip(axes, ("test", "bolivia"), ("Sen1Floods11 test", "Bolivia (held out)")):
+        ax.plot([0, 1], [0, 1], color=DARK, lw=0.5, ls=":")
+        for tab, ver, col, ls, lab, cal in lines:
+            rows = [r for r in tab.get((split, ver), []) if int(r["count"]) >= 1000]
+            x = [float(r["mean_prob"]) for r in rows]; y = [float(r["water_frac"]) for r in rows]
+            ece = cal[split][ver]["ece"]
+            ax.plot(x, y, color=col, ls=ls, lw=1.0, marker="o", ms=1.8, label=f"{lab} (ECE {ece:.3f})")
+        ax.set_title(title); ax.set_xlabel("Mean predicted probability")
+        ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.set_aspect("equal")
+        ax.set_xticks([0, 0.5, 1]); ax.set_yticks([0, 0.5, 1])
+    axes[0].set_ylabel("Observed water fraction")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, [x.split(" (ECE")[0] for x in l], loc="upper center", ncol=2, frameon=False,
+               fontsize=5.5, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(pad=0.3, w_pad=0.6)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT + f"fig_reliability.{ext}", bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    training(); regions(); chips(); assam_scene(); assam_routing()
+    import sys, os
+    os.makedirs(OUT, exist_ok=True)
+    figs = {f.__name__: f for f in (training, regions, chips, assam_scene, assam_routing, reliability)}
+    for name in (sys.argv[1:] or figs):
+        figs[name]()
     print("done")

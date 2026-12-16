@@ -41,3 +41,7 @@ On the 7 zones every router reaches: shortest 22.3%, depth_aware 2.4%, expected 
 risk_aware 4.4%. lam has no effect; tau trades failures for reach (0.01: 0.1% fail, 12 cut
 off; 0.5: 14.3%, 2 cut off). Block depth 350 cm: shortest 19.9%, depth-aware routers 2.3-5.2%.
 Seven common zones is a small sample; a second North-East event would firm these up.
+Per-zone table (uncertain_routing_sar_assam_2024_ne_zones.csv, rerun on the Mac 16 Dec 2026 with the
+same seeds; the summary CSV matched the Colab run exactly and now also has n_flood_cut and
+n_disconnected): no zone is disconnected, so all unrouted zones are cut off by flood.
+ASDMA check: assam2024/ASDMA_2024-07-07.md.

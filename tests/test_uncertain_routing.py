@@ -118,3 +118,26 @@ def test_node_depth_from_raster_mask():
     d = ur.node_depth_from_mask(flood, perm, None, tr, 11.0, coords, stride_m=50.0)
     assert d[0] > 0 and d[1] == 0
     assert ur.node_depth_from_mask(np.zeros_like(flood), perm, None, tr, 11.0, coords).sum() == 0
+
+
+def test_disconnected_is_reported_apart_from_cut_off(g):
+    """Node 5 has no road at all (disconnected); node 0 has roads but both of its
+    paths are under 300 cm of water (cut off by the flood) for the depth routers."""
+    nd = np.zeros((8, 6))
+    nd[:, 1] = 300.0                                   # path A deep
+    nd[:, 3] = 300.0                                   # path B deep
+    ed = ur.edge_depth(g, nd)
+    starts, safe = [0, 5], [2]
+    connected = ur.connected_starts(g, starts, safe)
+    assert connected.tolist() == [True, False]
+    out, routes = ur.compare_routers(g, starts, safe, ed, ed, ed.mean(axis=0),
+                                     connected=connected, return_routes=True)
+    assert (out["shortest"]["n_disconnected"], out["shortest"]["n_flood_cut"]) == (1, 0)
+    for kind in ("depth_aware", "expected", "risk_aware"):
+        assert (out[kind]["n_disconnected"], out[kind]["n_flood_cut"]) == (1, 1)
+    rows = ur.zone_rows(g, routes, ed, connected)
+    status = {(r["router"], r["zone"]): r["status"] for r in rows}
+    assert status[("shortest", 0)] == "routed" and status[("shortest", 1)] == "disconnected"
+    assert status[("risk_aware", 0)] == "cut_off"
+    shortest0 = next(r for r in rows if r["router"] == "shortest" and r["zone"] == 0)
+    assert shortest0["fail_share"] == 1.0 and shortest0["route_km"] == pytest.approx(0.2)

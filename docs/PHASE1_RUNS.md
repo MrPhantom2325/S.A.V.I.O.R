@@ -90,9 +90,46 @@ from `last.pt`, so after a disconnect just run all cells again.
 
 Unzip that file into the repo's `results/flood/` on the Mac and Claude checks it.
 
+## Phase 1b: North-East fine-tune (16 Dec 2026, `notebooks/phase1b_ne_finetune.ipynb`)
+
+The Phase 1 ensemble over-predicted water on the Assam 6 July 2024 scene (water IoU 0.40 against
+Copernicus GFM, `results/flood/phase1/assam2024/README.md`). Each member was fine-tuned on 638
+real North-East chips labelled with GFM observed water (`flood-management/build_ne_chips.py`,
+release `ne_chips_v1`). Full numbers: `results/flood/phase1b/README.md`.
+
+| | Phase 1 ensemble members | Fine-tuned members |
+|---|---|---|
+| North-East 2022 test IoU (unseen year) | 47.1 | 62.7 |
+| Sen1Floods11 test IoU | 64.9 | 59.9 |
+| Bolivia IoU | 64.1 | 49.3 |
+| Assam 2024 water IoU vs GFM | 0.395 | 0.701 |
+| Assam 2024 flood km2 in the case-study box | 317 | 102 |
+
+The regional gain costs global skill (Bolivia most); the paper reports both models. Routing on the
+fine-tuned map (17 zones, safe points on both banks): on the 7 zones every router reaches, the
+shortest route fails in 22% of held-out scenarios, the depth-aware routers in 2.4-4.4%.
+lambda has no effect on this scene (mean probability on wet pixels 0.95), so the risk-aware and
+expected-depth routers tie; tau trades failures for reach. See the routing notes in
+`results/flood/phase1b/README.md`.
+
+## Plan check (16 Dec 2026)
+
+| Plan item | State |
+|---|---|
+| 1a retrain, Bolivia held out, pooled + per-chip IoU, four baselines, 0.75 ablation | done |
+| 1a loss exponent and learning-rate source in the paper text | open (learning rate: team to confirm) |
+| 1b ensemble vs MC dropout, temperature scaling, ECE | done; reliability diagram `results/flood/figures/fig_reliability.pdf` (`figures.py reliability`) |
+| 1b sampled depth, risk-aware cost, scenario scoring, four routers and sweeps | done; lambda shows no effect on Assam 2024 (see above) |
+| 1c 6 July 2024 map, 19 May permanent water, roads as of the event | done |
+| 1c independent extent check | done: GFM (Sentinel-2 cloudy 26 Jun-19 Jul) |
+| 1c ASDMA relief camps and affected circles | done, circle level: `results/flood/phase1b/assam2024/ASDMA_2024-07-07.md` |
+| 1c per-zone routing table, disconnected apart from cut off | done: `uncertain_routing_<key>_zones.csv`, `n_disconnected` / `n_flood_cut` |
+| 1c 2016 mosaic as secondary example, 40 of 68 chips in training | open (paper text) |
+
 ## Still open in Phase 1
 
-- Comparison of the 2024 flood extent with an independent map (Copernicus Global Flood
-  Monitoring, or a clear Sentinel-2 image if one exists) and with ASDMA relief-camp reports.
+- Show the lambda term mattering, or reframe the method around the chance-constrained block:
+  a second North-East event with less certain water would test it and add zones.
+- Which model the paper leads with (Phase 1 ensemble or North-East fine-tuned).
 - The paper text: focal Tversky exponent (1.33, not 0.75) and where the learning rate came from.
 - Keep the 2016 mosaic only as a secondary example, saying 40 of 68 chips were training data.
