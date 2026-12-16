@@ -30,6 +30,20 @@ The weights are too large for git. They are assets of the GitHub release `assets
 [SETUP.md](SETUP.md) shows how to download them and where each file goes
 (`flood-management/best_model.pth` for the flood model).
 
+## North-East India flood chips
+
+The fine-tuning dataset for the North-East flood model (638 real Sentinel-1 chips labelled with
+Copernicus GFM observed water, 2020-2023) is the GitHub release `ne_chips_v1` (527 MB):
+
+```bash
+gh release download ne_chips_v1 -R MrPhantom2325/S.A.V.I.O.R -D flood-management/data
+unzip flood-management/data/ne_chips_v1.zip -d flood-management/data   # -> flood-management/data/ne_chips_v1/<year>/
+```
+
+Train with `train_cnn.py --ne-chips flood-management/data/ne_chips_v1`. The release notes describe
+the format; `flood-management/build_ne_chips.py` rebuilds it from scratch. Results are in
+[`results/flood/phase1b/`](results/flood/phase1b/).
+
 ## Environment and tests
 
 One Python version (3.12) and one locked environment (`pyproject.toml`, `uv.lock`), managed by [uv](https://docs.astral.sh/uv/):
