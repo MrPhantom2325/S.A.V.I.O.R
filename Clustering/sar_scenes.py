@@ -205,7 +205,7 @@ def _dem_on_grid(bbox, shape, tr, dem_path=None):
 # --------------------------------------------------------------------------- #
 # 3. water depth                                                              #
 # --------------------------------------------------------------------------- #
-def _depth_cm(flood, perm, dem, px_m):
+def _depth_cm(flood, perm, dem, px_m, urban=None, urban_level_m=None):
     """
     Depth of the flood water in cm at every flooded pixel.
 
@@ -213,6 +213,13 @@ def _depth_cm(flood, perm, dem, px_m):
     the nearest dry pixel (where the water's edge meets the land), and depth is
     that surface minus the ground below - the FwDET idea. Without one, depth
     falls back to a proxy that grows with distance from the dry edge.
+
+    urban: optional mask of flooded pixels found between buildings (urban_flood.py).
+    Their water edge is hidden by the buildings, so the edge rule would put the
+    surface at street level. Instead they take the water surface of the nearest
+    open-water flood pixel, i.e. the town fills to the level of the flood around it.
+    urban_level_m: a water level (DEM datum, metres) to use for the town pixels instead,
+    e.g. the stage at the nearest river gauge.
     """
     dist, (iy, ix) = ndimage.distance_transform_edt(flood | perm, return_indices=True)
     proxy = np.clip(dist * px_m * PROXY_CM_PER_M, MIN_DEPTH_CM, 300.0)
@@ -221,6 +228,20 @@ def _depth_cm(flood, perm, dem, px_m):
     known = ~np.isnan(dem)
     ground = ndimage.gaussian_filter(np.where(known, dem, np.nanmedian(dem)),
                                      sigma=max(1.0, 30.0 / px_m))
+    if urban is not None and (urban & flood).any():
+        urb = urban & flood
+        open_wet = (flood | perm) & ~urb
+        # open water: FwDET with the town pixels treated as dry land
+        _, (iy, ix) = ndimage.distance_transform_edt(open_wet, return_indices=True)
+        surface = ground[iy, ix]
+        if urban_level_m is not None:
+            surface = np.where(urb, float(urban_level_m), surface)
+        elif open_wet.any():
+            _, (jy, jx) = ndimage.distance_transform_edt(~open_wet, return_indices=True)
+            surface = np.where(urb, surface[jy, jx], surface)
+        depth = np.where(known, (surface - ground) * 100.0, proxy)
+        return (np.clip(depth, MIN_DEPTH_CM, MAX_DEPTH_CM).astype(np.float32),
+                "DEM: nearest dry-edge elevation minus ground; town pixels at the nearest open-water level")
     depth = (ground[iy, ix] - ground) * 100.0
     depth = np.where(known & known[iy, ix], depth, proxy)
     return (np.clip(depth, MIN_DEPTH_CM, MAX_DEPTH_CM).astype(np.float32),

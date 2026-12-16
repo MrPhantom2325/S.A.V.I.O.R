@@ -62,14 +62,15 @@ def sample_masks(prob: np.ndarray, n: int, corr_px: float, rng: np.random.Genera
         yield correlated_uniform(p.shape, corr_px, rng) < p
 
 
-def node_depth_from_mask(flood, perm, dem, tr, px_m, coords, stride_m=None):
+def node_depth_from_mask(flood, perm, dem, tr, px_m, coords, stride_m=None, urban=None,
+                         urban_level_m=None):
     """Depth (cm) at every road node for one flood map, as the deterministic scene does it."""
     import sar_scenes
     stride_m = stride_m or sar_scenes.STRIDE_M
     flood = flood & ~perm
     if not flood.any():
         return np.zeros(len(coords))
-    depth, _ = sar_scenes._depth_cm(flood, perm, dem, px_m)
+    depth, _ = sar_scenes._depth_cm(flood, perm, dem, px_m, urban=urban, urban_level_m=urban_level_m)
     marks, _, _ = sar_scenes._marks(flood, perm, depth, dem, tr, px_m, stride_m)
     if not len(marks):
         return np.zeros(len(coords))
@@ -95,17 +96,21 @@ def dem_error_field(shape, sigma_m: float, corr_px: float, rng: np.random.Genera
 
 
 def node_depth_samples(prob, perm, dem, tr, px_m, coords, n, corr_px, seed, stride_m=None,
-                       dem_sigma_m: float = 0.0, dem_corr_px: float = 0.0):
+                       dem_sigma_m: float = 0.0, dem_corr_px: float = 0.0, urban=None,
+                       urban_level_range=None):
     """(n, nodes) depth matrix from n sampled flood maps. With dem_sigma_m > 0 each
     sample also gets its own terrain-height error, so depth carries DEM uncertainty
-    as well as uncertainty about which pixels are flooded."""
+    as well as uncertainty about which pixels are flooded. urban_level_range=(lo, hi):
+    each sample draws the town water level uniformly from it (an uncertain gauge stage)."""
     rng = np.random.default_rng(seed)
     out = []
     for m in sample_masks(prob, n, corr_px, rng):
         d = dem
         if dem is not None and dem_sigma_m > 0:
             d = dem + dem_error_field(dem.shape, dem_sigma_m, dem_corr_px, rng)
-        out.append(node_depth_from_mask(m, perm, d, tr, px_m, coords, stride_m))
+        lvl = None if urban_level_range is None else rng.uniform(*urban_level_range)
+        out.append(node_depth_from_mask(m, perm, d, tr, px_m, coords, stride_m, urban=urban,
+                                        urban_level_m=lvl))
     return np.stack(out)
 
 

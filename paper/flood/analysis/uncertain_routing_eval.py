@@ -72,6 +72,17 @@ def main(argv=None):
     ap.add_argument("--prob", required=True)
     ap.add_argument("--key", required=True)
     ap.add_argument("--perm", default=None)
+    ap.add_argument("--dem", default=None,
+                    help="comma-separated DEM GeoTIFFs to use instead of the default terrain tiles "
+                         "(e.g. FABDEM, bare earth with buildings and trees removed)")
+    ap.add_argument("--urban", default=None,
+                    help="urban_flood_<tag>.tif: town pixels get the water level of the nearest open flood")
+    ap.add_argument("--urban-level", default=None,
+                    help="LO,HI water level for --urban pixels in the DEM datum (m), drawn per sample; "
+                         "the deterministic map uses the midpoint")
+    ap.add_argument("--eval-prob", default=None,
+                    help="probability map the held-out scenarios are drawn from (default: --prob); "
+                         "e.g. the map with the urban flood layer, to score routes planned without it")
     ap.add_argument("--n-cost", type=int, default=50)
     ap.add_argument("--n-eval", type=int, default=200)
     ap.add_argument("--corr-m", type=float, default=100.0,
@@ -94,10 +105,25 @@ def main(argv=None):
     if args.perm:
         cls, _ = read_on_grid(args.perm, bbox, like_shape=prob.shape)
         perm = cls == 2
+    prob_eval = prob
+    urban = None
+    if args.urban:
+        u, _ = read_on_grid(args.urban, bbox, like_shape=prob.shape)
+        urban = u == 1
+    if args.eval_prob:
+        prob_eval, _ = read_on_grid(args.eval_prob, bbox, like_shape=prob.shape, resampling="bilinear")
+        prob_eval = np.clip(np.nan_to_num(prob_eval.astype(np.float64), nan=0.0), 0.0, 1.0)
     lat_c = (bbox[1] + bbox[3]) / 2
     px_m = (abs(tr.a) * sar_scenes._M_PER_DEG * math.cos(math.radians(lat_c))
             + abs(tr.e) * sar_scenes._M_PER_DEG) / 2
-    dem = sar_scenes._dem_on_grid(bbox, prob.shape, tr)
+    if args.dem:
+        dem = None
+        for path in args.dem.split(","):
+            part = sar_scenes._dem_on_grid(bbox, prob.shape, tr, dem_path=path)
+            if part is not None:
+                dem = part if dem is None else np.where(np.isnan(dem), part, dem)
+    else:
+        dem = sar_scenes._dem_on_grid(bbox, prob.shape, tr)
     g = roads.get_graph(args.key)
     coords = g.coords
 
@@ -109,12 +135,15 @@ def main(argv=None):
           f"{len(starts)} zones, {len(safe_nodes)} safe points", flush=True)
 
     t0 = time.time()
-    det_nd = ur.node_depth_from_mask(prob >= 0.5, perm, dem, tr, px_m, coords)
+    lvl = tuple(float(x) for x in args.urban_level.split(",")) if args.urban_level else None
+    det_nd = ur.node_depth_from_mask(prob >= 0.5, perm, dem, tr, px_m, coords, urban=urban,
+                                     urban_level_m=None if lvl is None else sum(lvl) / 2)
     corr_px = args.corr_m / px_m
-    dem_kw = {"dem_sigma_m": args.dem_sigma_m, "dem_corr_px": args.dem_corr_m / px_m}
+    dem_kw = {"dem_sigma_m": args.dem_sigma_m, "dem_corr_px": args.dem_corr_m / px_m, "urban": urban,
+              "urban_level_range": lvl}
     nd_cost = ur.node_depth_samples(prob, perm, dem, tr, px_m, coords, args.n_cost, corr_px, args.seed,
                                     **dem_kw)
-    nd_eval = ur.node_depth_samples(prob, perm, dem, tr, px_m, coords, args.n_eval, corr_px,
+    nd_eval = ur.node_depth_samples(prob_eval, perm, dem, tr, px_m, coords, args.n_eval, corr_px,
                                     args.seed + 10_000, **dem_kw)
     print(f"sampled {args.n_cost} + {args.n_eval} flood maps in {time.time() - t0:.0f}s", flush=True)
     ed_cost, ed_eval, det = ur.edge_depth(g, nd_cost), ur.edge_depth(g, nd_eval), ur.edge_depth(g, det_nd)
@@ -139,7 +168,7 @@ def main(argv=None):
 
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    rec = {"key": args.key, "prob": args.prob, "perm": args.perm, "n_cost": args.n_cost,
+    rec = {"key": args.key, "prob": args.prob, "perm": args.perm, "eval_prob": args.eval_prob, "urban": args.urban, "dem": args.dem, "urban_level": args.urban_level, "n_cost": args.n_cost,
            "n_eval": args.n_eval, "corr_m": args.corr_m, "px_m": px_m,
            "dem_sigma_m": args.dem_sigma_m, "dem_corr_m": args.dem_corr_m, "defaults": DEFAULTS,
            "n_zones": len(starts), "mean_prob_wet": float(prob[prob >= 0.5].mean()) if (prob >= 0.5).any() else None,

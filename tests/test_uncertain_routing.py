@@ -166,3 +166,20 @@ def test_dem_error_makes_depth_samples_differ():
     b = ur.node_depth_samples(prob, perm, dem, tr, 10.0, coords, 4, 0.0, 0, dem_sigma_m=1.0, dem_corr_px=5.0)
     assert np.ptp(a) == 0          # exact DEM, certain map: every sample identical
     assert np.ptp(b) > 0           # DEM error spreads the depths
+
+
+def test_town_pixels_take_the_open_flood_level():
+    import sar_scenes
+    dem = np.full((40, 60), 8.0, np.float32)   # town ground at 8 m
+    dem[:, :20] = 7.0                     # floodplain on the left, flooded
+    dem[:, 18:24] = 10.0                  # its bank: the open water's edge stands at about 10 m
+    flood = np.zeros((40, 60), bool)
+    flood[:, :20] = True
+    flood[:, 25:40] = True                # flooded streets in town
+    perm = np.zeros_like(flood)
+    urban = np.zeros_like(flood)
+    urban[:, 25:40] = True
+    plain, _ = sar_scenes._depth_cm(flood, perm, dem, 10.0)
+    town, _ = sar_scenes._depth_cm(flood, perm, dem, 10.0, urban=urban)
+    assert town[20, 38] >= plain[20, 38] + 50   # edge rule puts town water near street level
+    assert 100 <= town[20, 30] <= 250     # ~10 m open-water level minus 8 m ground
