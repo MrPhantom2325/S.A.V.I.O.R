@@ -1,0 +1,5 @@
+{"bbox": [92.729404, 26.497426, 93.030519, 26.762699], "temperature": 0.9146448824998606,
+ "models": ["flood_seed0", "flood_seed1", "flood_seed2", "flood_seed3", "flood_seed4"], "mc": 0, "tta": true,
+ "dry_pixels": 3528034, "flood_pixels": 3169718, "permanent_water_pixels": 1822813, "slope_masked_pixels": 332573,
+ "nodata_pixels": 0, "total_valid_pixels": 8520565, "flood_area_sqkm": 316.9718, "permanent_water_area_sqkm": 182.2813,
+ "roads_date": "2024-07-06T00:00:00Z", "n_zones": 61, "n_safe_points": 8, "road_nodes": 20175}

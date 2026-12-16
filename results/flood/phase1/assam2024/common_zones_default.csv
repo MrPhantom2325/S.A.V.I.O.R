@@ -1,0 +1,5 @@
+router,n_common_zones,route_km_mean,wet_km_mean,deep_km_mean,fail_share,zones_failing_any
+shortest,26,4.557,2.779,0.855,0.1348,23
+depth_aware,26,5.054,2.780,0.586,0.0458,22
+expected,26,4.813,2.685,0.587,0.0444,22
+risk_aware,26,4.808,2.684,0.589,0.0444,22
