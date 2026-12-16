@@ -46,6 +46,35 @@ Assam preview with the old weights (CPU, MC dropout x3), first submission's 30 k
 of MB), giving 276 km2 of new flood and 277 km2 of permanent water. Some slope-masked (no-data)
 patches sit on the river, where the coarse terrain tiles are noisy: check them in the real run.
 
+## Colab results (15 Dec 2026, T4, Bolivia held out of training)
+
+Per-run values in `results/flood/phase1/runs_summary.csv` (copied from each run's
+`test_results.json` on Drive); calibration and baselines in `results/flood/phase1/`.
+Mean ± standard deviation over seeds:
+
+| Model | Seeds | Test pooled IoU | Test per-chip IoU | Bolivia pooled IoU | Bolivia per-chip IoU |
+|---|---|---|---|---|---|
+| ResNet-34 U-Net, focal Tversky gamma 1.33 (paper) | 5 | 64.9 ± 1.0 | 39.2 ± 1.0 | 64.1 ± 1.9 | 40.6 ± 1.3 |
+| 5-seed ensemble of the above | - | 65.7 | 40.0 | 65.0 | 41.4 |
+| Same, gamma 0.75 (the cited value) | 3 | 65.2 ± 1.2 | 38.7 ± 1.9 | 64.8 ± 0.7 | 40.5 ± 1.3 |
+| 2-channel U-Net, BCE + Dice | 3 | 62.5 ± 0.5 | 34.2 ± 0.6 | 56.9 ± 0.9 | 32.7 ± 1.4 |
+| Submitted weights, fixed normalisation | 1 | 57.6 | 33.7 | (trained on Bolivia) | |
+| VH < -23.25 dB (fitted on validation) | - | 53.7 | 28.7 | 56.3 | 34.6 |
+| Global Otsu, VH | - | 48.3 | 27.9 | 66.4 | 44.2 |
+
+- The focal Tversky exponent makes no measurable difference (1.33 vs 0.75 within one standard
+  deviation): keep 1.33 and report 0.75 as the ablation.
+- The 2-channel U-Net is 2.4 points behind on test but 7 points behind on Bolivia: the
+  ResNet-34 model generalises better out of region.
+- Global Otsu does well on Bolivia (66.4 pooled), where water is bimodal and abundant; the
+  per-chip numbers show it is less consistent.
+- Calibration: the ensemble's fitted temperature is 0.92 (close to 1, slightly under-confident);
+  test ECE 0.038 raw, 0.031 calibrated. MC dropout x20 on one model gives a spread of 0.001
+  versus 0.025 for the ensemble, so the ensemble is the uncertainty source for routing.
+- Seeds 0 and 1 ran on Colab's own Python 3.12.13 (runtime 2026.07); the rest on the uv
+  Python 3.12.3 environment, same pinned packages and torch 2.15.0+cu132.
+- Not run yet: cell 6's old-weights row (`test_pooled.json` missing) and cell 7 (Assam 2024).
+
 ## Colab runs: `notebooks/phase1_flood.ipynb`
 
 T4 GPU, any runtime version (cell 4 builds its own Python 3.12 with uv). Run all cells; finished runs are skipped and an interrupted run resumes

@@ -1,0 +1,12 @@
+run,arch,in_channels,loss,ft_gamma,seed,best_epoch,test_iou,test_chip_mean_iou,bolivia_iou,bolivia_chip_mean_iou,git_commit
+flood_seed0,resnet34,3,focal_tversky,1.33,0,22,0.64443,0.38998,0.65975,0.41607,894eb9c
+flood_seed1,resnet34,3,focal_tversky,1.33,1,20,0.66276,0.40281,0.62138,0.39566,894eb9c
+flood_seed2,resnet34,3,focal_tversky,1.33,2,19,0.64824,0.38056,0.62242,0.39003,9998bec
+flood_seed3,resnet34,3,focal_tversky,1.33,3,22,0.63627,0.38358,0.64067,0.41018,8a6be69
+flood_seed4,resnet34,3,focal_tversky,1.33,4,24,0.65389,0.40098,0.65871,0.41968,8a6be69
+unet2ch_seed0,unet,2,bce_dice,,0,24,0.62158,0.34598,0.57970,0.33830,8a6be69
+unet2ch_seed1,unet,2,bce_dice,,1,30,0.63053,0.33502,0.56346,0.31204,8a6be69
+unet2ch_seed2,unet,2,bce_dice,,2,29,0.62299,0.34455,0.56308,0.33117,8a6be69
+ftgamma075_seed0,resnet34,3,focal_tversky,0.75,0,22,0.66488,0.40734,0.64671,0.40803,8a6be69
+ftgamma075_seed1,resnet34,3,focal_tversky,0.75,1,21,0.64316,0.38485,0.65543,0.41615,8a6be69
+ftgamma075_seed2,resnet34,3,focal_tversky,0.75,2,14,0.64660,0.36973,0.64160,0.39116,8a6be69
