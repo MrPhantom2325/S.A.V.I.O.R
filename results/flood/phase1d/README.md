@@ -145,3 +145,35 @@ Meta/WRI 1 m canopy height (from Maxar imagery): canopy where trees >= 5 m cover
 Sharper canopy data flags far less (Silchar 23 km2, Assam 4 km2) and helps less than the
 10 m land-cover class. WorldCover's tree class also covers groves and bamboo under 5 m, where
 the radar is just as blind. The tree map stays the method.
+
+## Terrain error on FABDEM (`fabdem_dem_error/`)
+Same test as phase1c/dem_error (correlated terrain-height error, 500 m), on FABDEM.
+Share of routes failing over all zones, with zones cut off in brackets:
+
+| event, error | shortest | depth_aware | expected | risk_aware |
+|---|---|---|---|---|
+| Silchar, 0 m | 60.9% | 30.0% (12) | 29.2% (6) | 2.2% (14) |
+| Silchar, 1 m | 62.3% | 28.7% (12) | 30.2% (7) | 8.2% (13) |
+| Silchar, 2 m | 66.3% | 31.6% (12) | 35.3% (7) | 2.2% (16) |
+| Silchar, 4 m | 72.8% | 39.5% (12) | 46.2% (7) | 6.7% (17) |
+| Assam, 0 m | 10.1% | 1.4% (1) | 1.4% (1) | 1.4% (1) |
+| Assam, 1 m | 10.2% | 1.6% (1) | 1.6% (1) | 0.8% (2) |
+| Assam, 2 m | 11.9% | 1.8% (1) | 1.8% (1) | 1.0% (2) |
+| Assam, 4 m | 16.6% | 4.1% (1) | 4.3% (1) | 3.3% (2) |
+
+The ordering holds at every error level: on Silchar uncertainty-aware routing fails 4-14x less
+than depth-only routing (at the cost of 1-5 more zones marked "no safe route"); on Assam the
+three depth-based routers stay close and all beat shortest-path by 4-12x.
+
+## L-band radar check (`lband/`, `paper/flood/analysis/lband_check.py`)
+ALOS-2 PALSAR-2 ScanSAR (JAXA L2.2 via Earth Engine, notebooks/phase1f_alos2_gee.ipynb).
+Silchar 22 June 2022 (flood peak) vs median of five Jan-Mar 2022 passes, path 43; Assam
+8 July 2024 vs median of Feb-Apr 2024, path 44. dHH >= +3 dB "brighter" (water under
+vegetation or buildings), <= -3 dB "darker" (open water), else "no change" (fixed beforehand).
+
+Calibration on pixels Copernicus GFM and we both call flood: L-band calls 45% (Silchar) and
+60% (Assam) of them darker. On pixels only we call flood: 20% and 24% darker; Assam north
+bank only-ours: 19%. So L-band independently sides with Copernicus on most of the disputed
+flood, roughly 40% of our extra flood looks real, and on the Tezpur north bank about a third.
+Under trees (our class 3, cannot judge): brighter on 10% (Silchar) and 12% (Assam) against 5%
+and 8% on dry tree cover, so little flooded-forest signal beyond noise.

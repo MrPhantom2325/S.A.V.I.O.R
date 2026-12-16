@@ -1,0 +1,149 @@
+{
+  "flood": "alos2_2024-07-08_05-46.tif",
+  "refs": [
+    "alos2_2024-02-05_05-46.tif",
+    "alos2_2024-03-18_05-46.tif",
+    "alos2_2024-04-29_05-46.tif"
+  ],
+  "rule": "dHH >= +3.0 dB brighter, <= -3.0 dB darker",
+  "parts": {
+    "all": {
+      "our flood (1)": {
+        "pixels": 887444,
+        "no_change": 0.6111664510662081,
+        "brighter": 0.06705662554482311,
+        "darker": 0.3217769233889688,
+        "people": {
+          "no_change": 15401.1953125,
+          "brighter": 1729.5048828125,
+          "darker": 1251.938720703125
+        }
+      },
+      "flood under trees, cannot judge (3)": {
+        "pixels": 130665,
+        "no_change": 0.7670225385527877,
+        "brighter": 0.12362912792255003,
+        "darker": 0.1093483335246623,
+        "people": {
+          "no_change": 9549.001953125,
+          "brighter": 1254.54638671875,
+          "darker": 91.1780014038086
+        }
+      },
+      "our dry, under trees (control)": {
+        "pixels": 2126561,
+        "no_change": 0.9097265491091016,
+        "brighter": 0.08431594485180534,
+        "darker": 0.005957506039093165,
+        "people": {
+          "no_change": 282759.09375,
+          "brighter": 25381.005859375,
+          "darker": 769.95263671875
+        }
+      },
+      "our dry, open land (control)": {
+        "pixels": 3710586,
+        "no_change": 0.7866116025878392,
+        "brighter": 0.10581509227922489,
+        "darker": 0.10757330513293588,
+        "people": {
+          "no_change": 313848.4375,
+          "brighter": 30834.5546875,
+          "darker": 1697.899658203125
+        }
+      }
+    },
+    "north": {
+      "our flood (1)": {
+        "pixels": 488525,
+        "no_change": 0.6636466915715675,
+        "brighter": 0.06877846578987769,
+        "darker": 0.26757484263855486,
+        "people": {
+          "no_change": 9447.478515625,
+          "brighter": 793.8663940429688,
+          "darker": 317.2974853515625
+        }
+      },
+      "flood under trees, cannot judge (3)": {
+        "pixels": 108941,
+        "no_change": 0.7643127931632718,
+        "brighter": 0.1254715855371256,
+        "darker": 0.11021562129960254,
+        "people": {
+          "no_change": 7121.43798828125,
+          "brighter": 798.973388671875,
+          "darker": 77.93109893798828
+        }
+      },
+      "our dry, under trees (control)": {
+        "pixels": 1145458,
+        "no_change": 0.9030361654464851,
+        "brighter": 0.08991861770575613,
+        "darker": 0.007045216847758713,
+        "people": {
+          "no_change": 167234.953125,
+          "brighter": 15093.935546875,
+          "darker": 477.67498779296875
+        }
+      },
+      "our dry, open land (control)": {
+        "pixels": 2236208,
+        "no_change": 0.7748004657885134,
+        "brighter": 0.11067798702088535,
+        "darker": 0.11452154719060123,
+        "people": {
+          "no_change": 226524.09375,
+          "brighter": 21960.203125,
+          "darker": 689.1868896484375
+        }
+      }
+    },
+    "south": {
+      "our flood (1)": {
+        "pixels": 398919,
+        "no_change": 0.5468979918229014,
+        "brighter": 0.06494802202953481,
+        "darker": 0.3881539861475638,
+        "people": {
+          "no_change": 5953.71728515625,
+          "brighter": 935.6385498046875,
+          "darker": 934.64111328125
+        }
+      },
+      "flood under trees, cannot judge (3)": {
+        "pixels": 21724,
+        "no_change": 0.7806113054686061,
+        "brighter": 0.11438961517215983,
+        "darker": 0.10499907935923403,
+        "people": {
+          "no_change": 2427.564208984375,
+          "brighter": 455.5730895996094,
+          "darker": 13.246906280517578
+        }
+      },
+      "our dry, under trees (control)": {
+        "pixels": 981103,
+        "no_change": 0.9175377101079092,
+        "brighter": 0.07777470866973192,
+        "darker": 0.0046875812223589166,
+        "people": {
+          "no_change": 115524.125,
+          "brighter": 10287.0703125,
+          "darker": 292.27752685546875
+        }
+      },
+      "our dry, open land (control)": {
+        "pixels": 1474378,
+        "no_change": 0.8045257050769884,
+        "brighter": 0.0984394775288291,
+        "darker": 0.0970348173941825,
+        "people": {
+          "no_change": 87324.3125,
+          "brighter": 8874.3525390625,
+          "darker": 1008.712646484375
+        }
+      }
+    }
+  }
+}
