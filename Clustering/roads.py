@@ -75,6 +75,12 @@ def fetch_roads(city_key: str) -> str:
             if raw[:1] not in (b"{", b"["):
                 last = RuntimeError(f"{host}: non-JSON reply")
                 continue
+            # a mirror without OSM history answers a [date:] query with no elements and a
+            # "runtime error" remark; that is a failure, not an area without roads
+            reply = json.loads(raw)
+            if "error" in str(reply.get("remark", "")).lower() and not reply.get("elements"):
+                last = RuntimeError(f"{host}: {reply['remark'][:120]}")
+                continue
             with open(path, "wb") as f:
                 f.write(raw)
             return path
