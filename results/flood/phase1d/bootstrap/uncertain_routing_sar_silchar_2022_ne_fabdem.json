@@ -154,7 +154,7 @@
       "zone_taus": "0.01,0.05,0.1,0.2,0.3,0.5",
       "out_dir": "results/flood/phase1d/bootstrap"
     },
-    "git_commit": "65e35a413653ea94784816e3c6f3059423974774",
+    "git_commit": "c9847c8ebca25e2769a17470b0d642fc3fdd1f11",
     "git_dirty": true,
     "python": "3.12.12",
     "platform": "macOS-27.4-arm64-arm-64bit",
@@ -162,6 +162,6 @@
     "cuda": null,
     "cudnn": null,
     "gpu": null,
-    "utc": "2026-12-16T21:25:08+00:00"
+    "utc": "2026-12-17T13:19:43+00:00"
   }
 }

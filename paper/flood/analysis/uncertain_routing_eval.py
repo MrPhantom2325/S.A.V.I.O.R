@@ -217,12 +217,36 @@ def main(argv=None):
     with open(out / f"uncertain_routing_{args.key}{args.tag}.json", "w") as f:
         json.dump(rec, f, indent=2)
     zcols = ["zone", "name", "cluster", "tier", "area_km2", "mean_depth_cm", "lon", "lat", "router", "status", "route_km",
-             "wet_km_mean", "deep_km_mean", "fail_share", "reachable_share"]
+             "wet_km_mean", "deep_km_mean", "fail_share", "reachable_share", "fallback", "pred_success"]
     reach = ur.reachable_share(g, starts, safe_nodes, ed_eval, block_cm=DEFAULTS["block_cm"])
+    # fallback: a zone our router calls cut off gets the route with the best chance of getting
+    # through, with that chance from the planning samples; "+fb" always sends it, "+fb50" only
+    # when the predicted chance is at least 50%
+    fb_routes, fb_pred = ur.safest_routes(g, ed_cost, starts, safe_nodes, block_cm=DEFAULTS["block_cm"])
+
+    def with_fallback(rr, name):
+        out_ = {}
+        for suffix, minp in (("+fb", 0.0), ("+fb50", 0.5)):
+            out_[name + suffix] = [r if r is not None else
+                                   (fb_routes[i] if fb_routes[i] is not None and fb_pred[i] >= minp else None)
+                                   for i, r in enumerate(rr)]
+        return out_
+
+    def fb_rows(rr, name):
+        rows_ = []
+        for row in ur.zone_rows(g, with_fallback(rr, name), ed_eval, connected,
+                                block_cm=DEFAULTS["block_cm"], reach=reach):
+            i = row["zone"]
+            row["fallback"] = int(rr[i] is None and row["status"] == "routed")
+            row["pred_success"] = (round(float(fb_pred[i]), 4) if rr[i] is None and not np.isnan(fb_pred[i])
+                                   else "")
+            rows_.append(row)
+        return rows_
     with open(out / f"uncertain_routing_{args.key}{args.tag}_zones.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=zcols)
         w.writeheader()
-        for row in ur.zone_rows(g, default_routes, ed_eval, connected, block_cm=DEFAULTS["block_cm"], reach=reach):
+        for row in (ur.zone_rows(g, default_routes, ed_eval, connected, block_cm=DEFAULTS["block_cm"], reach=reach)
+                    + fb_rows(default_routes["risk_aware"], "risk_aware")):
             z = zones[row["zone"]]
             w.writerow({"name": z.get("name"), "cluster": z.get("zone"), "tier": z.get("tier"), "area_km2": z.get("area_km2"),
                         "mean_depth_cm": z.get("mean_depth"),
@@ -235,8 +259,9 @@ def main(argv=None):
             for tv in (float(x) for x in args.zone_taus.split(",")):
                 _, rr = ur.compare_routers(g, starts, safe_nodes, ed_cost, ed_eval, det, routers=("risk_aware",),
                                            connected=connected, return_routes=True, **dict(DEFAULTS, tau=tv))
-                for row in ur.zone_rows(g, {f"risk_aware@{tv:g}": rr["risk_aware"]}, ed_eval, connected,
-                                        block_cm=DEFAULTS["block_cm"], reach=reach):
+                for row in (ur.zone_rows(g, {f"risk_aware@{tv:g}": rr["risk_aware"]}, ed_eval, connected,
+                                         block_cm=DEFAULTS["block_cm"], reach=reach)
+                            + fb_rows(rr["risk_aware"], f"risk_aware@{tv:g}")):
                     z = zones[row["zone"]]
                     w.writerow({"tau": tv, "name": z.get("name"), "lon": round(z["centroid_lon"], 5),
                                 "lat": round(z["centroid_lat"], 5),

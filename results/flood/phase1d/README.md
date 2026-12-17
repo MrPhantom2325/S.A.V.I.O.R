@@ -345,3 +345,10 @@ shows only new water (31-33 km2 in the box) and both maps look imprecise against
 part says little. What it does show: our maps contain 85-91% of the independently mapped new flood
 from 18 June on, more than GFM on every pass, and our IoU with it is level with GFM's (0.09-0.12
 vs 0.07-0.12). The Sentinel-1 proxy map of 21 June does not reach Silchar.
+
+How to use it in the paper: report only the share of EOS-RS flood each map contains (a detection
+rate against an independent L-band map), in the validation section, with its limits stated. Do not
+quote the IoU or precision above as accuracy: they are low because EOS-RS leaves out water already
+present on 11 May, and would contradict the Copernicus IoU (0.51-0.53 at the peak) for that reason
+only. Each reference answers one question: Copernicus = extent and over-calling; L-band confidence
+= which flood pixels to trust; EOS-RS = do we miss independently mapped new flood.

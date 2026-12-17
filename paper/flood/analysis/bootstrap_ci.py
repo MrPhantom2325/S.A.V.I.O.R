@@ -49,7 +49,7 @@ def load(path):
 
 
 def metrics(routed, fail, reach):
-    common = routed[[j for j, k in enumerate(ROUTERS) if "@" not in k]].all(axis=0)
+    common = routed[[j for j, k in enumerate(ROUTERS) if "@" not in k and "+" not in k]].all(axis=0)
     out = {}
     for j, k in enumerate(ROUTERS):
         r, f = routed[j], fail[j]

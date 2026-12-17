@@ -183,3 +183,15 @@ def test_town_pixels_take_the_open_flood_level():
     town, _ = sar_scenes._depth_cm(flood, perm, dem, 10.0, urban=urban)
     assert town[20, 38] >= plain[20, 38] + 50   # edge rule puts town water near street level
     assert 100 <= town[20, 30] <= 250     # ~10 m open-water level minus 8 m ground
+
+
+def test_safest_route_picks_the_path_that_floods_less_often(g):
+    nd = np.zeros((10, 6))
+    nd[:8, 1] = 300.0                                   # path A blocked in 8 of 10 samples
+    nd[:3, 3] = 300.0                                   # path B blocked in 3 of 10
+    ed = ur.edge_depth(g, nd)
+    (r,), pred = ur.safest_routes(g, ed, [0], [2])
+    assert route_pairs(g, r) == B_EDGES
+    assert pred[0] == pytest.approx(0.7)
+    w = ur.router_weights(g, "risk_aware", {**ur.edge_stats(ed), "ed": ed}, ed.mean(axis=0), tau=0.1)
+    assert ur.route_edges(g, w, [0], [2]) == [None]     # the risk-aware router alone gives up

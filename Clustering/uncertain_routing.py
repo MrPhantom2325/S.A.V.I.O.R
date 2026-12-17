@@ -241,6 +241,24 @@ def connected_starts(g, starts, safe_nodes) -> np.ndarray:
                                                         starts, safe_nodes)])
 
 
+def safest_routes(g, ed_cost: np.ndarray, starts, safe_nodes, block_cm=None):
+    """Fallback for zones a router calls cut off: per start, the route with the best chance
+    of getting through, and that chance as estimated from the planning samples ed_cost only.
+
+    Edge cost -log(1 - p) with p the smoothed share of planning samples in which the edge is
+    deeper than block_cm (so the route maximises the product of per-edge pass chances), plus a
+    tiny length term to break ties. Returns (routes, predicted_success)."""
+    block_cm = routing.BLOCK_DEPTH_CM if block_cm is None else block_cm
+    n = ed_cost.shape[0]
+    blk = ed_cost > block_cm
+    p = (blk.sum(axis=0) + 0.5) / (n + 1.0)
+    L = np.asarray(g.seg_len, np.float64)
+    w = -np.log1p(-p) * 1.0e3 + 1.0e-4 * L
+    routes = route_edges(g, w, starts, safe_nodes)
+    pred = np.array([np.nan if r is None else float((~blk[:, r].any(axis=1)).mean()) for r in routes])
+    return routes, pred
+
+
 def reachable_share(g, starts, safe_nodes, ed_scen: np.ndarray, block_cm=None) -> np.ndarray:
     """Per start: share of scenarios in which SOME road path to a safe node avoids every
     edge deeper than block_cm (an oracle that knows the true flood). Tells whether a

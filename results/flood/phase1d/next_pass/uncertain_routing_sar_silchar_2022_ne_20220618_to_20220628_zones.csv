@@ -1,89 +1,133 @@
-zone,name,cluster,tier,area_km2,mean_depth_cm,lon,lat,router,status,route_km,wet_km_mean,deep_km_mean,fail_share,reachable_share
-0,SW sector,8,Critical,137.7296,246.0,92.76367,24.75765,shortest,routed,6.344,3.7,1.6058,0.75,0.335
-1,E sector,0,Critical,406.503,238.2,92.79265,24.87305,shortest,routed,12.4982,7.441,3.4378,0.97,0.215
-2,Daramkhal,21,Critical,0.435,224.5,92.78058,24.70566,shortest,routed,2.4834,0.9196,0.3712,0.4,0.605
-3,Alambag,1,Critical,71.4884,211.0,92.69625,24.83664,shortest,routed,16.9314,4.553,1.5473,0.81,0.2
-4,Chandrapur,14,Critical,0.2415,163.9,92.90803,24.79585,shortest,routed,6.6097,4.5926,1.5358,0.685,0.8
-5,Amjurghat,12,Critical,80.7247,202.0,92.91506,24.74109,shortest,routed,3.9159,2.0068,0.7694,0.33,0.92
-6,Alambag,17,High,0.918,191.7,92.66851,24.76879,shortest,routed,12.5271,9.4426,5.8854,1.0,0.03
-7,SW sector,18,High,9.3998,188.0,92.66229,24.73062,shortest,routed,17.2802,12.7347,7.477,1.0,0.03
-8,Lamargaon,20,High,1.281,163.6,92.84891,24.70802,shortest,routed,6.0462,0.6644,0.1183,0.0,1.0
-9,Niz Fulabri Part-III,6,High,0.2656,86.8,92.65307,24.83762,shortest,routed,15.6623,4.5812,1.3765,0.815,0.19
-10,Jhapirband,2,High,0.0965,64.1,92.87428,24.89763,shortest,routed,6.3587,1.3899,0.862,0.92,0.465
-11,SE sector,16,High,1.9809,105.4,92.89634,24.76986,shortest,routed,8.4037,6.4164,3.5995,0.93,0.86
-12,Gonirgram Part-IV,3,Moderate,0.1448,79.2,92.70553,24.87335,shortest,routed,11.4746,3.3105,0.9147,0.4,1.0
-13,SE sector,13,Moderate,1.0385,134.1,92.82371,24.79363,shortest,routed,7.8141,5.4198,2.7567,0.67,0.76
-14,Sonabarighat,19,Moderate,5.7509,130.5,92.84917,24.73531,shortest,routed,6.0429,3.0858,1.4546,0.815,0.805
-15,E sector,10,Moderate,0.6036,93.6,92.84122,24.81774,shortest,routed,10.0853,4.1882,2.353,0.995,0.995
-16,Debpara,9,Moderate,1.1107,87.7,92.8422,24.82938,shortest,routed,10.6972,4.4852,2.4287,0.995,0.99
-17,Sonbaraghat,15,Low,0.5556,81.3,92.82468,24.78059,shortest,routed,5.0014,1.7501,0.1624,0.0,1.0
-18,Chandrapur,11,Low,0.8935,72.3,92.94197,24.8143,shortest,routed,9.1445,7.2428,3.0716,0.985,0.84
-19,Machhughat,5,Low,0.2415,29.0,92.77412,24.84862,shortest,routed,6.8046,1.7913,0.2023,0.075,1.0
-20,Gonirgram Part-IV,4,Low,0.7483,47.4,92.72122,24.86938,shortest,routed,13.5804,4.1679,1.0193,0.4,1.0
-21,Khelma,7,Low,0.6519,48.7,92.75528,24.83607,shortest,routed,3.2878,0.9519,0.049,0.015,1.0
-0,SW sector,8,Critical,137.7296,246.0,92.76367,24.75765,depth_aware,routed,6.344,3.7,1.6058,0.75,0.335
-1,E sector,0,Critical,406.503,238.2,92.79265,24.87305,depth_aware,routed,13.6698,10.4422,7.151,1.0,0.215
-2,Daramkhal,21,Critical,0.435,224.5,92.78058,24.70566,depth_aware,routed,2.4834,0.9196,0.3712,0.4,0.605
-3,Alambag,1,Critical,71.4884,211.0,92.69625,24.83664,depth_aware,cut_off,,,,,0.2
-4,Chandrapur,14,Critical,0.2415,163.9,92.90803,24.79585,depth_aware,routed,6.6097,4.5926,1.5358,0.685,0.8
-5,Amjurghat,12,Critical,80.7247,202.0,92.91506,24.74109,depth_aware,routed,3.9432,2.1302,0.8452,0.38,0.92
-6,Alambag,17,High,0.918,191.7,92.66851,24.76879,depth_aware,routed,12.5271,9.4426,5.8854,1.0,0.03
-7,SW sector,18,High,9.3998,188.0,92.66229,24.73062,depth_aware,routed,17.2802,12.7347,7.477,1.0,0.03
-8,Lamargaon,20,High,1.281,163.6,92.84891,24.70802,depth_aware,routed,6.0462,0.6644,0.1183,0.0,1.0
-9,Niz Fulabri Part-III,6,High,0.2656,86.8,92.65307,24.83762,depth_aware,cut_off,,,,,0.19
-10,Jhapirband,2,High,0.0965,64.1,92.87428,24.89763,depth_aware,routed,6.3587,1.3899,0.862,0.92,0.465
-11,SE sector,16,High,1.9809,105.4,92.89634,24.76986,depth_aware,routed,10.4079,6.2446,1.6749,0.675,0.86
-12,Gonirgram Part-IV,3,Moderate,0.1448,79.2,92.70553,24.87335,depth_aware,routed,12.8788,4.3919,1.651,0.615,1.0
-13,SE sector,13,Moderate,1.0385,134.1,92.82371,24.79363,depth_aware,routed,7.8141,5.4198,2.7567,0.67,0.76
-14,Sonabarighat,19,Moderate,5.7509,130.5,92.84917,24.73531,depth_aware,routed,6.0429,3.0858,1.4546,0.815,0.805
-15,E sector,10,Moderate,0.6036,93.6,92.84122,24.81774,depth_aware,cut_off,,,,,0.995
-16,Debpara,9,Moderate,1.1107,87.7,92.8422,24.82938,depth_aware,routed,11.8105,1.7219,0.206,0.015,0.99
-17,Sonbaraghat,15,Low,0.5556,81.3,92.82468,24.78059,depth_aware,routed,5.0413,1.7827,0.1276,0.0,1.0
-18,Chandrapur,11,Low,0.8935,72.3,92.94197,24.8143,depth_aware,routed,11.3547,6.5167,2.9497,0.9,0.84
-19,Machhughat,5,Low,0.2415,29.0,92.77412,24.84862,depth_aware,routed,7.3373,1.621,0.1115,0.02,1.0
-20,Gonirgram Part-IV,4,Low,0.7483,47.4,92.72122,24.86938,depth_aware,routed,15.0409,5.5193,2.0118,0.615,1.0
-21,Khelma,7,Low,0.6519,48.7,92.75528,24.83607,depth_aware,routed,3.2878,0.9519,0.049,0.015,1.0
-0,SW sector,8,Critical,137.7296,246.0,92.76367,24.75765,expected,routed,6.344,3.7,1.6058,0.75,0.335
-1,E sector,0,Critical,406.503,238.2,92.79265,24.87305,expected,routed,12.4982,7.441,3.4378,0.97,0.215
-2,Daramkhal,21,Critical,0.435,224.5,92.78058,24.70566,expected,routed,2.4834,0.9196,0.3712,0.4,0.605
-3,Alambag,1,Critical,71.4884,211.0,92.69625,24.83664,expected,cut_off,,,,,0.2
-4,Chandrapur,14,Critical,0.2415,163.9,92.90803,24.79585,expected,routed,6.6097,4.5926,1.5358,0.685,0.8
-5,Amjurghat,12,Critical,80.7247,202.0,92.91506,24.74109,expected,routed,3.9159,2.0068,0.7694,0.33,0.92
-6,Alambag,17,High,0.918,191.7,92.66851,24.76879,expected,routed,13.014,9.5667,5.8961,1.0,0.03
-7,SW sector,18,High,9.3998,188.0,92.66229,24.73062,expected,routed,17.7672,12.8588,7.4877,1.0,0.03
-8,Lamargaon,20,High,1.281,163.6,92.84891,24.70802,expected,routed,6.0462,0.6644,0.1183,0.0,1.0
-9,Niz Fulabri Part-III,6,High,0.2656,86.8,92.65307,24.83762,expected,cut_off,,,,,0.19
-10,Jhapirband,2,High,0.0965,64.1,92.87428,24.89763,expected,routed,6.3587,1.3899,0.862,0.92,0.465
-11,SE sector,16,High,1.9809,105.4,92.89634,24.76986,expected,routed,10.4079,6.2446,1.6749,0.675,0.86
-12,Gonirgram Part-IV,3,Moderate,0.1448,79.2,92.70553,24.87335,expected,routed,12.3516,4.014,1.6124,0.61,1.0
-13,SE sector,13,Moderate,1.0385,134.1,92.82371,24.79363,expected,routed,7.8141,5.4198,2.7567,0.67,0.76
-14,Sonabarighat,19,Moderate,5.7509,130.5,92.84917,24.73531,expected,routed,6.0429,3.0858,1.4546,0.815,0.805
-15,E sector,10,Moderate,0.6036,93.6,92.84122,24.81774,expected,cut_off,,,,,0.995
-16,Debpara,9,Moderate,1.1107,87.7,92.8422,24.82938,expected,routed,11.8105,1.7219,0.206,0.015,0.99
-17,Sonbaraghat,15,Low,0.5556,81.3,92.82468,24.78059,expected,routed,5.5256,2.0817,0.1058,0.0,1.0
-18,Chandrapur,11,Low,0.8935,72.3,92.94197,24.8143,expected,routed,11.3547,6.5167,2.9497,0.9,0.84
-19,Machhughat,5,Low,0.2415,29.0,92.77412,24.84862,expected,routed,6.8046,1.7913,0.2023,0.075,1.0
-20,Gonirgram Part-IV,4,Low,0.7483,47.4,92.72122,24.86938,expected,routed,14.5137,5.1414,1.9732,0.61,1.0
-21,Khelma,7,Low,0.6519,48.7,92.75528,24.83607,expected,routed,3.2878,0.9519,0.049,0.015,1.0
-0,SW sector,8,Critical,137.7296,246.0,92.76367,24.75765,risk_aware,routed,6.344,3.7,1.6058,0.75,0.335
-1,E sector,0,Critical,406.503,238.2,92.79265,24.87305,risk_aware,routed,12.4982,7.441,3.4378,0.97,0.215
-2,Daramkhal,21,Critical,0.435,224.5,92.78058,24.70566,risk_aware,routed,2.4834,0.9196,0.3712,0.4,0.605
-3,Alambag,1,Critical,71.4884,211.0,92.69625,24.83664,risk_aware,cut_off,,,,,0.2
-4,Chandrapur,14,Critical,0.2415,163.9,92.90803,24.79585,risk_aware,routed,6.6097,4.5926,1.5358,0.685,0.8
-5,Amjurghat,12,Critical,80.7247,202.0,92.91506,24.74109,risk_aware,routed,3.9159,2.0068,0.7694,0.33,0.92
-6,Alambag,17,High,0.918,191.7,92.66851,24.76879,risk_aware,routed,13.014,9.5667,5.8961,1.0,0.03
-7,SW sector,18,High,9.3998,188.0,92.66229,24.73062,risk_aware,routed,17.7672,12.8588,7.4877,1.0,0.03
-8,Lamargaon,20,High,1.281,163.6,92.84891,24.70802,risk_aware,routed,6.0462,0.6644,0.1183,0.0,1.0
-9,Niz Fulabri Part-III,6,High,0.2656,86.8,92.65307,24.83762,risk_aware,cut_off,,,,,0.19
-10,Jhapirband,2,High,0.0965,64.1,92.87428,24.89763,risk_aware,routed,6.3684,1.3703,0.862,0.92,0.465
-11,SE sector,16,High,1.9809,105.4,92.89634,24.76986,risk_aware,routed,10.4079,6.2446,1.6749,0.675,0.86
-12,Gonirgram Part-IV,3,Moderate,0.1448,79.2,92.70553,24.87335,risk_aware,cut_off,,,,,1.0
-13,SE sector,13,Moderate,1.0385,134.1,92.82371,24.79363,risk_aware,routed,7.8141,5.4198,2.7567,0.67,0.76
-14,Sonabarighat,19,Moderate,5.7509,130.5,92.84917,24.73531,risk_aware,routed,6.0429,3.0858,1.4546,0.815,0.805
-15,E sector,10,Moderate,0.6036,93.6,92.84122,24.81774,risk_aware,cut_off,,,,,0.995
-16,Debpara,9,Moderate,1.1107,87.7,92.8422,24.82938,risk_aware,routed,11.8105,1.7219,0.206,0.015,0.99
-17,Sonbaraghat,15,Low,0.5556,81.3,92.82468,24.78059,risk_aware,routed,5.0413,1.7827,0.1276,0.0,1.0
-18,Chandrapur,11,Low,0.8935,72.3,92.94197,24.8143,risk_aware,routed,11.3547,6.5167,2.9497,0.9,0.84
-19,Machhughat,5,Low,0.2415,29.0,92.77412,24.84862,risk_aware,routed,6.8046,1.7913,0.2023,0.075,1.0
-20,Gonirgram Part-IV,4,Low,0.7483,47.4,92.72122,24.86938,risk_aware,cut_off,,,,,1.0
-21,Khelma,7,Low,0.6519,48.7,92.75528,24.83607,risk_aware,routed,3.2878,0.9519,0.049,0.015,1.0
+zone,name,cluster,tier,area_km2,mean_depth_cm,lon,lat,router,status,route_km,wet_km_mean,deep_km_mean,fail_share,reachable_share,fallback,pred_success
+0,SW sector,8,Critical,137.7296,246.0,92.76367,24.75765,shortest,routed,6.344,3.7,1.6058,0.75,0.335,,
+1,E sector,0,Critical,406.503,238.2,92.79265,24.87305,shortest,routed,12.4982,7.441,3.4378,0.97,0.215,,
+2,Daramkhal,21,Critical,0.435,224.5,92.78058,24.70566,shortest,routed,2.4834,0.9196,0.3712,0.4,0.605,,
+3,Alambag,1,Critical,71.4884,211.0,92.69625,24.83664,shortest,routed,16.9314,4.553,1.5473,0.81,0.2,,
+4,Chandrapur,14,Critical,0.2415,163.9,92.90803,24.79585,shortest,routed,6.6097,4.5926,1.5358,0.685,0.8,,
+5,Amjurghat,12,Critical,80.7247,202.0,92.91506,24.74109,shortest,routed,3.9159,2.0068,0.7694,0.33,0.92,,
+6,Alambag,17,High,0.918,191.7,92.66851,24.76879,shortest,routed,12.5271,9.4426,5.8854,1.0,0.03,,
+7,SW sector,18,High,9.3998,188.0,92.66229,24.73062,shortest,routed,17.2802,12.7347,7.477,1.0,0.03,,
+8,Lamargaon,20,High,1.281,163.6,92.84891,24.70802,shortest,routed,6.0462,0.6644,0.1183,0.0,1.0,,
+9,Niz Fulabri Part-III,6,High,0.2656,86.8,92.65307,24.83762,shortest,routed,15.6623,4.5812,1.3765,0.815,0.19,,
+10,Jhapirband,2,High,0.0965,64.1,92.87428,24.89763,shortest,routed,6.3587,1.3899,0.862,0.92,0.465,,
+11,SE sector,16,High,1.9809,105.4,92.89634,24.76986,shortest,routed,8.4037,6.4164,3.5995,0.93,0.86,,
+12,Gonirgram Part-IV,3,Moderate,0.1448,79.2,92.70553,24.87335,shortest,routed,11.4746,3.3105,0.9147,0.4,1.0,,
+13,SE sector,13,Moderate,1.0385,134.1,92.82371,24.79363,shortest,routed,7.8141,5.4198,2.7567,0.67,0.76,,
+14,Sonabarighat,19,Moderate,5.7509,130.5,92.84917,24.73531,shortest,routed,6.0429,3.0858,1.4546,0.815,0.805,,
+15,E sector,10,Moderate,0.6036,93.6,92.84122,24.81774,shortest,routed,10.0853,4.1882,2.353,0.995,0.995,,
+16,Debpara,9,Moderate,1.1107,87.7,92.8422,24.82938,shortest,routed,10.6972,4.4852,2.4287,0.995,0.99,,
+17,Sonbaraghat,15,Low,0.5556,81.3,92.82468,24.78059,shortest,routed,5.0014,1.7501,0.1624,0.0,1.0,,
+18,Chandrapur,11,Low,0.8935,72.3,92.94197,24.8143,shortest,routed,9.1445,7.2428,3.0716,0.985,0.84,,
+19,Machhughat,5,Low,0.2415,29.0,92.77412,24.84862,shortest,routed,6.8046,1.7913,0.2023,0.075,1.0,,
+20,Gonirgram Part-IV,4,Low,0.7483,47.4,92.72122,24.86938,shortest,routed,13.5804,4.1679,1.0193,0.4,1.0,,
+21,Khelma,7,Low,0.6519,48.7,92.75528,24.83607,shortest,routed,3.2878,0.9519,0.049,0.015,1.0,,
+0,SW sector,8,Critical,137.7296,246.0,92.76367,24.75765,depth_aware,routed,6.344,3.7,1.6058,0.75,0.335,,
+1,E sector,0,Critical,406.503,238.2,92.79265,24.87305,depth_aware,routed,13.6698,10.4422,7.151,1.0,0.215,,
+2,Daramkhal,21,Critical,0.435,224.5,92.78058,24.70566,depth_aware,routed,2.4834,0.9196,0.3712,0.4,0.605,,
+3,Alambag,1,Critical,71.4884,211.0,92.69625,24.83664,depth_aware,cut_off,,,,,0.2,,
+4,Chandrapur,14,Critical,0.2415,163.9,92.90803,24.79585,depth_aware,routed,6.6097,4.5926,1.5358,0.685,0.8,,
+5,Amjurghat,12,Critical,80.7247,202.0,92.91506,24.74109,depth_aware,routed,3.9432,2.1302,0.8452,0.38,0.92,,
+6,Alambag,17,High,0.918,191.7,92.66851,24.76879,depth_aware,routed,12.5271,9.4426,5.8854,1.0,0.03,,
+7,SW sector,18,High,9.3998,188.0,92.66229,24.73062,depth_aware,routed,17.2802,12.7347,7.477,1.0,0.03,,
+8,Lamargaon,20,High,1.281,163.6,92.84891,24.70802,depth_aware,routed,6.0462,0.6644,0.1183,0.0,1.0,,
+9,Niz Fulabri Part-III,6,High,0.2656,86.8,92.65307,24.83762,depth_aware,cut_off,,,,,0.19,,
+10,Jhapirband,2,High,0.0965,64.1,92.87428,24.89763,depth_aware,routed,6.3587,1.3899,0.862,0.92,0.465,,
+11,SE sector,16,High,1.9809,105.4,92.89634,24.76986,depth_aware,routed,10.4079,6.2446,1.6749,0.675,0.86,,
+12,Gonirgram Part-IV,3,Moderate,0.1448,79.2,92.70553,24.87335,depth_aware,routed,12.8788,4.3919,1.651,0.615,1.0,,
+13,SE sector,13,Moderate,1.0385,134.1,92.82371,24.79363,depth_aware,routed,7.8141,5.4198,2.7567,0.67,0.76,,
+14,Sonabarighat,19,Moderate,5.7509,130.5,92.84917,24.73531,depth_aware,routed,6.0429,3.0858,1.4546,0.815,0.805,,
+15,E sector,10,Moderate,0.6036,93.6,92.84122,24.81774,depth_aware,cut_off,,,,,0.995,,
+16,Debpara,9,Moderate,1.1107,87.7,92.8422,24.82938,depth_aware,routed,11.8105,1.7219,0.206,0.015,0.99,,
+17,Sonbaraghat,15,Low,0.5556,81.3,92.82468,24.78059,depth_aware,routed,5.0413,1.7827,0.1276,0.0,1.0,,
+18,Chandrapur,11,Low,0.8935,72.3,92.94197,24.8143,depth_aware,routed,11.3547,6.5167,2.9497,0.9,0.84,,
+19,Machhughat,5,Low,0.2415,29.0,92.77412,24.84862,depth_aware,routed,7.3373,1.621,0.1115,0.02,1.0,,
+20,Gonirgram Part-IV,4,Low,0.7483,47.4,92.72122,24.86938,depth_aware,routed,15.0409,5.5193,2.0118,0.615,1.0,,
+21,Khelma,7,Low,0.6519,48.7,92.75528,24.83607,depth_aware,routed,3.2878,0.9519,0.049,0.015,1.0,,
+0,SW sector,8,Critical,137.7296,246.0,92.76367,24.75765,expected,routed,6.344,3.7,1.6058,0.75,0.335,,
+1,E sector,0,Critical,406.503,238.2,92.79265,24.87305,expected,routed,12.4982,7.441,3.4378,0.97,0.215,,
+2,Daramkhal,21,Critical,0.435,224.5,92.78058,24.70566,expected,routed,2.4834,0.9196,0.3712,0.4,0.605,,
+3,Alambag,1,Critical,71.4884,211.0,92.69625,24.83664,expected,cut_off,,,,,0.2,,
+4,Chandrapur,14,Critical,0.2415,163.9,92.90803,24.79585,expected,routed,6.6097,4.5926,1.5358,0.685,0.8,,
+5,Amjurghat,12,Critical,80.7247,202.0,92.91506,24.74109,expected,routed,3.9159,2.0068,0.7694,0.33,0.92,,
+6,Alambag,17,High,0.918,191.7,92.66851,24.76879,expected,routed,13.014,9.5667,5.8961,1.0,0.03,,
+7,SW sector,18,High,9.3998,188.0,92.66229,24.73062,expected,routed,17.7672,12.8588,7.4877,1.0,0.03,,
+8,Lamargaon,20,High,1.281,163.6,92.84891,24.70802,expected,routed,6.0462,0.6644,0.1183,0.0,1.0,,
+9,Niz Fulabri Part-III,6,High,0.2656,86.8,92.65307,24.83762,expected,cut_off,,,,,0.19,,
+10,Jhapirband,2,High,0.0965,64.1,92.87428,24.89763,expected,routed,6.3587,1.3899,0.862,0.92,0.465,,
+11,SE sector,16,High,1.9809,105.4,92.89634,24.76986,expected,routed,10.4079,6.2446,1.6749,0.675,0.86,,
+12,Gonirgram Part-IV,3,Moderate,0.1448,79.2,92.70553,24.87335,expected,routed,12.3516,4.014,1.6124,0.61,1.0,,
+13,SE sector,13,Moderate,1.0385,134.1,92.82371,24.79363,expected,routed,7.8141,5.4198,2.7567,0.67,0.76,,
+14,Sonabarighat,19,Moderate,5.7509,130.5,92.84917,24.73531,expected,routed,6.0429,3.0858,1.4546,0.815,0.805,,
+15,E sector,10,Moderate,0.6036,93.6,92.84122,24.81774,expected,cut_off,,,,,0.995,,
+16,Debpara,9,Moderate,1.1107,87.7,92.8422,24.82938,expected,routed,11.8105,1.7219,0.206,0.015,0.99,,
+17,Sonbaraghat,15,Low,0.5556,81.3,92.82468,24.78059,expected,routed,5.5256,2.0817,0.1058,0.0,1.0,,
+18,Chandrapur,11,Low,0.8935,72.3,92.94197,24.8143,expected,routed,11.3547,6.5167,2.9497,0.9,0.84,,
+19,Machhughat,5,Low,0.2415,29.0,92.77412,24.84862,expected,routed,6.8046,1.7913,0.2023,0.075,1.0,,
+20,Gonirgram Part-IV,4,Low,0.7483,47.4,92.72122,24.86938,expected,routed,14.5137,5.1414,1.9732,0.61,1.0,,
+21,Khelma,7,Low,0.6519,48.7,92.75528,24.83607,expected,routed,3.2878,0.9519,0.049,0.015,1.0,,
+0,SW sector,8,Critical,137.7296,246.0,92.76367,24.75765,risk_aware,routed,6.344,3.7,1.6058,0.75,0.335,,
+1,E sector,0,Critical,406.503,238.2,92.79265,24.87305,risk_aware,routed,12.4982,7.441,3.4378,0.97,0.215,,
+2,Daramkhal,21,Critical,0.435,224.5,92.78058,24.70566,risk_aware,routed,2.4834,0.9196,0.3712,0.4,0.605,,
+3,Alambag,1,Critical,71.4884,211.0,92.69625,24.83664,risk_aware,cut_off,,,,,0.2,,
+4,Chandrapur,14,Critical,0.2415,163.9,92.90803,24.79585,risk_aware,routed,6.6097,4.5926,1.5358,0.685,0.8,,
+5,Amjurghat,12,Critical,80.7247,202.0,92.91506,24.74109,risk_aware,routed,3.9159,2.0068,0.7694,0.33,0.92,,
+6,Alambag,17,High,0.918,191.7,92.66851,24.76879,risk_aware,routed,13.014,9.5667,5.8961,1.0,0.03,,
+7,SW sector,18,High,9.3998,188.0,92.66229,24.73062,risk_aware,routed,17.7672,12.8588,7.4877,1.0,0.03,,
+8,Lamargaon,20,High,1.281,163.6,92.84891,24.70802,risk_aware,routed,6.0462,0.6644,0.1183,0.0,1.0,,
+9,Niz Fulabri Part-III,6,High,0.2656,86.8,92.65307,24.83762,risk_aware,cut_off,,,,,0.19,,
+10,Jhapirband,2,High,0.0965,64.1,92.87428,24.89763,risk_aware,routed,6.3684,1.3703,0.862,0.92,0.465,,
+11,SE sector,16,High,1.9809,105.4,92.89634,24.76986,risk_aware,routed,10.4079,6.2446,1.6749,0.675,0.86,,
+12,Gonirgram Part-IV,3,Moderate,0.1448,79.2,92.70553,24.87335,risk_aware,cut_off,,,,,1.0,,
+13,SE sector,13,Moderate,1.0385,134.1,92.82371,24.79363,risk_aware,routed,7.8141,5.4198,2.7567,0.67,0.76,,
+14,Sonabarighat,19,Moderate,5.7509,130.5,92.84917,24.73531,risk_aware,routed,6.0429,3.0858,1.4546,0.815,0.805,,
+15,E sector,10,Moderate,0.6036,93.6,92.84122,24.81774,risk_aware,cut_off,,,,,0.995,,
+16,Debpara,9,Moderate,1.1107,87.7,92.8422,24.82938,risk_aware,routed,11.8105,1.7219,0.206,0.015,0.99,,
+17,Sonbaraghat,15,Low,0.5556,81.3,92.82468,24.78059,risk_aware,routed,5.0413,1.7827,0.1276,0.0,1.0,,
+18,Chandrapur,11,Low,0.8935,72.3,92.94197,24.8143,risk_aware,routed,11.3547,6.5167,2.9497,0.9,0.84,,
+19,Machhughat,5,Low,0.2415,29.0,92.77412,24.84862,risk_aware,routed,6.8046,1.7913,0.2023,0.075,1.0,,
+20,Gonirgram Part-IV,4,Low,0.7483,47.4,92.72122,24.86938,risk_aware,cut_off,,,,,1.0,,
+21,Khelma,7,Low,0.6519,48.7,92.75528,24.83607,risk_aware,routed,3.2878,0.9519,0.049,0.015,1.0,,
+0,SW sector,8,Critical,137.7296,246.0,92.76367,24.75765,risk_aware+fb,routed,6.344,3.7,1.6058,0.75,0.335,0,
+1,E sector,0,Critical,406.503,238.2,92.79265,24.87305,risk_aware+fb,routed,12.4982,7.441,3.4378,0.97,0.215,0,
+2,Daramkhal,21,Critical,0.435,224.5,92.78058,24.70566,risk_aware+fb,routed,2.4834,0.9196,0.3712,0.4,0.605,0,
+3,Alambag,1,Critical,71.4884,211.0,92.69625,24.83664,risk_aware+fb,routed,17.7825,6.4807,2.0884,0.825,0.2,1,0.1
+4,Chandrapur,14,Critical,0.2415,163.9,92.90803,24.79585,risk_aware+fb,routed,6.6097,4.5926,1.5358,0.685,0.8,0,
+5,Amjurghat,12,Critical,80.7247,202.0,92.91506,24.74109,risk_aware+fb,routed,3.9159,2.0068,0.7694,0.33,0.92,0,
+6,Alambag,17,High,0.918,191.7,92.66851,24.76879,risk_aware+fb,routed,13.014,9.5667,5.8961,1.0,0.03,0,
+7,SW sector,18,High,9.3998,188.0,92.66229,24.73062,risk_aware+fb,routed,17.7672,12.8588,7.4877,1.0,0.03,0,
+8,Lamargaon,20,High,1.281,163.6,92.84891,24.70802,risk_aware+fb,routed,6.0462,0.6644,0.1183,0.0,1.0,0,
+9,Niz Fulabri Part-III,6,High,0.2656,86.8,92.65307,24.83762,risk_aware+fb,routed,15.819,6.2037,1.879,0.83,0.19,1,0.06
+10,Jhapirband,2,High,0.0965,64.1,92.87428,24.89763,risk_aware+fb,routed,6.3684,1.3703,0.862,0.92,0.465,0,
+11,SE sector,16,High,1.9809,105.4,92.89634,24.76986,risk_aware+fb,routed,10.4079,6.2446,1.6749,0.675,0.86,0,
+12,Gonirgram Part-IV,3,Moderate,0.1448,79.2,92.70553,24.87335,risk_aware+fb,routed,11.8862,3.4815,0.9782,0.4,1.0,1,0.42
+13,SE sector,13,Moderate,1.0385,134.1,92.82371,24.79363,risk_aware+fb,routed,7.8141,5.4198,2.7567,0.67,0.76,0,
+14,Sonabarighat,19,Moderate,5.7509,130.5,92.84917,24.73531,risk_aware+fb,routed,6.0429,3.0858,1.4546,0.815,0.805,0,
+15,E sector,10,Moderate,0.6036,93.6,92.84122,24.81774,risk_aware+fb,routed,12.3773,1.476,0.1285,0.01,0.995,1,0.36
+16,Debpara,9,Moderate,1.1107,87.7,92.8422,24.82938,risk_aware+fb,routed,11.8105,1.7219,0.206,0.015,0.99,0,
+17,Sonbaraghat,15,Low,0.5556,81.3,92.82468,24.78059,risk_aware+fb,routed,5.0413,1.7827,0.1276,0.0,1.0,0,
+18,Chandrapur,11,Low,0.8935,72.3,92.94197,24.8143,risk_aware+fb,routed,11.3547,6.5167,2.9497,0.9,0.84,0,
+19,Machhughat,5,Low,0.2415,29.0,92.77412,24.84862,risk_aware+fb,routed,6.8046,1.7913,0.2023,0.075,1.0,0,
+20,Gonirgram Part-IV,4,Low,0.7483,47.4,92.72122,24.86938,risk_aware+fb,routed,14.0484,4.609,1.339,0.4,1.0,1,0.44
+21,Khelma,7,Low,0.6519,48.7,92.75528,24.83607,risk_aware+fb,routed,3.2878,0.9519,0.049,0.015,1.0,0,
+0,SW sector,8,Critical,137.7296,246.0,92.76367,24.75765,risk_aware+fb50,routed,6.344,3.7,1.6058,0.75,0.335,0,
+1,E sector,0,Critical,406.503,238.2,92.79265,24.87305,risk_aware+fb50,routed,12.4982,7.441,3.4378,0.97,0.215,0,
+2,Daramkhal,21,Critical,0.435,224.5,92.78058,24.70566,risk_aware+fb50,routed,2.4834,0.9196,0.3712,0.4,0.605,0,
+3,Alambag,1,Critical,71.4884,211.0,92.69625,24.83664,risk_aware+fb50,cut_off,,,,,0.2,0,0.1
+4,Chandrapur,14,Critical,0.2415,163.9,92.90803,24.79585,risk_aware+fb50,routed,6.6097,4.5926,1.5358,0.685,0.8,0,
+5,Amjurghat,12,Critical,80.7247,202.0,92.91506,24.74109,risk_aware+fb50,routed,3.9159,2.0068,0.7694,0.33,0.92,0,
+6,Alambag,17,High,0.918,191.7,92.66851,24.76879,risk_aware+fb50,routed,13.014,9.5667,5.8961,1.0,0.03,0,
+7,SW sector,18,High,9.3998,188.0,92.66229,24.73062,risk_aware+fb50,routed,17.7672,12.8588,7.4877,1.0,0.03,0,
+8,Lamargaon,20,High,1.281,163.6,92.84891,24.70802,risk_aware+fb50,routed,6.0462,0.6644,0.1183,0.0,1.0,0,
+9,Niz Fulabri Part-III,6,High,0.2656,86.8,92.65307,24.83762,risk_aware+fb50,cut_off,,,,,0.19,0,0.06
+10,Jhapirband,2,High,0.0965,64.1,92.87428,24.89763,risk_aware+fb50,routed,6.3684,1.3703,0.862,0.92,0.465,0,
+11,SE sector,16,High,1.9809,105.4,92.89634,24.76986,risk_aware+fb50,routed,10.4079,6.2446,1.6749,0.675,0.86,0,
+12,Gonirgram Part-IV,3,Moderate,0.1448,79.2,92.70553,24.87335,risk_aware+fb50,cut_off,,,,,1.0,0,0.42
+13,SE sector,13,Moderate,1.0385,134.1,92.82371,24.79363,risk_aware+fb50,routed,7.8141,5.4198,2.7567,0.67,0.76,0,
+14,Sonabarighat,19,Moderate,5.7509,130.5,92.84917,24.73531,risk_aware+fb50,routed,6.0429,3.0858,1.4546,0.815,0.805,0,
+15,E sector,10,Moderate,0.6036,93.6,92.84122,24.81774,risk_aware+fb50,cut_off,,,,,0.995,0,0.36
+16,Debpara,9,Moderate,1.1107,87.7,92.8422,24.82938,risk_aware+fb50,routed,11.8105,1.7219,0.206,0.015,0.99,0,
+17,Sonbaraghat,15,Low,0.5556,81.3,92.82468,24.78059,risk_aware+fb50,routed,5.0413,1.7827,0.1276,0.0,1.0,0,
+18,Chandrapur,11,Low,0.8935,72.3,92.94197,24.8143,risk_aware+fb50,routed,11.3547,6.5167,2.9497,0.9,0.84,0,
+19,Machhughat,5,Low,0.2415,29.0,92.77412,24.84862,risk_aware+fb50,routed,6.8046,1.7913,0.2023,0.075,1.0,0,
+20,Gonirgram Part-IV,4,Low,0.7483,47.4,92.72122,24.86938,risk_aware+fb50,cut_off,,,,,1.0,0,0.44
+21,Khelma,7,Low,0.6519,48.7,92.75528,24.83607,risk_aware+fb50,routed,3.2878,0.9519,0.049,0.015,1.0,0,
