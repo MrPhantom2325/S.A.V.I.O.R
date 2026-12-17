@@ -327,3 +327,21 @@ depths imply water levels of 21.7-24.7 m, which disagree with each other by 3 m,
 in the dense town (buildings only partly removed) is the likely problem, not the gauge. Town street
 depth is therefore the weakest part of the depth model and should be stated as such; none of these
 reported depths reaches the 2.5 m blocking depth the routing uses.
+
+### Third reference: Sentinel Asia EOS-RS ALOS-2 flood proxy map (`eosrs/`, `eosrs_check.py`)
+EOS-RS Flood Proxy Map v0.4 (Earth Observatory of Singapore, Sentinel Asia activation of 21 June
+2022): ALOS-2 L-band, 22 June vs 11 May 2022. Made by a different team from a different radar, so
+it checks both our maps and Copernicus GFM. Scored on GFM's valid area of each pass.
+
+| our pass | EOS-RS flood found by ours | found by GFM | IoU ours | IoU GFM |
+|---|---|---|---|---|
+| 16 Jun | 52% | 17% | 0.12 | 0.09 |
+| 18 Jun | 85% | 16% | 0.12 | 0.07 |
+| 28 Jun | 90% | 78% | 0.09 | 0.12 |
+| 30 Jun | 91% | 70% | 0.10 | 0.12 |
+
+The EOS-RS map is a change map against 11 May, when the May flood already covered Silchar, so it
+shows only new water (31-33 km2 in the box) and both maps look imprecise against it (9-17%): that
+part says little. What it does show: our maps contain 85-91% of the independently mapped new flood
+from 18 June on, more than GFM on every pass, and our IoU with it is level with GFM's (0.09-0.12
+vs 0.07-0.12). The Sentinel-1 proxy map of 21 June does not reach Silchar.
