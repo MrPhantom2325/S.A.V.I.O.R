@@ -1,0 +1,57 @@
+Stress test, Silchar 28 Jun 2022: routes planned on a damaged map, scored on the original. reached / stuck (%)
+| damage | shortest | depth_aware | expected | risk_aware | risk_aware+fb50 |
+|---|---|---|---|---|---|
+| none (original map) | 39 / 60.9 | 32 / 13.6 | 52 / 21.2 | 36 / 0.8 | 50 / 8.9 |
+| miss25 | 39 / 60.9 | 45 / 28.2 | 47 / 34.5 | 40 / 14.5 | 43 / 25.0 |
+| miss50 | 39 / 60.9 | 40 / 37.5 | 42 / 39.9 | 42 / 31.1 | 44 / 41.9 |
+| false25 | 39 / 60.9 | 38 / 7.7 | 52 / 34.0 | 41 / 4.6 | 47 / 8.0 |
+| false50 | 39 / 60.9 | 30 / 19.9 | 53 / 33.3 | 29 / 2.8 | 43 / 6.5 |
+| shift100 | 39 / 60.9 | 47 / 11.9 | 50 / 41.3 | 45 / 5.0 | 45 / 9.2 |
+| hard | 39 / 60.9 | 32 / 13.6 | 45 / 27.5 | 39 / 6.9 | 41 / 13.5 |
+| noisy | 39 / 60.9 | 45 / 13.8 | 51 / 35.0 | 43 / 20.4 | 44 / 24.4 |
+
+ours+fb50 minus expected depth (reached, stuck; 95% CI):
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+  File "<stdin>", line 14, in <lambda>
+KeyError: 'risk_aware+fb50_minus_expected.reached'
+
+stuck, risk_aware minus depth_aware (points, 95% CI):
+  none (original map)   -12.8 [-26.0, -2.6]
+  miss25                -13.7 [-27.9, -2.5]
+  miss50                 -6.4 [-17.5, +0.5]
+  false25                -3.1 [-10.3, +3.5]
+  false50               -17.1 [-31.4, -5.3]
+  shift100               -6.9 [-16.7, -0.4]
+  hard                   -6.7 [-21.1, +5.8]
+  noisy                  +6.6 [-3.2, +17.3]
+
+stuck, risk_aware minus expected (points, 95% CI):
+  none (original map)   -20.4 [-33.5, -9.2]
+  miss25                -20.1 [-36.1, -6.7]
+  miss50                 -8.8 [-22.2, +0.0]
+  false25               -29.5 [-44.8, -15.6]
+  false50               -30.5 [-45.8, -16.4]
+  shift100              -36.3 [-54.5, -18.8]
+  hard                  -20.5 [-36.9, -7.3]
+  noisy                 -14.7 [-29.9, -2.2]
+
+stuck, risk_aware+fb50 minus depth_aware (points, 95% CI):
+  none (original map)    -4.7 [-20.3, +9.5]
+  miss25                 -3.2 [-14.4, +6.1]
+  miss50                 +4.4 [-4.2, +15.3]
+  false25                +0.4 [-3.8, +5.5]
+  false50               -13.4 [-27.4, -1.8]
+  shift100               -2.7 [-7.0, -0.1]
+  hard                   -0.1 [-17.3, +16.8]
+  noisy                 +10.7 [+2.7, +20.4]
+
+stuck, risk_aware+fb50 minus expected (points, 95% CI):
+  none (original map)   -12.3 [-25.8, -1.8]
+  miss25                 -9.5 [-23.6, +1.7]
+  miss50                 +2.0 [+0.0, +5.8]
+  false25               -26.0 [-41.0, -12.8]
+  false50               -26.8 [-42.6, -12.6]
+  shift100              -32.1 [-49.7, -15.7]
+  hard                  -14.0 [-30.2, -1.0]
+  noisy                 -10.6 [-25.1, +0.8]

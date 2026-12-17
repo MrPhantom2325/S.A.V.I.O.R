@@ -384,3 +384,31 @@ The predicted chance is honest and on the cautious side (`bootstrap/fallback_cal
 70 fallback routes): routes predicted 0-25% got through 25% of the time, 25-50% -> 58%,
 50-75% -> 80%, 75-100% -> 99%; Spearman 0.74. So a responder can be told "about a 60% chance",
 and the true rate is a little better.
+
+### Stress test: routing on deliberately damaged flood maps (`stress/`, `corrupt_map.py`)
+Silchar 28 June 2022. Seven damaged copies of the flood probability map (`results/flood/inputs/
+stress_silchar2022/`, damage in ~1 km patches), routes planned on the damaged map, scored on 200
+samples of the original. Full table and intervals: `stress/summary.txt`. Reached / stuck, %:
+
+| damage | shortest | depth only | expected depth | ours | ours + fallback >= 50% |
+|---|---|---|---|---|---|
+| none | 39 / 61 | 32 / 14 | 52 / 21 | 36 / 0.8 | 50 / 8.9 |
+| 25% of flood missed | 39 / 61 | 45 / 28 | 47 / 35 | 40 / 15 | 43 / 25 |
+| 50% of flood missed | 39 / 61 | 40 / 38 | 42 / 40 | 42 / 31 | 44 / 42 |
+| false flood = 25% of flood | 39 / 61 | 38 / 8 | 52 / 34 | 41 / 5 | 47 / 8 |
+| false flood = 50% of flood | 39 / 61 | 30 / 20 | 53 / 33 | 29 / 3 | 43 / 7 |
+| map shifted 100 m | 39 / 61 | 47 / 12 | 50 / 41 | 45 / 5 | 45 / 9 |
+| uncertainty removed (p -> 0.02/0.98) | 39 / 61 | 32 / 14 | 45 / 28 | 39 / 7 | 41 / 14 |
+| patchy noise +-0.3 on p | 39 / 61 | 45 / 14 | 51 / 35 | 43 / 20 | 44 / 24 |
+
+Findings:
+- Ours stays the least-stuck router under every damage except patchy noise, and is fewer stuck
+  than expected depth in all eight runs (by 9-36 points; the 95% interval excludes zero in seven).
+- Missed flood hurts every router; at 50% missed all depth-aware routers converge (31-42% stuck)
+  and the advantage is gone (vs depth-only -6.4 [-17.5, +0.5]). The fallback's stated odds come
+  from the map, so on a map that misses flood they are too optimistic (fb50: 25% stuck at 25% missed).
+- False flood and a 100 m shift barely move ours (3-5% stuck).
+- Removing the probabilities (same flood extent, hard 0/1) raises ours from 0.8% to 7% stuck and
+  the fallback from 8.9% to 14%: the map's uncertainty itself carries information.
+- Patchy probability noise is the one case where ours is worse than depth-only (20% vs 14% stuck,
+  +6.6 [-3.2, +17.3]): it trusts probabilities, so badly calibrated probabilities hurt it.
