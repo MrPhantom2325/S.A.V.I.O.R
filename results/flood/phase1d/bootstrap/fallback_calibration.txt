@@ -1,0 +1,6 @@
+Safest-route fallback: predicted vs actual success, 70 zone routes (main passes + 15 next-pass pairs, risk_aware tau 0.1)
+  predicted 0.00-0.25: n= 32  mean predicted 0.13  actual 0.25
+  predicted 0.25-0.50: n= 17  mean predicted 0.39  actual 0.58
+  predicted 0.50-0.75: n= 16  mean predicted 0.62  actual 0.80
+  predicted 0.75-1.00: n=  5  mean predicted 0.82  actual 0.99
+  Spearman 0.74 (p 2.7e-13); mean predicted 0.36, actual 0.51

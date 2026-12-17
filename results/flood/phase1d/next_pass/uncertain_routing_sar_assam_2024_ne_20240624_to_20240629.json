@@ -154,7 +154,7 @@
       "zone_taus": "0.2",
       "out_dir": "results/flood/phase1d/next_pass"
     },
-    "git_commit": "7bf7d27ef8c7697aa903e7c0025151f71618bc47",
+    "git_commit": "1af24cd9cbb2cec09ef41beb7a02e61745c747a6",
     "git_dirty": true,
     "python": "3.12.12",
     "platform": "macOS-27.4-arm64-arm-64bit",
@@ -162,6 +162,6 @@
     "cuda": null,
     "cudnn": null,
     "gpu": null,
-    "utc": "2026-12-16T21:57:58+00:00"
+    "utc": "2026-12-17T13:59:58+00:00"
   }
 }

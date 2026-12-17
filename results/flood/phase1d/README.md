@@ -352,3 +352,35 @@ quote the IoU or precision above as accuracy: they are low because EOS-RS leaves
 present on 11 May, and would contradict the Copernicus IoU (0.51-0.53 at the peak) for that reason
 only. Each reference answers one question: Copernicus = extent and over-calling; L-band confidence
 = which flood pixels to trust; EOS-RS = do we miss independently mapped new flood.
+
+### Safest-route fallback (`safest_routes()`, `bootstrap/ci_fallback_*.json`, `next_pass/summary_with_fallback.txt`)
+Where the risk-aware router calls a zone cut off, the fallback still sends the route least likely
+to hit a blocked road (edge cost -log(1 - P(blocked)), from the planning samples) and states its
+predicted chance of getting through. "+fb" always sends it; "+fb50" only when that chance is at
+least 50%. Same runs as above, 95% zone-bootstrap intervals.
+
+Silchar, same pass (22 zones; oracle: 69% of trips have some passable path):
+
+| router | reached | stuck |
+|---|---|---|
+| shortest | 39% | 61% |
+| depth only | 32% | 14% |
+| expected depth | 52% | 21% |
+| ours (risk-aware) | 36% | 0.8% |
+| **ours + fallback when >= 50%** | **50%** | **8.9%** |
+| ours + fallback always | 58% | 42% |
+
+Ours+fb50 minus depth-only: reached +18 points [+5, +34], stuck -4.7 [-20, +10]. Minus expected
+depth: reached -1.3 [-5, +2], stuck -12 [-26, -2]: the same reach as the best baseline with about
+half the trips stuck. Assam: all depth-aware routers tie (93% reached, 1.4% stuck).
+
+Next pass (plan on one pass, score on the next), Silchar 7 pairs:
+ours+fb50 reached 59%, stuck 16.8%; minus depth-only reached +7.3 [+4.0, +10.9], stuck -4.7
+[-8.2, -1.4]; minus expected depth reached -3.2 [-6.1, -0.6], stuck -5.9 [-8.8, -3.1].
+Pooled over both events (15 pairs): ours+fb50 77% reached / 9.7% stuck vs depth-only 73% / 12.2%
+and expected 79% / 12.8%.
+
+The predicted chance is honest and on the cautious side (`bootstrap/fallback_calibration.txt`,
+70 fallback routes): routes predicted 0-25% got through 25% of the time, 25-50% -> 58%,
+50-75% -> 80%, 75-100% -> 99%; Spearman 0.74. So a responder can be told "about a 60% chance",
+and the true rate is a little better.

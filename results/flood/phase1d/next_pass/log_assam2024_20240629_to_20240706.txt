@@ -1,5 +1,5 @@
 sar_assam_2024_ne: 2996x2953 px @ 10.0 m, 20175 road nodes, 17 zones, 8 safe points
-sampled 50 + 200 flood maps in 413s
+sampled 50 + 200 flood maps in 727s
   lambda diagnostics: {'share_edges_uncertain': 0.41743383199079404, 'corr_depth_term_vs_lambda_term': 0.8076738510908862, 'routes_changed_vs_lam0': {'0.0': 0, '1.0': 2, '10.0': 6, '100.0': 6}}
   0 of 17 zones have no dry road to a safe point (disconnected)
   shortest     cut 0 (flood 0, disconnected 0)  km 5.09  wet>30 1.398 (p95 5.087)  >1m 0.341  fail 0.100
