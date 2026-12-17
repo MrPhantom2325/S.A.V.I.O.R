@@ -1,0 +1,1 @@
+no ALOS-2 pass within 3 days (or no dry reference): every pixel unchecked

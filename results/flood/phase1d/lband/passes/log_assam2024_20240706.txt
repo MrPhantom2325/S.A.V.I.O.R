@@ -1,0 +1,17 @@
+/Users/shriyansnayak/Integration/major-project-bmsce/paper/flood/analysis/lband_check.py:89: RuntimeWarning: All-NaN slice encountered
+  ref = np.nanmedian(np.stack(rs), axis=0)
+picked ['alos2_2024-07-08_05-45.tif', 'alos2_2024-07-08_05-46.tif'] refs [['alos2_2024-02-05_05-45.tif', 'alos2_2024-02-05_05-46.tif'], ['alos2_2024-03-18_05-45.tif', 'alos2_2024-03-18_05-46.tif'], ['alos2_2024-04-29_05-45.tif', 'alos2_2024-04-29_05-46.tif']]
+share of each tier Copernicus also calls flood: {'all': {'confirmed': 0.48023904867859557, 'unconfirmed': 0.21936090984210738}, 'north': {'confirmed': 0.4836742648075738, 'unconfirmed': 0.24855248965378177}, 'south': {'confirmed': 0.4766634604688901, 'unconfirmed': 0.16175708962293944}}
+confidence: {'confirmed': 0.364, 'unconfirmed': 0.636, 'unchecked': 0.0} {'confirmed': 4333.35986328125, 'unconfirmed': 24944.00390625, 'unchecked': 0.0}
+all
+  our flood (1)                          brighter 7%  darker 29%  no change 64%  people no_change 24944, brighter 3031, darker 1302
+  our dry, under trees (control)         brighter 9%  darker 1%  no change 91%  people no_change 281862, brighter 26331, darker 717
+  our dry, open land (control)           brighter 11%  darker 11%  no change 79%  people no_change 313538, brighter 31162, darker 1680
+north
+  our flood (1)                          brighter 8%  darker 23%  no change 69%  people no_change 16508, brighter 1708, darker 341
+  our dry, under trees (control)         brighter 9%  darker 1%  no change 90%  people no_change 166576, brighter 15794, darker 436
+  our dry, open land (control)           brighter 11%  darker 11%  no change 78%  people no_change 226328, brighter 22223, darker 623
+south
+  our flood (1)                          brighter 7%  darker 37%  no change 56%  people no_change 8436, brighter 1323, darker 961
+  our dry, under trees (control)         brighter 8%  darker 0%  no change 92%  people no_change 115285, brighter 10537, darker 281
+  our dry, open land (control)           brighter 10%  darker 10%  no change 80%  people no_change 87210, brighter 8939, darker 1058

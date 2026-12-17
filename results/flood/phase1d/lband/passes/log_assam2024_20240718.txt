@@ -1,0 +1,17 @@
+/Users/shriyansnayak/Integration/major-project-bmsce/paper/flood/analysis/lband_check.py:89: RuntimeWarning: All-NaN slice encountered
+  ref = np.nanmedian(np.stack(rs), axis=0)
+picked ['alos2_2024-07-17_05-39.tif'] refs [['alos2_2024-01-03_05-39.tif'], ['alos2_2024-02-14_05-39.tif'], ['alos2_2024-03-27_05-39.tif']]
+share of each tier Copernicus also calls flood: {'all': {'confirmed': 0.2547239832998299, 'unconfirmed': 0.055745623773682376}, 'north': {'confirmed': 0.14482427501440368, 'unconfirmed': 0.02691247273774742}, 'south': {'confirmed': 0.32878219231266986, 'unconfirmed': 0.09107042026296684}}
+confidence: {'confirmed': 0.32, 'unconfirmed': 0.68, 'unchecked': 0.0} {'confirmed': 1432.607177734375, 'unconfirmed': 14528.587890625, 'unchecked': 0.0}
+all
+  our flood (1)                          brighter 5%  darker 27%  no change 68%  people no_change 14529, brighter 1048, darker 385
+  our dry, under trees (control)         brighter 1%  darker 1%  no change 98%  people no_change 306417, brighter 4926, darker 2290
+  our dry, open land (control)           brighter 4%  darker 7%  no change 89%  people no_change 341740, brighter 8887, darker 4291
+north
+  our flood (1)                          brighter 6%  darker 19%  no change 74%  people no_change 9062, brighter 532, darker 60
+  our dry, under trees (control)         brighter 1%  darker 1%  no change 98%  people no_change 182111, brighter 2970, darker 1284
+  our dry, open land (control)           brighter 4%  darker 6%  no change 90%  people no_change 245613, brighter 6500, darker 1868
+south
+  our flood (1)                          brighter 4%  darker 34%  no change 62%  people no_change 5467, brighter 515, darker 325
+  our dry, under trees (control)         brighter 1%  darker 1%  no change 98%  people no_change 124306, brighter 1956, darker 1006
+  our dry, open land (control)           brighter 4%  darker 8%  no change 88%  people no_change 96128, brighter 2387, darker 2423

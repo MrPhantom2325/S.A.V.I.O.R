@@ -263,3 +263,22 @@ estimate from our own map: FABDEM height where flood meets dry ground near the g
 
 The satellite flood edge and the gauge agree to within 0.1 m (the spread reflects terrain error
 and embankments). The 20.0-21.5 m range used in the town runs contains both.
+
+### L-band step on every pass (`lband/passes/`)
+`lband_check.py --index` run on all 17 Phase 1e passes (picker now only considers ALOS-2 images
+actually saved). 8 passes have an ALOS-2 image within 3 days and a same-path dry reference.
+
+| pass | ALOS-2 | flood confirmed / unconfirmed / unchecked | Copernicus agrees: confirmed vs unconfirmed |
+|---|---|---|---|
+| Silchar 16 Jun 2022 | 13 Jun | 31 / 69 / 0% | 32% vs 14% |
+| Silchar 12 Jul 2022 | 11 Jul | 49 / 51 / 0% | 41% vs 13% |
+| Silchar 22 Jul 2022 | 20 Jul | 29 / 71 / 0% | 18% vs 4% |
+| Assam 17 Jun 2024 | 15 Jun | 2 / 7 / 91% | 9% vs 11% |
+| Assam 19 Jun 2024 | 19 Jun | 24 / 76 / 0% | 45% vs 34% |
+| Assam 6 Jul 2024 | 8 Jul | 36 / 64 / 0% | 48% vs 22% |
+| Assam 11 Jul 2024 | 13 Jul | 3 / 6 / 91% | 20% vs 5% |
+| Assam 18 Jul 2024 | 17 Jul | 32 / 68 / 0% | 26% vs 6% |
+
+Confirmed flood agrees with Copernicus more often than unconfirmed flood in 7 of 8 passes
+(one-sided sign test p = 0.035); the exception is a pass where the ALOS-2 frame covers only 9% of
+our flood. The other 9 passes have no ALOS-2 image close enough and stay unchecked.

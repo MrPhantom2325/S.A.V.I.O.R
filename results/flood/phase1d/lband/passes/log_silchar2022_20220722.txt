@@ -1,0 +1,17 @@
+/Users/shriyansnayak/Integration/major-project-bmsce/paper/flood/analysis/lband_check.py:89: RuntimeWarning: All-NaN slice encountered
+  ref = np.nanmedian(np.stack(rs), axis=0)
+picked ['alos2_2022-07-20_05-39.tif'] refs [['alos2_2022-01-05_05-39.tif'], ['alos2_2022-01-19_05-39.tif'], ['alos2_2022-02-16_05-39.tif'], ['alos2_2022-03-02_05-39.tif'], ['alos2_2022-03-30_05-39.tif'], ['alos2_2022-04-13_05-39.tif']]
+share of each tier Copernicus also calls flood: {'all': {'confirmed': 0.17859286829151158, 'unconfirmed': 0.03572591592481605}, 'north': {'confirmed': 0.17906750724612752, 'unconfirmed': 0.03551405451856206}, 'south': {'confirmed': 0.1784090265539791, 'unconfirmed': 0.03585675448530021}}
+confidence: {'confirmed': 0.289, 'unconfirmed': 0.711, 'unchecked': 0.0} {'confirmed': 4200.41748046875, 'unconfirmed': 78759.3125, 'unchecked': 0.0}
+all
+  our flood (1)                          brighter 1%  darker 27%  no change 71%  people no_change 78759, brighter 3931, darker 269
+  our dry, under trees (control)         brighter 2%  darker 0%  no change 97%  people no_change 385119, brighter 13583, darker 430
+  our dry, open land (control)           brighter 2%  darker 5%  no change 92%  people no_change 264733, brighter 12392, darker 930
+north
+  our flood (1)                          brighter 2%  darker 21%  no change 77%  people no_change 26681, brighter 1893, darker 65
+  our dry, under trees (control)         brighter 3%  darker 0%  no change 97%  people no_change 189700, brighter 8363, darker 212
+  our dry, open land (control)           brighter 3%  darker 5%  no change 92%  people no_change 93112, brighter 6528, darker 477
+south
+  our flood (1)                          brighter 1%  darker 31%  no change 68%  people no_change 52078, brighter 2038, darker 205
+  our dry, under trees (control)         brighter 2%  darker 0%  no change 98%  people no_change 195420, brighter 5220, darker 218
+  our dry, open land (control)           brighter 2%  darker 5%  no change 93%  people no_change 171621, brighter 5864, darker 453

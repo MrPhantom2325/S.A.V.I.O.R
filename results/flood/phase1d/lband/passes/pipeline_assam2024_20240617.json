@@ -1,0 +1,175 @@
+{
+  "flood": [
+    "alos2_2024-06-15_05-53.tif"
+  ],
+  "refs": [
+    [
+      "alos2_2024-02-10_05-53.tif"
+    ]
+  ],
+  "rule": "dHH >= +3.0 dB brighter, <= -3.0 dB darker",
+  "parts": {
+    "all": {
+      "our flood (1)": {
+        "pixels": 10103,
+        "no_change": 0.8131248144115609,
+        "brighter": 0.13015935860635455,
+        "darker": 0.05671582698208453,
+        "people": {
+          "no_change": 246.47799682617188,
+          "brighter": 5.563414096832275,
+          "darker": 5.722115993499756
+        }
+      },
+      "flood under trees, cannot judge (3)": {
+        "pixels": 0,
+        "no_change": null,
+        "brighter": null,
+        "darker": null,
+        "people": {
+          "no_change": 0.0,
+          "brighter": 0.0,
+          "darker": 0.0
+        }
+      },
+      "our dry, under trees (control)": {
+        "pixels": 655570,
+        "no_change": 0.9226200100675748,
+        "brighter": 0.03082965968546456,
+        "darker": 0.04655033024696066,
+        "people": {
+          "no_change": 90759.859375,
+          "brighter": 2792.826171875,
+          "darker": 3151.5009765625
+        }
+      },
+      "our dry, open land (control)": {
+        "pixels": 898603,
+        "no_change": 0.8040591896532729,
+        "brighter": 0.16726852681328686,
+        "darker": 0.02867228353344024,
+        "people": {
+          "no_change": 116742.984375,
+          "brighter": 3465.946533203125,
+          "darker": 4120.8310546875
+        }
+      }
+    },
+    "north": {
+      "our flood (1)": {
+        "pixels": 5636,
+        "no_change": 0.8081973030518098,
+        "brighter": 0.13875088715400993,
+        "darker": 0.05305180979418027,
+        "people": {
+          "no_change": 244.89599609375,
+          "brighter": 5.563414096832275,
+          "darker": 5.722116470336914
+        }
+      },
+      "flood under trees, cannot judge (3)": {
+        "pixels": 0,
+        "no_change": null,
+        "brighter": null,
+        "darker": null,
+        "people": {
+          "no_change": 0.0,
+          "brighter": 0.0,
+          "darker": 0.0
+        }
+      },
+      "our dry, under trees (control)": {
+        "pixels": 530049,
+        "no_change": 0.9323534239287311,
+        "brighter": 0.0343892734445306,
+        "darker": 0.03325730262673828,
+        "people": {
+          "no_change": 89171.53125,
+          "brighter": 2689.9970703125,
+          "darker": 3067.6552734375
+        }
+      },
+      "our dry, open land (control)": {
+        "pixels": 685905,
+        "no_change": 0.8011532209270963,
+        "brighter": 0.16739052784277705,
+        "darker": 0.031456251230126624,
+        "people": {
+          "no_change": 115129.171875,
+          "brighter": 3315.6572265625,
+          "darker": 4078.117431640625
+        }
+      }
+    },
+    "south": {
+      "our flood (1)": {
+        "pixels": 4467,
+        "no_change": 0.8193418401611821,
+        "brighter": 0.11931945377210657,
+        "darker": 0.06133870606671144,
+        "people": {
+          "no_change": 1.5819896459579468,
+          "brighter": 0.0,
+          "darker": 0.0
+        }
+      },
+      "flood under trees, cannot judge (3)": {
+        "pixels": 0,
+        "no_change": null,
+        "brighter": null,
+        "darker": null,
+        "people": {
+          "no_change": 0.0,
+          "brighter": 0.0,
+          "darker": 0.0
+        }
+      },
+      "our dry, under trees (control)": {
+        "pixels": 125521,
+        "no_change": 0.8815178336692665,
+        "brighter": 0.015798153297057863,
+        "darker": 0.10268401303367564,
+        "people": {
+          "no_change": 1588.317626953125,
+          "brighter": 102.82933044433594,
+          "darker": 83.84544372558594
+        }
+      },
+      "our dry, open land (control)": {
+        "pixels": 212698,
+        "no_change": 0.8134303096408994,
+        "brighter": 0.16687509990691027,
+        "darker": 0.01969459045219043,
+        "people": {
+          "no_change": 1613.8035888671875,
+          "brighter": 150.28900146484375,
+          "darker": 42.713722229003906
+        }
+      }
+    }
+  },
+  "confidence": {
+    "confirmed": 0.0160043401600434,
+    "unconfirmed": 0.06963752882137529,
+    "unchecked": 0.9143581310185813
+  },
+  "confidence_people": {
+    "confirmed": 11.285530090332031,
+    "unconfirmed": 246.47799682617188,
+    "unchecked": 2783.58740234375
+  },
+  "gfm_agreement_by_tier": {
+    "all": {
+      "confirmed": 0.09170946441672781,
+      "unconfirmed": 0.1083508503726352
+    },
+    "north": {
+      "confirmed": 0.1325556733828208,
+      "unconfirmed": 0.1717661314753105
+    },
+    "south": {
+      "confirmed": 0.0,
+      "unconfirmed": 0.0
+    }
+  }
+}

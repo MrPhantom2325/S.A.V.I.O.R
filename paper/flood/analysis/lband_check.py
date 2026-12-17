@@ -104,7 +104,8 @@ def pick_passes(index_json, area, s1_date, folder, max_days=3, dry_months=(1, 2,
     s1 = date.fromisoformat(s1_date)
     def d(x):
         return date.fromisoformat(x["date"][:10])
-    near = [x for x in items if abs((d(x) - s1).days) <= max_days]
+    near = [x for x in items if abs((d(x) - s1).days) <= max_days
+            and os.path.exists(os.path.join(folder, f"alos2_{x['date']}.tif"))]   # images actually saved
     if not near:
         return None, []
     best = min(near, key=lambda x: (abs((d(x) - s1).days), x["date"]))
