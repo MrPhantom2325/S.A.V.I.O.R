@@ -1,0 +1,164 @@
+{
+ "level_m": 20.39,
+ "roads": [
+  {
+   "road": "Public School Road",
+   "asdma_km": 0.8,
+   "asdma_depth_m": 1.5,
+   "osm_ways": 1,
+   "osm_names": [
+    "Public School Road"
+   ],
+   "osm_km": 0.4,
+   "fabdem_ground_median_m": 22.5,
+   "implied_level_m": 24.0,
+   "wet_share_gauge": 0.312,
+   "ours_median_wet_m_gauge": 0.1,
+   "wet_share_low": 0.312,
+   "ours_median_wet_m_low": 0.1,
+   "wet_share_high": 0.312,
+   "ours_median_wet_m_high": 0.1
+  },
+  {
+   "road": "Old Lakhipur Road",
+   "asdma_km": 4.7,
+   "asdma_depth_m": 2.0,
+   "osm_ways": 0,
+   "osm_names": [],
+   "osm_km": null
+  },
+  {
+   "road": "Jail Road",
+   "asdma_km": 0.4,
+   "asdma_depth_m": 0.8,
+   "osm_ways": 1,
+   "osm_names": [
+    "Jail Road"
+   ],
+   "osm_km": 0.3,
+   "fabdem_ground_median_m": 23.87,
+   "implied_level_m": 24.67,
+   "wet_share_gauge": 0.0,
+   "ours_median_wet_m_gauge": 0.0,
+   "wet_share_low": 0.0,
+   "ours_median_wet_m_low": 0.0,
+   "wet_share_high": 0.0,
+   "ours_median_wet_m_high": 0.0
+  },
+  {
+   "road": "Pachaia Mia Road",
+   "asdma_km": 0.48,
+   "asdma_depth_m": 1.0,
+   "osm_ways": 0,
+   "osm_names": [],
+   "osm_km": null
+  },
+  {
+   "road": "Shiv Colony Road",
+   "asdma_km": 0.9,
+   "asdma_depth_m": 0.5,
+   "osm_ways": 5,
+   "osm_names": [
+    "Shib Colony"
+   ],
+   "osm_km": 0.21,
+   "fabdem_ground_median_m": 21.16,
+   "implied_level_m": 21.66,
+   "wet_share_gauge": 0.14,
+   "ours_median_wet_m_gauge": 0.1,
+   "wet_share_low": 0.14,
+   "ours_median_wet_m_low": 0.1,
+   "wet_share_high": 0.14,
+   "ours_median_wet_m_high": 0.35
+  },
+  {
+   "road": "Silchar Kalain Road",
+   "asdma_km": 1.0,
+   "asdma_depth_m": 0.6,
+   "osm_ways": 0,
+   "osm_names": [],
+   "osm_km": null
+  },
+  {
+   "road": "Bilpar Road",
+   "asdma_km": 0.9,
+   "asdma_depth_m": 1.5,
+   "osm_ways": 0,
+   "osm_names": [],
+   "osm_km": null
+  },
+  {
+   "road": "Graveyard Road",
+   "asdma_km": 0.3,
+   "asdma_depth_m": 1.5,
+   "osm_ways": 0,
+   "osm_names": [],
+   "osm_km": null
+  },
+  {
+   "road": "Water Works Road",
+   "asdma_km": 0.3,
+   "asdma_depth_m": 1.5,
+   "osm_ways": 0,
+   "osm_names": [],
+   "osm_km": null
+  },
+  {
+   "road": "U K Sarani",
+   "asdma_km": 0.4,
+   "asdma_depth_m": 1.5,
+   "osm_ways": 0,
+   "osm_names": [],
+   "osm_km": null
+  },
+  {
+   "road": "Sasan Road",
+   "asdma_km": 0.4,
+   "asdma_depth_m": 1.0,
+   "osm_ways": 1,
+   "osm_names": [
+    "Shamshan Road"
+   ],
+   "osm_km": 0.28,
+   "fabdem_ground_median_m": 21.48,
+   "implied_level_m": 22.48,
+   "wet_share_gauge": 0.255,
+   "ours_median_wet_m_gauge": 0.1,
+   "wet_share_low": 0.255,
+   "ours_median_wet_m_low": 0.1,
+   "wet_share_high": 0.255,
+   "ours_median_wet_m_high": 0.22
+  },
+  {
+   "road": "Radhamadhab Road",
+   "asdma_km": 1.3,
+   "asdma_depth_m": 1.0,
+   "osm_ways": 1,
+   "osm_names": [
+    "Radha Madhab Road"
+   ],
+   "osm_km": 0.46,
+   "fabdem_ground_median_m": 22.65,
+   "implied_level_m": 23.65,
+   "wet_share_gauge": 0.319,
+   "ours_median_wet_m_gauge": 0.1,
+   "wet_share_low": 0.319,
+   "ours_median_wet_m_low": 0.1,
+   "wet_share_high": 0.319,
+   "ours_median_wet_m_high": 0.1
+  },
+  {
+   "road": "Ice-cream Factory Road",
+   "asdma_km": 0.15,
+   "asdma_depth_m": 1.5,
+   "osm_ways": 0,
+   "osm_names": [],
+   "osm_km": null
+  }
+ ],
+ "n_found": 5,
+ "spearman": 0.36273812505500586,
+ "p": 0.5484857653455565,
+ "mean_abs_err_m": 0.88,
+ "length_weighted_wet_share": 0.226
+}

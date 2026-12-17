@@ -305,3 +305,25 @@ ASDMA reports none (the north-bank over-calling seen elsewhere), and 4% of Kalia
 18%. Too few circles for a rank correlation (3 per event with >= 20% cover), so the relief ranking
 stays a decision aid; this table is a consistency check of the people counts behind it. ASDMA's
 "affected" also counts people in affected villages, not only those on flooded ground.
+
+### Reported street depths vs ours (`road_depth/`, `road_depth_check.py`)
+ASDMA's 30 June 2022 report lists 13 Silchar roads under water on 29 June with length and depth
+(PWRD road division): e.g. Old Lakhipur Road 4.7 km at 2.0 m, Public School Road 0.8 km at 1.5 m.
+Only 5 are named in OpenStreetMap (as of 28 June 2022): Public School, Jail, Shiv (Shib) Colony,
+Sasan (Shamshan) and Radha Madhab roads.
+
+| road | ASDMA depth | our map wet (share of length) | FABDEM ground (median) | level the reported depth implies |
+|---|---|---|---|---|
+| Public School Road | 1.5 m | 31% | 22.5 m | 24.0 m |
+| Jail Road | 0.8 m | 0% | 23.9 m | 24.7 m |
+| Shiv Colony Road | 0.5 m | 14% | 21.2 m | 21.7 m |
+| Sasan Road | 1.0 m | 26% | 21.5 m | 22.5 m |
+| Radha Madhab Road | 1.0 m | 32% | 22.7 m | 23.7 m |
+
+Our map marks 23% of these roads' length wet, and where wet puts the water at the 10 cm floor:
+FABDEM puts the town's street level at 21-24 m, above the river gauge (20.4 m) and above the flood
+edge outside town (20.3 m), so the gauge level gives almost no depth on town streets. The reported
+depths imply water levels of 21.7-24.7 m, which disagree with each other by 3 m, so FABDEM's height
+in the dense town (buildings only partly removed) is the likely problem, not the gauge. Town street
+depth is therefore the weakest part of the depth model and should be stated as such; none of these
+reported depths reaches the 2.5 m blocking depth the routing uses.
