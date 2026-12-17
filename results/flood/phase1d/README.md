@@ -431,3 +431,13 @@ Findings:
 Conclusion for the paper: the off-peak over-marking is mostly standing water on farmland and
 channels, which GFM's definition of "flood" excludes; terrain and land-cover rules cannot remove it
 without removing real flooded villages. State it as a difference of definition plus the Tezpur case.
+
+How to present limitations 1-2 so they read as explained, not hidden (for the write-up):
+- Show it: a figure of our extra flood (ours, not GFM) broken down by WorldCover class per pass,
+  from `landcover/landcover_passes.json`, so "mostly monsoon paddy and river channels that GFM
+  classes as reference water" is evidence, not a claim. Peak overlap with GFM 0.54 after the
+  water relabel.
+- Tezpur as a stated case: about 4% of the circle's people on flood where ASDMA reports none; a
+  known C-band weakness over village groves and homestead trees, small and local, reported openly.
+- Independent accuracy: the ~500-point labelled sheet answers "is the map right?" without relying
+  on Copernicus; it is the strongest defence for limitation 1.
