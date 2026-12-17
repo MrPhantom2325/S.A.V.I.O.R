@@ -412,3 +412,22 @@ Findings:
   the fallback from 8.9% to 14%: the map's uncertainty itself carries information.
 - Patchy probability noise is the one case where ours is worse than depth-only (20% vs 14% stuck,
   +6.6 [-3.2, +17.3]): it trusts probabilities, so badly calibrated probabilities hurt it.
+
+### Trying to remove the over-marking (limitations 1-2): terrain and land cover (`landcover/`, `landcover_filter.py`)
+1. Height above the nearest permanent water (FABDEM), flood removed above 2/3/5/8/10 m: no gain on
+   any pass (`landcover/terrain_filter.txt`). GFM already excludes high ground; our extra flood is on
+   the same low floodplain as GFM's flood. Rejected.
+2. Where our extra flood (ours, not GFM) sits, ESA WorldCover 2021 (`landcover/landcover_passes.json`):
+   cropland 33-74%, mapped open water 7-42%, trees 5-21%, grass 6-21%; where both agree, 82-100% is
+   cropland. So the extra flood is mostly on the same farmland at other times (monsoon paddy holds
+   standing water) plus rivers and wetlands GFM counts as reference water, not flood.
+3. Relabelling our flood on WorldCover water as permanent water (still wet for routing): IoU +0.01 to
+   +0.04 on every pass, area ratio down 10-40%, recall unchanged. Small, safe, adopted for reporting.
+   Also dropping flood under trees: IoU +0.02 to +0.06 more, but it removes 28% of the Silchar flood,
+   mostly villages under homestead trees, and halves our people-on-flood against ASDMA (Silchar
+   circle 44% -> 17%, ASDMA 58%). Rejected.
+4. Tezpur (no one affected per ASDMA): 5.7% -> 3.7% on flood even with trees dropped. Not fixed.
+
+Conclusion for the paper: the off-peak over-marking is mostly standing water on farmland and
+channels, which GFM's definition of "flood" excludes; terrain and land-cover rules cannot remove it
+without removing real flooded villages. State it as a difference of definition plus the Tezpur case.

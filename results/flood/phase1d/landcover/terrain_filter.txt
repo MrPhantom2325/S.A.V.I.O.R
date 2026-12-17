@@ -1,0 +1,17 @@
+silchar2022 20220604 base IoU 0.28 area x2.9 recall 0.86 | 2m:0.30/x2.6/rec0.83 3m:0.30/x2.7/rec0.85 5m:0.29/x2.8/rec0.86 8m:0.29/x2.9/rec0.86 10m:0.28/x2.9/rec0.86 | GFM flood with HAND>5m: 0.00
+silchar2022 20220606 base IoU 0.24 area x3.2 recall 0.81 | 2m:0.25/x2.9/rec0.78 3m:0.25/x3.0/rec0.79 5m:0.24/x3.1/rec0.81 8m:0.24/x3.2/rec0.81 10m:0.24/x3.2/rec0.81 | GFM flood with HAND>5m: 0.00
+silchar2022 20220616 base IoU 0.20 area x4.0 recall 0.83 | 2m:0.21/x3.6/rec0.79 3m:0.20/x3.8/rec0.80 5m:0.20/x3.9/rec0.83 8m:0.20/x4.0/rec0.83 10m:0.20/x4.0/rec0.83 | GFM flood with HAND>5m: 0.00
+silchar2022 20220618 base IoU 0.15 area x5.3 recall 0.82 | 2m:0.16/x4.4/rec0.75 3m:0.15/x4.7/rec0.76 5m:0.15/x5.0/rec0.78 8m:0.15/x5.2/rec0.82 10m:0.15/x5.2/rec0.82 | GFM flood with HAND>5m: 0.03
+silchar2022 20220628 base IoU 0.53 area x1.7 recall 0.92 | 2m:0.54/x1.4/rec0.85 3m:0.54/x1.5/rec0.88 5m:0.53/x1.6/rec0.91 8m:0.53/x1.7/rec0.92 10m:0.53/x1.7/rec0.92 | GFM flood with HAND>5m: 0.01
+silchar2022 20220630 base IoU 0.51 area x1.6 recall 0.89 | 2m:0.50/x1.4/rec0.82 3m:0.50/x1.5/rec0.84 5m:0.51/x1.6/rec0.87 8m:0.51/x1.6/rec0.89 10m:0.51/x1.6/rec0.89 | GFM flood with HAND>5m: 0.03
+silchar2022 20220712 base IoU 0.29 area x3.0 recall 0.89 | 2m:0.29/x2.6/rec0.82 3m:0.29/x2.7/rec0.85 5m:0.29/x2.9/rec0.88 8m:0.29/x3.0/rec0.89 10m:0.29/x3.0/rec0.89 | GFM flood with HAND>5m: 0.02
+silchar2022 20220722 base IoU 0.08 area x10.1 recall 0.85 | 2m:0.09/x9.1/rec0.82 3m:0.08/x9.5/rec0.82 5m:0.08/x9.9/rec0.85 8m:0.08/x10.1/rec0.85 10m:0.08/x10.1/rec0.85 | GFM flood with HAND>5m: 0.01
+assam2024 20240617 base IoU 0.13 area x1.5 recall 0.30 | 2m:0.10/x1.3/rec0.20 3m:0.10/x1.3/rec0.20 5m:0.11/x1.4/rec0.23 8m:0.13/x1.5/rec0.30 10m:0.13/x1.5/rec0.30 | GFM flood with HAND>5m: 0.09
+assam2024 20240619 base IoU 0.25 area x1.2 recall 0.44 | 2m:0.19/x0.9/rec0.30 3m:0.21/x1.0/rec0.35 5m:0.24/x1.2/rec0.42 8m:0.25/x1.2/rec0.44 10m:0.25/x1.2/rec0.44 | GFM flood with HAND>5m: 0.07
+assam2024 20240624 base IoU 0.07 area x1.8 recall 0.17 | 2m:0.07/x1.7/rec0.17 3m:0.07/x1.8/rec0.17 5m:0.07/x1.8/rec0.17 8m:0.07/x1.8/rec0.17 10m:0.07/x1.8/rec0.17 | GFM flood with HAND>5m: 0.02
+assam2024 20240629 base IoU 0.05 area x2.2 recall 0.16 | 2m:0.06/x2.0/rec0.16 3m:0.05/x2.1/rec0.16 5m:0.05/x2.2/rec0.16 8m:0.05/x2.2/rec0.16 10m:0.05/x2.2/rec0.16 | GFM flood with HAND>5m: 0.04
+assam2024 20240706 base IoU 0.27 area x2.0 recall 0.64 | 2m:0.25/x1.6/rec0.51 3m:0.26/x1.7/rec0.57 5m:0.27/x2.0/rec0.64 8m:0.27/x2.0/rec0.64 10m:0.27/x2.0/rec0.64 | GFM flood with HAND>5m: 0.03
+assam2024 20240711 base IoU 0.22 area x3.1 recall 0.74 | 2m:0.16/x2.3/rec0.45 3m:0.20/x2.7/rec0.62 5m:0.22/x3.1/rec0.74 8m:0.22/x3.1/rec0.74 10m:0.22/x3.1/rec0.74 | GFM flood with HAND>5m: 0.00
+assam2024 20240718 base IoU 0.11 area x3.7 recall 0.48 | 2m:0.11/x3.2/rec0.40 3m:0.11/x3.5/rec0.46 5m:0.11/x3.7/rec0.48 8m:0.11/x3.7/rec0.48 10m:0.11/x3.7/rec0.48 | GFM flood with HAND>5m: 0.00
+assam2024 20240723 base IoU 0.14 area x3.7 recall 0.56 | 2m:0.09/x2.8/rec0.32 3m:0.10/x3.1/rec0.36 5m:0.14/x3.6/rec0.56 8m:0.14/x3.7/rec0.56 10m:0.14/x3.7/rec0.56 | GFM flood with HAND>5m: 0.00
+assam2024 20240730 base IoU 0.07 area x2.9 recall 0.26 | 2m:0.07/x2.6/rec0.25 3m:0.07/x2.8/rec0.26 5m:0.07/x2.9/rec0.26 8m:0.07/x2.9/rec0.26 10m:0.07/x2.9/rec0.26 | GFM flood with HAND>5m: 0.00
