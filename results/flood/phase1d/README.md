@@ -248,3 +248,18 @@ pooled, -25.8 [-40, -13] Silchar. Expected-depth reaches a few more zones than o
 more (ours tau 0.2 minus expected: stuck -3.3 [-5.2, -1.5]). Assam: the depth-based routers tie.
 Planning on yesterday's map costs safety: Silchar ours stuck 16% on the next pass vs 0.8% on the
 same pass, which argues for re-planning at every pass.
+
+### Town water level: gauge vs flood edge (`water_level/`, `water_level_check.py`)
+The flooded-streets depth needs a water level. Barak gauge at Annapurna Ghat, 28 June 2022
+(Assam Water Resources Department hourly readings, relayed by way2barak.com): 20.62 m at 1 AM,
+20.46 m at 2 PM, falling ~2 cm/h, so ~20.39 m at the Sentinel-1 pass (5:26 PM IST). Independent
+estimate from our own map: FABDEM height where flood meets dry ground near the gauge.
+
+| radius | edge pixels | median edge height | IQR |
+|---|---|---|---|
+| 3 km | 13,232 | 20.39 m | 18.8-21.4 m |
+| 5 km | 18,599 | 20.31 m | 19.0-21.4 m |
+| 8 km | 24,370 | 20.32 m | 19.0-21.5 m |
+
+The satellite flood edge and the gauge agree to within 0.1 m (the spread reflects terrain error
+and embankments). The 20.0-21.5 m range used in the town runs contains both.

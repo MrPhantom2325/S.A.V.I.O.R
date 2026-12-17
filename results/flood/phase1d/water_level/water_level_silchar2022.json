@@ -1,0 +1,56 @@
+{
+ "gauge": {
+  "name": "Barak at Annapurna Ghat, Silchar",
+  "lon": 92.797,
+  "lat": 24.82,
+  "readings_m": {
+   "2022-06-28T01:00+05:30": 20.62,
+   "2022-06-28T14:00+05:30": 20.46
+  },
+  "fall_cm_per_h": 2.0,
+  "danger_level_m": 19.83,
+  "at_pass_m": 20.39,
+  "source": "Assam Water Resources Department readings relayed by way2barak.com"
+ },
+ "edge": {
+  "3km": {
+   "n_px": 13203,
+   "median_m": 20.39,
+   "iqr_m": [
+    18.79,
+    21.35
+   ],
+   "p10_p90_m": [
+    17.44,
+    21.97
+   ],
+   "median_minus_gauge_m": 0.0
+  },
+  "5km": {
+   "n_px": 18554,
+   "median_m": 20.31,
+   "iqr_m": [
+    18.95,
+    21.36
+   ],
+   "p10_p90_m": [
+    17.59,
+    22.1
+   ],
+   "median_minus_gauge_m": -0.08
+  },
+  "8km": {
+   "n_px": 24327,
+   "median_m": 20.32,
+   "iqr_m": [
+    19.02,
+    21.48
+   ],
+   "p10_p90_m": [
+    17.66,
+    22.53
+   ],
+   "median_minus_gauge_m": -0.07
+  }
+ }
+}
