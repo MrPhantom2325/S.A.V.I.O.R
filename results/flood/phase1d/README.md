@@ -282,3 +282,26 @@ actually saved). 8 passes have an ALOS-2 image within 3 days and a same-path dry
 Confirmed flood agrees with Copernicus more often than unconfirmed flood in 7 of 8 passes
 (one-sided sign test p = 0.035); the exception is a pass where the ALOS-2 frame covers only 9% of
 our flood. The other 9 passes have no ALOS-2 image close enough and stay unchecked.
+
+### People on flooded ground vs ASDMA per revenue circle (`relief/circles_*`, `circle_check.py`)
+Revenue circles = census sub-districts, geoBoundaries IND ADM3 (ODbL; `results/flood/inputs/
+subdistricts_study_areas.geojson`). Our map covers only part of each circle, so rates are compared:
+our people on flooded ground / people in the mapped part, vs ASDMA "population affected" / circle
+people (both HRSL). ASDMA reports: Silchar 28 Jun 2022, Assam 7 Jul 2024.
+
+| circle | share of its people inside our map | ours | ASDMA |
+|---|---|---|---|
+| Silchar | 70% | 44% | 58% |
+| Udarbond | 65% | 26% | 29% |
+| Sonai | 32% | 53% | 32% |
+| Katigora | 18% | 71% | 58% |
+| Tezpur (2024) | 91% | 6% | 0% |
+| Kaliabor (2024) | 64% | 4% | 18% |
+| Na-Duar (2024) | 32% | 6% | 0% |
+
+Silchar 2022: in the well-covered circles our rate is within 3-14 points of ASDMA's (Sonai, a third
+covered, 21 points). Assam 2024 does not agree: we put ~6% of Tezpur and Na-Duar on flood where
+ASDMA reports none (the north-bank over-calling seen elsewhere), and 4% of Kaliabor against ASDMA's
+18%. Too few circles for a rank correlation (3 per event with >= 20% cover), so the relief ranking
+stays a decision aid; this table is a consistency check of the people counts behind it. ASDMA's
+"affected" also counts people in affected villages, not only those on flooded ground.

@@ -1,0 +1,58 @@
+{
+ "circles": [
+  {
+   "circle": "Tezpur",
+   "circle_people_hrsl": 404181,
+   "mapped_people": 368704,
+   "cover": 0.9122246187764548,
+   "ours_on_flood_mapped": 21199,
+   "ours_rate": 0.0574955864652767,
+   "asdma_affected": 0,
+   "asdma_rate": 0.0
+  },
+  {
+   "circle": "Kaliabor",
+   "circle_people_hrsl": 287205,
+   "mapped_people": 184731,
+   "cover": 0.6432039932051409,
+   "ours_on_flood_mapped": 8072,
+   "ours_rate": 0.043695258959683514,
+   "asdma_affected": 53010,
+   "asdma_rate": 0.18457207789834237
+  },
+  {
+   "circle": "Rupahi",
+   "circle_people_hrsl": 293771,
+   "mapped_people": 34722,
+   "cover": 0.11819484840183238,
+   "ours_on_flood_mapped": 737,
+   "ours_rate": 0.02122568955286677,
+   "asdma_affected": 0,
+   "asdma_rate": 0.0
+  },
+  {
+   "circle": "Chariduar",
+   "circle_people_hrsl": 246181,
+   "mapped_people": 32168,
+   "cover": 0.13066985404066997,
+   "ours_on_flood_mapped": 327,
+   "ours_rate": 0.010157356728734608,
+   "asdma_affected": 0,
+   "asdma_rate": 0.0
+  },
+  {
+   "circle": "Na-Duar",
+   "circle_people_hrsl": 248963,
+   "mapped_people": 79811,
+   "cover": 0.3205720328038944,
+   "ours_on_flood_mapped": 4507,
+   "ours_rate": 0.05647562294948493,
+   "asdma_affected": 0,
+   "asdma_rate": 0.0
+  }
+ ],
+ "min_cover": 0.2,
+ "n_ranked": 3,
+ "spearman": -0.8660254037844387,
+ "p": 0.33333333333333326
+}
