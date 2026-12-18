@@ -130,6 +130,12 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
     `tools/runs/run_jobs.sh FILE 3` (macOS `xargs -I` cannot take these long lines).
     Output: `results/flood/phase1d/calibration/`.
 
+- **New events (L2/L5)**: `notebooks/phase1h_new_events.ipynb`, 37 passes on Colab T4 (Upper Assam
+  2026 district box, orbits 143/4; Barak 2025, Cachar May 2022 and Cachar June 2022 on the Cachar
+  district box, orbits 41/77). Scene footprints checked to cover each box fully. Smoke test on the Mac:
+  S1D 17 Jul 2026 pass with S1A 12 Mar reference maps fine (27 km2 flood in a 10x8 km test window).
+  Waiting for Varun to run it on Colab; results come back as `results_flood_phase1h.zip`.
+
 ### 3.5 Still to do in Phase 1
 
 1. Summarise the calibration run (orig vs calibrated, reached/stuck, zone bootstrap), write it up in
