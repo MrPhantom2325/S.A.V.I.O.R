@@ -1,0 +1,159 @@
+# Resubmission log: everything done, tried, not possible, and in progress
+
+One place for the whole resubmission story, kept up to date after every step. A new session (or a
+new teammate) should read this first. Details and full tables live in the files linked from each
+section. Times are IST. Last updated: 18 Dec 2026, 23:10.
+
+## 0. Ground rules
+
+- Repo: `/Users/shriyansnayak/Integration/major-project-bmsce`, GitHub `MrPhantom2325/S.A.V.I.O.R`,
+  branch `resubmission-v2`. All resubmission work happens here. **Never use `~/F.R.I.D.A.Y`.**
+- Commits and pushes must **not** name Claude as co-author or contributor: no `Co-Authored-By`
+  trailer, no "Generated with" line. (Checked 18 Dec: no commit in the history carries one.)
+- Nothing is a paper number until it comes from a seeded run with a saved results file in `results/`.
+- The papers: Paper 1 = flood (Sentinel-1 flood mapping + uncertainty-aware evacuation routing,
+  Assam / Silchar). Paper 2 = landslide (Landsat / L4S). Both were rejected and are being revised for
+  a different journal.
+- Phases: **Phase 0** = repo clean-up and reproducibility. **Phase 1** = flood paper only.
+  **Phase 2** = not started (landslide; no `results/landslide/` yet).
+
+## 1. Timeline
+
+| Date | What happened |
+|---|---|
+| 15 Dec | Code audit of both papers (`~/audit/CODE_AUDIT.md`, also `code_audit.zip`). Phase 0 done on `resubmission-v2`. Phase 1 Colab training started. |
+| 16 Dec | Phase 1 Colab results in; Assam 2024 vs Copernicus; Phase 1b North-East fine-tune; Phase 1c (learning rate, Silchar 2022, lambda up to 100, terrain error). Repo renamed to S.A.V.I.O.R. |
+| 17 Dec | Phase 1d: town flood layer, FABDEM terrain, relief priority, tree-cover checks, L-band (ALOS-2), every-pass maps (Phase 1e), bootstrap intervals, next-pass test, gauge check, ASDMA circle and street-depth checks, EOS-RS check, safest-route fallback, stress test, over-marking analysis. Calibration run (limitation 6) cut off at ~21:20. |
+| 18 Dec | This log written. Calibration run restarted 22:57 (23 remaining jobs). |
+
+## 2. Phase 0: repository and reproducibility (done)
+
+Full report: `docs/PHASE0_REPORT.md`. Summary:
+- Tagged the submitted state (`paper-v1-submitted`), archived the other branches, documented them (`docs/BRANCHES.md`).
+- MIT licence, root README, the paper's training command written down.
+- L4S protocol made honest: block hold-out split instead of a random split.
+- Every training run seeded and logged; resume from `last.pt` gives bit-identical weights.
+- Python 3.12 everywhere, root `uv.lock`, pinned requirements; Colab pinned to runtime 2026.07 (`docs/ENVIRONMENT.md`).
+- Paper analysis scripts brought into `paper/*/analysis/`, Makefile, pytest suite (20 tests) and CI.
+- Reproduced: Table II (IoU 0.5756 fixed, 0.4413 old normalisation), Otsu baselines, every routing number in the audit.
+
+Could not do in Phase 0: figures need a LaTeX install (none on the Mac); some figure inputs are not
+produced by any script (`prev/*.png`, `flood_runs.json`) or live outside the repo (`report_materials_v2.zip`).
+
+Needs the team: all co-authors to agree on the MIT licence before the repo is public.
+
+## 3. Phase 1: flood paper
+
+Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `results/flood/phase1d/README.md`.
+
+### 3.1 Done, and what it showed
+
+**Model (1a)**
+- Retrained 5 seeds with Bolivia held out of training: test pooled IoU 64.9 ± 1.0, Bolivia 64.1 ± 1.9;
+  5-seed ensemble 65.7 / 65.0. Per-chip IoU reported everywhere.
+- Baselines: VH < -23.25 dB 53.7, global Otsu 48.3, per-chip Otsu 23. The model beats the simple
+  threshold by about 11 points. Global Otsu is strong on Bolivia (66.4): stated in the paper.
+- The submitted weights scored 44.1 because of a normalisation bug; fixed, they score 57.6.
+- Ablations: focal Tversky exponent 1.33 vs 0.75 makes no difference (keep 1.33). 2-channel U-Net is
+  2.4 points worse on test and 7 worse on Bolivia. Learning rate 1e-4 / 3e-4 / 1e-3 moves IoU by at
+  most 1.1 points (same as seed spread).
+
+**Uncertainty (1b)**
+- MC dropout gives almost no spread (0.001); the deep ensemble (0.025) is the uncertainty source.
+- Ensemble temperature 0.92; ECE 0.038 raw, 0.031 calibrated. Reliability diagram made.
+- Router: sampled flood maps, sampled depth, risk-aware cost (lambda), chance-constrained block (tau),
+  scored on held-out samples. Four routers compared: shortest, depth-only, expected depth, ours.
+
+**Real events (1c, 1b)**
+- Assam 6 July 2024 and Silchar 28 June 2022 mapped; roads as of the event date from OSM.
+- Copernicus GFM is the independent extent check. Phase 1 global model over-predicted on Assam
+  (IoU 0.40). North-East fine-tune on 638 real chips: Assam 0.70, Silchar flood IoU 0.53 (vs 0.34),
+  at the cost of global skill (Bolivia 64 -> 49). Both models are reported.
+
+**Phase 1d checks (all on FABDEM bare-earth terrain unless said)**
+- Town flood layer (backscatter rise in built-up areas, 3 dB fixed in advance): 63% of the ASDMA
+  waterlogged Silchar roads flagged, 1.8% false alarms in Tezpur (where no one was affected).
+- Town-to-hospital test (234 starts): with the town layer, ours stuck 0.9% vs 5.6% without.
+- Error bars: zone bootstrap, and two honest measures (reached / stuck) instead of "fail share".
+  Silchar: ours stuck 0.8% vs depth-only 14% vs shortest 61%.
+- Next-pass test (plan on one pass, score on the next real pass, 15 pairs): Silchar ours vs depth-only
+  reached +5.0 [+1.5, +8.8], stuck -5.0 [-8.7, -1.5]. Re-planning every pass matters (16% stuck on
+  yesterday's map vs 0.8% same pass).
+- Safest-route fallback for cut-off zones: same reach as the best baseline with about half the
+  stuck trips; its stated odds are honest (Spearman 0.74, slightly cautious).
+- Stress test (7 kinds of damaged maps): ours is the least stuck in all but one (patchy noise).
+  Removing the probabilities makes it worse, so the uncertainty itself carries information.
+- Terrain error up to 4 m: the router ordering holds.
+- L-band (ALOS-2): confirmed flood agrees with Copernicus more often in 7 of 8 passes (p = 0.035).
+  Added as a pipeline step that labels flood confirmed / unconfirmed / unchecked.
+- EOS-RS ALOS-2 proxy map (third, independent reference): our maps contain 85-91% of its new flood,
+  more than GFM. Report as a detection rate only.
+- Gauge check: Barak gauge 20.39 m at the pass vs flood-edge height on FABDEM 20.39 m (3 km radius).
+- People on flooded ground vs ASDMA per circle: Silchar within 3-14 points in well-covered circles.
+- Tree-cover check: flood under trees relabelled "cannot judge"; Silchar IoU vs GFM 0.528 -> 0.572.
+
+### 3.2 Tried and did not work (rejected, with the reason)
+
+- **MC dropout** as uncertainty: no spread. Replaced by the ensemble.
+- **Terrain filter** (height above nearest water) to remove over-marking: no gain on any pass; our
+  extra flood is on the same low floodplain as GFM's.
+- **Dropping flood under trees**: IoU +0.02-0.06 but removes 28% of Silchar flood (real villages) and
+  halves people-on-flood against ASDMA. Rejected.
+- **Green cover (NDVI) and 1 m canopy height** instead of the land-cover tree class: both flag less and
+  help less. The WorldCover tree class stays.
+- **Making lambda matter**: lambda 0 to 100 changes almost nothing (probabilities are near 0 or 1, and
+  the road network has no drier alternatives). The gain comes from the tau block.
+- **Old terrain tiles**: noisy on rivers; switched to FABDEM, which changes routing numbers a lot
+  (Silchar ours 11.7% -> 2.2% failing).
+- Adopted (small, safe): relabel our flood on WorldCover water as permanent water (IoU +0.01-0.04).
+
+### 3.3 What we cannot prove (state openly in the paper)
+
+- The lambda (risk) term does not change routes on these events.
+- On Assam 2024 all depth-based routers tie; the advantage shows on Silchar.
+- Over-marking: much of our extra flood is monsoon paddy and channels that GFM's definition excludes.
+  It can't be filtered without losing villages. Tezpur stays about 4% wrong.
+- Town street depth: FABDEM puts town streets at 21-24 m, above the river (20.4 m), so depths are
+  near zero there while ASDMA reports up to 2 m. The weakest part of the depth model.
+- Relief ranking can't be validated (only 3 circles per event); it stays a decision aid.
+- Probabilities are over-confident against GFM (a pixel at p = 0.99 is GFM flood 28-39% of the time).
+- At 50% missed flood every router fails about equally.
+- 9 of 17 passes have no ALOS-2 image close enough for an L-band check.
+
+### 3.4 In progress
+
+- **Limitation 6, calibration** (`paper/flood/analysis/calibrate_prob.py`): leave-one-event-out
+  reliability curves against GFM. ECE Silchar 0.31 -> 0.05, Assam 0.10 -> 0.017. Routing test: plan on
+  pass t with original vs calibrated probabilities, score on GFM of pass t+1.
+  - 17 Dec run finished 4 of 7 Silchar pairs (early read: ours unchanged; depth-only worse on 2 pairs).
+  - Restarted 18 Dec 22:57 with the 23 remaining jobs: `tools/runs/calib_remaining.txt`, run by
+    `tools/runs/run_jobs.sh FILE 3` (macOS `xargs -I` cannot take these long lines).
+    Output: `results/flood/phase1d/calibration/`.
+
+### 3.5 Still to do in Phase 1
+
+1. Summarise the calibration run (orig vs calibrated, reached/stuck, zone bootstrap), write it up in
+   `results/flood/phase1d/README.md`, commit.
+2. **Limitation 5, missed flood under trees**: run `paper/flood/analysis/widen_uncertainty.py`
+   (an L-band call raises p to 0.5; tree cover with no L-band call raises p to 0.2), re-route, score.
+3. Land-cover-by-pass figure for the over-marking limitation (`landcover/landcover_passes.json`).
+4. Paper text: loss exponent 1.33 (not 0.75); 2016 mosaic only as a secondary example (40 of 68 chips
+   were training data); EOS-RS as a detection rate only; the limitations above stated plainly.
+
+### 3.6 Needs the team
+
+- Which model the paper leads with: the Phase 1 global ensemble or the North-East fine-tune.
+- Where the 3e-4 learning rate came from (the results don't depend on it, but the text should say).
+- The ~500-point hand-labelled accuracy sheet. It doesn't exist yet and is the strongest answer to the
+  over-marking criticism, because it doesn't rely on Copernicus.
+- Optional: a second North-East event with less certain water, to give lambda a chance to matter.
+
+## 4. Phase 2: landslide paper
+
+Not started. Phase 0 already made the L4S split honest (block hold-out) and seeded the trainers.
+
+## 5. Uncommitted right now
+
+`paper/flood/analysis/calibrate_prob.py`, `paper/flood/analysis/widen_uncertainty.py`,
+`results/flood/inputs/calib/`, `results/flood/phase1d/calibration/`, `tools/runs/`, this file.
+They get committed with the calibration write-up.
