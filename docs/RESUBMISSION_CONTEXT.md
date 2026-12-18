@@ -127,6 +127,12 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   calibrated p, depth-only collapses to shortest (6.1% stuck) while ours reaches 99.3% with 0.7% stuck
   (vs depth-only: stuck -5.4 [-10.9, -0.6]). GFM is a lenient truth (no town, no trees); Assam can't
   separate routers on it. lambda now changes 5-16 routes at lambda 10-100.
+- **Limitation 5, missed flood under trees: running since 19 Dec ~01:30.** Widened maps for all 17
+  passes in `results/flood/inputs/widened/` (`*_widened.tif`: L-band water -> p >= 0.5, unchecked tree
+  cover -> p >= 0.2; `*_lbonly.tif`: L-band additions only, for the 8 passes with ALOS-2). The tree floor
+  touches 18-36% of pixels on passes without L-band, so expect much more caution. Routing: plan on pass t
+  (original vs widened), score on pass t+1 with L-band additions where available. 30 jobs:
+  `tools/runs/widen_jobs.txt`, output `results/flood/phase1d/widened/`.
 - **New events (L2/L5)**: `notebooks/phase1h_new_events.ipynb`, 37 passes on Colab T4 (Upper Assam
   2026 district box, orbits 143/4; Barak 2025, Cachar May 2022 and Cachar June 2022 on the Cachar
   district box, orbits 41/77). Scene footprints checked to cover each box fully. Smoke test on the Mac:
