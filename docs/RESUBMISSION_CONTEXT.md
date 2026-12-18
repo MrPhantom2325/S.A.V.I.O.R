@@ -154,6 +154,7 @@ Varun (18 Dec): compute and storage are not limits, a month is set aside for flo
 Full plan to resolve each limitation: `docs/FLOOD_IMPROVEMENT_PLAN.md` (new events incl. Upper Assam
 2026 with NISAR L-band, seasonal-water baseline, labelled points, district-level relief check, town
 terrain fix, fine-tune without forgetting, foundation-model baseline).
+Decided 18 Dec: all three new events yes; no NRSC email; Varun labels the ~600 points (see plan).
 
 ### 3.7 Quality verdict (18 Dec)
 

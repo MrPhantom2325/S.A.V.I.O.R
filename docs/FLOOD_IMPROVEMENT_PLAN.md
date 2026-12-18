@@ -130,5 +130,10 @@ Validation and reporting
 | 3 | L5 district-level relief check and rescue reports; L4 town terrain fix; NRSC reference; GFM-input routing baseline |
 | 4 | Foundation-model baseline; final tables and figures; paper text; reproducibility release |
 
-Decisions for the team: which events to add (all three recommended), who labels the points, and
-whether to request NRSC's GIS layers by email (flood@nrsc.gov.in, from their reports).
+## Decisions (Varun, 18 Dec 2026)
+
+- Add all three new events: Upper Assam July 2026, Barak valley June 2025, Cachar May 2022. **Yes.**
+- Email NRSC for GIS layers: **no.** L3.3 uses only NRSC's published maps (georeferenced), or is dropped.
+- Labelled points: **Varun labels all ~600.** With one labeller there is no Cohen's kappa between two
+  people, so a random 100-point subset is relabelled blind about a week later and the self-agreement
+  is reported instead.
