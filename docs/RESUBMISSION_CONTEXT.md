@@ -133,6 +133,10 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   touches 18-36% of pixels on passes without L-band, so expect much more caution. Routing: plan on pass t
   (original vs widened), score on pass t+1 with L-band additions where available. 30 jobs:
   `tools/runs/widen_jobs.txt`, output `results/flood/phase1d/widened/`.
+- **L1 lambda re-test: queued** (starts when the widening run ends). New `--zone-lams` / `--lam-tau` in
+  `uncertain_routing_eval.py` write per-zone results per lambda (`_zones_lam.csv`; `next_pass_summary.py`
+  reads them). 30 jobs (`tools/runs/lambda_jobs.txt`): 15 next-pass pairs x original / calibrated p,
+  lambda 0,1,3,10,30,100 at tau 0.2; output `results/flood/phase1d/lambda/`.
 - **New events (L2/L5)**: `notebooks/phase1h_new_events.ipynb`, 37 passes on Colab T4 (Upper Assam
   2026 district box, orbits 143/4; Barak 2025, Cachar May 2022 and Cachar June 2022 on the Cachar
   district box, orbits 41/77). Scene footprints checked to cover each box fully. Smoke test on the Mac:

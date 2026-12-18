@@ -26,7 +26,7 @@ def load(d):
         if not m:
             continue
         key, a, b = m.groups()
-        for path in (f, f.replace("_zones.csv", "_zones_tau.csv")):
+        for path in (f, f.replace("_zones.csv", "_zones_tau.csv"), f.replace("_zones.csv", "_zones_lam.csv")):
             if os.path.exists(path):
                 for r in csv.DictReader(open(path)):
                     rows.append({"event": key, "pair": f"{a}->{b}", "zone": int(r["zone"]),

@@ -114,6 +114,10 @@ def main(argv=None):
     ap.add_argument("--zone-taus", default=None,
                     help="comma-separated tau values: also write per-zone risk_aware results for each "
                          "(<key><tag>_zones_tau.csv), for the reach-vs-safety trade-off with intervals")
+    ap.add_argument("--zone-lams", default=None,
+                    help="comma-separated lambda values: also write per-zone risk_aware results for each "
+                         "(<key><tag>_zones_lam.csv), at tau --lam-tau, to test whether lambda changes outcomes")
+    ap.add_argument("--lam-tau", type=float, default=DEFAULTS["tau"], help="tau used with --zone-lams")
     ap.add_argument("--out-dir", default=str(ROOT / "results" / "flood"))
     args = ap.parse_args(argv)
 
@@ -264,6 +268,20 @@ def main(argv=None):
                             + fb_rows(rr["risk_aware"], f"risk_aware@{tv:g}")):
                     z = zones[row["zone"]]
                     w.writerow({"tau": tv, "name": z.get("name"), "lon": round(z["centroid_lon"], 5),
+                                "lat": round(z["centroid_lat"], 5),
+                                **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}})
+    if args.zone_lams:
+        with open(out / f"uncertain_routing_{args.key}{args.tag}_zones_lam.csv", "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["lam", "tau"] + zcols)
+            w.writeheader()
+            for lv in (float(x) for x in args.zone_lams.split(",")):
+                _, rr = ur.compare_routers(g, starts, safe_nodes, ed_cost, ed_eval, det, routers=("risk_aware",),
+                                           connected=connected, return_routes=True,
+                                           **dict(DEFAULTS, lam=lv, tau=args.lam_tau))
+                for row in ur.zone_rows(g, {f"risk_aware@lam{lv:g}": rr["risk_aware"]}, ed_eval, connected,
+                                        block_cm=DEFAULTS["block_cm"], reach=reach):
+                    z = zones[row["zone"]]
+                    w.writerow({"lam": lv, "tau": args.lam_tau, "name": z.get("name"), "lon": round(z["centroid_lon"], 5),
                                 "lat": round(z["centroid_lat"], 5),
                                 **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}})
     cols = ["n_starts", "n_cut_off", "n_flood_cut", "n_disconnected", "route_km_mean", "wet_km_mean", "wet_km_p95",
