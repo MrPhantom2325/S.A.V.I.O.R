@@ -148,6 +148,21 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   over-marking criticism, because it doesn't rely on Copernicus.
 - Optional: a second North-East event with less certain water, to give lambda a chance to matter.
 
+### 3.6b Improvement plan
+
+Varun (18 Dec): compute and storage are not limits, a month is set aside for flood and we are ahead.
+Full plan to resolve each limitation: `docs/FLOOD_IMPROVEMENT_PLAN.md` (new events incl. Upper Assam
+2026 with NISAR L-band, seasonal-water baseline, labelled points, district-level relief check, town
+terrain fix, fine-tune without forgetting, foundation-model baseline).
+
+### 3.7 Quality verdict (18 Dec)
+
+Worth publishing once 3.5 is done, at an applied remote-sensing / disaster journal (JSTARS, Natural
+Hazards, IJDRR level), framed as a validated pipeline whose routes get stuck far less, with honest
+limits. Don't frame it as a new risk-aware routing method: lambda doesn't matter, and the routing
+win is significant only on Silchar. To reach a higher tier: a second event where uncertainty changes
+routes, plus the hand-labelled accuracy points.
+
 ## 4. Phase 2: landslide paper
 
 Not started. Phase 0 already made the L4S split honest (block hold-out) and seeded the trainers.
