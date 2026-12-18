@@ -134,6 +134,6 @@ Validation and reporting
 
 - Add all three new events: Upper Assam July 2026, Barak valley June 2025, Cachar May 2022. **Yes.**
 - Email NRSC for GIS layers: **no.** L3.3 uses only NRSC's published maps (georeferenced), or is dropped.
-- Labelled points: **Varun labels all ~600.** With one labeller there is no Cohen's kappa between two
-  people, so a random 100-point subset is relabelled blind about a week later and the self-agreement
-  is reported instead.
+- Labelled points (updated 18 Dec): Varun plus **two more people**. Every point gets two independent,
+  blind labels (Cohen's kappa reported); a third person settles disagreements. Varun also relabels
+  100 points a week later (self-agreement).
