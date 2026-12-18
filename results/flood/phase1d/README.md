@@ -441,3 +441,43 @@ How to present limitations 1-2 so they read as explained, not hidden (for the wr
   known C-band weakness over village groves and homestead trees, small and local, reported openly.
 - Independent accuracy: the ~500-point labelled sheet answers "is the map right?" without relying
   on Copernicus; it is the strongest defence for limitation 1.
+
+### Probability calibration against Copernicus (limitation 6) (`calibration/`, `calibrate_prob.py`)
+Our probabilities rank well but are over-confident: against GFM, a pixel at p = 0.99 is GFM flood
+39% of the time (Silchar) and 28% (Assam). Reliability curves per event (pixels outside our permanent
+water, inside GFM's valid area), and each pass recalibrated with the curve fitted on the **other** event
+(leave-one-event-out, monotone piecewise-linear), so no pass is calibrated with its own reference.
+
+| ECE against GFM | before | after (other event's curve) |
+|---|---|---|
+| Silchar 2022 | 0.309 | 0.052 |
+| Assam 2024 | 0.102 | 0.017 |
+
+Routing test: plan on pass t with the original or the calibrated probabilities, score on **GFM's flood
+on pass t+1** (as a 0.98 / 0.02 probability map), 15 pairs, 39 zones, zone bootstrap
+(`summary_orig.txt`, `summary_cal.txt`; same-pass run 28 Jun -> 28 Jun also in the folder).
+
+| reached / stuck, % | Silchar, original p | Silchar, calibrated p | Assam, original | Assam, calibrated |
+|---|---|---|---|---|
+| shortest | 93.9 / 6.1 | 93.9 / 6.1 | 100 / 0 | 100 / 0 |
+| depth only | 73.3 / 0.1 | 93.9 / 6.1 | 97.8 / 0 | 100 / 0 |
+| expected depth | 84.5 / 0.6 | 99.3 / 0.7 | 98.5 / 0 | 100 / 0 |
+| ours (tau 0.2) | 73.3 / 0.0 | **99.3 / 0.7** | 97.1 / 0 | 100 / 0 |
+
+Silchar, calibrated, ours minus depth-only: reached +5.4 [+0.6, +10.9], stuck -5.4 [-10.9, -0.6].
+
+Findings:
+- GFM is a lenient truth for routing: it leaves out Silchar town and flood under trees, so even the
+  shortest path is rarely stuck (6.1% Silchar, 0% Assam). Assam cannot separate the routers here.
+- With the original probabilities, ours and depth-only refuse 20-27% of Silchar trips that GFM's next
+  map lets through: over-confident probabilities make the routers over-cautious.
+- With calibrated probabilities, no pixel reaches p = 0.5, so the depth-only router (which routes on the
+  p > 0.5 map) sees no flood at all and becomes the shortest path (6.1% stuck). Ours keeps the
+  information in the probabilities: it reaches as many zones as the shortest path (99.3%) and is stuck
+  as rarely as the best router (0.7%). This is the clearest case yet for routing on probabilities
+  rather than on a thresholded map.
+- lambda now changes routes (both inputs): at lambda 10, 1-11 of the zones' routes change; at 100,
+  5-16 (`routes_changed_vs_lam0` in each log). Whether those changes reduce stuck trips is the
+  lambda re-test (plan L1).
+- Caveat: the curves are fitted on GFM and scored on GFM (other event and next pass, but the same
+  definition of flood). The hand-labelled points (plan L3) are the independent check.

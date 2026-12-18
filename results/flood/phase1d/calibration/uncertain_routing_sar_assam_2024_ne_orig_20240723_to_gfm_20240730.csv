@@ -1,0 +1,5 @@
+setting,router,n_starts,n_cut_off,n_flood_cut,n_disconnected,route_km_mean,wet_km_mean,wet_km_p95,deep_km_mean,deep_km_p95,fail_share,starts_failing_any
+default,shortest,17,0,0,0,5.087696341788067,0.05914420085622984,0.7823825988769532,0.0001280574714786866,0.0,0.0,0
+default,depth_aware,17,0,0,0,6.451569145507673,0.007552385603960822,0.0,0.0,0.0,0.0,0
+default,expected,17,0,0,0,6.311845607368385,0.00724297937743804,0.0,0.0,0.0,0.0,0
+default,risk_aware,17,0,0,0,6.356599100431976,0.006788451048766866,0.0,0.0,0.0,0.0,0

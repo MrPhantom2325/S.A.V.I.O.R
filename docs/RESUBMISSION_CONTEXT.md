@@ -122,14 +122,11 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
 
 ### 3.4 In progress
 
-- **Limitation 6, calibration** (`paper/flood/analysis/calibrate_prob.py`): leave-one-event-out
-  reliability curves against GFM. ECE Silchar 0.31 -> 0.05, Assam 0.10 -> 0.017. Routing test: plan on
-  pass t with original vs calibrated probabilities, score on GFM of pass t+1.
-  - 17 Dec run finished 4 of 7 Silchar pairs (early read: ours unchanged; depth-only worse on 2 pairs).
-  - Restarted 18 Dec 22:57 with the 23 remaining jobs: `tools/runs/calib_remaining.txt`, run by
-    `tools/runs/run_jobs.sh FILE 3` (macOS `xargs -I` cannot take these long lines).
-    Output: `results/flood/phase1d/calibration/`.
-
+- **Limitation 6, calibration: done 19 Dec** (`results/flood/phase1d/README.md`, last section). ECE
+  Silchar 0.31 -> 0.05, Assam 0.10 -> 0.017 (leave-one-event-out). Scored on GFM's next pass: with
+  calibrated p, depth-only collapses to shortest (6.1% stuck) while ours reaches 99.3% with 0.7% stuck
+  (vs depth-only: stuck -5.4 [-10.9, -0.6]). GFM is a lenient truth (no town, no trees); Assam can't
+  separate routers on it. lambda now changes 5-16 routes at lambda 10-100.
 - **New events (L2/L5)**: `notebooks/phase1h_new_events.ipynb`, 37 passes on Colab T4 (Upper Assam
   2026 district box, orbits 143/4; Barak 2025, Cachar May 2022 and Cachar June 2022 on the Cachar
   district box, orbits 41/77). Scene footprints checked to cover each box fully. Smoke test on the Mac:
@@ -138,8 +135,6 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
 
 ### 3.5 Still to do in Phase 1
 
-1. Summarise the calibration run (orig vs calibrated, reached/stuck, zone bootstrap), write it up in
-   `results/flood/phase1d/README.md`, commit.
 2. **Limitation 5, missed flood under trees**: run `paper/flood/analysis/widen_uncertainty.py`
    (an L-band call raises p to 0.5; tree cover with no L-band call raises p to 0.2), re-route, score.
 3. Land-cover-by-pass figure for the over-marking limitation (`landcover/landcover_passes.json`).
