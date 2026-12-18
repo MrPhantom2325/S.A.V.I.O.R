@@ -149,7 +149,7 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
 ### 3.6 Needs the team
 
 - Which model the paper leads with: the Phase 1 global ensemble or the North-East fine-tune.
-- Where the 3e-4 learning rate came from (the results don't depend on it, but the text should say).
+- ~~Where the 3e-4 learning rate came from~~ Resolved 18 Dec: origin not recorded; the paper states it is a common untuned Adam setting and cites the 1e-4/3e-4/1e-3 check (results/flood/phase1c).
 - The ~500-point hand-labelled accuracy sheet. It doesn't exist yet and is the strongest answer to the
   over-marking criticism, because it doesn't rely on Copernicus.
 - Optional: a second North-East event with less certain water, to give lambda a chance to matter.
