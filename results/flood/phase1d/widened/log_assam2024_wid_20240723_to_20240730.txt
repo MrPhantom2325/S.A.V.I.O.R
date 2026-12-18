@@ -1,0 +1,9 @@
+sar_assam_2024_ne: 2996x2953 px @ 10.0 m, 20175 road nodes, 17 zones, 8 safe points
+sampled 50 + 200 flood maps in 553s
+  lambda diagnostics: {'share_edges_uncertain': 0.37365746068277716, 'corr_depth_term_vs_lambda_term': 0.7923966155785904, 'routes_changed_vs_lam0': {'0.0': 0, '1.0': 0, '10.0': 3, '100.0': 4}}
+  0 of 17 zones have no dry road to a safe point (disconnected)
+  shortest     cut 0 (flood 0, disconnected 0)  km 5.09  wet>30 0.818 (p95 4.014)  >1m 0.285  fail 0.134
+  depth_aware  cut 0 (flood 0, disconnected 0)  km 6.45  wet>30 0.282 (p95 1.303)  >1m 0.032  fail 0.004
+  expected     cut 0 (flood 0, disconnected 0)  km 6.48  wet>30 0.266 (p95 1.258)  >1m 0.031  fail 0.003
+  risk_aware   cut 0 (flood 0, disconnected 0)  km 6.48  wet>30 0.266 (p95 1.258)  >1m 0.031  fail 0.003
+Wrote results/flood/phase1d/widened/uncertain_routing_sar_assam_2024_ne.json and .csv

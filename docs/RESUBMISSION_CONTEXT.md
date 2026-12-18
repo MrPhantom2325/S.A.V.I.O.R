@@ -127,12 +127,10 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   calibrated p, depth-only collapses to shortest (6.1% stuck) while ours reaches 99.3% with 0.7% stuck
   (vs depth-only: stuck -5.4 [-10.9, -0.6]). GFM is a lenient truth (no town, no trees); Assam can't
   separate routers on it. lambda now changes 5-16 routes at lambda 10-100.
-- **Limitation 5, missed flood under trees: running since 19 Dec ~01:30.** Widened maps for all 17
-  passes in `results/flood/inputs/widened/` (`*_widened.tif`: L-band water -> p >= 0.5, unchecked tree
-  cover -> p >= 0.2; `*_lbonly.tif`: L-band additions only, for the 8 passes with ALOS-2). The tree floor
-  touches 18-36% of pixels on passes without L-band, so expect much more caution. Routing: plan on pass t
-  (original vs widened), score on pass t+1 with L-band additions where available. 30 jobs:
-  `tools/runs/widen_jobs.txt`, output `results/flood/phase1d/widened/`.
+- **Limitation 5, missed flood under trees: done 19 Dec.** Widening (L-band water -> p >= 0.5, unchecked
+  tree cover -> p >= 0.2) changes nothing measurable in routing (pooled ours 75.0/9.5 -> 74.9/10.0
+  reached/stuck); adding L-band water to the scoring map changes nothing either. Missed canopy flood
+  affects people counts, not routes, on these events. Recheck on 2026 with NISAR.
 - **L1 lambda re-test: queued** (starts when the widening run ends). New `--zone-lams` / `--lam-tau` in
   `uncertain_routing_eval.py` write per-zone results per lambda (`_zones_lam.csv`; `next_pass_summary.py`
   reads them). 30 jobs (`tools/runs/lambda_jobs.txt`): 15 next-pass pairs x original / calibrated p,
@@ -145,8 +143,6 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
 
 ### 3.5 Still to do in Phase 1
 
-2. **Limitation 5, missed flood under trees**: run `paper/flood/analysis/widen_uncertainty.py`
-   (an L-band call raises p to 0.5; tree cover with no L-band call raises p to 0.2), re-route, score.
 3. Land-cover-by-pass figure for the over-marking limitation (`landcover/landcover_passes.json`).
 4. Paper text: loss exponent 1.33 (not 0.75); 2016 mosaic only as a secondary example (40 of 68 chips
    were training data); EOS-RS as a detection rate only; the limitations above stated plainly.

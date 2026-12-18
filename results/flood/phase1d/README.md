@@ -481,3 +481,31 @@ Findings:
   lambda re-test (plan L1).
 - Caveat: the curves are fitted on GFM and scored on GFM (other event and next pass, but the same
   definition of flood). The hand-labelled points (plan L3) are the independent check.
+
+### Flood the radar can miss under trees (limitation 5) (`widened/`, `widen_uncertainty.py`)
+Dry-looking pixels (p < 0.5, not permanent water) get some chance of water: where an ALOS-2 L-band
+pass near the date says water (brighter under trees, darker on open land), p >= 0.5; under tree cover
+(WorldCover) with no L-band call, p >= 0.2. Maps for all 17 passes in `results/flood/inputs/widened/`.
+The L-band rule touches 0.5-6.6% of pixels on the 8 passes with an ALOS-2 image; the tree floor
+18-36% on passes without one.
+
+Test: plan on pass t with the original or the widened map, score on pass t+1 with that pass's L-band
+water added where it has an ALOS-2 image (`*_lbonly.tif`); 15 pairs, zone bootstrap
+(`summary_orig.txt`, `summary_wid.txt`).
+
+| pooled, reached / stuck % | original map | widened map |
+|---|---|---|
+| shortest | 73.3 / 26.7 | 73.3 / 26.7 |
+| depth only | 72.7 / 12.1 | 72.9 / 12.3 |
+| expected depth | 78.6 / 12.8 | 79.1 / 12.6 |
+| ours, tau 0.2 | 75.0 / 9.5 | 74.9 / 10.0 |
+
+Result: widening changes nothing measurable in routing, and adding L-band water to the scoring map
+changes nothing either (the original-map numbers equal the plain next-pass test). The share of road
+edges with uncertain water is unchanged (Silchar 0.81-0.82, Assam 0.42-0.43). Likely reason (not
+checked pixel by pixel): tree-covered and L-band-only pixels sit on slightly higher ground than the
+flood level, so the sampled depth there is near zero and never blocks a road.
+
+For the paper: missed flood under canopy matters for the **people counts** (the tree-cover check
+already reports "flood the radar cannot judge"), not for the **routes**, on these two events.
+State it as tested. The 2026 event with NISAR L-band is the place to check it again.
