@@ -1,0 +1,981 @@
+{
+ "meta": {
+  "event": "silchar2022",
+  "year_left_out": 2022,
+  "n_scenes": 60,
+  "scenes_per_year": {
+   "2017": 9,
+   "2018": 9,
+   "2019": 6,
+   "2020": 8,
+   "2021": 10,
+   "2023": 8,
+   "2024": 7,
+   "2025": 3
+  },
+  "min_valid_looks": 58,
+  "median_valid_looks": 60.0
+ },
+ "passes": {
+  "20220604": {
+   "base": {
+    "iou": 0.28482367509739265,
+    "area_ratio": 2.895278554299616,
+    "recall": 0.8635173641858482
+   },
+   "minus_wc_water": {
+    "iou": 0.297322773431806,
+    "area_ratio": 2.6057892838057093,
+    "recall": 0.826381292479603
+   },
+   "minus_seasonal_T21_f0.3": {
+    "iou": 0.06341135195736208,
+    "area_ratio": 1.3203649363252092,
+    "recall": 0.13836365144683865
+   },
+   "minus_seasonal_and_wc_water_T21_f0.3": {
+    "iou": 0.06231631682825984,
+    "area_ratio": 1.2761581750868642,
+    "recall": 0.13352124197192175
+   },
+   "ours_only_on_seasonal_T21_f0.3": 0.41823808298445503,
+   "both_on_seasonal_T21_f0.3": 0.8397673779527383,
+   "minus_seasonal_T21_f0.5": {
+    "iou": 0.23309793747169494,
+    "area_ratio": 2.099225021559333,
+    "recall": 0.5858601643332426
+   },
+   "minus_seasonal_and_wc_water_T21_f0.5": {
+    "iou": 0.23349159175147793,
+    "area_ratio": 2.0259175015482205,
+    "recall": 0.572785658750967
+   },
+   "ours_only_on_seasonal_T21_f0.5": 0.2551462915081324,
+   "both_on_seasonal_T21_f0.5": 0.32154211526989923,
+   "minus_seasonal_T21_f0.7": {
+    "iou": 0.3001589100721817,
+    "area_ratio": 2.545214792692785,
+    "recall": 0.818459805107488
+   },
+   "minus_seasonal_and_wc_water_T21_f0.7": {
+    "iou": 0.30182777594300675,
+    "area_ratio": 2.4069437450924784,
+    "recall": 0.7898973061926893
+   },
+   "ours_only_on_seasonal_T21_f0.7": 0.15011912030438584,
+   "both_on_seasonal_T21_f0.7": 0.052179100209341966,
+   "minus_seasonal_T23_f0.3": {
+    "iou": 0.23712860450916465,
+    "area_ratio": 2.3147238186739516,
+    "recall": 0.635354991057941
+   },
+   "minus_seasonal_and_wc_water_T23_f0.3": {
+    "iou": 0.23824818547812296,
+    "area_ratio": 2.1840462864892918,
+    "recall": 0.6126342514618868
+   },
+   "ours_only_on_seasonal_T23_f0.3": 0.1734418219092103,
+   "both_on_seasonal_T23_f0.3": 0.26422441816561026,
+   "minus_seasonal_T23_f0.5": {
+    "iou": 0.29106533299752685,
+    "area_ratio": 2.7877770639564607,
+    "recall": 0.853938653810166
+   },
+   "minus_seasonal_and_wc_water_T23_f0.5": {
+    "iou": 0.2999146579707829,
+    "area_ratio": 2.5468835911771683,
+    "recall": 0.8183324748185061
+   },
+   "ours_only_on_seasonal_T23_f0.5": 0.04819600868642921,
+   "both_on_seasonal_T23_f0.5": 0.011092666775396397,
+   "minus_seasonal_T23_f0.7": {
+    "iou": 0.28501708523257696,
+    "area_ratio": 2.8931081516465156,
+    "recall": 0.8634922839774124
+   },
+   "minus_seasonal_and_wc_water_T23_f0.7": {
+    "iou": 0.29734864919462606,
+    "area_ratio": 2.605463241096044,
+    "recall": 0.8263620000115754
+   },
+   "ours_only_on_seasonal_T23_f0.7": 0.0010558930129698225,
+   "both_on_seasonal_T23_f0.7": 2.9044243319265495e-05,
+   "minus_seasonal_T25_f0.3": {
+    "iou": 0.2853429723547864,
+    "area_ratio": 2.88772748231363,
+    "recall": 0.8630659204340033
+   },
+   "minus_seasonal_and_wc_water_T25_f0.3": {
+    "iou": 0.2974151854468459,
+    "area_ratio": 2.6031751543879755,
+    "recall": 0.8259800091446299
+   },
+   "ours_only_on_seasonal_T25_f0.3": 0.003494322201195096,
+   "both_on_seasonal_T25_f0.3": 0.0005227963797467789,
+   "minus_seasonal_T25_f0.5": {
+    "iou": 0.28482566881943766,
+    "area_ratio": 2.8952573325847855,
+    "recall": 0.8635173641858482
+   },
+   "minus_seasonal_and_wc_water_T25_f0.5": {
+    "iou": 0.297322773431806,
+    "area_ratio": 2.6057892838057093,
+    "recall": 0.826381292479603
+   },
+   "ours_only_on_seasonal_T25_f0.5": 1.044498484052882e-05,
+   "both_on_seasonal_T25_f0.5": 0.0,
+   "minus_seasonal_T25_f0.7": {
+    "iou": 0.28482367509739265,
+    "area_ratio": 2.895278554299616,
+    "recall": 0.8635173641858482
+   },
+   "minus_seasonal_and_wc_water_T25_f0.7": {
+    "iou": 0.297322773431806,
+    "area_ratio": 2.6057892838057093,
+    "recall": 0.826381292479603
+   },
+   "ours_only_on_seasonal_T25_f0.7": 0.0,
+   "both_on_seasonal_T25_f0.7": 0.0
+  },
+  "20220606": {
+   "base": {
+    "iou": 0.23845832521485352,
+    "area_ratio": 3.1890062633053753,
+    "recall": 0.8065700698398851
+   },
+   "minus_wc_water": {
+    "iou": 0.25269057080225255,
+    "area_ratio": 2.8338706847912154,
+    "recall": 0.7733617497427825
+   },
+   "minus_seasonal_T21_f0.3": {
+    "iou": 0.042750977659582204,
+    "area_ratio": 1.3786905377149603,
+    "recall": 0.09752217760097862
+   },
+   "minus_seasonal_and_wc_water_T21_f0.3": {
+    "iou": 0.04235941339708562,
+    "area_ratio": 1.3339157274869495,
+    "recall": 0.09484569320708736
+   },
+   "ours_only_on_seasonal_T21_f0.3": 0.46224441870554567,
+   "both_on_seasonal_T21_f0.3": 0.8790902597956083,
+   "minus_seasonal_T21_f0.5": {
+    "iou": 0.19619185514658058,
+    "area_ratio": 2.23942089317295,
+    "recall": 0.5313094148716757
+   },
+   "minus_seasonal_and_wc_water_T21_f0.5": {
+    "iou": 0.19742505077763214,
+    "area_ratio": 2.1600011379207342,
+    "recall": 0.5210041202213256
+   },
+   "ours_only_on_seasonal_T21_f0.5": 0.2830399894921609,
+   "both_on_seasonal_T21_f0.5": 0.34127308371714343,
+   "minus_seasonal_T21_f0.7": {
+    "iou": 0.25571555907695354,
+    "area_ratio": 2.7572009046469836,
+    "recall": 0.7651213070916169
+   },
+   "minus_seasonal_and_wc_water_T21_f0.7": {
+    "iou": 0.2587929880105235,
+    "area_ratio": 2.596853649169555,
+    "recall": 0.739470677205077
+   },
+   "ours_only_on_seasonal_T21_f0.7": 0.16384766021469427,
+   "both_on_seasonal_T21_f0.7": 0.05138891746441367,
+   "minus_seasonal_T23_f0.3": {
+    "iou": 0.20055990840531301,
+    "area_ratio": 2.4901285376296163,
+    "recall": 0.5830445069247218
+   },
+   "minus_seasonal_and_wc_water_T23_f0.3": {
+    "iou": 0.2032147888827221,
+    "area_ratio": 2.3406152358103656,
+    "recall": 0.5642071774350318
+   },
+   "ours_only_on_seasonal_T23_f0.3": 0.1995235650232247,
+   "both_on_seasonal_T23_f0.3": 0.2771309911853487,
+   "minus_seasonal_T23_f0.5": {
+    "iou": 0.24449717425408887,
+    "area_ratio": 3.058318437634832,
+    "recall": 0.7973078691960116
+   },
+   "minus_seasonal_and_wc_water_T23_f0.5": {
+    "iou": 0.2553373023246987,
+    "area_ratio": 2.763544812740919,
+    "recall": 0.765510096675849
+   },
+   "ours_only_on_seasonal_T23_f0.5": 0.05096699981292862,
+   "both_on_seasonal_T23_f0.5": 0.011483442034629617,
+   "minus_seasonal_T23_f0.7": {
+    "iou": 0.23864576121745973,
+    "area_ratio": 3.186325037575091,
+    "recall": 0.8065653285034919
+   },
+   "minus_seasonal_and_wc_water_T23_f0.7": {
+    "iou": 0.25271623138534194,
+    "area_ratio": 2.8335364205755034,
+    "recall": 0.7733570084063894
+   },
+   "ours_only_on_seasonal_T23_f0.7": 0.0011234233266067242,
+   "both_on_seasonal_T23_f0.7": 5.878393670145696e-06,
+   "minus_seasonal_T25_f0.3": {
+    "iou": 0.2389978123175028,
+    "area_ratio": 3.179613675910692,
+    "recall": 0.8062310642877801
+   },
+   "minus_seasonal_and_wc_water_T25_f0.3": {
+    "iou": 0.2527974299460283,
+    "area_ratio": 2.831061442978318,
+    "recall": 0.7730559335454291
+   },
+   "ours_only_on_seasonal_T25_f0.3": 0.0038001361242790787,
+   "both_on_seasonal_T25_f0.3": 0.00042030514741541727,
+   "minus_seasonal_T25_f0.5": {
+    "iou": 0.2384613335875209,
+    "area_ratio": 3.1889635912778376,
+    "recall": 0.8065700698398851
+   },
+   "minus_seasonal_and_wc_water_T25_f0.5": {
+    "iou": 0.25269057080225255,
+    "area_ratio": 2.8338706847912154,
+    "recall": 0.7733617497427825
+   },
+   "ours_only_on_seasonal_T25_f0.5": 1.7911089352454416e-05,
+   "both_on_seasonal_T25_f0.5": 0.0,
+   "minus_seasonal_T25_f0.7": {
+    "iou": 0.23845832521485352,
+    "area_ratio": 3.1890062633053753,
+    "recall": 0.8065700698398851
+   },
+   "minus_seasonal_and_wc_water_T25_f0.7": {
+    "iou": 0.25269057080225255,
+    "area_ratio": 2.8338706847912154,
+    "recall": 0.7733617497427825
+   },
+   "ours_only_on_seasonal_T25_f0.7": 0.0,
+   "both_on_seasonal_T25_f0.7": 0.0
+  },
+  "20220616": {
+   "base": {
+    "iou": 0.19652290883476875,
+    "area_ratio": 4.03455715787206,
+    "recall": 0.8269008558502686
+   },
+   "minus_wc_water": {
+    "iou": 0.20874319388738263,
+    "area_ratio": 3.5781461147270224,
+    "recall": 0.7906202466363322
+   },
+   "minus_seasonal_T21_f0.3": {
+    "iou": 0.057754540125995575,
+    "area_ratio": 1.803852958265059,
+    "recall": 0.15309339931192512
+   },
+   "minus_seasonal_and_wc_water_T21_f0.3": {
+    "iou": 0.05802709883438409,
+    "area_ratio": 1.7361715878601132,
+    "recall": 0.15006430301408138
+   },
+   "ours_only_on_seasonal_T21_f0.3": 0.4853689412071183,
+   "both_on_seasonal_T21_f0.3": 0.8148588210680888,
+   "minus_seasonal_T21_f0.5": {
+    "iou": 0.17043749168898767,
+    "area_ratio": 2.8211233769201143,
+    "recall": 0.5564267108845091
+   },
+   "minus_seasonal_and_wc_water_T21_f0.5": {
+    "iou": 0.17273988095729487,
+    "area_ratio": 2.709533166645994,
+    "recall": 0.5463993576226817
+   },
+   "ours_only_on_seasonal_T21_f0.5": 0.29397153161073936,
+   "both_on_seasonal_T21_f0.5": 0.3270938021797569,
+   "minus_seasonal_T21_f0.7": {
+    "iou": 0.21033988145415064,
+    "area_ratio": 3.4757117397066217,
+    "recall": 0.7778151337306846
+   },
+   "minus_seasonal_and_wc_water_T21_f0.7": {
+    "iou": 0.21383893376173263,
+    "area_ratio": 3.261768757221849,
+    "recall": 0.7507850190297752
+   },
+   "ours_only_on_seasonal_T21_f0.7": 0.15891967469349874,
+   "both_on_seasonal_T21_f0.7": 0.05936107306251505,
+   "minus_seasonal_T23_f0.3": {
+    "iou": 0.17994539359662648,
+    "area_ratio": 3.1867529262767578,
+    "recall": 0.6384930245918228
+   },
+   "minus_seasonal_and_wc_water_T23_f0.3": {
+    "iou": 0.18376027338130893,
+    "area_ratio": 2.9834803271946257,
+    "recall": 0.6183730358203694
+   },
+   "ours_only_on_seasonal_T23_f0.3": 0.20556953060127972,
+   "both_on_seasonal_T23_f0.3": 0.2278481512329719,
+   "minus_seasonal_T23_f0.5": {
+    "iou": 0.20145488658783478,
+    "area_ratio": 3.865962488820415,
+    "recall": 0.8159040612086356
+   },
+   "minus_seasonal_and_wc_water_T23_f0.5": {
+    "iou": 0.2109457901620619,
+    "area_ratio": 3.484802292712543,
+    "recall": 0.7812489799648782
+   },
+   "ours_only_on_seasonal_T23_f0.5": 0.04913178332437845,
+   "both_on_seasonal_T23_f0.5": 0.013298806699535391,
+   "minus_seasonal_T23_f0.7": {
+    "iou": 0.19666933469762618,
+    "area_ratio": 4.03136485595472,
+    "recall": 0.8268910635130989
+   },
+   "minus_seasonal_and_wc_water_T23_f0.7": {
+    "iou": 0.20876903557674736,
+    "area_ratio": 3.5776205926322455,
+    "recall": 0.7906104542991624
+   },
+   "ours_only_on_seasonal_T23_f0.7": 0.0009921604063889025,
+   "both_on_seasonal_T23_f0.7": 1.1842214336184675e-05,
+   "minus_seasonal_T25_f0.3": {
+    "iou": 0.19696652662709466,
+    "area_ratio": 4.022838994392255,
+    "recall": 0.8265320111502079
+   },
+   "minus_seasonal_and_wc_water_T25_f0.3": {
+    "iou": 0.2088593399275021,
+    "area_ratio": 3.5740561819024554,
+    "recall": 0.7902775148353908
+   },
+   "ours_only_on_seasonal_T25_f0.3": 0.0035381966492453476,
+   "both_on_seasonal_T25_f0.3": 0.00044605673999628946,
+   "minus_seasonal_T25_f0.5": {
+    "iou": 0.1965245858400146,
+    "area_ratio": 4.034521252635771,
+    "recall": 0.8269008558502686
+   },
+   "minus_seasonal_and_wc_water_T25_f0.5": {
+    "iou": 0.20874319388738263,
+    "area_ratio": 3.5781461147270224,
+    "recall": 0.7906202466363322
+   },
+   "ours_only_on_seasonal_T25_f0.5": 1.1193604584900438e-05,
+   "both_on_seasonal_T25_f0.5": 0.0,
+   "minus_seasonal_T25_f0.7": {
+    "iou": 0.19652290883476875,
+    "area_ratio": 4.03455715787206,
+    "recall": 0.8269008558502686
+   },
+   "minus_seasonal_and_wc_water_T25_f0.7": {
+    "iou": 0.20874319388738263,
+    "area_ratio": 3.5781461147270224,
+    "recall": 0.7906202466363322
+   },
+   "ours_only_on_seasonal_T25_f0.7": 0.0,
+   "both_on_seasonal_T25_f0.7": 0.0
+  },
+  "20220618": {
+   "base": {
+    "iou": 0.14998370522299925,
+    "area_ratio": 5.251440154359471,
+    "recall": 0.8153282112365707
+   },
+   "minus_wc_water": {
+    "iou": 0.15782428831383025,
+    "area_ratio": 4.9168715737561035,
+    "recall": 0.8065352010643559
+   },
+   "minus_seasonal_T21_f0.3": {
+    "iou": 0.1347955755613247,
+    "area_ratio": 3.0383901848923687,
+    "recall": 0.47969620347215935
+   },
+   "minus_seasonal_and_wc_water_T21_f0.3": {
+    "iou": 0.13582853250881669,
+    "area_ratio": 3.0037545015707607,
+    "recall": 0.47879066505991646
+   },
+   "ours_only_on_seasonal_T21_f0.3": 0.4232124855670438,
+   "both_on_seasonal_T21_f0.3": 0.41165263649515305,
+   "minus_seasonal_T21_f0.5": {
+    "iou": 0.16724960826119345,
+    "area_ratio": 4.2753254714024,
+    "recall": 0.7558761316327787
+   },
+   "minus_seasonal_and_wc_water_T21_f0.5": {
+    "iou": 0.16879330226976552,
+    "area_ratio": 4.210342641803832,
+    "recall": 0.7524606264932676
+   },
+   "ours_only_on_seasonal_T21_f0.5": 0.20663649049125962,
+   "both_on_seasonal_T21_f0.5": 0.07291797190928041,
+   "minus_seasonal_T21_f0.7": {
+    "iou": 0.1618338454525619,
+    "area_ratio": 4.823364284171885,
+    "recall": 0.8111464812867004
+   },
+   "minus_seasonal_and_wc_water_T21_f0.7": {
+    "iou": 0.1645585100890294,
+    "area_ratio": 4.682255858717433,
+    "recall": 0.8029339444556669
+   },
+   "ours_only_on_seasonal_T21_f0.7": 0.09555532990885385,
+   "both_on_seasonal_T21_f0.7": 0.005128891521523688,
+   "minus_seasonal_T23_f0.3": {
+    "iou": 0.1685285654536614,
+    "area_ratio": 4.507568211422322,
+    "recall": 0.7943173981791712
+   },
+   "minus_seasonal_and_wc_water_T23_f0.3": {
+    "iou": 0.1717248449469889,
+    "area_ratio": 4.379283603021248,
+    "recall": 0.7883733511654744
+   },
+   "ours_only_on_seasonal_T23_f0.3": 0.16294925356885265,
+   "both_on_seasonal_T23_f0.3": 0.025769760898538507,
+   "minus_seasonal_T23_f0.5": {
+    "iou": 0.15363072990975693,
+    "area_ratio": 5.120457505868585,
+    "recall": 0.8150704810730862
+   },
+   "minus_seasonal_and_wc_water_T23_f0.5": {
+    "iou": 0.15998308276132459,
+    "area_ratio": 4.846111873466099,
+    "recall": 0.8062867584743303
+   },
+   "ours_only_on_seasonal_T23_f0.5": 0.029468354271369936,
+   "both_on_seasonal_T23_f0.5": 0.0003161060293665349,
+   "minus_seasonal_T23_f0.7": {
+    "iou": 0.1500563863105405,
+    "area_ratio": 5.2488071272838726,
+    "recall": 0.8153282112365707
+   },
+   "minus_seasonal_and_wc_water_T23_f0.7": {
+    "iou": 0.15783483006995677,
+    "area_ratio": 4.916530255431489,
+    "recall": 0.8065352010643559
+   },
+   "ours_only_on_seasonal_T23_f0.7": 0.0005935438756635496,
+   "both_on_seasonal_T23_f0.7": 0.0,
+   "minus_seasonal_T25_f0.3": {
+    "iou": 0.1502386547028411,
+    "area_ratio": 5.242215272021417,
+    "recall": 0.8153282112365707
+   },
+   "minus_seasonal_and_wc_water_T25_f0.3": {
+    "iou": 0.15791627133916122,
+    "area_ratio": 4.9138949064625255,
+    "recall": 0.8065352010643559
+   },
+   "ours_only_on_seasonal_T25_f0.3": 0.0020794971940134768,
+   "both_on_seasonal_T25_f0.3": 0.0,
+   "minus_seasonal_T25_f0.5": {
+    "iou": 0.14998440990419565,
+    "area_ratio": 5.251414613532459,
+    "recall": 0.8153282112365707
+   },
+   "minus_seasonal_and_wc_water_T25_f0.5": {
+    "iou": 0.15782428831383025,
+    "area_ratio": 4.9168715737561035,
+    "recall": 0.8065352010643559
+   },
+   "ours_only_on_seasonal_T25_f0.5": 5.757480275395984e-06,
+   "both_on_seasonal_T25_f0.5": 0.0,
+   "minus_seasonal_T25_f0.7": {
+    "iou": 0.14998370522299925,
+    "area_ratio": 5.251440154359471,
+    "recall": 0.8153282112365707
+   },
+   "minus_seasonal_and_wc_water_T25_f0.7": {
+    "iou": 0.15782428831383025,
+    "area_ratio": 4.9168715737561035,
+    "recall": 0.8065352010643559
+   },
+   "ours_only_on_seasonal_T25_f0.7": 0.0,
+   "both_on_seasonal_T25_f0.7": 0.0
+  },
+  "20220628": {
+   "base": {
+    "iou": 0.5275727409385113,
+    "area_ratio": 1.6586562001523628,
+    "recall": 0.9182112911138998
+   },
+   "minus_wc_water": {
+    "iou": 0.5444277414615687,
+    "area_ratio": 1.56584708008412,
+    "recall": 0.9044892766714907
+   },
+   "minus_seasonal_T21_f0.3": {
+    "iou": 0.3603931407047375,
+    "area_ratio": 1.0999553759636695,
+    "recall": 0.55631676655712
+   },
+   "minus_seasonal_and_wc_water_T21_f0.3": {
+    "iou": 0.36134839504217675,
+    "area_ratio": 1.0853882167889923,
+    "recall": 0.5535333114733082
+   },
+   "ours_only_on_seasonal_T21_f0.3": 0.2657946556584267,
+   "both_on_seasonal_T21_f0.3": 0.3941299002299989,
+   "minus_seasonal_T21_f0.5": {
+    "iou": 0.5158114871154954,
+    "area_ratio": 1.4174512032464603,
+    "recall": 0.8226280845440582
+   },
+   "minus_seasonal_and_wc_water_T21_f0.5": {
+    "iou": 0.517816283714628,
+    "area_ratio": 1.393289629719115,
+    "recall": 0.8164916631945386
+   },
+   "ours_only_on_seasonal_T21_f0.5": 0.19666796078747362,
+   "both_on_seasonal_T21_f0.5": 0.10409718056710861,
+   "minus_seasonal_T21_f0.7": {
+    "iou": 0.5469520425884787,
+    "area_ratio": 1.5553108766774077,
+    "recall": 0.903475004376114
+   },
+   "minus_seasonal_and_wc_water_T21_f0.7": {
+    "iou": 0.5513567281928012,
+    "area_ratio": 1.5108234244140322,
+    "recall": 0.8923540042060003
+   },
+   "ours_only_on_seasonal_T21_f0.7": 0.11966999253494293,
+   "both_on_seasonal_T21_f0.7": 0.016048906041994798,
+   "minus_seasonal_T23_f0.3": {
+    "iou": 0.5127415453858418,
+    "area_ratio": 1.4832664794593835,
+    "recall": 0.8416995594300943
+   },
+   "minus_seasonal_and_wc_water_T23_f0.3": {
+    "iou": 0.51736702523767,
+    "area_ratio": 1.4414416768775995,
+    "recall": 0.8324429071203691
+   },
+   "ours_only_on_seasonal_T23_f0.3": 0.13353861685344848,
+   "both_on_seasonal_T23_f0.3": 0.08332693403387315,
+   "minus_seasonal_T23_f0.5": {
+    "iou": 0.5343342833290152,
+    "area_ratio": 1.6280436181464506,
+    "recall": 0.9152202479715786
+   },
+   "minus_seasonal_and_wc_water_T23_f0.5": {
+    "iou": 0.5472862353876055,
+    "area_ratio": 1.5500294617256436,
+    "recall": 0.9019637041401737
+   },
+   "ours_only_on_seasonal_T23_f0.5": 0.03730397565898607,
+   "both_on_seasonal_T23_f0.5": 0.003257467176963811,
+   "minus_seasonal_T23_f0.7": {
+    "iou": 0.5277387471284368,
+    "area_ratio": 1.6580773203882537,
+    "recall": 0.9182004432818637
+   },
+   "minus_seasonal_and_wc_water_T23_f0.7": {
+    "iou": 0.544448227113705,
+    "area_ratio": 1.5657607905111055,
+    "recall": 0.9044808942558263
+   },
+   "ours_only_on_seasonal_T23_f0.7": 0.0007671494869354842,
+   "both_on_seasonal_T23_f0.7": 1.1814091311111744e-05,
+   "minus_seasonal_T25_f0.3": {
+    "iou": 0.528054426460862,
+    "area_ratio": 1.6566419549765663,
+    "recall": 0.9180638592148636
+   },
+   "minus_seasonal_and_wc_water_T25_f0.3": {
+    "iou": 0.5445361654826458,
+    "area_ratio": 1.5651582427498267,
+    "recall": 0.9043630473532522
+   },
+   "ours_only_on_seasonal_T25_f0.3": 0.002521204824251513,
+   "both_on_seasonal_T25_f0.3": 0.0001605642410010187,
+   "minus_seasonal_T25_f0.5": {
+    "iou": 0.5275751324049452,
+    "area_ratio": 1.6586483108199728,
+    "recall": 0.9182112911138998
+   },
+   "minus_seasonal_and_wc_water_T25_f0.5": {
+    "iou": 0.5444277414615687,
+    "area_ratio": 1.56584708008412,
+    "recall": 0.9044892766714907
+   },
+   "ours_only_on_seasonal_T25_f0.5": 1.0654853985215058e-05,
+   "both_on_seasonal_T25_f0.5": 0.0,
+   "minus_seasonal_T25_f0.7": {
+    "iou": 0.5275727409385113,
+    "area_ratio": 1.6586562001523628,
+    "recall": 0.9182112911138998
+   },
+   "minus_seasonal_and_wc_water_T25_f0.7": {
+    "iou": 0.5444277414615687,
+    "area_ratio": 1.56584708008412,
+    "recall": 0.9044892766714907
+   },
+   "ours_only_on_seasonal_T25_f0.7": 0.0,
+   "both_on_seasonal_T25_f0.7": 0.0
+  },
+  "20220630": {
+   "base": {
+    "iou": 0.5110411337716076,
+    "area_ratio": 1.6447790890987715,
+    "recall": 0.8944765791351167
+   },
+   "minus_wc_water": {
+    "iou": 0.5293695271628406,
+    "area_ratio": 1.5361640798593197,
+    "recall": 0.8778571534984939
+   },
+   "minus_seasonal_T21_f0.3": {
+    "iou": 0.33187969046512583,
+    "area_ratio": 1.0257584544154867,
+    "recall": 0.5047813955130861
+   },
+   "minus_seasonal_and_wc_water_T21_f0.3": {
+    "iou": 0.3323230442142959,
+    "area_ratio": 1.009295180752807,
+    "recall": 0.501181071732244
+   },
+   "ours_only_on_seasonal_T21_f0.3": 0.30564398761289335,
+   "both_on_seasonal_T21_f0.3": 0.4356684039718881,
+   "minus_seasonal_T21_f0.5": {
+    "iou": 0.4981531518032556,
+    "area_ratio": 1.3722580292738051,
+    "recall": 0.7888030758076451
+   },
+   "minus_seasonal_and_wc_water_T21_f0.5": {
+    "iou": 0.49989532389047736,
+    "area_ratio": 1.3442240598740742,
+    "recall": 0.781298952678227
+   },
+   "ours_only_on_seasonal_T21_f0.5": 0.22237371497741212,
+   "both_on_seasonal_T21_f0.5": 0.11814004501900878,
+   "minus_seasonal_T21_f0.7": {
+    "iou": 0.5324684272488897,
+    "area_ratio": 1.5282041916045415,
+    "recall": 0.8784447925523785
+   },
+   "minus_seasonal_and_wc_water_T21_f0.7": {
+    "iou": 0.5369041098424319,
+    "area_ratio": 1.4756422232730446,
+    "recall": 0.864844121154068
+   },
+   "ours_only_on_seasonal_T21_f0.7": 0.13400343138444523,
+   "both_on_seasonal_T21_f0.7": 0.017923092629479,
+   "minus_seasonal_T23_f0.3": {
+    "iou": 0.4953087616588986,
+    "area_ratio": 1.4443125092077247,
+    "recall": 0.8096584685960724
+   },
+   "minus_seasonal_and_wc_water_T23_f0.3": {
+    "iou": 0.4997161492433409,
+    "area_ratio": 1.3963589553157056,
+    "recall": 0.7984839464183537
+   },
+   "ours_only_on_seasonal_T23_f0.3": 0.15413578898677086,
+   "both_on_seasonal_T23_f0.3": 0.0948242944729266,
+   "minus_seasonal_T23_f0.5": {
+    "iou": 0.518454891538111,
+    "area_ratio": 1.6102010829111804,
+    "recall": 0.8912161479901365
+   },
+   "minus_seasonal_and_wc_water_T23_f0.5": {
+    "iou": 0.5323903967087626,
+    "area_ratio": 1.5188946647339872,
+    "recall": 0.8751264251626492
+   },
+   "ours_only_on_seasonal_T23_f0.5": 0.04173993106344237,
+   "both_on_seasonal_T23_f0.5": 0.003645071565912628,
+   "minus_seasonal_T23_f0.7": {
+    "iou": 0.5112440094813873,
+    "area_ratio": 1.6440551619262864,
+    "recall": 0.8944666472074454
+   },
+   "minus_seasonal_and_wc_water_T23_f0.7": {
+    "iou": 0.5293881395957843,
+    "area_ratio": 1.536081865569152,
+    "recall": 0.8778488768921012
+   },
+   "ours_only_on_seasonal_T23_f0.7": 0.0009516098311444101,
+   "both_on_seasonal_T23_f0.7": 1.110361959492762e-05,
+   "minus_seasonal_T25_f0.3": {
+    "iou": 0.5116295953979101,
+    "area_ratio": 1.6423176263575703,
+    "recall": 0.8943248413512498
+   },
+   "minus_seasonal_and_wc_water_T25_f0.3": {
+    "iou": 0.529474477443131,
+    "area_ratio": 1.5354528434833037,
+    "recall": 0.8777247277962101
+   },
+   "ours_only_on_seasonal_T25_f0.3": 0.0030783916175969868,
+   "both_on_seasonal_T25_f0.3": 0.0001696386327002831,
+   "minus_seasonal_T25_f0.5": {
+    "iou": 0.5110456446970628,
+    "area_ratio": 1.644763639433505,
+    "recall": 0.8944765791351167
+   },
+   "minus_seasonal_and_wc_water_T25_f0.5": {
+    "iou": 0.5293695271628406,
+    "area_ratio": 1.5361640798593197,
+    "recall": 0.8778571534984939
+   },
+   "ours_only_on_seasonal_T25_f0.5": 2.0591248278240713e-05,
+   "both_on_seasonal_T25_f0.5": 0.0,
+   "minus_seasonal_T25_f0.7": {
+    "iou": 0.5110411337716076,
+    "area_ratio": 1.6447790890987715,
+    "recall": 0.8944765791351167
+   },
+   "minus_seasonal_and_wc_water_T25_f0.7": {
+    "iou": 0.5293695271628406,
+    "area_ratio": 1.5361640798593197,
+    "recall": 0.8778571534984939
+   },
+   "ours_only_on_seasonal_T25_f0.7": 0.0,
+   "both_on_seasonal_T25_f0.7": 0.0
+  },
+  "20220712": {
+   "base": {
+    "iou": 0.2871553100256992,
+    "area_ratio": 2.989897881353607,
+    "recall": 0.8901181964343526
+   },
+   "minus_wc_water": {
+    "iou": 0.3067085288250224,
+    "area_ratio": 2.7488270897008875,
+    "recall": 0.8799186782192615
+   },
+   "minus_seasonal_T21_f0.3": {
+    "iou": 0.1815044011440322,
+    "area_ratio": 1.627803324206125,
+    "recall": 0.4036869166314565
+   },
+   "minus_seasonal_and_wc_water_T21_f0.3": {
+    "iou": 0.18327073902993637,
+    "area_ratio": 1.594135997234401,
+    "recall": 0.40179242642903
+   },
+   "ours_only_on_seasonal_T21_f0.3": 0.41702626405696414,
+   "both_on_seasonal_T21_f0.3": 0.5464794245881605,
+   "minus_seasonal_T21_f0.5": {
+    "iou": 0.3065196417441493,
+    "area_ratio": 2.358743188889316,
+    "recall": 0.787987203617228
+   },
+   "minus_seasonal_and_wc_water_T21_f0.5": {
+    "iou": 0.3110299391537333,
+    "area_ratio": 2.299872694648237,
+    "recall": 0.7828648093986468
+   },
+   "ours_only_on_seasonal_T21_f0.5": 0.251942479226105,
+   "both_on_seasonal_T21_f0.5": 0.11473868664436078,
+   "minus_seasonal_T21_f0.7": {
+    "iou": 0.3096485350551258,
+    "area_ratio": 2.716360109526501,
+    "recall": 0.8786826639742317
+   },
+   "minus_seasonal_and_wc_water_T21_f0.7": {
+    "iou": 0.3185803818641403,
+    "area_ratio": 2.6016728032967698,
+    "recall": 0.8701951832483716
+   },
+   "ours_only_on_seasonal_T21_f0.7": 0.12482368567017738,
+   "both_on_seasonal_T21_f0.7": 0.01284720670348012,
+   "minus_seasonal_T23_f0.3": {
+    "iou": 0.2867686753322857,
+    "area_ratio": 2.518375594686099,
+    "recall": 0.7841035672934992
+   },
+   "minus_seasonal_and_wc_water_T23_f0.3": {
+    "iou": 0.29480188435725346,
+    "area_ratio": 2.4130551089503345,
+    "recall": 0.7770880546974028
+   },
+   "ours_only_on_seasonal_T23_f0.3": 0.1740695274612631,
+   "both_on_seasonal_T23_f0.3": 0.11910174352746444,
+   "minus_seasonal_T23_f0.5": {
+    "iou": 0.29356199480680806,
+    "area_ratio": 2.9084238280499783,
+    "recall": 0.8869808328623401
+   },
+   "minus_seasonal_and_wc_water_T23_f0.5": {
+    "iou": 0.3101359497130576,
+    "area_ratio": 2.706140013937741,
+    "recall": 0.8773190700124561
+   },
+   "ours_only_on_seasonal_T23_f0.5": 0.037307099546792954,
+   "both_on_seasonal_T23_f0.5": 0.0035246595166577538,
+   "minus_seasonal_T23_f0.7": {
+    "iou": 0.2873020624207962,
+    "area_ratio": 2.988253063285027,
+    "recall": 0.8901044781852403
+   },
+   "minus_seasonal_and_wc_water_T23_f0.7": {
+    "iou": 0.30672571500711565,
+    "area_ratio": 2.7486254314389345,
+    "recall": 0.8799090754448828
+   },
+   "ours_only_on_seasonal_T23_f0.7": 0.0007767956948924213,
+   "both_on_seasonal_T23_f0.7": 1.5411716294961755e-05,
+   "minus_seasonal_T25_f0.3": {
+    "iou": 0.2876044614557235,
+    "area_ratio": 2.984037445332777,
+    "recall": 0.8898904734990863
+   },
+   "minus_seasonal_and_wc_water_T25_f0.3": {
+    "iou": 0.3068075041001567,
+    "area_ratio": 2.7470601792152065,
+    "recall": 0.8797211354320426
+   },
+   "ours_only_on_seasonal_T25_f0.3": 0.002682525755448513,
+   "both_on_seasonal_T25_f0.3": 0.0002558344904963651,
+   "minus_seasonal_T25_f0.5": {
+    "iou": 0.2871582329459457,
+    "area_ratio": 2.9898663293806487,
+    "recall": 0.8901181964343526
+   },
+   "minus_seasonal_and_wc_water_T25_f0.5": {
+    "iou": 0.3067085288250224,
+    "area_ratio": 2.7488270897008875,
+    "recall": 0.8799186782192615
+   },
+   "ours_only_on_seasonal_T25_f0.5": 1.502632546890302e-05,
+   "both_on_seasonal_T25_f0.5": 0.0,
+   "minus_seasonal_T25_f0.7": {
+    "iou": 0.2871553100256992,
+    "area_ratio": 2.989897881353607,
+    "recall": 0.8901181964343526
+   },
+   "minus_seasonal_and_wc_water_T25_f0.7": {
+    "iou": 0.3067085288250224,
+    "area_ratio": 2.7488270897008875,
+    "recall": 0.8799186782192615
+   },
+   "ours_only_on_seasonal_T25_f0.7": 0.0,
+   "both_on_seasonal_T25_f0.7": 0.0
+  },
+  "20220722": {
+   "base": {
+    "iou": 0.08273399923355347,
+    "area_ratio": 10.123273992224268,
+    "recall": 0.8499529363617762
+   },
+   "minus_wc_water": {
+    "iou": 0.0906785605903017,
+    "area_ratio": 8.913484755473705,
+    "recall": 0.8242029875179047
+   },
+   "minus_seasonal_T21_f0.3": {
+    "iou": 0.02256075789674133,
+    "area_ratio": 4.2742541436464085,
+    "recall": 0.116365868631062
+   },
+   "minus_seasonal_and_wc_water_T21_f0.3": {
+    "iou": 0.02274823998381821,
+    "area_ratio": 4.090435850214856,
+    "recall": 0.11322283609576428
+   },
+   "ours_only_on_seasonal_T21_f0.3": 0.5516289956997903,
+   "both_on_seasonal_T21_f0.3": 0.8630913975905935,
+   "minus_seasonal_T21_f0.5": {
+    "iou": 0.07546055660459189,
+    "area_ratio": 6.9156537753222835,
+    "recall": 0.5554082259054635
+   },
+   "minus_seasonal_and_wc_water_T21_f0.5": {
+    "iou": 0.07689144403424657,
+    "area_ratio": 6.60914262328627,
+    "recall": 0.5433026396562308
+   },
+   "ours_only_on_seasonal_T21_f0.5": 0.3141350858982778,
+   "both_on_seasonal_T21_f0.5": 0.34654237647217434,
+   "minus_seasonal_T21_f0.7": {
+    "iou": 0.09206405035172159,
+    "area_ratio": 8.657180274196849,
+    "recall": 0.8141272764477184
+   },
+   "minus_seasonal_and_wc_water_T21_f0.7": {
+    "iou": 0.09573431069577816,
+    "area_ratio": 8.08085942295887,
+    "recall": 0.7933947206875384
+   },
+   "ours_only_on_seasonal_T21_f0.7": 0.15423471801498365,
+   "both_on_seasonal_T21_f0.7": 0.04215016900513275,
+   "minus_seasonal_T23_f0.3": {
+    "iou": 0.06714032574799579,
+    "area_ratio": 7.744497646818089,
+    "recall": 0.5501698383466339
+   },
+   "minus_seasonal_and_wc_water_T23_f0.3": {
+    "iou": 0.06959533746784369,
+    "area_ratio": 7.20158788622877,
+    "recall": 0.5336525475751995
+   },
+   "ours_only_on_seasonal_T23_f0.3": 0.22419079797487662,
+   "both_on_seasonal_T23_f0.3": 0.3527055266122897,
+   "minus_seasonal_T23_f0.5": {
+    "iou": 0.08541302985123084,
+    "area_ratio": 9.67206875383671,
+    "recall": 0.8398035604665439
+   },
+   "minus_seasonal_and_wc_water_T23_f0.5": {
+    "iou": 0.09223000976938335,
+    "area_ratio": 8.663368119500717,
+    "recall": 0.8159934520155515
+   },
+   "ours_only_on_seasonal_T23_f0.5": 0.04756180227508632,
+   "both_on_seasonal_T23_f0.5": 0.011941103396473522,
+   "minus_seasonal_T23_f0.7": {
+    "iou": 0.08280807913262882,
+    "area_ratio": 10.113869449560058,
+    "recall": 0.8499365664006548
+   },
+   "minus_seasonal_and_wc_water_T23_f0.7": {
+    "iou": 0.09069105149201843,
+    "area_ratio": 8.912036013914467,
+    "recall": 0.8241866175567834
+   },
+   "ours_only_on_seasonal_T23_f0.7": 0.0010123851688661992,
+   "both_on_seasonal_T23_f0.7": 1.925984418786052e-05,
+   "minus_seasonal_T25_f0.3": {
+    "iou": 0.08292210454308252,
+    "area_ratio": 10.091418047882136,
+    "recall": 0.8492981379169224
+   },
+   "minus_seasonal_and_wc_water_T25_f0.3": {
+    "iou": 0.0907214041136028,
+    "area_ratio": 8.902402291794557,
+    "recall": 0.8236382238592184
+   },
+   "ours_only_on_seasonal_T25_f0.3": 0.0033646140049851366,
+   "both_on_seasonal_T25_f0.3": 0.0007703937675144208,
+   "minus_seasonal_T25_f0.5": {
+    "iou": 0.08273472431584886,
+    "area_ratio": 10.123183957438101,
+    "recall": 0.8499529363617762
+   },
+   "minus_seasonal_and_wc_water_T25_f0.5": {
+    "iou": 0.0906785605903017,
+    "area_ratio": 8.913484755473705,
+    "recall": 0.8242029875179047
+   },
+   "ours_only_on_seasonal_T25_f0.5": 9.709012081541579e-06,
+   "both_on_seasonal_T25_f0.5": 0.0,
+   "minus_seasonal_T25_f0.7": {
+    "iou": 0.08273399923355347,
+    "area_ratio": 10.123273992224268,
+    "recall": 0.8499529363617762
+   },
+   "minus_seasonal_and_wc_water_T25_f0.7": {
+    "iou": 0.0906785605903017,
+    "area_ratio": 8.913484755473705,
+    "recall": 0.8242029875179047
+   },
+   "ours_only_on_seasonal_T25_f0.7": 0.0,
+   "both_on_seasonal_T25_f0.7": 0.0
+  }
+ }
+}

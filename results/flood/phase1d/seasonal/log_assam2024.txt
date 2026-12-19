@@ -1,0 +1,28 @@
+assam2024: 103 June-July scenes in 2017-2025 (event year 2024 left out)
+  10/103 scenes read
+  20/103 scenes read
+  30/103 scenes read
+  40/103 scenes read
+  50/103 scenes read
+  60/103 scenes read
+  70/103 scenes read
+  80/103 scenes read
+  90/103 scenes read
+  skip S1A_IW_GRDH_1SDV_20250720T234714_20250720T234739_060174_rtc: HTTP response code: 403
+  skip S1A_IW_GRDH_1SDV_20250718T115706_20250718T115731_060138_rtc: HTTP response code: 403
+  skip S1A_IW_GRDH_1SDV_20250713T114859_20250713T114924_060065_rtc: HTTP response code: 403
+  skip S1A_IW_GRDH_1SDV_20250708T234715_20250708T234740_059999_rtc: HTTP response code: 403
+  skip S1A_IW_GRDH_1SDV_20250706T115707_20250706T115732_059963_0772DC_rtc: HTTP response code: 403
+  skip S1A_IW_GRDH_1SDV_20250624T115708_20250624T115733_059788_076CCB_rtc: HTTP response code: 403
+  skip S1A_IW_GRDH_1SDV_20250619T114901_20250619T114926_059715_076A49_rtc: HTTP response code: 403
+  skip S1A_IW_GRDH_1SDV_20250607T114901_20250607T114926_059540_076450_rtc: HTTP response code: 403
+  skip S1A_IW_GRDH_1SDV_20250602T234717_20250602T234742_059474_rtc: HTTP response code: 403
+  assam2024 20240617: IoU 0.133 -> 0.147 (WC water) -> 0.148 (+ seasonal), area x1.52 -> x1.29, recall 0.296 -> 0.296; ours-only on seasonal 7%
+  assam2024 20240619: IoU 0.250 -> 0.278 (WC water) -> 0.280 (+ seasonal), area x1.20 -> x1.01, recall 0.440 -> 0.440; ours-only on seasonal 12%
+  assam2024 20240624: IoU 0.065 -> 0.086 (WC water) -> 0.086 (+ seasonal), area x1.82 -> x1.08, recall 0.172 -> 0.166; ours-only on seasonal 22%
+  assam2024 20240629: IoU 0.054 -> 0.062 (WC water) -> 0.063 (+ seasonal), area x2.21 -> x1.76, recall 0.164 -> 0.163; ours-only on seasonal 8%
+  assam2024 20240706: IoU 0.274 -> 0.309 (WC water) -> 0.310 (+ seasonal), area x1.99 -> x1.71, recall 0.645 -> 0.642; ours-only on seasonal 5%
+  assam2024 20240711: IoU 0.218 -> 0.241 (WC water) -> 0.242 (+ seasonal), area x3.15 -> x2.80, recall 0.742 -> 0.740; ours-only on seasonal 3%
+  assam2024 20240718: IoU 0.114 -> 0.140 (WC water) -> 0.141 (+ seasonal), area x3.75 -> x2.91, recall 0.484 -> 0.483; ours-only on seasonal 8%
+  assam2024 20240723: IoU 0.137 -> 0.154 (WC water) -> 0.154 (+ seasonal), area x3.66 -> x3.13, recall 0.559 -> 0.552; ours-only on seasonal 4%
+  assam2024 20240730: IoU 0.070 -> 0.091 (WC water) -> 0.092 (+ seasonal), area x2.91 -> x2.01, recall 0.257 -> 0.252; ours-only on seasonal 12%

@@ -1,0 +1,19 @@
+silchar2022: 64 June-July scenes in 2017-2025 (event year 2022 left out)
+  10/64 scenes read
+  20/64 scenes read
+  30/64 scenes read
+  40/64 scenes read
+  50/64 scenes read
+  skip S1A_IW_GRDH_1SDV_20250720T234739_20250720T234804_060174_rtc: Chunk and warp failed
+  60/64 scenes read
+  skip S1A_IW_GRDH_1SDV_20250706T115642_20250706T115707_059963_0772DC_rtc: HTTP response code: 403
+  skip S1A_IW_GRDH_1SDV_20250624T115643_20250624T115708_059788_076CCB_rtc: HTTP response code: 403
+  skip S1A_IW_GRDH_1SDV_20250602T234742_20250602T234807_059474_rtc: HTTP response code: 403
+  silchar2022 20220604: IoU 0.285 -> 0.297 (WC water) -> 0.300 (+ seasonal), area x2.90 -> x2.55, recall 0.864 -> 0.818; ours-only on seasonal 5%
+  silchar2022 20220606: IoU 0.238 -> 0.253 (WC water) -> 0.255 (+ seasonal), area x3.19 -> x2.76, recall 0.807 -> 0.766; ours-only on seasonal 5%
+  silchar2022 20220616: IoU 0.197 -> 0.209 (WC water) -> 0.211 (+ seasonal), area x4.03 -> x3.48, recall 0.827 -> 0.781; ours-only on seasonal 5%
+  silchar2022 20220618: IoU 0.150 -> 0.158 (WC water) -> 0.160 (+ seasonal), area x5.25 -> x4.85, recall 0.815 -> 0.806; ours-only on seasonal 3%
+  silchar2022 20220628: IoU 0.528 -> 0.544 (WC water) -> 0.547 (+ seasonal), area x1.66 -> x1.55, recall 0.918 -> 0.902; ours-only on seasonal 4%
+  silchar2022 20220630: IoU 0.511 -> 0.529 (WC water) -> 0.532 (+ seasonal), area x1.64 -> x1.52, recall 0.894 -> 0.875; ours-only on seasonal 4%
+  silchar2022 20220712: IoU 0.287 -> 0.307 (WC water) -> 0.310 (+ seasonal), area x2.99 -> x2.71, recall 0.890 -> 0.877; ours-only on seasonal 4%
+  silchar2022 20220722: IoU 0.083 -> 0.091 (WC water) -> 0.092 (+ seasonal), area x10.12 -> x8.66, recall 0.850 -> 0.816; ours-only on seasonal 5%

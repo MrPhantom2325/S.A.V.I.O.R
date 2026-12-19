@@ -134,9 +134,15 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
 - **L1 lambda re-test: done 19 Dec.** lambda 0-100 changes some routes but not outcomes on either the
   original or the calibrated maps (stuck within 0.3 points). Ours at lambda 0 already beats depth-only.
   Decision for the paper: drop lambda as a contribution; present chance-constrained routing (tau).
-- **L3.1 seasonal-water layer: running 19 Dec** (`paper/flood/analysis/seasonal_water.py`, output
-  `results/flood/phase1d/seasonal/`): June-July Sentinel-1 RTC of 2017-2025 minus the event year (64
-  scenes for Silchar), water = VH < -23 dB, seasonal = wet in >= 50% of looks; re-scores every pass vs GFM.
+- **L3.1 seasonal-water layer: done 19 Dec, negative.** June-July Sentinel-1 water frequency 2017-2025
+  (event year out; Silchar 60 scenes, Assam 94). At the fixed setting (VH < -23 dB, wet >= 50%) only
+  3-5% (Silchar) / 3-22% (Assam) of our extra flood is seasonal water; IoU +0.003 at most. Looser
+  settings remove GFM-confirmed flood too. The over-marking is year-specific wetness, not normal
+  monsoon water: kept as a definitional difference, judged by the labelled points. Not adopted.
+- **Phase 1h new events**: Upper Assam on Colab (nearly done 19 Dec); all three Cachar events on Kaggle
+  (`notebooks/phase1h_new_events_kaggle.ipynb`, 24 passes, two 12 h runs) because Colab credits ran out.
+- **L4 town terrain**: needs Varun: phase1g building-heights notebook (Earth Engine login); ICESat-2 via
+  SlideRule now needs a one-time GitHub device login.
 - **New events (L2/L5)**: `notebooks/phase1h_new_events.ipynb`, 37 passes on Colab T4 (Upper Assam
   2026 district box, orbits 143/4; Barak 2025, Cachar May 2022 and Cachar June 2022 on the Cachar
   district box, orbits 41/77). Scene footprints checked to cover each box fully. Smoke test on the Mac:

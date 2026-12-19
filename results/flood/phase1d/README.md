@@ -532,3 +532,21 @@ so the gain comes from the sampled-depth block (tau), not from the lambda risk t
 For the paper: drop lambda as a contribution. Present the router as chance-constrained routing on
 sampled flood depth (block a road when P(depth > 2.5 m) > tau), keep lambda = 0 (or mention that a
 risk term on P(wet) adds nothing measurable, with this table as evidence).
+
+### Is our extra flood just normal-monsoon water? (plan L3.1) (`seasonal/`)
+`paper/flood/analysis/seasonal_water.py`: water frequency from every June-July Sentinel-1 RTC scene of
+2017-2025 over each box, event year left out (Silchar 60 scenes, Assam 94; >= 58 looks per pixel),
+water = VH < T dB, "seasonal" = wet in >= f of looks. Our flood on seasonal water is relabelled
+seasonal, on top of the WorldCover-water relabel, and every Phase 1e pass is re-scored against GFM.
+Fixed setting T = -23 dB, f = 0.5; sensitivity T -21/-25, f 0.3/0.7 (`seasonal_*.json`).
+
+- Fixed setting: only 3-5% of our ours-only flood (Silchar) and 3-22% (Assam) sits on seasonal water.
+  IoU moves by at most +0.003 beyond the WorldCover relabel (Silchar 0.528 -> 0.547 on 28 Jun, of which
+  +0.016 is WorldCover); recall drops 1-2 points.
+- Looser settings (T -21 or f 0.3) catch 15-57% of the extra flood but also remove GFM-confirmed flood
+  (recall Silchar 0.82 -> 0.57 on 4 Jun), so IoU falls on most passes.
+
+Result: negative. Our over-marking is not water that is wet every monsoon; it is wet in that year
+only (waterlogged paddy and short-lived inundation that GFM's stricter rules leave out). The extra area
+stays a definitional difference with GFM, to be judged by the labelled points (week 3), not removed by a
+mask. Not adopted; the WorldCover-water relabel stays the only post-processing.
