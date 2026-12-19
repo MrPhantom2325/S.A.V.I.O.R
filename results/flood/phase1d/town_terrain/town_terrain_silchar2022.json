@@ -1,0 +1,551 @@
+{
+ "cells": 142560,
+ "built_cells": 20540,
+ "px_m": 28.1,
+ "fabdem": {
+  "roads": [
+   {
+    "road": "Public School Road",
+    "asdma_depth_m": 1.5,
+    "ground_m": 22.46,
+    "implied_level_m": 23.96,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Jail Road",
+    "asdma_depth_m": 0.8,
+    "ground_m": 23.66,
+    "implied_level_m": 24.46,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Shiv Colony Road",
+    "asdma_depth_m": 0.5,
+    "ground_m": 21.16,
+    "implied_level_m": 21.66,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Sasan Road",
+    "asdma_depth_m": 1.0,
+    "ground_m": 21.53,
+    "implied_level_m": 22.53,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Radhamadhab Road",
+    "asdma_depth_m": 1.0,
+    "ground_m": 22.65,
+    "implied_level_m": 23.65,
+    "depth_at_gauge_m": 0.0
+   }
+  ],
+  "implied_level_median_m": 23.65,
+  "implied_level_spread_m": 2.8,
+  "implied_level_sd_m": 1.02,
+  "median_minus_gauge_m": 3.26,
+  "depth_mae_at_gauge_m": 0.96
+ },
+ "settings": {
+  "p10_r250": {
+   "spearman_excess_vs_built_fraction": 0.287,
+   "spearman_excess_vs_building_height": 0.286,
+   "median_excess_by_built_fraction_m": {
+    "0-0.15": 0.73,
+    "0.15-0.3": 1.4,
+    "0.3-0.5": 1.19,
+    "0.5-1.01": 1.04
+   },
+   "corrected": {
+    "roads": [
+     {
+      "road": "Public School Road",
+      "asdma_depth_m": 1.5,
+      "ground_m": 21.62,
+      "implied_level_m": 23.12,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Jail Road",
+      "asdma_depth_m": 0.8,
+      "ground_m": 22.58,
+      "implied_level_m": 23.38,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Shiv Colony Road",
+      "asdma_depth_m": 0.5,
+      "ground_m": 21.13,
+      "implied_level_m": 21.63,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Sasan Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.17,
+      "implied_level_m": 22.17,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Radhamadhab Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.5,
+      "implied_level_m": 22.5,
+      "depth_at_gauge_m": 0.0
+     }
+    ],
+    "implied_level_median_m": 22.5,
+    "implied_level_spread_m": 1.75,
+    "implied_level_sd_m": 0.63,
+    "median_minus_gauge_m": 2.11,
+    "depth_mae_at_gauge_m": 0.96
+   }
+  },
+  "p10_r400": {
+   "spearman_excess_vs_built_fraction": 0.301,
+   "spearman_excess_vs_building_height": 0.301,
+   "median_excess_by_built_fraction_m": {
+    "0-0.15": 1.02,
+    "0.15-0.3": 2.07,
+    "0.3-0.5": 1.8,
+    "0.5-1.01": 1.5
+   },
+   "corrected": {
+    "roads": [
+     {
+      "road": "Public School Road",
+      "asdma_depth_m": 1.5,
+      "ground_m": 21.24,
+      "implied_level_m": 22.74,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Jail Road",
+      "asdma_depth_m": 0.8,
+      "ground_m": 22.33,
+      "implied_level_m": 23.13,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Shiv Colony Road",
+      "asdma_depth_m": 0.5,
+      "ground_m": 20.42,
+      "implied_level_m": 20.92,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Sasan Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.15,
+      "implied_level_m": 22.15,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Radhamadhab Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.41,
+      "implied_level_m": 22.41,
+      "depth_at_gauge_m": 0.0
+     }
+    ],
+    "implied_level_median_m": 22.41,
+    "implied_level_spread_m": 2.21,
+    "implied_level_sd_m": 0.75,
+    "median_minus_gauge_m": 2.02,
+    "depth_mae_at_gauge_m": 0.96
+   }
+  },
+  "p10_r800": {
+   "spearman_excess_vs_built_fraction": 0.315,
+   "spearman_excess_vs_building_height": 0.315,
+   "median_excess_by_built_fraction_m": {
+    "0-0.15": 1.75,
+    "0.15-0.3": 3.58,
+    "0.3-0.5": 3.39,
+    "0.5-1.01": 3.1
+   },
+   "corrected": {
+    "roads": [
+     {
+      "road": "Public School Road",
+      "asdma_depth_m": 1.5,
+      "ground_m": 19.91,
+      "implied_level_m": 21.41,
+      "depth_at_gauge_m": 0.48
+     },
+     {
+      "road": "Jail Road",
+      "asdma_depth_m": 0.8,
+      "ground_m": 19.8,
+      "implied_level_m": 20.6,
+      "depth_at_gauge_m": 0.59
+     },
+     {
+      "road": "Shiv Colony Road",
+      "asdma_depth_m": 0.5,
+      "ground_m": 20.08,
+      "implied_level_m": 20.58,
+      "depth_at_gauge_m": 0.31
+     },
+     {
+      "road": "Sasan Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 20.1,
+      "implied_level_m": 21.1,
+      "depth_at_gauge_m": 0.29
+     },
+     {
+      "road": "Radhamadhab Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 20.56,
+      "implied_level_m": 21.56,
+      "depth_at_gauge_m": 0.0
+     }
+    ],
+    "implied_level_median_m": 21.1,
+    "implied_level_spread_m": 0.98,
+    "implied_level_sd_m": 0.4,
+    "median_minus_gauge_m": 0.71,
+    "depth_mae_at_gauge_m": 0.63
+   }
+  },
+  "p25_r250": {
+   "spearman_excess_vs_built_fraction": 0.327,
+   "spearman_excess_vs_building_height": 0.327,
+   "median_excess_by_built_fraction_m": {
+    "0-0.15": 0.39,
+    "0.15-0.3": 0.95,
+    "0.3-0.5": 0.84,
+    "0.5-1.01": 0.74
+   },
+   "corrected": {
+    "roads": [
+     {
+      "road": "Public School Road",
+      "asdma_depth_m": 1.5,
+      "ground_m": 21.86,
+      "implied_level_m": 23.36,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Jail Road",
+      "asdma_depth_m": 0.8,
+      "ground_m": 22.74,
+      "implied_level_m": 23.54,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Shiv Colony Road",
+      "asdma_depth_m": 0.5,
+      "ground_m": 21.16,
+      "implied_level_m": 21.66,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Sasan Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.21,
+      "implied_level_m": 22.21,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Radhamadhab Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.72,
+      "implied_level_m": 22.72,
+      "depth_at_gauge_m": 0.0
+     }
+    ],
+    "implied_level_median_m": 22.72,
+    "implied_level_spread_m": 1.88,
+    "implied_level_sd_m": 0.7,
+    "median_minus_gauge_m": 2.33,
+    "depth_mae_at_gauge_m": 0.96
+   }
+  },
+  "p25_r400": {
+   "spearman_excess_vs_built_fraction": 0.345,
+   "spearman_excess_vs_building_height": 0.345,
+   "median_excess_by_built_fraction_m": {
+    "0-0.15": 0.55,
+    "0.15-0.3": 1.41,
+    "0.3-0.5": 1.29,
+    "0.5-1.01": 1.08
+   },
+   "corrected": {
+    "roads": [
+     {
+      "road": "Public School Road",
+      "asdma_depth_m": 1.5,
+      "ground_m": 21.55,
+      "implied_level_m": 23.05,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Jail Road",
+      "asdma_depth_m": 0.8,
+      "ground_m": 22.71,
+      "implied_level_m": 23.51,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Shiv Colony Road",
+      "asdma_depth_m": 0.5,
+      "ground_m": 21.08,
+      "implied_level_m": 21.58,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Sasan Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.23,
+      "implied_level_m": 22.23,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Radhamadhab Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.5,
+      "implied_level_m": 22.5,
+      "depth_at_gauge_m": 0.0
+     }
+    ],
+    "implied_level_median_m": 22.5,
+    "implied_level_spread_m": 1.93,
+    "implied_level_sd_m": 0.67,
+    "median_minus_gauge_m": 2.11,
+    "depth_mae_at_gauge_m": 0.96
+   }
+  },
+  "p25_r800": {
+   "spearman_excess_vs_built_fraction": 0.394,
+   "spearman_excess_vs_building_height": 0.395,
+   "median_excess_by_built_fraction_m": {
+    "0-0.15": 0.8,
+    "0.15-0.3": 2.13,
+    "0.3-0.5": 2.19,
+    "0.5-1.01": 2.04
+   },
+   "corrected": {
+    "roads": [
+     {
+      "road": "Public School Road",
+      "asdma_depth_m": 1.5,
+      "ground_m": 20.62,
+      "implied_level_m": 22.12,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Jail Road",
+      "asdma_depth_m": 0.8,
+      "ground_m": 20.83,
+      "implied_level_m": 21.63,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Shiv Colony Road",
+      "asdma_depth_m": 0.5,
+      "ground_m": 20.77,
+      "implied_level_m": 21.27,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Sasan Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.05,
+      "implied_level_m": 22.05,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Radhamadhab Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.09,
+      "implied_level_m": 22.09,
+      "depth_at_gauge_m": 0.0
+     }
+    ],
+    "implied_level_median_m": 22.05,
+    "implied_level_spread_m": 0.85,
+    "implied_level_sd_m": 0.33,
+    "median_minus_gauge_m": 1.66,
+    "depth_mae_at_gauge_m": 0.96
+   }
+  },
+  "p50_r250": {
+   "spearman_excess_vs_built_fraction": 0.36,
+   "spearman_excess_vs_building_height": 0.36,
+   "median_excess_by_built_fraction_m": {
+    "0-0.15": 0.0,
+    "0.15-0.3": 0.34,
+    "0.3-0.5": 0.33,
+    "0.5-1.01": 0.31
+   },
+   "corrected": {
+    "roads": [
+     {
+      "road": "Public School Road",
+      "asdma_depth_m": 1.5,
+      "ground_m": 22.12,
+      "implied_level_m": 23.62,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Jail Road",
+      "asdma_depth_m": 0.8,
+      "ground_m": 23.17,
+      "implied_level_m": 23.97,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Shiv Colony Road",
+      "asdma_depth_m": 0.5,
+      "ground_m": 21.16,
+      "implied_level_m": 21.66,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Sasan Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.28,
+      "implied_level_m": 22.28,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Radhamadhab Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 22.16,
+      "implied_level_m": 23.16,
+      "depth_at_gauge_m": 0.0
+     }
+    ],
+    "implied_level_median_m": 23.16,
+    "implied_level_spread_m": 2.31,
+    "implied_level_sd_m": 0.85,
+    "median_minus_gauge_m": 2.77,
+    "depth_mae_at_gauge_m": 0.96
+   }
+  },
+  "p50_r400": {
+   "spearman_excess_vs_built_fraction": 0.391,
+   "spearman_excess_vs_building_height": 0.39,
+   "median_excess_by_built_fraction_m": {
+    "0-0.15": 0.0,
+    "0.15-0.3": 0.58,
+    "0.3-0.5": 0.54,
+    "0.5-1.01": 0.44
+   },
+   "corrected": {
+    "roads": [
+     {
+      "road": "Public School Road",
+      "asdma_depth_m": 1.5,
+      "ground_m": 21.95,
+      "implied_level_m": 23.45,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Jail Road",
+      "asdma_depth_m": 0.8,
+      "ground_m": 23.22,
+      "implied_level_m": 24.02,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Shiv Colony Road",
+      "asdma_depth_m": 0.5,
+      "ground_m": 21.16,
+      "implied_level_m": 21.66,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Sasan Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.42,
+      "implied_level_m": 22.42,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Radhamadhab Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 22.06,
+      "implied_level_m": 23.06,
+      "depth_at_gauge_m": 0.0
+     }
+    ],
+    "implied_level_median_m": 23.06,
+    "implied_level_spread_m": 2.36,
+    "implied_level_sd_m": 0.82,
+    "median_minus_gauge_m": 2.67,
+    "depth_mae_at_gauge_m": 0.96
+   }
+  },
+  "p50_r800": {
+   "spearman_excess_vs_built_fraction": 0.41,
+   "spearman_excess_vs_building_height": 0.41,
+   "median_excess_by_built_fraction_m": {
+    "0-0.15": 0.0,
+    "0.15-0.3": 1.03,
+    "0.3-0.5": 1.06,
+    "0.5-1.01": 0.94
+   },
+   "corrected": {
+    "roads": [
+     {
+      "road": "Public School Road",
+      "asdma_depth_m": 1.5,
+      "ground_m": 21.22,
+      "implied_level_m": 22.72,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Jail Road",
+      "asdma_depth_m": 0.8,
+      "ground_m": 22.0,
+      "implied_level_m": 22.8,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Shiv Colony Road",
+      "asdma_depth_m": 0.5,
+      "ground_m": 21.16,
+      "implied_level_m": 21.66,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Sasan Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.53,
+      "implied_level_m": 22.53,
+      "depth_at_gauge_m": 0.0
+     },
+     {
+      "road": "Radhamadhab Road",
+      "asdma_depth_m": 1.0,
+      "ground_m": 21.51,
+      "implied_level_m": 22.51,
+      "depth_at_gauge_m": 0.0
+     }
+    ],
+    "implied_level_median_m": 22.53,
+    "implied_level_spread_m": 1.14,
+    "implied_level_sd_m": 0.41,
+    "median_minus_gauge_m": 2.14,
+    "depth_mae_at_gauge_m": 0.96
+   }
+  }
+ },
+ "road_built_fraction": {
+  "Public School Road": 0.3,
+  "Jail Road": 0.25,
+  "Shiv Colony Road": 0.28,
+  "Sasan Road": 0.25,
+  "Radhamadhab Road": 0.23
+ },
+ "road_mean_building_height_m": {
+  "Public School Road": 2.44,
+  "Jail Road": 2.91,
+  "Shiv Colony Road": 1.67,
+  "Sasan Road": 1.51,
+  "Radhamadhab Road": 1.93
+ }
+}

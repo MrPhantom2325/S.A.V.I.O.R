@@ -141,8 +141,11 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   monsoon water: kept as a definitional difference, judged by the labelled points. Not adopted.
 - **Phase 1h new events**: Upper Assam done 19 Dec, 13 passes (`results/flood/phase1h/`): peak 27 Jul flood IoU 0.47, recall 0.91 vs GFM; pre-peak 0.02-0.16. Same pattern as Phase 1e. Barak 21 May 2025 also done on Colab (IoU 0.17). Colab fetch failed once (transient; retries added); all three Cachar events on Kaggle
   (`notebooks/phase1h_new_events_kaggle.ipynb`, 24 passes, two 12 h runs) because Colab credits ran out.
-- **L4 town terrain**: needs Varun: phase1g building-heights notebook (Earth Engine login); ICESat-2 via
-  SlideRule now needs a one-time GitHub device login.
+- **L4 town terrain: building part done 19 Dec** (`paper/flood/analysis/town_terrain.py`, phase1d
+  `town_terrain/`). FABDEM keeps part of the buildings (excess vs open ground rises with built fraction
+  and height, rho +0.3-0.4, ~0.5-1 m). Correction lowers the 5 ASDMA roads' implied levels from median
+  23.65 (spread 2.8 m) to 22.5 (spread 1.9 m) but they stay ~2 m above the gauge, so depth at the gauge
+  is unchanged. Partial fix only. ICESat-2 check still open (SlideRule needs Varun's GitHub device login).
 - **New events (L2/L5)**: `notebooks/phase1h_new_events.ipynb`, 37 passes on Colab T4 (Upper Assam
   2026 district box, orbits 143/4; Barak 2025, Cachar May 2022 and Cachar June 2022 on the Cachar
   district box, orbits 41/77). Scene footprints checked to cover each box fully. Smoke test on the Mac:

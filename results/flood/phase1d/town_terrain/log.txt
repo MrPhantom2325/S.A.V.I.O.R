@@ -1,0 +1,11 @@
+20540 of 142560 cells built (>= 15%); px 28 m
+FABDEM as is: {'implied_level_median_m': 23.65, 'implied_level_spread_m': 2.8, 'implied_level_sd_m': 1.02, 'median_minus_gauge_m': 3.26, 'depth_mae_at_gauge_m': 0.96}
+p10_r250: rho(excess, built frac) +0.29, rho(excess, height) +0.29, excess by frac {'0-0.15': 0.73, '0.15-0.3': 1.4, '0.3-0.5': 1.19, '0.5-1.01': 1.04}; roads: implied level median 22.5 spread 1.75 m, depth MAE at gauge 0.96 m
+p10_r400: rho(excess, built frac) +0.30, rho(excess, height) +0.30, excess by frac {'0-0.15': 1.02, '0.15-0.3': 2.07, '0.3-0.5': 1.8, '0.5-1.01': 1.5}; roads: implied level median 22.41 spread 2.21 m, depth MAE at gauge 0.96 m
+p10_r800: rho(excess, built frac) +0.31, rho(excess, height) +0.31, excess by frac {'0-0.15': 1.75, '0.15-0.3': 3.58, '0.3-0.5': 3.39, '0.5-1.01': 3.1}; roads: implied level median 21.1 spread 0.98 m, depth MAE at gauge 0.63 m
+p25_r250: rho(excess, built frac) +0.33, rho(excess, height) +0.33, excess by frac {'0-0.15': 0.39, '0.15-0.3': 0.95, '0.3-0.5': 0.84, '0.5-1.01': 0.74}; roads: implied level median 22.72 spread 1.88 m, depth MAE at gauge 0.96 m
+p25_r400: rho(excess, built frac) +0.35, rho(excess, height) +0.34, excess by frac {'0-0.15': 0.55, '0.15-0.3': 1.41, '0.3-0.5': 1.29, '0.5-1.01': 1.08}; roads: implied level median 22.5 spread 1.93 m, depth MAE at gauge 0.96 m
+p25_r800: rho(excess, built frac) +0.39, rho(excess, height) +0.39, excess by frac {'0-0.15': 0.8, '0.15-0.3': 2.13, '0.3-0.5': 2.19, '0.5-1.01': 2.04}; roads: implied level median 22.05 spread 0.85 m, depth MAE at gauge 0.96 m
+p50_r250: rho(excess, built frac) +0.36, rho(excess, height) +0.36, excess by frac {'0-0.15': 0.0, '0.15-0.3': 0.34, '0.3-0.5': 0.33, '0.5-1.01': 0.31}; roads: implied level median 23.16 spread 2.31 m, depth MAE at gauge 0.96 m
+p50_r400: rho(excess, built frac) +0.39, rho(excess, height) +0.39, excess by frac {'0-0.15': 0.0, '0.15-0.3': 0.58, '0.3-0.5': 0.54, '0.5-1.01': 0.44}; roads: implied level median 23.06 spread 2.36 m, depth MAE at gauge 0.96 m
+p50_r800: rho(excess, built frac) +0.41, rho(excess, height) +0.41, excess by frac {'0-0.15': 0.0, '0.15-0.3': 1.03, '0.3-0.5': 1.06, '0.5-1.01': 0.94}; roads: implied level median 22.53 spread 1.14 m, depth MAE at gauge 0.96 m

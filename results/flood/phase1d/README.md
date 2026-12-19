@@ -550,3 +550,27 @@ Result: negative. Our over-marking is not water that is wet every monsoon; it is
 only (waterlogged paddy and short-lived inundation that GFM's stricter rules leave out). The extra area
 stays a definitional difference with GFM, to be judged by the labelled points (week 3), not removed by a
 mask. Not adopted; the WorldCover-water relabel stays the only post-processing.
+
+### Town terrain: does FABDEM keep Silchar's buildings? (plan L4) (`town_terrain/`)
+`paper/flood/analysis/town_terrain.py`, Google Open Buildings 2.5D Temporal 2022 (4 m presence and
+height, Phase 1g notebook). Per FABDEM cell: built fraction; open-ground reference = 25th percentile
+of FABDEM over open cells (built < 15%) within 400 m (fixed beforehand; 10/50th and 250/800 m as
+sensitivity). Built cells get ground = min(FABDEM, reference). Nothing is fitted to the reported depths.
+
+- Built cells sit above nearby open ground, and more so where buildings are taller: Spearman of the
+  excess with built fraction and with building height +0.29 to +0.41 in every setting; median excess
+  of built cells over open cells ~0.3-0.6 m (median reference, 250-400 m) to ~1 m (25th percentile).
+  So FABDEM keeps part of the town's buildings, as suspected.
+- Correcting it lowers the five ASDMA roads' ground by 0.1-1.1 m (Public School 22.5 -> 21.6 m,
+  Radha Madhab 22.7 -> 21.5 m). The levels the reported depths imply move from 21.7-24.5 m (median
+  23.65, spread 2.8 m) to 21.6-23.5 m (median 22.5, spread 1.9 m).
+- It does not close the gap: the implied levels stay ~2 m above the gauge (20.39 m) and the flood
+  edge outside town (20.3 m), so at the gauge level these streets still get no depth (mean error vs
+  reported depths unchanged at 0.96 m). Only the widest, lowest reference (10th percentile, 800 m)
+  gets to 21.1 m (spread 1.0 m, error 0.63 m), but that mostly pulls in floodplain beyond the town.
+
+Result: buildings explain about 1 m of the ~3 m. The rest is not a datum problem (the flood edge in
+FABDEM matches the gauge) and is either FABDEM error at 30 m in a dense town or local water levels
+above the river during the breach. Town street depth remains the weakest part of the depth model;
+the corrected ground (`silchar_town_ground_p25_r400.tif`) is an improvement to offer, not a fix.
+An independent ground check (ICESat-2 lidar over the town) would tell the two apart.
