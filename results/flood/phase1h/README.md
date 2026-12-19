@@ -31,3 +31,6 @@ landcover/). The pipeline carries over to an unseen 2026 event mapped by a diffe
 
 ## Cachar (Barak 2025, May 2022, June-July 2022 district): in progress
 Barak 21 May 2025 (Colab): flood IoU 0.17, recall 0.40, compared on 33% of the box. The rest runs on Kaggle.
+
+**To do:** passes whose Copernicus check failed on Kaggle (missing `exclusion_mask`, e.g. Barak 12 Jun 2025)
+must be re-scored with the fixed `compare_gfm.py` once the Kaggle output is in.
