@@ -131,10 +131,12 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   tree cover -> p >= 0.2) changes nothing measurable in routing (pooled ours 75.0/9.5 -> 74.9/10.0
   reached/stuck); adding L-band water to the scoring map changes nothing either. Missed canopy flood
   affects people counts, not routes, on these events. Recheck on 2026 with NISAR.
-- **L1 lambda re-test: queued** (starts when the widening run ends). New `--zone-lams` / `--lam-tau` in
-  `uncertain_routing_eval.py` write per-zone results per lambda (`_zones_lam.csv`; `next_pass_summary.py`
-  reads them). 30 jobs (`tools/runs/lambda_jobs.txt`): 15 next-pass pairs x original / calibrated p,
-  lambda 0,1,3,10,30,100 at tau 0.2; output `results/flood/phase1d/lambda/`.
+- **L1 lambda re-test: done 19 Dec.** lambda 0-100 changes some routes but not outcomes on either the
+  original or the calibrated maps (stuck within 0.3 points). Ours at lambda 0 already beats depth-only.
+  Decision for the paper: drop lambda as a contribution; present chance-constrained routing (tau).
+- **L3.1 seasonal-water layer: running 19 Dec** (`paper/flood/analysis/seasonal_water.py`, output
+  `results/flood/phase1d/seasonal/`): June-July Sentinel-1 RTC of 2017-2025 minus the event year (64
+  scenes for Silchar), water = VH < -23 dB, seasonal = wet in >= 50% of looks; re-scores every pass vs GFM.
 - **New events (L2/L5)**: `notebooks/phase1h_new_events.ipynb`, 37 passes on Colab T4 (Upper Assam
   2026 district box, orbits 143/4; Barak 2025, Cachar May 2022 and Cachar June 2022 on the Cachar
   district box, orbits 41/77). Scene footprints checked to cover each box fully. Smoke test on the Mac:

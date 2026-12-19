@@ -509,3 +509,26 @@ flood level, so the sampled depth there is near zero and never blocks a road.
 For the paper: missed flood under canopy matters for the **people counts** (the tree-cover check
 already reports "flood the radar cannot judge"), not for the **routes**, on these two events.
 State it as tested. The 2026 event with NISAR L-band is the place to check it again.
+
+### Does lambda matter? Re-test on original and calibrated maps (plan L1) (`lambda/`)
+New option `--zone-lams` writes per-zone results for each lambda (tau 0.2). 15 next-pass pairs, plan on
+pass t, score on pass t+1 (original map scored on the original next pass, calibrated on the calibrated
+next pass), lambda 0, 1, 3, 10, 30, 100, zone bootstrap (`summary_orig.txt`, `summary_cal.txt`).
+
+| pooled, reached / stuck % | original p | calibrated p |
+|---|---|---|
+| shortest | 73.3 / 26.7 | 95.1 / 4.9 |
+| depth only | 72.7 / 12.2 | 95.1 / 4.9 |
+| ours, lambda 0 | 74.8 / 9.6 | 97.1 / 2.9 |
+| ours, lambda 1 | 74.9 / 9.5 | 97.1 / 2.9 |
+| ours, lambda 10 | 74.8 / 9.7 | 97.0 / 3.0 |
+| ours, lambda 100 | 74.7 / 9.8 | 97.1 / 2.9 |
+
+Result: lambda changes some routes (5-16 per scene at lambda 10-100) but not the outcome, on either
+map: stuck stays within 0.3 points from lambda 0 to 100. Ours at lambda 0 already beats depth-only
+(original: stuck -2.5 [-4.8, -0.7]; calibrated: stuck -2.0 [-4.6, -0.1], reached +2.0 [+0.1, +4.6]),
+so the gain comes from the sampled-depth block (tau), not from the lambda risk term.
+
+For the paper: drop lambda as a contribution. Present the router as chance-constrained routing on
+sampled flood depth (block a road when P(depth > 2.5 m) > tau), keep lambda = 0 (or mention that a
+risk term on P(wet) adds nothing measurable, with this table as evidence).
