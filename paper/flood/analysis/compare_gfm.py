@@ -52,6 +52,8 @@ def gfm_on_grid(items: list[dict], layer: str, shape, transform, crs) -> np.ndar
     """Mosaic one GFM layer from all items onto our grid (255 where no item covers)."""
     out = np.full(shape, 255, np.uint8)
     for it in items:
+        if layer not in it["assets"]:  # some items ship without a layer (seen: no exclusion_mask, barak 20250612)
+            continue
         tmp = np.full(shape, 255, np.uint8)
         with rasterio.open("/vsicurl/" + it["assets"][layer]["href"]) as src:
             nod = src.nodata if src.nodata is not None else 255
@@ -81,6 +83,8 @@ def compare(ours: np.ndarray, g: dict, px_km2: float) -> tuple[dict, np.ndarray]
     res = {
         "valid_km2": float(valid.sum() * px_km2), "valid_share": float(valid.mean()),
         "gfm_excluded_share": float((g["exclusion_mask"] == 1).mean()),
+        # compared pixels where no GFM item had an exclusion mask (counted as not excluded)
+        "no_exclusion_info_share_of_compared": float((valid & (g["exclusion_mask"] == 255)).sum() / max(valid.sum(), 1)),
         "flood": scores(o_flood[valid], gf[valid], px_km2),
         "all_water": scores(o_water[valid], gw[valid], px_km2),
         # disagreement on "new flood vs permanent": our flood on GFM reference water,
