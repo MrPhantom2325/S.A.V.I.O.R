@@ -78,3 +78,33 @@ Ours minus shortest: stuck -10.3 [-13.9, -7.1] pooled (-24.2 Barak). Ours minus 
 Reading: the Phase 1d next-pass result replicates on three events never used to set anything
 (one of them a 2026 event on a different satellite): routes planned on today's map get stuck far
 less on the next pass than shortest routes, and beat depth-only routing on both reached and stuck.
+
+## People on flooded ground vs official counts per revenue circle (`relief/`)
+`circle_check.py` unchanged (rates: our people on flooded ground / people in the mapped part, vs official
+"population affected" / circle people, both HRSL). The district-scale June 2022 passes cover 95-100% of
+each Cachar circle, against 18-70% for the Phase 1d map, so this is the first check where coverage is not
+the limiting factor.
+
+Official figures: 28 Jun 2022 ASDMA daily report (same file as phase1d); May 2022 = Cachar district
+"Cumulative Flood Scenario 14-25 May 2022" (FRIMS, cachar.assam.gov.in), population table, so it is a
+cumulative count over 12 days, not a same-day count. ASDMA's own site (asdma.gov.in) currently fails TLS,
+so no Barak 2025 circle figures could be fetched.
+
+Algapur is left out of the ranks: it is a Hailakandi-district circle, so the Cachar reports simply do not
+list it, and the 0 in the input means "not reported here", not "nobody affected" (our map puts 46-63% of
+its people on flooded ground). This exclusion was decided after seeing the numbers; with Algapur kept the
+correlations are 0.37 (June) and -0.09 (May).
+
+| map | circles | Spearman (ours vs official rate) | p |
+|---|---|---|---|
+| June 2022 district, 28 Jun (same day as ASDMA) | 5 | **0.90** | 0.037 |
+| May 2022, 23 May / 25 May vs 14-25 May cumulative | 5 | 0.10 | 0.87 |
+| Phase 1d Silchar map, 28 Jun (for reference) | 3 | 0.50 | 0.67 |
+
+June rates (ours / ASDMA): Lakhipur 14/9%, Udarbond 16/29%, Sonai 33/32%, Silchar 33/58%, Katigora 65/58%.
+May: our rates are 2-7x the official ones everywhere (Silchar 33% vs 5%), and the order disagrees.
+Reading: with a same-day report and full coverage, our map orders the circles as ASDMA does (one swap,
+Sonai/Silchar, 0.1 points apart in our rates). The May comparison fails, but it is against a cumulative
+district count whose Silchar figure (37,000 people, 5% of the circle) is far below the 437,145 reported a
+month later; this cannot tell a map error from an undercount. Five circles is a small sample: treat the
+June result as supporting, not as proof.

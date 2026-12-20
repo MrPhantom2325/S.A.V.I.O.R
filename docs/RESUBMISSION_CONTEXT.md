@@ -139,6 +139,11 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   3-5% (Silchar) / 3-22% (Assam) of our extra flood is seasonal water; IoU +0.003 at most. Looser
   settings remove GFM-confirmed flood too. The over-marking is year-specific wetness, not normal
   monsoon water: kept as a definitional difference, judged by the labelled points. Not adopted.
+- **District circle check (L5): done 20 Dec** (results/flood/phase1h/relief/). June 2022 district map (95-100%
+  circle coverage) vs ASDMA 28 Jun: Spearman 0.90 over 5 circles (p 0.04; Algapur left out as a Hailakandi
+  circle, decided after seeing the data; 0.37 with it). May 2022 vs Cachar's 14-25 May cumulative count: 0.10,
+  ours 2-7x higher (official May Silchar count looks like an undercount). Barak 2025: asdma.gov.in fails TLS,
+  no circle figures. Supporting evidence only (n = 5).
 - **Next-pass routing on the new events: done 20 Dec** (results/flood/phase1h/next_pass/). 26 pairs, 100
   zones, 3 events never used to set anything. Ours (tau 0.2) minus depth-only: reached +7.1 [+4.2, +10.4],
   stuck -1.8 [-3.2, -0.3]; minus shortest: stuck -10.3 [-13.9, -7.1]. Replicates Phase 1d.
