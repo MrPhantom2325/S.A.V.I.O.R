@@ -108,3 +108,35 @@ Sonai/Silchar, 0.1 points apart in our rates). The May comparison fails, but it 
 district count whose Silchar figure (37,000 people, 5% of the circle) is far below the 437,145 reported a
 month later; this cannot tell a map error from an undercount. Five circles is a small sample: treat the
 June result as supporting, not as proof.
+
+### Update 20 Dec: same-day official counts, and a correction on Algapur
+The ASDMA daily reports for 23 May 2022, 28 Jun 2022 and 2 Jun 2025 are in the Wayback Machine
+(asdma.gov.in itself fails TLS). Inputs: `asdma_circles_cachar_2022-05-23.json`,
+`asdma_circles_barak_2025-06-02.json` (Cachar circles + Algapur, Hailakandi), outputs `circles_*_sameday.json`.
+
+**Correction.** The 28 Jun 2022 report lists Algapur (Hailakandi) as an affected circle with population
+affected 0, and the 2 Jun 2025 report gives Algapur 3,664. So Algapur's 0 is ASDMA's own figure, not a
+missing entry, and the reason given above for leaving it out does not hold. **Algapur stays in.**
+June 2022 district: Spearman **0.37** (6 circles, p 0.47); the 0.90 above is withdrawn.
+
+| map vs same-day ASDMA | circles | Spearman | p | ours / official (median ratio) |
+|---|---|---|---|---|
+| 23 May 2022 (and 25 May) | 5 (Algapur listed affected, no count) | 0.50 | 0.39 | 3.1 |
+| 2 Jun 2025 Barak | 6 | 0.37 | 0.47 | 7.4 |
+| 28 Jun 2022 district | 6 | 0.37 | 0.47 | 1.1 |
+| pooled, ranks within event | 17 | 0.40 | 0.08 (permutation within events) | |
+
+Pre-flood baseline (29 Apr / 1 May 2022, 21 May 2025, 4 Jun 2022): our people-on-water rates are
+0-5% per circle, so subtracting them changes nothing (May 2022 stays 0.50).
+
+Reading: our circle ranking agrees with ASDMA weakly and not significantly (pooled 0.40, p 0.08).
+Our counts match ASDMA's in the big June 2022 flood (ratio 1.1) but are 3-7x higher in the moderate
+floods, the same pattern as the low IoU vs Copernicus on small floods. Algapur is where we disagree
+most every time (46-63% of its people on flooded ground vs 0-3% official). The relief ranking stays
+unvalidated; the paper must not claim it.
+
+### Exploratory: is the water in Silchar town higher than outside? (28 Jun 2022 district map)
+Flood-edge cells (wet next to dry) and their FABDEM height: open ground (<5% built) median 19.8 m
+(3,999 cells), built 15-50% 21.8 m (434), dense >=50% 21.3 m (49). The water edge inside town sits ~2 m
+above the edge outside (river gauge 20.39 m), which fits water ponded in the town bowl after the
+Bethukandi breach rather than a terrain error. Not fixed beforehand; urban SAR edges are noisy.

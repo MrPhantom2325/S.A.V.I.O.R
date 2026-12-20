@@ -1,0 +1,58 @@
+{
+ "circles": [
+  {
+   "circle": "Lakhipur",
+   "circle_people_hrsl": 407134,
+   "mapped_people": 386709,
+   "cover": 0.949832172416021,
+   "ours_on_flood_mapped": 51684,
+   "ours_rate": 0.1336509883641799,
+   "asdma_affected": 33526,
+   "asdma_rate": 0.08234641682265764
+  },
+  {
+   "circle": "Udarbond",
+   "circle_people_hrsl": 184493,
+   "mapped_people": 184280,
+   "cover": 0.9988423182333933,
+   "ours_on_flood_mapped": 27611,
+   "ours_rate": 0.1498347793444121,
+   "asdma_affected": 7503,
+   "asdma_rate": 0.04066816301568556
+  },
+  {
+   "circle": "Sonai",
+   "circle_people_hrsl": 371007,
+   "mapped_people": 363411,
+   "cover": 0.9795264218582975,
+   "ours_on_flood_mapped": 103281,
+   "ours_rate": 0.2841995654535931,
+   "asdma_affected": 33963,
+   "asdma_rate": 0.09154268253410214
+  },
+  {
+   "circle": "Katigora",
+   "circle_people_hrsl": 373673,
+   "mapped_people": 360931,
+   "cover": 0.9659010427752535,
+   "ours_on_flood_mapped": 227935,
+   "ours_rate": 0.6315188892690332,
+   "asdma_affected": 91228,
+   "asdma_rate": 0.24413848914137057
+  },
+  {
+   "circle": "Silchar",
+   "circle_people_hrsl": 758554,
+   "mapped_people": 758102,
+   "cover": 0.9994053689984381,
+   "ours_on_flood_mapped": 250892,
+   "ours_rate": 0.33094770789376843,
+   "asdma_affected": 31908,
+   "asdma_rate": 0.04206426797442668
+  }
+ ],
+ "min_cover": 0.2,
+ "n_ranked": 5,
+ "spearman": 0.49999999999999994,
+ "p": 0.3910022189557703
+}
