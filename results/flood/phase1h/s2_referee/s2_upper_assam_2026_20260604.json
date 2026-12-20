@@ -1,0 +1,74 @@
+{
+ "agreement": "datasets_used/03_flood_maps/phase1h_passes/results_flood_phase1h/upper_assam_2026/20260604/gfm_agreement_upper_assam_2026_20260604.tif",
+ "sar_date": "20260604",
+ "s2_scenes": [
+  {
+   "id": "S2B_MSIL2A_20260606T041549_R090_T46RFQ_20260606T063004",
+   "cloud": 20.9,
+   "new_clear_px": 45081284
+  },
+  {
+   "id": "S2B_MSIL2A_20260606T041549_R090_T46REQ_20260606T063004",
+   "cloud": 29.0,
+   "new_clear_px": 366425
+  },
+  {
+   "id": "S2B_MSIL2A_20260606T041549_R090_T46RFR_20260606T063004",
+   "cloud": 34.3,
+   "new_clear_px": 8547209
+  }
+ ],
+ "clear_share_of_compared": 0.847,
+ "classes": {
+  "both": {
+   "clear_px": 49735,
+   "s2_water_mndwi": 0.96,
+   "s2_water_ndwi": 0.549,
+   "median_ndvi": 0.047
+  },
+  "ours_only": {
+   "clear_px": 730584,
+   "s2_water_mndwi": 0.367,
+   "s2_water_ndwi": 0.165,
+   "median_ndvi": 0.258
+  },
+  "gfm_only": {
+   "clear_px": 215451,
+   "s2_water_mndwi": 0.99,
+   "s2_water_ndwi": 0.864,
+   "median_ndvi": -0.042
+  },
+  "neither": {
+   "clear_px": 21388152,
+   "s2_water_mndwi": 0.129,
+   "s2_water_ndwi": 0.004,
+   "median_ndvi": 0.296
+  }
+ },
+ "circle_Algapur": {
+  "both": {
+   "clear_px": 0,
+   "s2_water_mndwi": null,
+   "s2_water_ndwi": null,
+   "median_ndvi": null
+  },
+  "ours_only": {
+   "clear_px": 0,
+   "s2_water_mndwi": null,
+   "s2_water_ndwi": null,
+   "median_ndvi": null
+  },
+  "gfm_only": {
+   "clear_px": 0,
+   "s2_water_mndwi": null,
+   "s2_water_ndwi": null,
+   "median_ndvi": null
+  },
+  "neither": {
+   "clear_px": 0,
+   "s2_water_mndwi": null,
+   "s2_water_ndwi": null,
+   "median_ndvi": null
+  }
+ }
+}

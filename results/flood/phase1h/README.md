@@ -140,3 +140,32 @@ Flood-edge cells (wet next to dry) and their FABDEM height: open ground (<5% bui
 (3,999 cells), built 15-50% 21.8 m (434), dense >=50% 21.3 m (49). The water edge inside town sits ~2 m
 above the edge outside (river gauge 20.39 m), which fits water ponded in the town bowl after the
 Bethukandi breach rather than a terrain error. Not fixed beforehand; urban SAR edges are noisy.
+
+## Sentinel-2 referee: who is right where we and GFM disagree? (`s2_referee/`, `s2_referee.py`)
+Every pass with a Sentinel-2 L2A scene < 40% cloud within 2 days (7 of 37). Share of cloud-free pixels
+that are open water in Sentinel-2 (MNDWI > 0), per agreement class; rules fixed before looking.
+
+| pass (S2 date) | GFM IoU | clear share | both | **ours only** | GFM only | neither | NDVI ours only |
+|---|---|---|---|---|---|---|---|
+| Cachar 29 Apr 2022 (28 Apr) | 0.03 | 0.99 | 0.96 | **0.29** | 0.96 | 0.03 | 0.19 |
+| Upper Assam 4 Jun 2026 (6 Jun) | 0.05 | 0.85 | 0.96 | **0.37** | 0.99 | 0.13 | 0.26 |
+| Upper Assam 3 Jul 2026 (same day) | 0.08 | 0.21 | 0.96 | **0.40** | 0.97 | 0.15 | 0.14 |
+| Upper Assam 5 Jul 2026 (3/6 Jul) | 0.09 | low | 0.80 | **0.15** | 0.95 | 0.18 | 0.25 |
+| Upper Assam 10 Aug 2026 (same day) | 0.36 | 0.22 | 0.96 | **0.30** | 0.97 | 0.17 | 0.22 |
+| Barak 12 Jun 2025 (11 Jun) | 0.18 | 0.58 | 0.99 | **0.58** | 0.99 | 0.09 | 0.01 |
+| Cachar 12 Jul 2022 (same day) | 0.23 | 0.73 | 0.99 | **0.80** | 0.96 | 0.40 | -0.13 |
+
+Reading:
+- GFM's water is almost always real (GFM-only and both: 95-99% open water). GFM rarely over-marks.
+- **Small / early floods: most of our extra water is not open water** (15-40%, about the background
+  rate in the monsoon scenes, NDVI 0.14-0.26 = wet soil or young paddy). This is over-marking and is
+  why the IoU is 0.03-0.15 there.
+- **Big floods in the Barak valley: most of our extra water is real** (58-80%, NDVI ~0). GFM misses a
+  large share of the flood there, so our lower precision against GFM partly counts true water as error.
+- Algapur: in the big floods 80% (Jul 2022) and 57% (Jun 2025) of our extra flood there is open water
+  in Sentinel-2, so Algapur really is under water; ASDMA's 0 on 28 Jun 2022 is likely an undercount
+  (or seasonal wetland water it does not count). In Apr 2022 only 28%.
+Limits: 7 passes; MNDWI misses water under emergent rice and canopy (so "not water" is an upper bound
+on our errors); monsoon scenes are partly cloudy (clear share 0.21-0.99).
+Next: these optical pixels are thousands of free labels. Use them to recalibrate the wet-field
+false alarms (fit on some events, test on the others) and as a second reference next to GFM.

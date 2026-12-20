@@ -146,6 +146,11 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   the big flood, 3-7x in moderate ones. Relief ranking stays unvalidated; do not claim it.
   Exploratory: flood-edge height inside Silchar town ~21.8 m vs 19.8 m outside (gauge 20.39): fits water
   ponded behind the breach, not terrain.
+- **Sentinel-2 referee: done 20 Dec** (results/flood/phase1h/s2_referee/, s2_referee.py). 7 passes with a clear
+  optical scene. Our extra water (ours only) is open water 15-40% in small/early floods (over-marking wet
+  fields) but 58-80% in the big Barak-valley floods (GFM misses real water). GFM's water is 95-99% real.
+  Algapur's extra flood is real water in big floods (ASDMA 0 likely undercount). Next: use optical pixels
+  as labels to recalibrate wet-field false alarms, held out by event.
 - **Next-pass routing on the new events: done 20 Dec** (results/flood/phase1h/next_pass/). 26 pairs, 100
   zones, 3 events never used to set anything. Ours (tau 0.2) minus depth-only: reached +7.1 [+4.2, +10.4],
   stuck -1.8 [-3.2, -0.3]; minus shortest: stuck -10.3 [-13.9, -7.1]. Replicates Phase 1d.

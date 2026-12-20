@@ -1,0 +1,64 @@
+{
+ "agreement": "datasets_used/03_flood_maps/phase1h_kaggle/results_flood_phase1h/barak_2025/20250612/gfm_agreement_barak_2025_20250612.tif",
+ "sar_date": "20250612",
+ "s2_scenes": [
+  {
+   "id": "S2B_MSIL2A_20250611T041549_R090_T46RDN_20250611T062441",
+   "cloud": 36.5,
+   "new_clear_px": 24953735
+  }
+ ],
+ "clear_share_of_compared": 0.578,
+ "classes": {
+  "both": {
+   "clear_px": 918696,
+   "s2_water_mndwi": 0.991,
+   "s2_water_ndwi": 0.986,
+   "median_ndvi": -0.206
+  },
+  "ours_only": {
+   "clear_px": 3478677,
+   "s2_water_mndwi": 0.575,
+   "s2_water_ndwi": 0.509,
+   "median_ndvi": 0.007
+  },
+  "gfm_only": {
+   "clear_px": 275372,
+   "s2_water_mndwi": 0.988,
+   "s2_water_ndwi": 0.982,
+   "median_ndvi": -0.189
+  },
+  "neither": {
+   "clear_px": 12057403,
+   "s2_water_mndwi": 0.092,
+   "s2_water_ndwi": 0.05,
+   "median_ndvi": 0.394
+  }
+ },
+ "circle_Algapur": {
+  "both": {
+   "clear_px": 164509,
+   "s2_water_mndwi": 0.998,
+   "s2_water_ndwi": 0.992,
+   "median_ndvi": -0.212
+  },
+  "ours_only": {
+   "clear_px": 458511,
+   "s2_water_mndwi": 0.569,
+   "s2_water_ndwi": 0.486,
+   "median_ndvi": 0.021
+  },
+  "gfm_only": {
+   "clear_px": 66471,
+   "s2_water_mndwi": 0.998,
+   "s2_water_ndwi": 0.996,
+   "median_ndvi": -0.225
+  },
+  "neither": {
+   "clear_px": 526197,
+   "s2_water_mndwi": 0.127,
+   "s2_water_ndwi": 0.09,
+   "median_ndvi": 0.367
+  }
+ }
+}
