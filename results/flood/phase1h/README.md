@@ -29,7 +29,7 @@ because our map marks ~2-4x GFM's area (waterlogged fields GFM leaves out, see p
 landcover/). The pipeline carries over to an unseen 2026 event mapped by a different satellite
 (Sentinel-1D from July) with no retuning.
 
-## Cachar box (92.45-93.15 E, 24.45-25.05 N), Kaggle run 1 (21 passes; 3 Cachar May 2022 passes in run 2)
+## Cachar box (92.45-93.15 E, 24.45-25.05 N), Kaggle runs 1-2 (24 passes)
 
 Reproducibility: Barak 21 May 2025 was mapped on both Colab and Kaggle; the two maps are identical
 pixel for pixel (1 499 986 flood pixels each).
@@ -38,7 +38,7 @@ pixel for pixel (1 499 986 flood pixels each).
 |---|---|---|---|---|---|
 | Cachar Jun-Jul 2022 (district) | 8 | 0.09-0.47 (peak 28 Jun **0.47**, 30 Jun 0.46) | 0.09-0.49 | **0.80-0.94** | 375-837 / 37-428 |
 | Barak 2025 | 10 | 0.02-0.41 (peak 2 Jun **0.41**, 31 May 0.27) | 0.02-0.45 | 0.41-0.81 | 119-712 / 8-393 |
-| Cachar May 2022 (first 3) | 3 | 0.03-0.15 | 0.03-0.18 | 0.33-0.71 | 59-129 / 3-49 |
+| Cachar May 2022 | 6 | 0.03-0.54 (peak 23 May **0.54**, 25 May 0.52) | 0.03-0.56 | 0.33-0.94 | 59-788 / 3-466 |
 
 Compared on ~33% of the box (GFM excludes the hills south and east and the towns).
 

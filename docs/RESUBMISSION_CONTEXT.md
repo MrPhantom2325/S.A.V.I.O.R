@@ -139,7 +139,7 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   3-5% (Silchar) / 3-22% (Assam) of our extra flood is seasonal water; IoU +0.003 at most. Looser
   settings remove GFM-confirmed flood too. The over-marking is year-specific wetness, not normal
   monsoon water: kept as a definitional difference, judged by the labelled points. Not adopted.
-- **Kaggle run 1 done 20 Dec** (21 of 24 Cachar passes; run 2 doing the last 3 May 2022 passes). All 21
+- **Kaggle runs done 20 Dec**: all 24 Cachar passes (Cachar May 2022 peak 23 May IoU 0.54, recall 0.94). All 21
   have GFM scores (the exclusion_mask fix was in). Barak 21 May identical on Colab and Kaggle. Cachar
   June 2022 district peak IoU 0.47 (recall 0.94); Barak 2025 peak 0.41 (recall 0.81). Barak 12 Jun
   re-scored with a neighbouring pass's exclusion area (IoU 0.24). Results in results/flood/phase1h/.
