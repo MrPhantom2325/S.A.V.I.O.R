@@ -53,3 +53,28 @@ counted GFM-excluded ground as comparable (compared share 0.65 instead of 0.33; 
 on the area also comparable on the neighbouring same-orbit passes (31 May or 24 Jun exclusion):
 IoU 0.24, precision 0.25, recall 0.81. Use the re-scored value; `no_exclusion_info_share_of_compared`
 in the JSON flags such passes.
+
+## Next-pass routing test on the new events (`next_pass/`, `summary.txt`)
+Same protocol as phase1d `next_pass/` (fixed beforehand, nothing retuned): routes planned on pass t
+(its probability and permanent water), scored on 200 maps drawn from pass t+1; tau 0.2; FABDEM;
+95% intervals resample zones. One routable 30 km scene per event, at its peak pass (auto window with
+the most flood; OpenStreetMap roads as of that date; `tools/runs/ingest_phase1h.sh`): Upper Assam
+27 Jul 2026, Barak 2 Jun 2025, Cachar 23 May 2022. FABDEM N26E094 / N27E094 added from the official
+Bristol archive (V1-2). Jobs: `tools/runs/phase1h_next_pass.txt`.
+
+| reached / stuck % | Upper Assam 2026 (12 pairs, 43 zones) | Barak 2025 (9, 30) | Cachar May 2022 (5, 27) | pooled (26, 100) |
+|---|---|---|---|---|
+| shortest | 88.1 / 7.3 | 47.5 / 45.8 | 60.7 / 31.9 | 72.2 / 22.2 |
+| depth-only | 82.0 / 3.2 | 48.1 / 26.7 | 54.9 / 27.3 | 68.1 / 13.6 |
+| expected depth | 91.2 / 4.1 | 56.2 / 24.5 | 62.1 / 25.3 | 76.7 / 13.2 |
+| **ours (tau 0.2)** | 90.8 / 3.8 | 52.8 / 21.6 | 60.4 / 23.3 | 75.2 / 11.9 |
+
+Ours minus depth-only: pooled reached **+7.1 [+4.2, +10.4]**, stuck **-1.8 [-3.2, -0.3]** (better on
+both); Barak +4.7 [+2.3, +7.1] / -5.1 [-8.1, -2.6]; Cachar May +5.5 [+2.0, +10.1] / -4.0 [-8.3, -0.4];
+Upper Assam +8.7 [+3.9, +14.7] / +0.6 [-0.7, +2.1] (stuck ties, few zones get stuck at all).
+Ours minus shortest: stuck -10.3 [-13.9, -7.1] pooled (-24.2 Barak). Ours minus expected depth: stuck
+-1.3 [-2.3, -0.6], reached -1.5 [-2.6, -0.5] (the same trade-off as in Phase 1d).
+
+Reading: the Phase 1d next-pass result replicates on three events never used to set anything
+(one of them a 2026 event on a different satellite): routes planned on today's map get stuck far
+less on the next pass than shortest routes, and beat depth-only routing on both reached and stuck.

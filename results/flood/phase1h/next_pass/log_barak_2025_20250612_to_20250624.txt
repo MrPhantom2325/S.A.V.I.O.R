@@ -1,0 +1,9 @@
+sar_barak_2025_ne: 2966x2963 px @ 10.0 m, 111700 road nodes, 30 zones, 8 safe points
+sampled 50 + 200 flood maps in 551s
+  lambda diagnostics: {'share_edges_uncertain': 0.8048756678085232, 'corr_depth_term_vs_lambda_term': 0.7602834023037918, 'routes_changed_vs_lam0': {'0.0': 0, '1.0': 1, '10.0': 2, '100.0': 8}}
+  2 of 30 zones have no dry road to a safe point (disconnected)
+  shortest     cut 2 (flood 0, disconnected 2)  km 9.72  wet>30 3.018 (p95 7.972)  >1m 1.129  fail 0.428
+  depth_aware  cut 12 (flood 10, disconnected 2)  km 11.78  wet>30 1.608 (p95 4.087)  >1m 0.354  fail 0.101
+  expected     cut 8 (flood 6, disconnected 2)  km 12.41  wet>30 1.801 (p95 4.945)  >1m 0.439  fail 0.147
+  risk_aware   cut 17 (flood 15, disconnected 2)  km 9.14  wet>30 1.283 (p95 3.809)  >1m 0.265  fail 0.082
+Wrote results/flood/phase1h/next_pass/uncertain_routing_sar_barak_2025_ne.json and .csv

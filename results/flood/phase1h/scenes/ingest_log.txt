@@ -1,0 +1,61 @@
+=== sar_upper_assam_2026_ne
+Ingesting /Users/shriyansnayak/Integration/major-project-bmsce/datasets_used/03_flood_maps/phase1h_passes/results_flood_phase1h/upper_assam_2026/20260727/S1D_IW_GRDH_1SDV_20260727T114810_20260727T114835_003859_006F53_disaster_map_geo.tif as 'sar_upper_assam_2026_ne'
+  raster spans 99 km - using the 30 km window with the most flood (override with --bbox W S E N)
+  AOI 94.4899 26.8662 94.7879 27.1324  2963x2963 px @ 10.0 m  flood 394.5 km2
+  8467 flood marks at 220 m spacing  (DEM: nearest dry-edge elevation minus ground)
+  road graph 15469 nodes  -> 4307 marks within 500 m of a road
+  safe point: High ground, W sector (96 m)  (26.9895, 94.5927)
+  safe point: High ground, S sector (96 m)  (26.9281, 94.6411)
+  safe point: High ground, Sivasagar (96 m)  (26.9810, 94.6483)
+  safe point: High ground, Chunpura Gohaigaon (96 m)  (26.9569, 94.7550)
+  safe point: High ground, E sector (96 m)  (27.0393, 94.7878)
+  safe point: High ground, NE sector (96 m)  (27.0855, 94.7005)
+  safe point: High ground, Borkhola (96 m)  (26.9306, 94.7588)
+  safe point: High ground, E sector (97 m)  (27.0213, 94.7847)
+  saved scenes/sar_upper_assam_2026_ne.json.gz - restart app.py and pick it in the dropdown
+=== sar_barak_2025_ne
+Ingesting /Users/shriyansnayak/Integration/major-project-bmsce/datasets_used/03_flood_maps/phase1h_kaggle/results_flood_phase1h/barak_2025/20250602/S1A_IW_GRDH_1SDV_20250602T234742_20250602T234807_059474_076219_disaster_map_geo.tif as 'sar_barak_2025_ne'
+  raster spans 71 km - using the 30 km window with the most flood (override with --bbox W S E N)
+  AOI 92.4648 24.7026 92.7577 24.9688  2966x2963 px @ 10.0 m  flood 460.9 km2
+  9858 flood marks at 220 m spacing  (DEM: nearest dry-edge elevation minus ground)
+Traceback (most recent call last):
+  File "/Users/shriyansnayak/Integration/major-project-bmsce/Clustering/sar_scenes.py", line 688, in <module>
+    _main()
+  File "/Users/shriyansnayak/Integration/major-project-bmsce/Clustering/sar_scenes.py", line 682, in _main
+    ingest(a.tif, a.name, key=a.key, bbox=tuple(a.bbox) if a.bbox else None,
+  File "/Users/shriyansnayak/Integration/major-project-bmsce/Clustering/sar_scenes.py", line 500, in ingest
+    g = roads.get_graph(key)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shriyansnayak/Integration/major-project-bmsce/Clustering/roads.py", line 221, in get_graph
+    g = _GRAPHS[city_key] = RoadGraph(city_key)
+                            ^^^^^^^^^^^^^^^^^^^
+  File "/Users/shriyansnayak/Integration/major-project-bmsce/Clustering/roads.py", line 183, in __init__
+    d = dict(np.load(npz)) if os.path.exists(npz) else _build_npz(city_key)
+                                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shriyansnayak/Integration/major-project-bmsce/Clustering/roads.py", line 108, in _build_npz
+    data = _load_overpass(city_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shriyansnayak/Integration/major-project-bmsce/Clustering/roads.py", line 101, in _load_overpass
+    p = _raw_path(city_key)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/Users/shriyansnayak/Integration/major-project-bmsce/Clustering/roads.py", line 97, in _raw_path
+    return fetch_roads(city_key)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shriyansnayak/Integration/major-project-bmsce/Clustering/roads.py", line 89, in fetch_roads
+    raise RuntimeError(f"could not fetch roads for {city_key}: {last}")
+RuntimeError: could not fetch roads for sar_barak_2025_ne: HTTP Error 504: Gateway Timeout
+=== sar_cachar_may2022_ne
+Ingesting /Users/shriyansnayak/Integration/major-project-bmsce/datasets_used/03_flood_maps/phase1h_kaggle/results_flood_phase1h/cachar_may2022/20220523/S1A_IW_GRDH_1SDV_20220523T115643_20220523T115708_043338_052CDF_disaster_map_geo.tif as 'sar_cachar_may2022_ne'
+  raster spans 71 km - using the 30 km window with the most flood (override with --bbox W S E N)
+  AOI 92.4847 24.7026 92.7776 24.9688  2966x2963 px @ 10.0 m  flood 501.8 km2
+  10701 flood marks at 220 m spacing  (DEM: nearest dry-edge elevation minus ground)
+  road graph 82138 nodes  -> 8650 marks within 500 m of a road
+  safe point: High ground, Bikrampur (22 m)  (24.9396, 92.6684)
+  safe point: High ground, Srikona (27 m)  (24.8344, 92.7219)
+  safe point: High ground, S sector (22 m)  (24.7329, 92.6489)
+  safe point: High ground, Panchgram (36 m)  (24.8678, 92.5976)
+  safe point: High ground, Barakhola (26 m)  (24.9500, 92.7328)
+  safe point: High ground, Alambag (24 m)  (24.7795, 92.6829)
+  safe point: High ground, N sector (22 m)  (24.9644, 92.6359)
+  safe point: High ground, Arunachal (24 m)  (24.8563, 92.7550)
+  saved scenes/sar_cachar_may2022_ne.json.gz - restart app.py and pick it in the dropdown

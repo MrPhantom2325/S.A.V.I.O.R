@@ -139,6 +139,10 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   3-5% (Silchar) / 3-22% (Assam) of our extra flood is seasonal water; IoU +0.003 at most. Looser
   settings remove GFM-confirmed flood too. The over-marking is year-specific wetness, not normal
   monsoon water: kept as a definitional difference, judged by the labelled points. Not adopted.
+- **Next-pass routing on the new events: done 20 Dec** (results/flood/phase1h/next_pass/). 26 pairs, 100
+  zones, 3 events never used to set anything. Ours (tau 0.2) minus depth-only: reached +7.1 [+4.2, +10.4],
+  stuck -1.8 [-3.2, -0.3]; minus shortest: stuck -10.3 [-13.9, -7.1]. Replicates Phase 1d.
+  Scenes: sar_upper_assam_2026_ne, sar_barak_2025_ne, sar_cachar_may2022_ne (Clustering/scenes/).
 - **Kaggle runs done 20 Dec**: all 24 Cachar passes (Cachar May 2022 peak 23 May IoU 0.54, recall 0.94). All 21
   have GFM scores (the exclusion_mask fix was in). Barak 21 May identical on Colab and Kaggle. Cachar
   June 2022 district peak IoU 0.47 (recall 0.94); Barak 2025 peak 0.41 (recall 0.81). Barak 12 Jun
