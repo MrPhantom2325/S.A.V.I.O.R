@@ -139,11 +139,10 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   3-5% (Silchar) / 3-22% (Assam) of our extra flood is seasonal water; IoU +0.003 at most. Looser
   settings remove GFM-confirmed flood too. The over-marking is year-specific wetness, not normal
   monsoon water: kept as a definitional difference, judged by the labelled points. Not adopted.
-- **TODO when the Kaggle output arrives (Cachar events):** rerun `paper/flood/analysis/compare_gfm.py`
-  on every pass that printed "Copernicus check failed" (known: barak_2025 20250612; KeyError
-  'exclusion_mask' because some GFM items ship without that layer). Fixed in 8e5d163 after Kaggle
-  Version #2 had started, so Version #2 still fails on such passes; its maps are kept. Also check every
-  Kaggle pass folder has a gfm_comparison_*.json, and compare Barak 20250521 (Kaggle) with the Colab map.
+- **Kaggle run 1 done 20 Dec** (21 of 24 Cachar passes; run 2 doing the last 3 May 2022 passes). All 21
+  have GFM scores (the exclusion_mask fix was in). Barak 21 May identical on Colab and Kaggle. Cachar
+  June 2022 district peak IoU 0.47 (recall 0.94); Barak 2025 peak 0.41 (recall 0.81). Barak 12 Jun
+  re-scored with a neighbouring pass's exclusion area (IoU 0.24). Results in results/flood/phase1h/.
 - **Phase 1h new events**: Upper Assam done 19 Dec, 13 passes (`results/flood/phase1h/`): peak 27 Jul flood IoU 0.47, recall 0.91 vs GFM; pre-peak 0.02-0.16. Same pattern as Phase 1e. Barak 21 May 2025 also done on Colab (IoU 0.17). Colab fetch failed once (transient; retries added); all three Cachar events on Kaggle
   (`notebooks/phase1h_new_events_kaggle.ipynb`, 24 passes, two 12 h runs) because Colab credits ran out.
 - **L4 town terrain: building part done 19 Dec** (`paper/flood/analysis/town_terrain.py`, phase1d

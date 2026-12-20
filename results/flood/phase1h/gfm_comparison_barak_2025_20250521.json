@@ -11,6 +11,7 @@
  "valid_km2": 1553.4769973904445,
  "valid_share": 0.3308783307878168,
  "gfm_excluded_share": 0.6494427887415054,
+ "no_exclusion_info_share_of_compared": 0.0,
  "flood": {
   "iou": 0.17218520335919424,
   "f1": 0.2937849801648303,

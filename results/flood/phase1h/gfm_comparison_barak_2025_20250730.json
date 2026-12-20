@@ -1,0 +1,40 @@
+{
+ "items": [
+  "ENSEMBLE_FLOOD_20250730T115706_VV_AS020M_E039N021T3",
+  "ENSEMBLE_FLOOD_20250730T115641_VV_AS020M_E042N021T3",
+  "ENSEMBLE_FLOOD_20250730T115641_VV_AS020M_E039N021T3",
+  "ENSEMBLE_FLOOD_20250730T115616_VV_AS020M_E042N021T3",
+  "ENSEMBLE_FLOOD_20250730T115616_VV_AS020M_E039N021T3"
+ ],
+ "ours": "S1A_IW_GRDH_1SDV_20250730T115641_20250730T115706_060313_077EE2_disaster_map_geo.tif",
+ "valid_km2": 1562.2574386143444,
+ "valid_share": 0.3327484954189152,
+ "gfm_excluded_share": 0.6476375153482986,
+ "no_exclusion_info_share_of_compared": 0.0,
+ "flood": {
+  "iou": 0.019471821316327464,
+  "f1": 0.03819982251434027,
+  "precision_vs_gfm": 0.0200364946888035,
+  "recall_vs_gfm": 0.4086077732482445,
+  "ours_km2": 189.51937993502412,
+  "gfm_km2": 9.29327413256634,
+  "agree_km2": 3.797304049493443,
+  "tp": 38289,
+  "fp": 1872674,
+  "fn": 55417
+ },
+ "all_water": {
+  "iou": 0.3982829469679684,
+  "f1": 0.5696743249735022,
+  "precision_vs_gfm": 0.5509025220178355,
+  "recall_vs_gfm": 0.5897705415500455,
+  "ours_km2": 268.98517469951554,
+  "gfm_km2": 251.258075281125,
+  "agree_km2": 148.18461112737117,
+  "tp": 1494176,
+  "fp": 1218057,
+  "fn": 1039311
+ },
+ "ours_flood_on_gfm_reference_km2": 33.42478483367875,
+ "ours_permanent_on_gfm_flood_km2": 1.0503603433932738
+}
