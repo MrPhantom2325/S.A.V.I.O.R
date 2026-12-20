@@ -1,0 +1,8 @@
+points: 75787 fetched, 66751 pass quality, 28518 dry season, 10069 in the town window; 64 tracks
+built 0-0.05: n  8527  lidar - FABDEM +0.00 m  [+0.00, +0.00]
+built 0.05-0.15: n   680  lidar - FABDEM -0.18 m  [-0.36, -0.01]
+built 0.15-0.3: n   540  lidar - FABDEM -0.12 m  [-0.37, +0.05]
+built 0.3-0.5: n   244  lidar - FABDEM -0.33 m  [-0.67, +0.05]
+built 0.5-1.01: n    78  lidar - FABDEM -0.64 m  [-1.29, +0.21]
+fabdem: implied level median 23.65 m (gauge 20.39), spread 2.8 m, depth MAE at gauge 0.96 m
+lidar_corrected: implied level median 23.34 m (gauge 20.39), spread 2.94 m, depth MAE at gauge 0.96 m

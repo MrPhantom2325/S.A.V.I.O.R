@@ -158,7 +158,12 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   `town_terrain/`). FABDEM keeps part of the buildings (excess vs open ground rises with built fraction
   and height, rho +0.3-0.4, ~0.5-1 m). Correction lowers the 5 ASDMA roads' implied levels from median
   23.65 (spread 2.8 m) to 22.5 (spread 1.9 m) but they stay ~2 m above the gauge, so depth at the gauge
-  is unchanged. Partial fix only. ICESat-2 check still open (SlideRule needs Varun's GitHub device login).
+  is unchanged. Partial fix only.
+  ICESat-2 check done 20 Dec (Varun signed in to SlideRule; icesat_ground.py, phase1d/town_terrain/icesat2/):
+  10,069 dry-season ground points on 64 tracks. FABDEM is above true ground in built cells by only
+  0.1-0.6 m (0.64 m at >50% built, CI [-1.29, +0.21]), not 2-3 m. Correction leaves road levels at 23.3 m
+  and MAE unchanged. Conclusion: terrain is NOT the main cause of the town gap; water level (embankment
+  breach) or point reports are. Town street depth stays unvalidated in the paper.
 - **New events (L2/L5)**: `notebooks/phase1h_new_events.ipynb`, 37 passes on Colab T4 (Upper Assam
   2026 district box, orbits 143/4; Barak 2025, Cachar May 2022 and Cachar June 2022 on the Cachar
   district box, orbits 41/77). Scene footprints checked to cover each box fully. Smoke test on the Mac:

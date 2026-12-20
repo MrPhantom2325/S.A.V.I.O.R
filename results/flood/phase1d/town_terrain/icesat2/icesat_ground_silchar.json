@@ -1,0 +1,138 @@
+{
+ "points_fetched": 75787,
+ "points_quality": 66751,
+ "points_dry_season": 28518,
+ "points_used": 10069,
+ "tracks": 64,
+ "datum_offset_m": -52.03,
+ "bias_by_built_fraction_m": {
+  "0-0.05": {
+   "n": 8527,
+   "lidar_minus_fabdem": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "0.05-0.15": {
+   "n": 680,
+   "lidar_minus_fabdem": -0.18,
+   "ci95": [
+    -0.36,
+    -0.01
+   ]
+  },
+  "0.15-0.3": {
+   "n": 540,
+   "lidar_minus_fabdem": -0.12,
+   "ci95": [
+    -0.37,
+    0.05
+   ]
+  },
+  "0.3-0.5": {
+   "n": 244,
+   "lidar_minus_fabdem": -0.33,
+   "ci95": [
+    -0.67,
+    0.05
+   ]
+  },
+  "0.5-1.01": {
+   "n": 78,
+   "lidar_minus_fabdem": -0.64,
+   "ci95": [
+    -1.29,
+    0.21
+   ]
+  }
+ },
+ "fabdem": {
+  "roads": [
+   {
+    "road": "Public School Road",
+    "asdma_depth_m": 1.5,
+    "ground_m": 22.46,
+    "implied_level_m": 23.96,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Jail Road",
+    "asdma_depth_m": 0.8,
+    "ground_m": 23.66,
+    "implied_level_m": 24.46,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Shiv Colony Road",
+    "asdma_depth_m": 0.5,
+    "ground_m": 21.16,
+    "implied_level_m": 21.66,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Sasan Road",
+    "asdma_depth_m": 1.0,
+    "ground_m": 21.53,
+    "implied_level_m": 22.53,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Radhamadhab Road",
+    "asdma_depth_m": 1.0,
+    "ground_m": 22.65,
+    "implied_level_m": 23.65,
+    "depth_at_gauge_m": 0.0
+   }
+  ],
+  "implied_level_median_m": 23.65,
+  "implied_level_spread_m": 2.8,
+  "implied_level_sd_m": 1.02,
+  "median_minus_gauge_m": 3.26,
+  "depth_mae_at_gauge_m": 0.96
+ },
+ "lidar_corrected": {
+  "roads": [
+   {
+    "road": "Public School Road",
+    "asdma_depth_m": 1.5,
+    "ground_m": 22.21,
+    "implied_level_m": 23.71,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Jail Road",
+    "asdma_depth_m": 0.8,
+    "ground_m": 23.66,
+    "implied_level_m": 24.46,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Shiv Colony Road",
+    "asdma_depth_m": 0.5,
+    "ground_m": 21.02,
+    "implied_level_m": 21.52,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Sasan Road",
+    "asdma_depth_m": 1.0,
+    "ground_m": 21.42,
+    "implied_level_m": 22.42,
+    "depth_at_gauge_m": 0.0
+   },
+   {
+    "road": "Radhamadhab Road",
+    "asdma_depth_m": 1.0,
+    "ground_m": 22.34,
+    "implied_level_m": 23.34,
+    "depth_at_gauge_m": 0.0
+   }
+  ],
+  "implied_level_median_m": 23.34,
+  "implied_level_spread_m": 2.94,
+  "implied_level_sd_m": 1.02,
+  "median_minus_gauge_m": 2.95,
+  "depth_mae_at_gauge_m": 0.96
+ }
+}

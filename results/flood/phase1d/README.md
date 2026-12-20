@@ -574,3 +574,29 @@ FABDEM matches the gauge) and is either FABDEM error at 30 m in a dense town or 
 above the river during the breach. Town street depth remains the weakest part of the depth model;
 the corrected ground (`silchar_town_ground_p25_r400.tif`) is an improvement to offer, not a fix.
 An independent ground check (ICESat-2 lidar over the town) would tell the two apart.
+
+### Town ground from ICESat-2 lidar (`town_terrain/icesat2/`, `icesat_ground.py`)
+SlideRule ATL08 ground segments (40 m, every 20 m; high-confidence land photons; Oct 2018 - Nov 2026) over
+92.70-92.90 E, 24.72-24.90 N: 75,787 fetched, 66,751 pass quality, 28,518 dry season (Nov-Apr),
+**10,069 inside the town window on 64 ground tracks**. Datum offset (lidar - FABDEM over open ground,
+built fraction < 5%) = -52.0 m, i.e. the geoid height; cancelled per point. 95% intervals resample tracks.
+
+| built fraction | points | lidar - FABDEM (m) | 95% interval |
+|---|---|---|---|
+| 5-15% | 680 | -0.18 | [-0.36, -0.01] |
+| 15-30% | 540 | -0.12 | [-0.37, +0.05] |
+| 30-50% | 244 | -0.33 | [-0.67, +0.05] |
+| > 50% | 78 | -0.64 | [-1.29, +0.21] |
+
+Correcting the built cells by these amounts: implied levels on the 5 ASDMA roads median 23.65 -> 23.34 m,
+spread 2.8 -> 2.9 m, depth MAE at the gauge level unchanged (0.96 m).
+
+Reading: FABDEM does sit a little above the true ground in built-up Silchar, rising with building density,
+but by 0.1-0.6 m, not the 2-3 m needed to bring the streets below the river gauge. The building-height
+reference above (excess ~1-1.4 m) overstates it, because the open-ground reference also picks up real
+low ground. **So leftover buildings in the terrain explain only a small part of the 3 m gap.** The rest
+must come from the water level or the reports: in June 2022 Silchar flooded through the Bethukandi
+embankment breach, so water in the town bowl need not match the river gauge, and reported street depths
+are point reports, likely at the lowest spots. Paper: report town street depth as unvalidated, with this
+lidar check as the evidence that the terrain is not the main cause. Limits: few lidar points in the
+densest cells (78), and lidar ground under dense buildings is itself sparse.
