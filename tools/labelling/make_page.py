@@ -1,0 +1,127 @@
+"""Build the one-file labelling page from make_points.py output. Nothing in the page says which map marked a point.
+
+Three people; point i goes to people (1,2), (2,3) or (1,3), so each labels 400 of 600 and every point gets two
+independent labels. Person 1 also gets a 100-point repeat round. Labels stay in the browser and leave as a CSV.
+
+Usage: python make_page.py --dir datasets_used/03_flood_maps/labelling --out flood_labelling.html
+"""
+import argparse
+import base64
+import csv
+import json
+import os
+import random
+
+HTML = r"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flood labelling sheet</title>
+<style>
+:root{color-scheme:light;--ink:#17252b;--mute:#55676e;--line:#d3dcdf;--bg:#f5f8f8;--acc:#0b6572}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:20px 16px 48px}h1{font-size:24px;margin:0 0 8px}h2{font-size:17px;margin:22px 0 6px}
+button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:11px 14px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--acc)}button:focus-visible{outline:3px solid #0b657255;outline-offset:1px}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}button.main{background:var(--acc);color:#fff;border-color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mute{color:var(--mute);font-size:14px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-top:12px}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.pics figure{margin:0}
+.pics canvas{width:100%;display:block;border-radius:4px;background:#ccd}.pics figcaption{font-size:13px;color:var(--mute);margin-top:3px}
+.grp{grid-column:1/-1;font-weight:600;font-size:15px}
+.ans{display:grid;gap:8px;align-content:start}.ans small{display:block;opacity:.8}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;text-align:left;vertical-align:top}
+input{font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px}[hidden]{display:none!important}
+@media(max-width:800px){.work{grid-template-columns:1fr}}
+</style></head><body><main>
+<section id="start">
+<h1>Flood labelling sheet</h1>
+<p>For each point, look at the satellite pictures and say what is at the <b>exact centre of the yellow cross</b> on the flood date. You get 400 points. You can stop at any time and carry on later in the same browser.</p>
+<h2>What the colours mean</h2>
+<table><tr><th>Picture</th><th>Water</th><th>Not water</th></tr>
+<tr><td>Infrared (best for water)</td><td>dark blue to black; muddy water is brighter blue</td><td>green = plants and trees, orange or pink = bare dry soil, dark brown-green = wet soil</td></tr>
+<tr><td>Normal colour</td><td>brown, grey or dark, and smooth</td><td>green fields, pale soil, roofs, roads</td></tr></table>
+<p class="mute">White or pale fluffy patches are clouds, and the soft black patches near them are cloud shadows, not water. The normal colour picture can look odd, so trust the infrared one more.</p>
+<h2>Which answer to pick</h2>
+<table id="help"></table>
+<h2>Three rules</h2>
+<p>Judge only the centre of the cross, not the area around it. Do it alone and don't compare answers with the others until everyone has finished. If you really can't decide after about 20 seconds, pick "Can't tell".</p>
+<h2>Start</h2>
+<div class="row"><label>Your name <input id="name" autocomplete="off"></label></div>
+<p class="mute">Each person must take a different number. Varun takes 1.</p>
+<div class="row" id="who"></div>
+<p class="mute" id="msg" role="alert"></p>
+</section>
+<section id="work" hidden>
+<div class="row"><b id="pos"></b><span class="mute" id="pid"></span><span style="flex:1"></span>
+<button id="next">Next unanswered</button><button id="csv" class="main">Download my answers</button><button id="home">Instructions</button></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="work"><div class="pics" id="pics"></div>
+<div><div class="ans" id="ans"></div>
+<p class="row"><button id="back">Back</button><button id="fwd">Forward</button></p>
+<p class="mute">Keys: 1 to 5 to answer, left and right arrows to move.</p>
+<p><a id="map" target="_blank" rel="noopener">Open this spot in Google Maps satellite</a><br><span class="mute">Shows what is normally there. Its picture is not from the flood date.</span></p></div></div>
+</section>
+<script>
+const PTS=__PTS__,REPEAT=__REPEAT__;
+const OPT=[["flood","Flood water","Open water here on the flood date, but land in the dry season"],
+["wet_veg","Flooded, with plants showing","Water with rice, grass or bushes standing in it"],
+["always","River, lake or pond","Water in the dry season too"],
+["dry","Not water","Dry or damp land, plants, trees, roofs, roads"],
+["unsure","Can't tell","Cloud, shadow, or really unclear"]];
+const $=i=>document.getElementById(i),T=230,G=4;let who=0,list=[],pos=0,L={};
+const key=()=>"floodlabels_v1_"+who;
+$("help").innerHTML=OPT.map((o,i)=>`<tr><td><b>${i+1}. ${o[1]}</b></td><td>${o[2]}</td></tr>`).join("");
+$("ans").innerHTML=OPT.map((o,i)=>`<button data-v="${o[0]}"><b>${i+1}. ${o[1]}</b><small>${o[2]}</small></button>`).join("");
+$("who").innerHTML=[1,2,3].map(n=>`<button class="main" data-w="${n}">I am person ${n}</button>`).join("")+`<button data-w="4">Person 1: repeat round (100 points, one week later)</button>`;
+try{$("name").value=localStorage.floodlabels_name||""}catch(e){}
+document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{
+ if(!$("name").value.trim()){$("msg").textContent="Type your name first.";$("name").focus();return}
+ who=+b.dataset.w;list=who==4?REPEAT.map(i=>PTS[i]):PTS.filter(p=>p.w.includes(who));
+ try{localStorage.floodlabels_name=$("name").value.trim();L=JSON.parse(localStorage[key()]||"{}");$("msg").textContent=""}
+ catch(e){L={};alert("This browser can't save your progress. Use Chrome or Edge, or download your answers before closing.")}
+ $("start").hidden=true;$("work").hidden=false;pos=Math.max(0,list.findIndex(p=>!L[p.id]));show()});
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>pick(b.dataset.v));
+function pick(v){L[list[pos].id]={v,t:new Date().toISOString()};try{localStorage[key()]=JSON.stringify(L)}catch(e){}
+ if(pos<list.length-1)pos++;show();if(done()==list.length&&!pick.told){pick.told=1;alert("All done. Press \"Download my answers\" and send the file to Varun.")}}
+const done=()=>list.filter(p=>L[p.id]).length;
+const CAP=[["Normal colour, 640 m",0,0,0],["Infrared, 640 m",1,0,0],["Infrared, wider view (2.5 km). The box is the 640 m area",2,0,0],["Normal colour, 640 m",0,1,1],["Infrared, 640 m",1,1,1]];
+function show(){const p=list[pos],n=done();$("pos").textContent=`Point ${pos+1} of ${list.length}`;$("pid").textContent=`${p.id}, ${n} answered`;
+ $("fill").style.width=100*n/list.length+"%";
+ $("pics").innerHTML=`<div class="grp">On the flood date (${p.d})</div>`+CAP.map((c,i)=>(i==3?'<div class="grp">Same place in the dry season</div>':"")+`<figure><canvas width="${T}" height="${T}" role="img" aria-label="${c[0]}"></canvas><figcaption>${c[0]}</figcaption></figure>`).join("");
+ const im=new Image(),cs=[...document.querySelectorAll("#pics canvas")];
+ im.onload=()=>cs.forEach((c,i)=>c.getContext("2d").drawImage(im,CAP[i][1]*(T+G),CAP[i][2]*(T+G),T,T,0,0,T,T));im.src="data:image/webp;base64,"+p.i;
+ document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",!!L[p.id]&&L[p.id].v==b.dataset.v));
+ $("map").href=`https://www.google.com/maps/@?api=1&map_action=map&center=${p.y},${p.x}&zoom=17&basemap=satellite`}
+const go=k=>{pos=Math.min(list.length-1,Math.max(0,pos+k));show()};
+$("back").onclick=()=>go(-1);$("fwd").onclick=()=>go(1);$("home").onclick=()=>{$("work").hidden=true;$("start").hidden=false};
+$("next").onclick=()=>{const i=list.findIndex(p=>!L[p.id]);if(i>=0){pos=i;show()}};
+$("csv").onclick=()=>{const nm=$("name").value.trim(),q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+ const t="id,person,name,label,time\n"+list.filter(p=>L[p.id]).map(p=>[p.id,who==4?"1_repeat":who,q(nm),L[p.id].v,L[p.id].t].join(",")).join("\n")+"\n";
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download=`flood_labels_person${who==4?"1_repeat":who}.csv`;a.click()};
+document.addEventListener("keydown",e=>{if($("work").hidden||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key>="1"&&e.key<="5")pick(OPT[e.key-1][0]);else if(e.key=="ArrowLeft")go(-1);else if(e.key=="ArrowRight")go(1)});
+</script></main></body></html>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dir", required=True)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    pts = []
+    for i, r in enumerate(csv.DictReader(open(a.dir + "/points_key.csv"))):
+        f = f"{a.dir}/img/{r['id']}.webp"
+        if not os.path.exists(f):
+            print("no picture, left out:", r["id"])
+            continue
+        pts.append({"id": r["id"], "d": r["s2_date"], "x": r["lon"], "y": r["lat"], "w": [[1, 2], [2, 3], [1, 3]][i % 3],
+                    "i": base64.b64encode(open(f, "rb").read()).decode()})
+    mine = [i for i, p in enumerate(pts) if 1 in p["w"]]
+    rep = random.Random(0).sample(mine, min(100, len(mine)))
+    html = HTML.replace("__PTS__", json.dumps(pts, separators=(",", ":"))).replace("__REPEAT__", json.dumps(rep))
+    open(a.out, "w").write(html)
+    print(len(pts), "points;", [sum(n in p["w"] for p in pts) for n in (1, 2, 3)], "per person;", round(len(html) / 1e6, 1), "MB")
+
+
+if __name__ == "__main__":
+    main()

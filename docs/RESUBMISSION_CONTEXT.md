@@ -147,6 +147,8 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   Flood-edge height in Silchar town (21 Dec, town_water_level.py): the 2 m gap reported on 20 Dec is WITHDRAWN, it is
   a terrain artefact (2.08 m over all cells, smallest at the peak). The map calls the streets around all 5 ASDMA roads
   dry (p ~0.06), so no town level or street depth can come from our radar map; MAE 0.96 = always saying zero.
+- **Labelling sheet: made 21 Dec** (tools/labelling/, results/flood/labels/README.md). 600 points, 3 people x 400,
+  two blind labels per point. Sent to Varun as one HTML file; waiting for the three returned CSVs.
 - **Sentinel-2 referee: done 20 Dec** (results/flood/phase1h/s2_referee/, s2_referee.py). 7 passes with a clear
   optical scene. Our extra water (ours only) is open water 15-40% in small/early floods (over-marking wet
   fields) but 58-80% in the big Barak-valley floods (GFM misses real water). GFM's water is 95-99% real.

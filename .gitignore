@@ -82,3 +82,6 @@ flood-management/data/ne_chips_v1.zip
 # result maps and the maps the analyses read (small, losslessly compressed GeoTIFFs)
 !results/**/
 !results/**/*.tif
+
+# 17 MB labelling page, rebuilt by tools/labelling
+/labelling/
