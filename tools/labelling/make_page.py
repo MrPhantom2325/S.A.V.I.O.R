@@ -3,14 +3,18 @@
 Three people; point i goes to people (1,2), (2,3) or (1,3), so each labels 400 of 600 and every point gets two
 independent labels. Person 1 also gets a 100-point repeat round. Labels stay in the browser and leave as a CSV.
 
-Usage: python make_page.py --dir datasets_used/03_flood_maps/labelling --out flood_labelling.html
+Usage: python make_page.py (needs make_points.py, then make_pictures.py) --dir datasets_used/03_flood_maps/labelling --out flood_labelling.html
 """
 import argparse
 import base64
 import csv
+import io
 import json
 import os
 import random
+from concurrent.futures import ThreadPoolExecutor
+
+from PIL import Image
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,14 +22,19 @@ HTML = r"""<!DOCTYPE html>
 <style>
 :root{color-scheme:light;--ink:#17252b;--mute:#55676e;--line:#d3dcdf;--bg:#f5f8f8;--acc:#0b6572}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:1060px;margin:0 auto;padding:20px 16px 48px}h1{font-size:24px;margin:0 0 8px}h2{font-size:17px;margin:22px 0 6px}
+main{max-width:1500px;margin:0 auto;padding:20px 16px 48px}h1{font-size:24px;margin:0 0 8px}h2{font-size:17px;margin:22px 0 6px}
 button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:11px 14px;cursor:pointer;text-align:left}
 button:hover{border-color:var(--acc)}button:focus-visible{outline:3px solid #0b657255;outline-offset:1px}
 button.on{background:var(--acc);border-color:var(--acc);color:#fff}button.main{background:var(--acc);color:#fff;border-color:var(--acc)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mute{color:var(--mute);font-size:14px}
-.work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-top:12px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;margin-top:12px}
 .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.pics figure{margin:0}
-.pics canvas{width:100%;display:block;border-radius:4px;background:#ccd}.pics figcaption{font-size:13px;color:var(--mute);margin-top:3px}
+.pics canvas,.pics .hr{width:100%;display:block;border-radius:4px;background:#ccd;cursor:zoom-in}
+.hr{position:relative;aspect-ratio:1;overflow:hidden}.hr img{width:100%;height:100%;display:block}
+.hr svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+dialog{border:0;padding:0;background:#111;max-width:none;max-height:none}dialog::backdrop{background:#000b}
+dialog>*{width:min(92vw,92vh)!important;height:min(92vw,92vh)!important;display:block;cursor:zoom-out}
+#start{max-width:900px}.pics figcaption{font-size:13px;color:var(--mute);margin-top:3px}
 .grp{grid-column:1/-1;font-weight:600;font-size:15px}
 .ans{display:grid;gap:8px;align-content:start}.ans small{display:block;opacity:.8}
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc)}
@@ -38,9 +47,10 @@ input{font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px}[h
 <p>For each point, look at the satellite pictures and say what is at the <b>exact centre of the yellow cross</b> on the flood date. You get 400 points. You can stop at any time and carry on later in the same browser.</p>
 <h2>What the colours mean</h2>
 <table><tr><th>Picture</th><th>Water</th><th>Not water</th></tr>
-<tr><td>Infrared (best for water)</td><td>dark blue to black; muddy water is brighter blue</td><td>green = plants and trees, orange or pink = bare dry soil, dark brown-green = wet soil</td></tr>
+<tr><td>Infrared (best for water)</td><td>dark blue to black; muddy water is brighter blue or teal</td><td>green = plants and trees, orange or pink = bare dry soil, dark brown-green = wet soil</td></tr>
 <tr><td>Normal colour</td><td>brown, grey or dark, and smooth</td><td>green fields, pale soil, roofs, roads</td></tr></table>
-<p class="mute">White or pale fluffy patches are clouds, and the soft black patches near them are cloud shadows, not water. The normal colour picture can look odd, so trust the infrared one more.</p>
+<p class="mute">White or pale fluffy patches are clouds, and the soft black patches near them are cloud shadows, not water. The normal colour picture can look odd, so trust the infrared one more. Click any picture to enlarge it.</p>
+<p class="mute">The flood-date pictures come from a satellite with 10 m pixels, so they stay a little soft. The sharp photos (Esri World Imagery) show what the place normally is, such as a field, pond or house. Never use them to decide if it was flooded.</p>
 <h2>Which answer to pick</h2>
 <table id="help"></table>
 <h2>Three rules</h2>
@@ -59,8 +69,9 @@ input{font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px}[h
 <div><div class="ans" id="ans"></div>
 <p class="row"><button id="back">Back</button><button id="fwd">Forward</button></p>
 <p class="mute">Keys: 1 to 5 to answer, left and right arrows to move.</p>
-<p><a id="map" target="_blank" rel="noopener">Open this spot in Google Maps satellite</a><br><span class="mute">Shows what is normally there. Its picture is not from the flood date.</span></p></div></div>
+<p><a id="map" target="_blank" rel="noopener">Open this spot in Google Maps satellite</a><br><span class="mute">Not from the flood date.</span><br><span class="mute">Sharp photos: Esri, Maxar, Earthstar Geographics, and the GIS User Community. Flood-date pictures: Copernicus Sentinel-2.</span></p></div></div>
 </section>
+<dialog id="big"></dialog>
 <script>
 const PTS=__PTS__,REPEAT=__REPEAT__;
 const OPT=[["flood","Flood water","Open water here on the flood date, but land in the dry season"],
@@ -68,7 +79,7 @@ const OPT=[["flood","Flood water","Open water here on the flood date, but land i
 ["always","River, lake or pond","Water in the dry season too"],
 ["dry","Not water","Dry or damp land, plants, trees, roofs, roads"],
 ["unsure","Can't tell","Cloud, shadow, or really unclear"]];
-const $=i=>document.getElementById(i),T=230,G=4;let who=0,list=[],pos=0,L={};
+const $=i=>document.getElementById(i),T=420,G=4;let who=0,list=[],pos=0,L={};
 const key=()=>"floodlabels_v1_"+who;
 $("help").innerHTML=OPT.map((o,i)=>`<tr><td><b>${i+1}. ${o[1]}</b></td><td>${o[2]}</td></tr>`).join("");
 $("ans").innerHTML=OPT.map((o,i)=>`<button data-v="${o[0]}"><b>${i+1}. ${o[1]}</b><small>${o[2]}</small></button>`).join("");
@@ -84,23 +95,36 @@ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>pick(b.dataset.v)
 function pick(v){L[list[pos].id]={v,t:new Date().toISOString()};try{localStorage[key()]=JSON.stringify(L)}catch(e){}
  if(pos<list.length-1)pos++;show();if(done()==list.length&&!pick.told){pick.told=1;alert("All done. Press \"Download my answers\" and send the file to Varun.")}}
 const done=()=>list.filter(p=>L[p.id]).length;
-const CAP=[["Normal colour, 640 m",0,0,0],["Infrared, 640 m",1,0,0],["Infrared, wider view (2.5 km). The box is the 640 m area",2,0,0],["Normal colour, 640 m",0,1,1],["Infrared, 640 m",1,1,1]];
+const CAP=[["Normal colour, 1 km",0,0],["Infrared, 1 km",1,0],["Infrared, wider view (3 km). The box is the 1 km area",2,0],["Normal colour, 1 km",0,1],["Infrared, 1 km",1,1],["Infrared, wider view (3 km)",2,1]];
+const X='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 40v7M50 53v7M40 50h7M53 50h7" stroke="#000" stroke-width="1.4"/><path d="M50 40v7M50 53v7M40 50h7M53 50h7" stroke="#ffe600" stroke-width=".7"/></svg>';
+function hires(p,h,n){const y=+p.y,x=+p.x,a=h/110900,b=h/(111320*Math.cos(y*Math.PI/180));
+ return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${x-b},${y-a},${x+b},${y+a}&bboxSR=4326&imageSR=3857&size=${n},${n}&format=jpg&f=image`}
+const zoom=e=>{const d=$("big"),n=e.cloneNode(true);if(e.tagName=="CANVAS")n.getContext("2d").drawImage(e,0,0);d.replaceChildren(n);d.showModal()};
 function show(){const p=list[pos],n=done();$("pos").textContent=`Point ${pos+1} of ${list.length}`;$("pid").textContent=`${p.id}, ${n} answered`;
  $("fill").style.width=100*n/list.length+"%";
- $("pics").innerHTML=`<div class="grp">On the flood date (${p.d})</div>`+CAP.map((c,i)=>(i==3?'<div class="grp">Same place in the dry season</div>':"")+`<figure><canvas width="${T}" height="${T}" role="img" aria-label="${c[0]}"></canvas><figcaption>${c[0]}</figcaption></figure>`).join("");
+ $("pics").innerHTML=`<div class="grp">On the flood date (${p.d})</div>`+CAP.map((c,i)=>(i==3?'<div class="grp">Same place in the dry season</div>':"")+`<figure><canvas width="${T}" height="${T}" role="img" aria-label="${c[0]}"></canvas><figcaption>${c[0]}</figcaption></figure>`).join("")+
+ `<div class="grp">Sharp photo of the same place on a normal day (not the flood date, needs internet)</div>`+[["1 km",505,800],["400 m",200,560]].map(h=>`<figure><div class="hr"><img alt="High-resolution photo, ${h[0]}" src="${hires(p,h[1],h[2])}" onerror="this.parentNode.nextElementSibling.textContent='Could not load. You can still answer from the pictures above.'">${X}</div><figcaption>Sharp photo, ${h[0]}</figcaption></figure>`).join("");
+ document.querySelectorAll("#pics canvas,#pics .hr").forEach(e=>e.onclick=()=>zoom(e));
  const im=new Image(),cs=[...document.querySelectorAll("#pics canvas")];
  im.onload=()=>cs.forEach((c,i)=>c.getContext("2d").drawImage(im,CAP[i][1]*(T+G),CAP[i][2]*(T+G),T,T,0,0,T,T));im.src="data:image/webp;base64,"+p.i;
  document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",!!L[p.id]&&L[p.id].v==b.dataset.v));
+ const nx=list[pos+1];if(nx)[[505,800],[200,560]].forEach(h=>{new Image().src=hires(nx,h[0],h[1])});
  $("map").href=`https://www.google.com/maps/@?api=1&map_action=map&center=${p.y},${p.x}&zoom=17&basemap=satellite`}
 const go=k=>{pos=Math.min(list.length-1,Math.max(0,pos+k));show()};
-$("back").onclick=()=>go(-1);$("fwd").onclick=()=>go(1);$("home").onclick=()=>{$("work").hidden=true;$("start").hidden=false};
+$("big").onclick=()=>$("big").close();$("back").onclick=()=>go(-1);$("fwd").onclick=()=>go(1);$("home").onclick=()=>{$("work").hidden=true;$("start").hidden=false};
 $("next").onclick=()=>{const i=list.findIndex(p=>!L[p.id]);if(i>=0){pos=i;show()}};
 $("csv").onclick=()=>{const nm=$("name").value.trim(),q=s=>'"'+String(s).replace(/"/g,'""')+'"';
  const t="id,person,name,label,time\n"+list.filter(p=>L[p.id]).map(p=>[p.id,who==4?"1_repeat":who,q(nm),L[p.id].v,L[p.id].t].join(",")).join("\n")+"\n";
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download=`flood_labels_person${who==4?"1_repeat":who}.csv`;a.click()};
-document.addEventListener("keydown",e=>{if($("work").hidden||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key>="1"&&e.key<="5")pick(OPT[e.key-1][0]);else if(e.key=="ArrowLeft")go(-1);else if(e.key=="ArrowRight")go(1)});
+document.addEventListener("keydown",e=>{if($("work").hidden||$("big").open||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key>="1"&&e.key<="5")pick(OPT[e.key-1][0]);else if(e.key=="ArrowLeft")go(-1);else if(e.key=="ArrowRight")go(1)});
 </script></main></body></html>
 """
+
+
+def small(f):
+    b = io.BytesIO()
+    Image.open(f).save(b, "WEBP", quality=45, method=4)
+    return base64.b64encode(b.getvalue()).decode()
 
 
 def main():
@@ -110,12 +134,15 @@ def main():
     a = ap.parse_args()
     pts = []
     for i, r in enumerate(csv.DictReader(open(a.dir + "/points_key.csv"))):
-        f = f"{a.dir}/img/{r['id']}.webp"
+        f = f"{a.dir}/img2/{r['id']}.webp"
         if not os.path.exists(f):
             print("no picture, left out:", r["id"])
             continue
         pts.append({"id": r["id"], "d": r["s2_date"], "x": r["lon"], "y": r["lat"], "w": [[1, 2], [2, 3], [1, 3]][i % 3],
-                    "i": base64.b64encode(open(f, "rb").read()).decode()})
+                    "i": f})
+    with ThreadPoolExecutor(6) as ex:
+        for p, b in zip(pts, ex.map(small, [p["i"] for p in pts])):
+            p["i"] = b
     mine = [i for i, p in enumerate(pts) if 1 in p["w"]]
     rep = random.Random(0).sample(mine, min(100, len(mine)))
     html = HTML.replace("__PTS__", json.dumps(pts, separators=(",", ":"))).replace("__REPEAT__", json.dumps(rep))
