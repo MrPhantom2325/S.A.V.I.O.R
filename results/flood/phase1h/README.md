@@ -212,8 +212,35 @@ added after the first run as a check. IoU / precision / recall against optical w
 - Without radar backscatter (map, terrain and land cover only) the logistic filter still gains on all 7 passes
   (+0.01 to +0.10), including Barak 12 Jun 2025, which has no RTC scene: 0.55 -> 0.65.
 
-**Not adopted yet.** Sentinel-2 calls water under standing plants "dry", so the filter may also remove real flooded paddy.
+**Not adopted; see the next section (it removes flooding where people live).** Sentinel-2 calls water under standing plants "dry", so the filter may also remove real flooded paddy.
 The hand labels have a separate class for that (flooded, plants showing). Rule fixed now, before any label is in:
 adopt the VH cut-off if, over the labelled "ours only" points it would remove, fewer than 20% are flood or flooded with
 plants. Still to do: the 2022-2026 peak passes and the effect on routing. Small floods stay weak in absolute terms
 (IoU 0.22-0.35).
+
+## The VH cut-off on every pass, and why it must not be applied everywhere (`vh_cutoff/`, 21 Dec)
+Fixed at -16.5 dB (`vh_cutoff_passes.py`, `tools/runs/vh_cutoff_passes.sh`; table in `vh_cutoff/summary.txt`).
+- **Against GFM, all 40 passes with an RTC scene** (Barak 31 May and 12 Jun 2025 have none): IoU rises on every one, e.g.
+  Cachar 23 May 2022 0.55 -> 0.68, 28 Jun 2022 0.47 -> 0.57, Upper Assam 27 Jul 2026 0.49 -> 0.58. 87-99% of the flood
+  both maps agree on is kept, 35-82% of our extra flood. GFM is itself made from dark radar pixels, so this is partly
+  built in and is not independent proof.
+- **Against ASDMA same-day counts (independent), it removes the people.** Share of people on flooded ground, population
+  weighted over the circles (`relief/circles_vhcut_*.json`):
+
+| date | official | our map | with the cut-off | mean error per circle, before -> after |
+|---|---|---|---|---|
+| 28 Jun 2022 (big) | 0.39 | 0.35 | 0.05 | 0.19 -> 0.28 |
+| 23 May 2022 | 0.10 | 0.32 | 0.04 | 0.21 -> 0.06 |
+| 2 Jun 2025 | 0.04 | 0.26 | 0.04 | 0.25 -> 0.02 |
+
+  It drops 35-39% of the flood area but about 85% of the people on it, because houses and trees are bright in VH whether
+  or not there is water below. The better totals in the two moderate floods can therefore not be read as a better map.
+- **By land cover (`vh_cutoff_landcover.py`, post hoc).** Share of removed cropland pixels that were optical open water: 1-7%
+  in the five small or early passes, but 51% on 12 Jul 2022 (big flood). Tree and built land: Sentinel-2 cannot see water
+  there either, so the optical score above credits those removals without evidence.
+  Cropland-only rule, IoU against optical water: 0.14 -> 0.18, 0.16 -> 0.21, 0.21 -> 0.24, 0.17 -> 0.19, 0.23 -> 0.27 in
+  the small passes, 0.50 -> 0.48 in the big one.
+
+**Decision:** the blanket cut-off is rejected for anything that counts people or streets, whatever the labels say.
+The only candidate left is the cropland-only rule. The < 20% test above is applied to it with the hand labels, separately
+for small and big floods; if it fails for big floods it is not used there.

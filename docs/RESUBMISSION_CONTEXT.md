@@ -152,6 +152,11 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   0.14-0.23 -> 0.22-0.35, precision about doubles, recall -1 to -10 points); learned models no better. NOT adopted until
   the hand labels show it does not remove flooded paddy (rule: < 20% of removed labelled points flooded). Then
   check peak passes and routing. Also corrected: NDVI in the referee table lacked the S2 offset.
+- **Blanket VH cut-off rejected 21 Dec** (phase1h/vh_cutoff/): agreement with GFM rises on all 40 passes with radar, but it
+  removes ~85% of the people on flooded ground (28 Jun 2022: official 39%, ours 35% -> 5%) as houses and trees are bright.
+  Candidate left: cropland-only rule (small floods IoU +0.02 to +0.05, big flood -0.02; 1-7% vs 51% of removed fields
+  were open water). Labels decide, small and big floods separately. Routing sensitivity (22 pairs) running:
+  tools/runs/vh_cutoff_next_pass.txt -> phase1h/next_pass_vh_filtfilt, next_pass_vh_filtorig.
 - **Labelling sheet: made 21 Dec** (tools/labelling/, results/flood/labels/README.md). 600 points, 3 people x 400,
   two blind labels per point. Sent to Varun as one HTML file per person (v2, sharper pictures); waiting for the three returned CSVs.
 - **Sentinel-2 referee: done 20 Dec** (results/flood/phase1h/s2_referee/, s2_referee.py). 7 passes with a clear
