@@ -263,3 +263,11 @@ Ours still beats shortest and depth-only on both counts when the disputed pixels
 the same as expected-depth routing. In Upper Assam the routers become nearly identical (little flood left on roads).
 The higher levels are not an improvement in routing: the filtered scoring map simply has less flood. Scoring the
 filtered plans on the unfiltered next pass (`next_pass_vh_filtorig/`) gives the cost if those pixels were real flood.
+
+**Second half (22 Dec): plans from the filtered map, scored on the unfiltered next pass** (same 22 pairs, `summary.txt` there),
+i.e. the cost if the removed pixels were real flood. Ours: stuck 9.9 -> 14.5 % (+4.7 [+3.0, +6.6]), reached 79.2 -> 79.2
+(+0.1 [-1.5, +1.7]). Expected depth: stuck +3.7 [+2.2, +5.3]; depth-only: stuck +5.0 [+2.9, +7.3], reached +6.0.
+So planning on the filtered map risks more stuck trips and gains ours nothing in reached trips: **routing keeps the unfiltered map.**
+Ours still beats shortest (+3.5 [+2.0, +5.4] / -4.3 [-6.4, -2.5]) and depth-only (+1.7 [+0.4, +3.0] / -1.4 [-2.5, -0.3]), pooled,
+and ties expected depth (0.0 / -0.1). In Barak alone it does not beat depth-only (-2.1 [-6.2, +2.1] / +1.5 [-2.6, +5.5]).
+Not run: plans from the original map scored on the filtered one (the cost if the pixels were dry).

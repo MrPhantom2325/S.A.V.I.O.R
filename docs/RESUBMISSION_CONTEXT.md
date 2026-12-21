@@ -156,7 +156,8 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   removes ~85% of the people on flooded ground (28 Jun 2022: official 39%, ours 35% -> 5%) as houses and trees are bright.
   Candidate left: cropland-only rule (small floods IoU +0.02 to +0.05, big flood -0.02; 1-7% vs 51% of removed fields
   were open water). Labels decide, small and big floods separately. Routing on filtered maps (22 pairs): ours still beats shortest
-  (+3.1 reached, -3.9 stuck) and depth-only (+2.1, -1.8), ties expected depth. Second half (scored on original maps) running:
+  (+3.1 reached, -3.9 stuck) and depth-only (+2.1, -1.8), ties expected depth. Done 22 Dec: if the removed pixels were real flood,
+  planning without them gets ours stuck 14.5% instead of 9.9%, reached unchanged, so routing keeps the unfiltered map. Jobs:
   tools/runs/vh_cutoff_next_pass.txt -> phase1h/next_pass_vh_filtfilt, next_pass_vh_filtorig.
 - **Labelling sheet: made 21 Dec** (tools/labelling/, results/flood/labels/README.md). 600 points, 3 people x 400,
   two blind labels per point. Sent to Varun as one HTML file per person (v2, sharper pictures); waiting for the three returned CSVs.
