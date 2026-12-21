@@ -244,3 +244,22 @@ Fixed at -16.5 dB (`vh_cutoff_passes.py`, `tools/runs/vh_cutoff_passes.sh`; tabl
 **Decision:** the blanket cut-off is rejected for anything that counts people or streets, whatever the labels say.
 The only candidate left is the cropland-only rule. The < 20% test above is applied to it with the hand labels, separately
 for small and big floods; if it fails for big floods it is not used there.
+
+### Does the routing result depend on those pixels? (`next_pass_vh_filtfilt/`)
+Next-pass routing rerun with the blanket cut-off applied to both the planning map and the scoring map; 22 of the 26 pairs
+(4 Barak pairs need a pass without an RTC scene), same 100 zones, nothing retuned. Pooled reached / stuck %:
+
+| | original maps, same 22 pairs | maps with the cut-off |
+|---|---|---|
+| shortest | 75.7 / 18.8 | 84.7 / 9.8 |
+| depth-only | 71.6 / 10.9 | 85.8 / 7.7 |
+| expected depth | 80.0 / 11.0 | 87.9 / 6.0 |
+| ours (tau 0.2) | 79.2 / 9.9 | 87.8 / 5.9 |
+| ours - shortest | +3.4 [+1.0, +6.0] / -8.9 [-12.1, -6.1] | +3.1 [+1.4, +5.3] / -3.9 [-6.1, -2.1] |
+| ours - depth-only | +7.6 [+4.3, +11.3] / -1.1 [-2.5, +0.3] | +2.1 [+0.9, +3.4] / -1.8 [-3.0, -0.8] |
+| ours - expected | -0.9 [-1.8, -0.1] / -1.1 [-2.0, -0.5] | -0.1 [-0.5, +0.3] / -0.1 [-0.4, +0.3] |
+
+Ours still beats shortest and depth-only on both counts when the disputed pixels are gone, by smaller margins; it is then
+the same as expected-depth routing. In Upper Assam the routers become nearly identical (little flood left on roads).
+The higher levels are not an improvement in routing: the filtered scoring map simply has less flood. Scoring the
+filtered plans on the unfiltered next pass (`next_pass_vh_filtorig/`) gives the cost if those pixels were real flood.

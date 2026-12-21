@@ -1,0 +1,169 @@
+{
+  "key": "sar_barak_2025_ne",
+  "prob": "datasets_used/03_flood_maps/vh_cutoff_prob/S1A_IW_GRDH_1SDV_20250624T115643_20250624T115708_059788_076CCB_vhcut_prob_u8.tif",
+  "perm": "datasets_used/03_flood_maps/phase1h_kaggle/results_flood_phase1h/barak_2025/20250624/S1A_IW_GRDH_1SDV_20250624T115643_20250624T115708_059788_076CCB_disaster_map_geo.tif",
+  "eval_prob": "datasets_used/03_flood_maps/vh_cutoff_prob/S1A_IW_GRDH_1SDV_20250706T115642_20250706T115707_059963_0772DC_vhcut_prob_u8.tif",
+  "urban": null,
+  "dem": "flood-management/data/fabdem/fabdem_N24E092.tif",
+  "starts": null,
+  "targets": null,
+  "urban_level": null,
+  "n_cost": 50,
+  "n_eval": 200,
+  "corr_m": 100.0,
+  "px_m": 9.988746969114842,
+  "dem_sigma_m": 0.0,
+  "dem_corr_m": 500.0,
+  "defaults": {
+    "a": 0.09,
+    "block_cm": 250.0,
+    "lam": 1.0,
+    "tau": 0.1
+  },
+  "n_zones": 30,
+  "mean_prob_wet": 0.9302319742901689,
+  "runs": {
+    "default": {
+      "shortest": {
+        "n_starts": 30,
+        "n_cut_off": 2,
+        "route_km_mean": 9.71626761861784,
+        "wet_km_mean": 2.900336027181702,
+        "wet_km_p95": 6.535636325563491,
+        "deep_km_mean": 0.9459203330264508,
+        "deep_km_p95": 3.11790342219472,
+        "fail_share": 0.26625,
+        "starts_failing_any": 24,
+        "n_disconnected": 2,
+        "n_flood_cut": 0,
+        "common": {
+          "n_starts": 28,
+          "n_cut_off": 0,
+          "route_km_mean": 9.71626761861784,
+          "wet_km_mean": 2.900336027181702,
+          "wet_km_p95": 6.535636325563491,
+          "deep_km_mean": 0.9459203330264508,
+          "deep_km_p95": 3.11790342219472,
+          "fail_share": 0.26625,
+          "starts_failing_any": 24
+        }
+      },
+      "depth_aware": {
+        "n_starts": 30,
+        "n_cut_off": 2,
+        "route_km_mean": 10.722449360659079,
+        "wet_km_mean": 2.6661853022479582,
+        "wet_km_p95": 6.366340602327884,
+        "deep_km_mean": 0.7082524255822545,
+        "deep_km_p95": 1.9215880627393724,
+        "fail_share": 0.24232142857142858,
+        "starts_failing_any": 24,
+        "n_disconnected": 2,
+        "n_flood_cut": 0,
+        "common": {
+          "n_starts": 28,
+          "n_cut_off": 0,
+          "route_km_mean": 10.722449360659079,
+          "wet_km_mean": 2.6661853022479582,
+          "wet_km_p95": 6.366340602327884,
+          "deep_km_mean": 0.7082524255822545,
+          "deep_km_p95": 1.9215880627393724,
+          "fail_share": 0.24232142857142858,
+          "starts_failing_any": 24
+        }
+      },
+      "expected": {
+        "n_starts": 30,
+        "n_cut_off": 2,
+        "route_km_mean": 10.729248723434551,
+        "wet_km_mean": 2.1348603025917496,
+        "wet_km_p95": 5.023897357037664,
+        "deep_km_mean": 0.5475087727437913,
+        "deep_km_p95": 1.713227022409439,
+        "fail_share": 0.17232142857142857,
+        "starts_failing_any": 23,
+        "n_disconnected": 2,
+        "n_flood_cut": 0,
+        "common": {
+          "n_starts": 28,
+          "n_cut_off": 0,
+          "route_km_mean": 10.729248723434551,
+          "wet_km_mean": 2.1348603025917496,
+          "wet_km_p95": 5.023897357037664,
+          "deep_km_mean": 0.5475087727437913,
+          "deep_km_p95": 1.713227022409439,
+          "fail_share": 0.17232142857142857,
+          "starts_failing_any": 23
+        }
+      },
+      "risk_aware": {
+        "n_starts": 30,
+        "n_cut_off": 2,
+        "route_km_mean": 11.134320393289839,
+        "wet_km_mean": 2.1326573373463535,
+        "wet_km_p95": 5.022797797676921,
+        "deep_km_mean": 0.5249933893619052,
+        "deep_km_p95": 1.6917977696597584,
+        "fail_share": 0.16553571428571429,
+        "starts_failing_any": 23,
+        "n_disconnected": 2,
+        "n_flood_cut": 0,
+        "common": {
+          "n_starts": 28,
+          "n_cut_off": 0,
+          "route_km_mean": 11.134320393289839,
+          "wet_km_mean": 2.1326573373463535,
+          "wet_km_p95": 5.022797797676921,
+          "deep_km_mean": 0.5249933893619052,
+          "deep_km_p95": 1.6917977696597584,
+          "fail_share": 0.16553571428571429,
+          "starts_failing_any": 23
+        }
+      }
+    }
+  },
+  "lambda_diagnostics": {
+    "share_edges_uncertain": 0.6589162421682256,
+    "corr_depth_term_vs_lambda_term": 0.7470476484772292,
+    "routes_changed_vs_lam0": {
+      "0.0": 0,
+      "1.0": 2,
+      "10.0": 5,
+      "100.0": 16
+    }
+  },
+  "runinfo": {
+    "args": {
+      "prob": "datasets_used/03_flood_maps/vh_cutoff_prob/S1A_IW_GRDH_1SDV_20250624T115643_20250624T115708_059788_076CCB_vhcut_prob_u8.tif",
+      "key": "sar_barak_2025_ne",
+      "perm": "datasets_used/03_flood_maps/phase1h_kaggle/results_flood_phase1h/barak_2025/20250624/S1A_IW_GRDH_1SDV_20250624T115643_20250624T115708_059788_076CCB_disaster_map_geo.tif",
+      "dem": "flood-management/data/fabdem/fabdem_N24E092.tif",
+      "urban": null,
+      "urban_level": null,
+      "eval_prob": "datasets_used/03_flood_maps/vh_cutoff_prob/S1A_IW_GRDH_1SDV_20250706T115642_20250706T115707_059963_0772DC_vhcut_prob_u8.tif",
+      "starts": null,
+      "targets": null,
+      "n_cost": 50,
+      "n_eval": 200,
+      "corr_m": 100.0,
+      "dem_sigma_m": 0.0,
+      "dem_corr_m": 500.0,
+      "tag": "_20250624_to_20250706",
+      "seed": 0,
+      "no_sweeps": true,
+      "zone_taus": "0.2",
+      "zone_lams": null,
+      "lam_tau": 0.1,
+      "out_dir": "results/flood/phase1h/next_pass_vh_filtfilt"
+    },
+    "git_commit": "fe3b489c196403b63c8831a5116debf61b1299a8",
+    "git_dirty": false,
+    "python": "3.12.12",
+    "platform": "macOS-27.4-arm64-arm-64bit",
+    "torch": "2.15.0",
+    "cuda": null,
+    "cudnn": null,
+    "gpu": null,
+    "utc": "2026-12-21T13:22:02+00:00"
+  }
+}

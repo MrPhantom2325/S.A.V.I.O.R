@@ -1,0 +1,9 @@
+sar_upper_assam_2026_ne: 2963x2963 px @ 10.0 m, 15469 road nodes, 43 zones, 8 safe points
+sampled 50 + 200 flood maps in 601s
+  lambda diagnostics: {'share_edges_uncertain': 0.39111675126903556, 'corr_depth_term_vs_lambda_term': 0.967412108018927, 'routes_changed_vs_lam0': {'0.0': 0, '1.0': 10, '10.0': 14, '100.0': 27}}
+  2 of 43 zones have no dry road to a safe point (disconnected)
+  shortest     cut 2 (flood 0, disconnected 2)  km 8.59  wet>30 0.688 (p95 3.900)  >1m 0.098  fail 0.001
+  depth_aware  cut 2 (flood 0, disconnected 2)  km 8.59  wet>30 0.688 (p95 3.900)  >1m 0.098  fail 0.001
+  expected     cut 2 (flood 0, disconnected 2)  km 8.62  wet>30 0.667 (p95 3.884)  >1m 0.097  fail 0.001
+  risk_aware   cut 2 (flood 0, disconnected 2)  km 8.72  wet>30 0.612 (p95 3.797)  >1m 0.095  fail 0.001
+Wrote results/flood/phase1h/next_pass_vh_filtfilt/uncertain_routing_sar_upper_assam_2026_ne.json and .csv
