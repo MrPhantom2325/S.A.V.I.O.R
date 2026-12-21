@@ -144,8 +144,9 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   (0 in Jun 2022, 3,664 in Jun 2025), so it stays in; the earlier 0.90 is withdrawn. Spearman: May 2022 0.50,
   Barak 2025 0.37, June 2022 district 0.37; pooled within-event 0.40 (p 0.08, n 17). Ours = 1.1x official in
   the big flood, 3-7x in moderate ones. Relief ranking stays unvalidated; do not claim it.
-  Exploratory: flood-edge height inside Silchar town ~21.8 m vs 19.8 m outside (gauge 20.39): fits water
-  ponded behind the breach, not terrain.
+  Flood-edge height in Silchar town (21 Dec, town_water_level.py): the 2 m gap reported on 20 Dec is WITHDRAWN, it is
+  a terrain artefact (2.08 m over all cells, smallest at the peak). The map calls the streets around all 5 ASDMA roads
+  dry (p ~0.06), so no town level or street depth can come from our radar map; MAE 0.96 = always saying zero.
 - **Sentinel-2 referee: done 20 Dec** (results/flood/phase1h/s2_referee/, s2_referee.py). 7 passes with a clear
   optical scene. Our extra water (ours only) is open water 15-40% in small/early floods (over-marking wet
   fields) but 58-80% in the big Barak-valley floods (GFM misses real water). GFM's water is 95-99% real.

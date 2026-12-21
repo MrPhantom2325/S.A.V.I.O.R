@@ -136,6 +136,8 @@ most every time (46-63% of its people on flooded ground vs 0-3% official). The r
 unvalidated; the paper must not claim it.
 
 ### Exploratory: is the water in Silchar town higher than outside? (28 Jun 2022 district map)
+**Withdrawn 21 Dec: the 2 m gap is a terrain artefact, see "Town water level" below.**
+
 Flood-edge cells (wet next to dry) and their FABDEM height: open ground (<5% built) median 19.8 m
 (3,999 cells), built 15-50% 21.8 m (434), dense >=50% 21.3 m (49). The water edge inside town sits ~2 m
 above the edge outside (river gauge 20.39 m), which fits water ponded in the town bowl after the
@@ -169,3 +171,16 @@ Limits: 7 passes; MNDWI misses water under emergent rice and canopy (so "not wat
 on our errors); monsoon scenes are partly cloudy (clear share 0.21-0.99).
 Next: these optical pixels are thousands of free labels. Use them to recalibrate the wet-field
 false alarms (fit on some events, test on the others) and as a second reference next to GFM.
+
+## Town water level from the flood edge: does not work (`town_level/`, `town_water_level.py`, 21 Dec)
+Control for the exploratory check above. Silchar's built land simply stands higher: over ALL cells the
+built-minus-open height gap is 2.08 m. The gap at the flood edge is 1.5-3.4 m on the other passes and
+**smallest at the 28 June peak (1.32 m)**. So the edge heights carry no sign of ponding behind the breach;
+that explanation for the depth gap is untested, not supported.
+
+Street depths on the 5 ASDMA roads: the gauge level and the built-edge level both give 0 m on every road, so
+their error (MAE 0.96 m) is exactly that of always answering "no water". A local level cannot be formed: there
+is no usable flood edge within 1 km of any of the five roads. **The radar map calls the streets around all five
+roads dry (median flood probability 0.06) where ASDMA reported 0.5-1.5 m of water.** Radar does not see the
+water between the buildings here, so no level or depth can be read from our map in the town centre. This is
+the main limitation, ahead of the terrain error (0.1-0.6 m).

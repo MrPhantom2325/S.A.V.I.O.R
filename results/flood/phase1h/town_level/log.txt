@@ -1,0 +1,14 @@
+terrain only: {'built': 21.05, 'open': 18.97, 'gap': 2.08}
+20220604 {'wet_built': 0.095, 'wet_open': 0.355, 'edge_built_n': 190, 'edge_built': 21.78, 'edge_open': 19.05, 'gap': 2.73}
+20220606 {'wet_built': 0.203, 'wet_open': 0.37, 'edge_built_n': 304, 'edge_built': 21.35, 'edge_open': 19.88, 'gap': 1.47}
+20220616 {'wet_built': 0.079, 'wet_open': 0.272, 'edge_built_n': 160, 'edge_built': 21.79, 'edge_open': 18.51, 'gap': 3.28}
+20220618 {'wet_built': 0.18, 'wet_open': 0.476, 'edge_built_n': 343, 'edge_built': 21.45, 'edge_open': 18.86, 'gap': 2.59}
+   {'road': 'Public School Road', 'reported': 1.5, 'ground': 22.21, 'edges_near': 0, 'wet_share_1km': 0.0, 'gauge': 0.0, 'town_edge': 0.0, 'local_edge': None}
+   {'road': 'Jail Road', 'reported': 0.8, 'ground': 23.66, 'edges_near': 0, 'wet_share_1km': 0.0, 'gauge': 0.0, 'town_edge': 0.0, 'local_edge': None}
+   {'road': 'Shiv Colony Road', 'reported': 0.5, 'ground': 21.02, 'edges_near': 0, 'wet_share_1km': 0.0, 'gauge': 0.0, 'town_edge': 0.0, 'local_edge': None}
+   {'road': 'Sasan Road', 'reported': 1.0, 'ground': 21.42, 'edges_near': 0, 'wet_share_1km': 0.0, 'gauge': 0.0, 'town_edge': 0.0, 'local_edge': None}
+   {'road': 'Radhamadhab Road', 'reported': 1.0, 'ground': 22.34, 'edges_near': 0, 'wet_share_1km': 0.0, 'gauge': 0.0, 'town_edge': 0.0, 'local_edge': None}
+20220628 {'wet_built': 0.235, 'wet_open': 0.706, 'edge_built_n': 321, 'edge_built': 20.62, 'edge_open': 19.3, 'gap': 1.32, 'mae': {'gauge': 0.96, 'town_edge': 0.96, 'always_zero': 0.96}}
+20220630 {'wet_built': 0.297, 'wet_open': 0.727, 'edge_built_n': 386, 'edge_built': 21.18, 'edge_open': 19.34, 'gap': 1.84}
+20220712 {'wet_built': 0.227, 'wet_open': 0.563, 'edge_built_n': 305, 'edge_built': 21.36, 'edge_open': 19.6, 'gap': 1.76}
+20220722 {'wet_built': 0.094, 'wet_open': 0.331, 'edge_built_n': 169, 'edge_built': 21.88, 'edge_open': 18.53, 'gap': 3.35}
