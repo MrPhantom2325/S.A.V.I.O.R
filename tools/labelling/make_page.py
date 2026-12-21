@@ -1,9 +1,9 @@
-"""Build the one-file labelling page from make_points.py output. Nothing in the page says which map marked a point.
+"""Build the labelling pages, one file per person (under 20 MB each), from make_points.py output. Nothing in the page says which map marked a point.
 
 Three people; point i goes to people (1,2), (2,3) or (1,3), so each labels 400 of 600 and every point gets two
 independent labels. Person 1 also gets a 100-point repeat round. Labels stay in the browser and leave as a CSV.
 
-Usage: python make_page.py (needs make_points.py, then make_pictures.py) --dir datasets_used/03_flood_maps/labelling --out flood_labelling.html
+Usage: python make_page.py (needs make_points.py, then make_pictures.py) --dir datasets_used/03_flood_maps/labelling --out-dir labelling
 """
 import argparse
 import base64
@@ -57,7 +57,7 @@ input{font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px}[h
 <p>Judge only the centre of the cross, not the area around it. Do it alone and don't compare answers with the others until everyone has finished. If you really can't decide after about 20 seconds, pick "Can't tell".</p>
 <h2>Start</h2>
 <div class="row"><label>Your name <input id="name" autocomplete="off"></label></div>
-<p class="mute">Each person must take a different number. Varun takes 1.</p>
+<p class="mute">This file is for person __ME__ only. The other two people have their own files.</p>
 <div class="row" id="who"></div>
 <p class="mute" id="msg" role="alert"></p>
 </section>
@@ -73,7 +73,7 @@ input{font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px}[h
 </section>
 <dialog id="big"></dialog>
 <script>
-const PTS=__PTS__,REPEAT=__REPEAT__;
+const PTS=__PTS__,REPEAT=__REPEAT__,ME=__ME__;
 const OPT=[["flood","Flood water","Open water here on the flood date, but land in the dry season"],
 ["wet_veg","Flooded, with plants showing","Water with rice, grass or bushes standing in it"],
 ["always","River, lake or pond","Water in the dry season too"],
@@ -83,11 +83,11 @@ const $=i=>document.getElementById(i),T=420,G=4;let who=0,list=[],pos=0,L={};
 const key=()=>"floodlabels_v1_"+who;
 $("help").innerHTML=OPT.map((o,i)=>`<tr><td><b>${i+1}. ${o[1]}</b></td><td>${o[2]}</td></tr>`).join("");
 $("ans").innerHTML=OPT.map((o,i)=>`<button data-v="${o[0]}"><b>${i+1}. ${o[1]}</b><small>${o[2]}</small></button>`).join("");
-$("who").innerHTML=[1,2,3].map(n=>`<button class="main" data-w="${n}">I am person ${n}</button>`).join("")+`<button data-w="4">Person 1: repeat round (100 points, one week later)</button>`;
+$("who").innerHTML=`<button class="main" data-w="${ME}">Start as person ${ME}</button>`+(ME!=1?"":`<button data-w="4">Person 1: repeat round (100 points, one week later)</button>`);
 try{$("name").value=localStorage.floodlabels_name||""}catch(e){}
 document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{
  if(!$("name").value.trim()){$("msg").textContent="Type your name first.";$("name").focus();return}
- who=+b.dataset.w;list=who==4?REPEAT.map(i=>PTS[i]):PTS.filter(p=>p.w.includes(who));
+ who=+b.dataset.w;list=who==4?REPEAT.map(i=>PTS.find(p=>p.id==i)):PTS.filter(p=>p.w.includes(who));
  try{localStorage.floodlabels_name=$("name").value.trim();L=JSON.parse(localStorage[key()]||"{}");$("msg").textContent=""}
  catch(e){L={};alert("This browser can't save your progress. Use Chrome or Edge, or download your answers before closing.")}
  $("start").hidden=true;$("work").hidden=false;pos=Math.max(0,list.findIndex(p=>!L[p.id]));show()});
@@ -106,7 +106,7 @@ function show(){const p=list[pos],n=done();$("pos").textContent=`Point ${pos+1} 
  `<div class="grp">Sharp photo of the same place on a normal day (not the flood date, needs internet)</div>`+[["1 km",505,800],["400 m",200,560]].map(h=>`<figure><div class="hr"><img alt="High-resolution photo, ${h[0]}" src="${hires(p,h[1],h[2])}" onerror="this.parentNode.nextElementSibling.textContent='Could not load. You can still answer from the pictures above.'">${X}</div><figcaption>Sharp photo, ${h[0]}</figcaption></figure>`).join("");
  document.querySelectorAll("#pics canvas,#pics .hr").forEach(e=>e.onclick=()=>zoom(e));
  const im=new Image(),cs=[...document.querySelectorAll("#pics canvas")];
- im.onload=()=>cs.forEach((c,i)=>c.getContext("2d").drawImage(im,CAP[i][1]*(T+G),CAP[i][2]*(T+G),T,T,0,0,T,T));im.src="data:image/webp;base64,"+p.i;
+ im.onload=()=>cs.forEach((c,i)=>c.getContext("2d").drawImage(im,CAP[i][1]*(T+G),CAP[i][2]*(T+G),T,T,0,0,T,T));im.src="data:image/avif;base64,"+p.i;
  document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",!!L[p.id]&&L[p.id].v==b.dataset.v));
  const nx=list[pos+1];if(nx)[[505,800],[200,560]].forEach(h=>{new Image().src=hires(nx,h[0],h[1])});
  $("map").href=`https://www.google.com/maps/@?api=1&map_action=map&center=${p.y},${p.x}&zoom=17&basemap=satellite`}
@@ -123,14 +123,14 @@ document.addEventListener("keydown",e=>{if($("work").hidden||$("big").open||e.re
 
 def small(f):
     b = io.BytesIO()
-    Image.open(f).save(b, "WEBP", quality=45, method=4)
+    Image.open(f).save(b, "AVIF", quality=27, speed=8, max_threads=1)
     return base64.b64encode(b.getvalue()).decode()
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out-dir", required=True)
     a = ap.parse_args()
     pts = []
     for i, r in enumerate(csv.DictReader(open(a.dir + "/points_key.csv"))):
@@ -144,10 +144,14 @@ def main():
         for p, b in zip(pts, ex.map(small, [p["i"] for p in pts])):
             p["i"] = b
     mine = [i for i, p in enumerate(pts) if 1 in p["w"]]
-    rep = random.Random(0).sample(mine, min(100, len(mine)))
-    html = HTML.replace("__PTS__", json.dumps(pts, separators=(",", ":"))).replace("__REPEAT__", json.dumps(rep))
-    open(a.out, "w").write(html)
-    print(len(pts), "points;", [sum(n in p["w"] for p in pts) for n in (1, 2, 3)], "per person;", round(len(html) / 1e6, 1), "MB")
+    rep = [pts[i]["id"] for i in random.Random(0).sample(mine, min(100, len(mine)))]
+    for me in (1, 2, 3):
+        part = [p for p in pts if me in p["w"]]
+        html = (HTML.replace("__PTS__", json.dumps(part, separators=(",", ":"))).replace("__ME__", str(me))
+                .replace("__REPEAT__", json.dumps(rep if me == 1 else [])))
+        out = f"{a.out_dir}/flood_labelling_person{me}.html"
+        open(out, "w").write(html)
+        print(out, len(part), "points,", round(len(html) / 2**20, 1), "MiB")
 
 
 if __name__ == "__main__":
