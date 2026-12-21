@@ -1,0 +1,1307 @@
+{
+ "A|threshold|barak_2025|20250612": {
+  "cut": 0.74,
+  "before_iou_prec_rec": [
+   0.548,
+   0.645,
+   0.785
+  ],
+  "after_iou_prec_rec": [
+   0.554,
+   0.679,
+   0.751
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.22,
+    0.224,
+    0.923
+   ],
+   [
+    0.233,
+    0.239,
+    0.897
+   ]
+  ],
+  "iou_change_ci95": [
+   0.0,
+   0.01
+  ]
+ },
+ "A|logistic|barak_2025|20250612": {
+  "cut": 0.2,
+  "before_iou_prec_rec": [
+   0.548,
+   0.645,
+   0.785
+  ],
+  "after_iou_prec_rec": [
+   0.652,
+   0.855,
+   0.733
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.22,
+    0.224,
+    0.923
+   ],
+   [
+    0.293,
+    0.304,
+    0.886
+   ]
+  ],
+  "iou_change_ci95": [
+   0.087,
+   0.118
+  ]
+ },
+ "A|boosting|barak_2025|20250612": {
+  "cut": 0.26,
+  "before_iou_prec_rec": [
+   0.548,
+   0.645,
+   0.785
+  ],
+  "after_iou_prec_rec": [
+   0.625,
+   0.879,
+   0.684
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.22,
+    0.224,
+    0.923
+   ],
+   [
+    0.294,
+    0.313,
+    0.828
+   ]
+  ],
+  "iou_change_ci95": [
+   0.054,
+   0.096
+  ]
+ },
+ "A|threshold|cachar_jun2022_district|20220712": {
+  "cut": 0.86,
+  "before_iou_prec_rec": [
+   0.496,
+   0.655,
+   0.672
+  ],
+  "after_iou_prec_rec": [
+   0.482,
+   0.694,
+   0.611
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.201,
+    0.208,
+    0.868
+   ],
+   [
+    0.2,
+    0.212,
+    0.784
+   ]
+  ],
+  "iou_change_ci95": [
+   -0.022,
+   -0.008
+  ]
+ },
+ "A|logistic|cachar_jun2022_district|20220712": {
+  "cut": 0.2,
+  "before_iou_prec_rec": [
+   0.496,
+   0.655,
+   0.672
+  ],
+  "after_iou_prec_rec": [
+   0.571,
+   0.84,
+   0.641
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.201,
+    0.208,
+    0.868
+   ],
+   [
+    0.215,
+    0.224,
+    0.836
+   ]
+  ],
+  "iou_change_ci95": [
+   0.06,
+   0.088
+  ]
+ },
+ "A|boosting|cachar_jun2022_district|20220712": {
+  "cut": 0.24,
+  "before_iou_prec_rec": [
+   0.496,
+   0.655,
+   0.672
+  ],
+  "after_iou_prec_rec": [
+   0.555,
+   0.879,
+   0.601
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.201,
+    0.208,
+    0.868
+   ],
+   [
+    0.211,
+    0.225,
+    0.77
+   ]
+  ],
+  "iou_change_ci95": [
+   0.039,
+   0.078
+  ]
+ },
+ "A|threshold|cachar_may2022|20220429": {
+  "cut": 0.8,
+  "before_iou_prec_rec": [
+   0.137,
+   0.211,
+   0.281
+  ],
+  "after_iou_prec_rec": [
+   0.13,
+   0.25,
+   0.213
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.033,
+    0.033,
+    0.769
+   ],
+   [
+    0.044,
+    0.045,
+    0.708
+   ]
+  ],
+  "iou_change_ci95": [
+   -0.017,
+   0.003
+  ]
+ },
+ "A|logistic|cachar_may2022|20220429": {
+  "cut": 0.3,
+  "before_iou_prec_rec": [
+   0.137,
+   0.211,
+   0.281
+  ],
+  "after_iou_prec_rec": [
+   0.16,
+   0.343,
+   0.232
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.033,
+    0.033,
+    0.769
+   ],
+   [
+    0.051,
+    0.052,
+    0.749
+   ]
+  ],
+  "iou_change_ci95": [
+   0.006,
+   0.038
+  ]
+ },
+ "A|boosting|cachar_may2022|20220429": {
+  "cut": 0.3,
+  "before_iou_prec_rec": [
+   0.137,
+   0.211,
+   0.281
+  ],
+  "after_iou_prec_rec": [
+   0.151,
+   0.319,
+   0.223
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.033,
+    0.033,
+    0.769
+   ],
+   [
+    0.048,
+    0.048,
+    0.732
+   ]
+  ],
+  "iou_change_ci95": [
+   -0.004,
+   0.028
+  ]
+ },
+ "A|threshold|upper_assam_2026|20260604": {
+  "cut": 0.54,
+  "before_iou_prec_rec": [
+   0.157,
+   0.18,
+   0.544
+  ],
+  "after_iou_prec_rec": [
+   0.162,
+   0.189,
+   0.534
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.047,
+    0.047,
+    0.904
+   ],
+   [
+    0.05,
+    0.05,
+    0.898
+   ]
+  ],
+  "iou_change_ci95": [
+   0.004,
+   0.007
+  ]
+ },
+ "A|threshold|upper_assam_2026|20260703": {
+  "cut": 0.54,
+  "before_iou_prec_rec": [
+   0.205,
+   0.286,
+   0.42
+  ],
+  "after_iou_prec_rec": [
+   0.207,
+   0.294,
+   0.411
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.064,
+    0.065,
+    0.799
+   ],
+   [
+    0.066,
+    0.067,
+    0.786
+   ]
+  ],
+  "iou_change_ci95": [
+   -0.001,
+   0.004
+  ]
+ },
+ "A|threshold|upper_assam_2026|20260705": {
+  "cut": 0.54,
+  "before_iou_prec_rec": [
+   0.167,
+   0.239,
+   0.358
+  ],
+  "after_iou_prec_rec": [
+   0.169,
+   0.245,
+   0.351
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.088,
+    0.091,
+    0.727
+   ],
+   [
+    0.09,
+    0.094,
+    0.713
+   ]
+  ],
+  "iou_change_ci95": [
+   0.0,
+   0.003
+  ]
+ },
+ "A|threshold|upper_assam_2026|20260810": {
+  "cut": 0.54,
+  "before_iou_prec_rec": [
+   0.228,
+   0.29,
+   0.518
+  ],
+  "after_iou_prec_rec": [
+   0.232,
+   0.298,
+   0.511
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.174,
+    0.175,
+    0.972
+   ],
+   [
+    0.18,
+    0.181,
+    0.968
+   ]
+  ],
+  "iou_change_ci95": [
+   -0.0,
+   0.006
+  ]
+ },
+ "A|logistic|upper_assam_2026|20260604": {
+  "cut": 0.26,
+  "before_iou_prec_rec": [
+   0.157,
+   0.18,
+   0.544
+  ],
+  "after_iou_prec_rec": [
+   0.212,
+   0.282,
+   0.46
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.047,
+    0.047,
+    0.904
+   ],
+   [
+    0.065,
+    0.066,
+    0.759
+   ]
+  ],
+  "iou_change_ci95": [
+   0.038,
+   0.073
+  ]
+ },
+ "A|logistic|upper_assam_2026|20260703": {
+  "cut": 0.26,
+  "before_iou_prec_rec": [
+   0.205,
+   0.286,
+   0.42
+  ],
+  "after_iou_prec_rec": [
+   0.228,
+   0.409,
+   0.34
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.064,
+    0.065,
+    0.799
+   ],
+   [
+    0.077,
+    0.081,
+    0.662
+   ]
+  ],
+  "iou_change_ci95": [
+   -0.008,
+   0.05
+  ]
+ },
+ "A|logistic|upper_assam_2026|20260705": {
+  "cut": 0.26,
+  "before_iou_prec_rec": [
+   0.167,
+   0.239,
+   0.358
+  ],
+  "after_iou_prec_rec": [
+   0.178,
+   0.303,
+   0.302
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.088,
+    0.091,
+    0.727
+   ],
+   [
+    0.111,
+    0.118,
+    0.659
+   ]
+  ],
+  "iou_change_ci95": [
+   -0.001,
+   0.023
+  ]
+ },
+ "A|logistic|upper_assam_2026|20260810": {
+  "cut": 0.26,
+  "before_iou_prec_rec": [
+   0.228,
+   0.29,
+   0.518
+  ],
+  "after_iou_prec_rec": [
+   0.263,
+   0.378,
+   0.465
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.174,
+    0.175,
+    0.972
+   ],
+   [
+    0.212,
+    0.215,
+    0.937
+   ]
+  ],
+  "iou_change_ci95": [
+   0.0,
+   0.067
+  ]
+ },
+ "A|boosting|upper_assam_2026|20260604": {
+  "cut": 0.3,
+  "before_iou_prec_rec": [
+   0.157,
+   0.18,
+   0.544
+  ],
+  "after_iou_prec_rec": [
+   0.222,
+   0.303,
+   0.454
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.047,
+    0.047,
+    0.904
+   ],
+   [
+    0.063,
+    0.065,
+    0.679
+   ]
+  ],
+  "iou_change_ci95": [
+   0.045,
+   0.087
+  ]
+ },
+ "A|boosting|upper_assam_2026|20260703": {
+  "cut": 0.3,
+  "before_iou_prec_rec": [
+   0.205,
+   0.286,
+   0.42
+  ],
+  "after_iou_prec_rec": [
+   0.22,
+   0.437,
+   0.308
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.064,
+    0.065,
+    0.799
+   ],
+   [
+    0.079,
+    0.083,
+    0.58
+   ]
+  ],
+  "iou_change_ci95": [
+   -0.028,
+   0.05
+  ]
+ },
+ "A|boosting|upper_assam_2026|20260705": {
+  "cut": 0.3,
+  "before_iou_prec_rec": [
+   0.167,
+   0.239,
+   0.358
+  ],
+  "after_iou_prec_rec": [
+   0.183,
+   0.325,
+   0.295
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.088,
+    0.091,
+    0.727
+   ],
+   [
+    0.119,
+    0.128,
+    0.623
+   ]
+  ],
+  "iou_change_ci95": [
+   0.002,
+   0.029
+  ]
+ },
+ "A|boosting|upper_assam_2026|20260810": {
+  "cut": 0.3,
+  "before_iou_prec_rec": [
+   0.228,
+   0.29,
+   0.518
+  ],
+  "after_iou_prec_rec": [
+   0.27,
+   0.395,
+   0.459
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.174,
+    0.175,
+    0.972
+   ],
+   [
+    0.219,
+    0.223,
+    0.929
+   ]
+  ],
+  "iou_change_ci95": [
+   0.002,
+   0.082
+  ]
+ },
+ "B|threshold|cachar_jun2022_district|20220712": {
+  "cut": 0.86,
+  "before_iou_prec_rec": [
+   0.496,
+   0.655,
+   0.672
+  ],
+  "after_iou_prec_rec": [
+   0.482,
+   0.694,
+   0.611
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.201,
+    0.208,
+    0.868
+   ],
+   [
+    0.2,
+    0.212,
+    0.784
+   ]
+  ],
+  "iou_change_ci95": [
+   -0.021,
+   -0.008
+  ]
+ },
+ "B|logistic|cachar_jun2022_district|20220712": {
+  "cut": 0.22,
+  "before_iou_prec_rec": [
+   0.496,
+   0.655,
+   0.672
+  ],
+  "after_iou_prec_rec": [
+   0.538,
+   0.939,
+   0.557
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.201,
+    0.208,
+    0.868
+   ],
+   [
+    0.241,
+    0.257,
+    0.785
+   ]
+  ],
+  "iou_change_ci95": [
+   0.029,
+   0.053
+  ]
+ },
+ "B|boosting|cachar_jun2022_district|20220712": {
+  "cut": 0.24,
+  "before_iou_prec_rec": [
+   0.496,
+   0.655,
+   0.672
+  ],
+  "after_iou_prec_rec": [
+   0.542,
+   0.936,
+   0.563
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.201,
+    0.208,
+    0.868
+   ],
+   [
+    0.239,
+    0.256,
+    0.789
+   ]
+  ],
+  "iou_change_ci95": [
+   0.032,
+   0.057
+  ]
+ },
+ "B|vh_only|cachar_jun2022_district|20220712": {
+  "cut": 0.36,
+  "before_iou_prec_rec": [
+   0.496,
+   0.655,
+   0.672
+  ],
+  "after_iou_prec_rec": [
+   0.545,
+   0.902,
+   0.579
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.201,
+    0.208,
+    0.868
+   ],
+   [
+    0.236,
+    0.25,
+    0.808
+   ]
+  ],
+  "iou_change_ci95": [
+   0.037,
+   0.06
+  ]
+ },
+ "B|threshold|cachar_may2022|20220429": {
+  "cut": 0.8,
+  "before_iou_prec_rec": [
+   0.137,
+   0.211,
+   0.281
+  ],
+  "after_iou_prec_rec": [
+   0.13,
+   0.25,
+   0.213
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.033,
+    0.033,
+    0.769
+   ],
+   [
+    0.044,
+    0.045,
+    0.708
+   ]
+  ],
+  "iou_change_ci95": [
+   -0.017,
+   0.002
+  ]
+ },
+ "B|logistic|cachar_may2022|20220429": {
+  "cut": 0.28,
+  "before_iou_prec_rec": [
+   0.137,
+   0.211,
+   0.281
+  ],
+  "after_iou_prec_rec": [
+   0.22,
+   0.578,
+   0.262
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.033,
+    0.033,
+    0.769
+   ],
+   [
+    0.077,
+    0.079,
+    0.768
+   ]
+  ],
+  "iou_change_ci95": [
+   0.052,
+   0.113
+  ]
+ },
+ "B|boosting|cachar_may2022|20220429": {
+  "cut": 0.26,
+  "before_iou_prec_rec": [
+   0.137,
+   0.211,
+   0.281
+  ],
+  "after_iou_prec_rec": [
+   0.214,
+   0.528,
+   0.264
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.033,
+    0.033,
+    0.769
+   ],
+   [
+    0.07,
+    0.072,
+    0.768
+   ]
+  ],
+  "iou_change_ci95": [
+   0.05,
+   0.101
+  ]
+ },
+ "B|vh_only|cachar_may2022|20220429": {
+  "cut": 0.32,
+  "before_iou_prec_rec": [
+   0.137,
+   0.211,
+   0.281
+  ],
+  "after_iou_prec_rec": [
+   0.228,
+   0.589,
+   0.271
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.033,
+    0.033,
+    0.769
+   ],
+   [
+    0.076,
+    0.078,
+    0.764
+   ]
+  ],
+  "iou_change_ci95": [
+   0.057,
+   0.124
+  ]
+ },
+ "B|threshold|upper_assam_2026|20260604": {
+  "cut": 0.42,
+  "before_iou_prec_rec": [
+   0.157,
+   0.18,
+   0.544
+  ],
+  "after_iou_prec_rec": [
+   0.157,
+   0.18,
+   0.544
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.047,
+    0.047,
+    0.904
+   ],
+   [
+    0.047,
+    0.047,
+    0.904
+   ]
+  ],
+  "iou_change_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "B|threshold|upper_assam_2026|20260703": {
+  "cut": 0.42,
+  "before_iou_prec_rec": [
+   0.205,
+   0.286,
+   0.42
+  ],
+  "after_iou_prec_rec": [
+   0.205,
+   0.286,
+   0.42
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.064,
+    0.065,
+    0.799
+   ],
+   [
+    0.064,
+    0.065,
+    0.799
+   ]
+  ],
+  "iou_change_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "B|threshold|upper_assam_2026|20260705": {
+  "cut": 0.42,
+  "before_iou_prec_rec": [
+   0.167,
+   0.239,
+   0.358
+  ],
+  "after_iou_prec_rec": [
+   0.167,
+   0.239,
+   0.358
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.088,
+    0.091,
+    0.727
+   ],
+   [
+    0.088,
+    0.091,
+    0.727
+   ]
+  ],
+  "iou_change_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "B|threshold|upper_assam_2026|20260810": {
+  "cut": 0.42,
+  "before_iou_prec_rec": [
+   0.228,
+   0.29,
+   0.518
+  ],
+  "after_iou_prec_rec": [
+   0.228,
+   0.29,
+   0.518
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.174,
+    0.175,
+    0.972
+   ],
+   [
+    0.174,
+    0.175,
+    0.972
+   ]
+  ],
+  "iou_change_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "B|logistic|upper_assam_2026|20260604": {
+  "cut": 0.28,
+  "before_iou_prec_rec": [
+   0.157,
+   0.18,
+   0.544
+  ],
+  "after_iou_prec_rec": [
+   0.321,
+   0.677,
+   0.38
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.047,
+    0.047,
+    0.904
+   ],
+   [
+    0.15,
+    0.16,
+    0.726
+   ]
+  ],
+  "iou_change_ci95": [
+   0.117,
+   0.208
+  ]
+ },
+ "B|logistic|upper_assam_2026|20260703": {
+  "cut": 0.28,
+  "before_iou_prec_rec": [
+   0.205,
+   0.286,
+   0.42
+  ],
+  "after_iou_prec_rec": [
+   0.281,
+   0.665,
+   0.328
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.064,
+    0.065,
+    0.799
+   ],
+   [
+    0.14,
+    0.147,
+    0.753
+   ]
+  ],
+  "iou_change_ci95": [
+   0.028,
+   0.12
+  ]
+ },
+ "B|logistic|upper_assam_2026|20260705": {
+  "cut": 0.28,
+  "before_iou_prec_rec": [
+   0.167,
+   0.239,
+   0.358
+  ],
+  "after_iou_prec_rec": [
+   0.219,
+   0.507,
+   0.278
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.088,
+    0.091,
+    0.727
+   ],
+   [
+    0.211,
+    0.234,
+    0.678
+   ]
+  ],
+  "iou_change_ci95": [
+   0.028,
+   0.072
+  ]
+ },
+ "B|logistic|upper_assam_2026|20260810": {
+  "cut": 0.28,
+  "before_iou_prec_rec": [
+   0.228,
+   0.29,
+   0.518
+  ],
+  "after_iou_prec_rec": [
+   0.355,
+   0.682,
+   0.426
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.174,
+    0.175,
+    0.972
+   ],
+   [
+    0.372,
+    0.383,
+    0.93
+   ]
+  ],
+  "iou_change_ci95": [
+   0.042,
+   0.191
+  ]
+ },
+ "B|boosting|upper_assam_2026|20260604": {
+  "cut": 0.26,
+  "before_iou_prec_rec": [
+   0.157,
+   0.18,
+   0.544
+  ],
+  "after_iou_prec_rec": [
+   0.332,
+   0.679,
+   0.393
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.047,
+    0.047,
+    0.904
+   ],
+   [
+    0.145,
+    0.153,
+    0.727
+   ]
+  ],
+  "iou_change_ci95": [
+   0.128,
+   0.217
+  ]
+ },
+ "B|boosting|upper_assam_2026|20260703": {
+  "cut": 0.26,
+  "before_iou_prec_rec": [
+   0.205,
+   0.286,
+   0.42
+  ],
+  "after_iou_prec_rec": [
+   0.274,
+   0.605,
+   0.334
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.064,
+    0.065,
+    0.799
+   ],
+   [
+    0.126,
+    0.131,
+    0.75
+   ]
+  ],
+  "iou_change_ci95": [
+   0.03,
+   0.102
+  ]
+ },
+ "B|boosting|upper_assam_2026|20260705": {
+  "cut": 0.26,
+  "before_iou_prec_rec": [
+   0.167,
+   0.239,
+   0.358
+  ],
+  "after_iou_prec_rec": [
+   0.219,
+   0.494,
+   0.283
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.088,
+    0.091,
+    0.727
+   ],
+   [
+    0.194,
+    0.214,
+    0.679
+   ]
+  ],
+  "iou_change_ci95": [
+   0.03,
+   0.074
+  ]
+ },
+ "B|boosting|upper_assam_2026|20260810": {
+  "cut": 0.26,
+  "before_iou_prec_rec": [
+   0.228,
+   0.29,
+   0.518
+  ],
+  "after_iou_prec_rec": [
+   0.345,
+   0.62,
+   0.437
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.174,
+    0.175,
+    0.972
+   ],
+   [
+    0.338,
+    0.347,
+    0.934
+   ]
+  ],
+  "iou_change_ci95": [
+   0.041,
+   0.173
+  ]
+ },
+ "B|vh_only|upper_assam_2026|20260604": {
+  "cut": 0.32,
+  "before_iou_prec_rec": [
+   0.157,
+   0.18,
+   0.544
+  ],
+  "after_iou_prec_rec": [
+   0.324,
+   0.545,
+   0.443
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.047,
+    0.047,
+    0.904
+   ],
+   [
+    0.126,
+    0.13,
+    0.805
+   ]
+  ],
+  "iou_change_ci95": [
+   0.128,
+   0.205
+  ]
+ },
+ "B|vh_only|upper_assam_2026|20260703": {
+  "cut": 0.32,
+  "before_iou_prec_rec": [
+   0.205,
+   0.286,
+   0.42
+  ],
+  "after_iou_prec_rec": [
+   0.279,
+   0.545,
+   0.363
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.064,
+    0.065,
+    0.799
+   ],
+   [
+    0.109,
+    0.113,
+    0.765
+   ]
+  ],
+  "iou_change_ci95": [
+   0.04,
+   0.108
+  ]
+ },
+ "B|vh_only|upper_assam_2026|20260705": {
+  "cut": 0.32,
+  "before_iou_prec_rec": [
+   0.167,
+   0.239,
+   0.358
+  ],
+  "after_iou_prec_rec": [
+   0.219,
+   0.443,
+   0.302
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.088,
+    0.091,
+    0.727
+   ],
+   [
+    0.172,
+    0.186,
+    0.692
+   ]
+  ],
+  "iou_change_ci95": [
+   0.033,
+   0.069
+  ]
+ },
+ "B|vh_only|upper_assam_2026|20260810": {
+  "cut": 0.32,
+  "before_iou_prec_rec": [
+   0.228,
+   0.29,
+   0.518
+  ],
+  "after_iou_prec_rec": [
+   0.352,
+   0.626,
+   0.445
+  ],
+  "vs_gfm_iou_prec_rec": [
+   [
+    0.174,
+    0.175,
+    0.972
+   ],
+   [
+    0.332,
+    0.343,
+    0.917
+   ]
+  ],
+  "iou_change_ci95": [
+   0.049,
+   0.188
+  ]
+ }
+}

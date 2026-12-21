@@ -152,7 +152,7 @@ that are open water in Sentinel-2 (MNDWI > 0), per agreement class; rules fixed 
 | Cachar 29 Apr 2022 (28 Apr) | 0.03 | 0.99 | 0.96 | **0.29** | 0.96 | 0.03 | 0.19 |
 | Upper Assam 4 Jun 2026 (6 Jun) | 0.05 | 0.85 | 0.96 | **0.37** | 0.99 | 0.13 | 0.26 |
 | Upper Assam 3 Jul 2026 (same day) | 0.08 | 0.21 | 0.96 | **0.40** | 0.97 | 0.15 | 0.14 |
-| Upper Assam 5 Jul 2026 (3/6 Jul) | 0.09 | low | 0.80 | **0.15** | 0.95 | 0.18 | 0.25 |
+| Upper Assam 5 Jul 2026 (3/6 Jul) | 0.09 | 0.82 | 0.80 | **0.15** | 0.95 | 0.18 | 0.25 |
 | Upper Assam 10 Aug 2026 (same day) | 0.36 | 0.22 | 0.96 | **0.30** | 0.97 | 0.17 | 0.22 |
 | Barak 12 Jun 2025 (11 Jun) | 0.18 | 0.58 | 0.99 | **0.58** | 0.99 | 0.09 | 0.01 |
 | Cachar 12 Jul 2022 (same day) | 0.23 | 0.73 | 0.99 | **0.80** | 0.96 | 0.40 | -0.13 |
@@ -160,7 +160,7 @@ that are open water in Sentinel-2 (MNDWI > 0), per agreement class; rules fixed 
 Reading:
 - GFM's water is almost always real (GFM-only and both: 95-99% open water). GFM rarely over-marks.
 - **Small / early floods: most of our extra water is not open water** (15-40%, about the background
-  rate in the monsoon scenes, NDVI 0.14-0.26 = wet soil or young paddy). This is over-marking and is
+  rate in the monsoon scenes). This is over-marking and is
   why the IoU is 0.03-0.15 there.
 - **Big floods in the Barak valley: most of our extra water is real** (58-80%, NDVI ~0). GFM misses a
   large share of the flood there, so our lower precision against GFM partly counts true water as error.
@@ -169,6 +169,12 @@ Reading:
   (or seasonal wetland water it does not count). In Apr 2022 only 28%.
 Limits: 7 passes; MNDWI misses water under emergent rice and canopy (so "not water" is an upper bound
 on our errors); monsoon scenes are partly cloudy (clear share 0.21-0.99).
+**Correction 21 Dec:** the NDVI column was computed without removing the Sentinel-2 reflectance offset
+(-1000, processing baseline >= 04.00), which shrinks NDVI. Corrected medians for "ours only": Apr 2022 0.32, Upper
+Assam 0.42 / 0.38 / 0.50 / 0.47, Barak 2025 0.02, Jul 2022 -0.64, against 0.45-0.62 for "neither" (0.35 in Jul 2022).
+So the over-marked ground in small floods carries growing plants (fields, grass), not bare wet soil. The water
+shares are not affected (the sign of a normalised difference does not change).
+
 Next: these optical pixels are thousands of free labels. Use them to recalibrate the wet-field
 false alarms (fit on some events, test on the others) and as a second reference next to GFM.
 
@@ -184,3 +190,30 @@ is no usable flood edge within 1 km of any of the five roads. **The radar map ca
 roads dry (median flood probability 0.06) where ASDMA reported 0.5-1.5 m of water.** Radar does not see the
 water between the buildings here, so no level or depth can be read from our map in the town centre. This is
 the main limitation, ahead of the terrain error (0.1-0.6 m).
+
+## Cutting wet-field false alarms with optical labels, held out by flood (`optical_filter/`, `optical_filter.py`, 21 Dec)
+A filter that may only turn our flood pixels to dry, learned on some floods and tested on a flood it never saw.
+Label: open water in Sentinel-2 (MNDWI and NDWI both > 0). Rules fixed beforehand, except the plain VH cut-off,
+added after the first run as a check. IoU / precision / recall against optical water:
+
+| held-out pass | our map | plain VH cut-off (-16.4 / -17.2 dB) | IoU change, 95% interval | IoU vs GFM |
+|---|---|---|---|---|
+| Cachar 29 Apr 2022 | 0.14 / 0.21 / 0.28 | 0.23 / 0.59 / 0.27 | [+0.06, +0.12] | 0.03 -> 0.08 |
+| Upper Assam 4 Jun 2026 | 0.16 / 0.18 / 0.54 | 0.32 / 0.55 / 0.44 | [+0.13, +0.21] | 0.05 -> 0.13 |
+| Upper Assam 3 Jul 2026 | 0.21 / 0.29 / 0.42 | 0.28 / 0.55 / 0.36 | [+0.04, +0.11] | 0.06 -> 0.11 |
+| Upper Assam 5 Jul 2026 | 0.17 / 0.24 / 0.36 | 0.22 / 0.44 / 0.30 | [+0.03, +0.07] | 0.09 -> 0.17 |
+| Upper Assam 10 Aug 2026 | 0.23 / 0.29 / 0.52 | 0.35 / 0.63 / 0.45 | [+0.05, +0.19] | 0.17 -> 0.33 |
+| Cachar 12 Jul 2022 (big) | 0.50 / 0.66 / 0.67 | 0.55 / 0.90 / 0.58 | [+0.04, +0.06] | 0.20 -> 0.24 |
+
+- **Better on all 6 passes with radar data**: precision about doubles in the small floods, for 1-10 points of recall.
+- **The learned models do no better than the plain cut-off** (logistic 0.22 / 0.32 / 0.28 / 0.22 / 0.36 / 0.54), so
+  the simple rule is the one to use: keep a flood pixel only if its 5-pixel mean VH is below about -16.5 dB.
+- A higher probability threshold does not help (IoU change -0.014 to +0.006): the model is confidently wrong there.
+- Without radar backscatter (map, terrain and land cover only) the logistic filter still gains on all 7 passes
+  (+0.01 to +0.10), including Barak 12 Jun 2025, which has no RTC scene: 0.55 -> 0.65.
+
+**Not adopted yet.** Sentinel-2 calls water under standing plants "dry", so the filter may also remove real flooded paddy.
+The hand labels have a separate class for that (flooded, plants showing). Rule fixed now, before any label is in:
+adopt the VH cut-off if, over the labelled "ours only" points it would remove, fewer than 20% are flood or flooded with
+plants. Still to do: the 2022-2026 peak passes and the effect on routing. Small floods stay weak in absolute terms
+(IoU 0.22-0.35).
