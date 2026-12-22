@@ -286,3 +286,12 @@ kept only if today's VH <= normal - X dB; tree and built land untouched; cells w
   no darker than in other wet years. This is also a reason Copernicus GFM, which uses a reference of this kind, misses
   real water in the big floods (s2_referee: GFM recall low where ours is high).
 - Upper Assam and Assam 2024 not run: a rule that loses on its own training floods is not tested further.
+
+## Next-pass routing, all five floods pooled (`next_pass_all5/summary.txt`, 22 Dec)
+Phase 1d (Silchar 2022, Assam 2024) and phase1h (Cachar May 2022, Barak 2025, Upper Assam 2026) next-pass runs together,
+original maps, 250 cm closure (the realistic 30/60 cm limits are being run in a separate thread): 41 pairs, 139 zones.
+Ours (tau 0.2) minus depth-only, reached / stuck: pooled +5.9 [+3.6, +8.7] / -2.0 [-3.2, -0.8]; per flood
+Silchar 2022 +5.0 / -5.0, Cachar May 2022 +5.5 / -4.0, Barak 2025 +4.7 / -5.1, Upper Assam 2026 +8.7 / +0.6,
+Assam 2024 -0.7 [-4.4, +2.2] / 0.0 (all depth-based routers tie there). Against expected depth: reached -2.0 [-3.1, -1.1],
+stuck -1.8 [-2.7, -1.0]: fewer stuck trips at the price of fewer reached ones, not a clear win.
+Claim to write: better than depth-only pooled and in four of five floods; a tie in Assam 2024.
