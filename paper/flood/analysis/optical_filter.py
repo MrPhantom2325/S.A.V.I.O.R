@@ -148,7 +148,8 @@ def build(a):
     blk = int(round(5000 / (STEP * m_px)))
     out = {k: np.asarray(v)[keep].astype(np.float32) for k, v in f.items()}
     np.savez_compressed(os.path.join(a.out_dir, f"{a.event}__{a.date}.npz"), cls=sub(cls)[keep], agr=agr[keep],
-                        mndwi=mndwi[keep], ndwi=ndwi[keep], ndvi=ndvi[keep], block=(rr // blk) * 1000 + cc // blk, **out)
+                        mndwi=mndwi[keep], ndwi=ndwi[keep], ndvi=ndvi[keep], block=(rr // blk) * 1000 + cc // blk,
+                        rr=rr.astype(np.int32), cc=cc.astype(np.int32), grid=np.array(ssh), **out)  # rr, cc: cell on the 5-pixel grid
     print(a.event, a.date, "samples", int(keep.sum()), "rtc scenes", len(rtc), "s2", len(used), f"lat {lat:.2f}", flush=True)
 
 

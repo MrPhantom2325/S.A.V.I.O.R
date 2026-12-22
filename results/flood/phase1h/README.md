@@ -271,3 +271,18 @@ So planning on the filtered map risks more stuck trips and gains ours nothing in
 Ours still beats shortest (+3.5 [+2.0, +5.4] / -4.3 [-6.4, -2.5]) and depth-only (+1.7 [+0.4, +3.0] / -1.4 [-2.5, -0.3]), pooled,
 and ties expected depth (0.0 / -0.1). In Barak alone it does not beat depth-only (-2.1 [-6.2, +2.1] / +1.5 [-2.6, +5.5]).
 Not run: plans from the original map scored on the filtered one (the cost if the pixels were dry).
+
+## Flood = darker than normal for the place and season: rejected (`normal_vh/`, `normal_vh.py`, 22 Dec)
+Plan item 5 (small floods). Normal = per 50 m cell, median VH of Sentinel-1A passes from other years, same orbit, within
+30 days of the pass's day of year (Cachar/Barak box: 219 dates 2017-2026, 26-42 per pass). Our flood on open land was
+kept only if today's VH <= normal - X dB; tree and built land untouched; cells whose normal is itself water-dark
+(<= -23 dB) untouched (amendment after one code test, recorded in the script). X chosen on the 2022 Cachar optical passes.
+
+- **Fails on the floods it was set on.** Optical IoU, mean of 29 Apr and 12 Jul 2022: no rule 0.32; X = 1, 2, 3, 4, 5 dB:
+  0.26, 0.21, 0.17, 0.14, 0.12. 12 Jul 2022 alone: 0.50 -> 0.38 at X = 1; 29 Apr: 0.14 -> 0.15.
+- On Barak 2025 (not used to set it) X = 1 keeps only 52-91% of the flood GFM also maps.
+- Why: in this valley the same fields flood in most monsoons, so the June-July "normal" already contains flood water
+  (flooded open land on 12 Jul 2022: normal -17.9 dB, today -21.1, dry cropland -15.7). Real flood in a big year is often
+  no darker than in other wet years. This is also a reason Copernicus GFM, which uses a reference of this kind, misses
+  real water in the big floods (s2_referee: GFM recall low where ours is high).
+- Upper Assam and Assam 2024 not run: a rule that loses on its own training floods is not tested further.

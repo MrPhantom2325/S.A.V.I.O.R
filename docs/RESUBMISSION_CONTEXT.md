@@ -152,7 +152,11 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   0.14-0.23 -> 0.22-0.35, precision about doubles, recall -1 to -10 points); learned models no better. NOT adopted until
   the hand labels show it does not remove flooded paddy (rule: < 20% of removed labelled points flooded). Then
   check peak passes and routing. Also corrected: NDVI in the referee table lacked the S2 offset.
-- **Ideas for the five weak results (22 Dec, not started; Varun asked for ideas):** claude.ai doc "Flood paper: how to fix
+- **Item 5 change-from-normal rule: done 22 Dec, negative** (phase1h/normal_vh/). Worse than no rule on its own 2022
+  training passes (optical IoU 0.32 -> 0.26 at best); normal monsoon already contains flood in this valley. Next: item 3
+  (village-level ASDMA). Routing items: the journal-readiness thread runs route-level reliability and 30/60 cm limits
+  (expected depth + margin baseline) on 41 pairs in the cloud; don't duplicate.
+- **Ideas for the five weak results (22 Dec; Varun said start in order):** claude.ai doc "Flood paper: how to fix
   the five weak results". Order: (5) change-from-normal reference: per-pixel June-July median VH of other years, same
   orbit, flag only drops of X dB (fixed on 2022 Cachar); (3) village-level ASDMA test (affected villages vs census
   villages, AUC); (1) risk frontier tau vs block depth, then a next-pass change model; (2) restore 4 Barak pairs from

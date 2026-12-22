@@ -3,7 +3,8 @@
 cd "$(dirname "$0")/../.." || exit 1
 K=datasets_used/03_flood_maps/phase1h_kaggle/results_flood_phase1h
 P=datasets_used/03_flood_maps/phase1h_passes/results_flood_phase1h
-O=datasets_used/03_flood_maps/optical_filter
+O=${OUT:-datasets_used/03_flood_maps/optical_filter}
+mkdir -p "$O"
 while read -r base ev d; do
   [ -f "$O/${ev}__$d.npz" ] && continue
   for try in 1 2 3; do

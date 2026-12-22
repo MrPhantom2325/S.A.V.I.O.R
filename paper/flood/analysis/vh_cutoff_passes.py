@@ -24,12 +24,13 @@ import numpy as np
 CUT, STEP = -16.5, 5
 
 
-def cells(href, bbox, sh, gt, crs):
+def cells(href, bbox, sh, gt, crs, ovr=None):
     """Mean backscatter per output cell; the scene is read in parallel strips (one read at a time is ~5x slower)."""
     import rasterio
     from rasterio.warp import Resampling, reproject, transform_bounds
     from rasterio.windows import Window, from_bounds, transform
-    with rasterio.open(href) as s:
+    kw = {} if ovr is None else {"overview_level": ovr}  # ovr 0 = the 20 m copy inside the scene
+    with rasterio.open(href, **kw) as s:
         w = from_bounds(*transform_bounds("EPSG:4326", s.crs, *bbox), s.transform).round_offsets().round_lengths()
         w = w.intersection(Window(0, 0, s.width, s.height))
         st, scrs = transform(w, s.transform), s.crs
@@ -37,7 +38,7 @@ def cells(href, bbox, sh, gt, crs):
     def strip(r):
         for k in range(3):
             try:
-                with rasterio.open(href) as s:
+                with rasterio.open(href, **kw) as s:
                     return s.read(1, window=Window(w.col_off, r, w.width, min(512, w.row_off + w.height - r)))
             except rasterio.errors.RasterioIOError:
                 if k == 2:
