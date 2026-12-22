@@ -152,6 +152,11 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   0.14-0.23 -> 0.22-0.35, precision about doubles, recall -1 to -10 points); learned models no better. NOT adopted until
   the hand labels show it does not remove flooded paddy (rule: < 20% of removed labelled points flooded). Then
   check peak passes and routing. Also corrected: NDVI in the referee table lacked the S2 offset.
+- **Ideas for the five weak results (22 Dec, not started; Varun asked for ideas):** claude.ai doc "Flood paper: how to fix
+  the five weak results". Order: (5) change-from-normal reference: per-pixel June-July median VH of other years, same
+  orbit, flag only drops of X dB (fixed on 2022 Cachar); (3) village-level ASDMA test (affected villages vs census
+  villages, AUC); (1) risk frontier tau vs block depth, then a next-pass change model; (2) restore 4 Barak pairs from
+  our own GRD + add Silchar 2022 / Assam 2024, claim pooled; (4) one try with S1 coherence (HyP3), else narrow the claim.
 - **Blanket VH cut-off rejected 21 Dec** (phase1h/vh_cutoff/): agreement with GFM rises on all 40 passes with radar, but it
   removes ~85% of the people on flooded ground (28 Jun 2022: official 39%, ours 35% -> 5%) as houses and trees are bright.
   Candidate left: cropland-only rule (small floods IoU +0.02 to +0.05, big flood -0.02; 1-7% vs 51% of removed fields
