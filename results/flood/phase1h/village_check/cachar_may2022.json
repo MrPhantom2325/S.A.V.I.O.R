@@ -1,0 +1,145 @@
+{
+ "n_matched": 36,
+ "villages": [
+  "alambag",
+  "badripar",
+  "barjalenga",
+  "bhubandahar",
+  "burunga",
+  "chandipur",
+  "chotojalenga",
+  "chutrasangan",
+  "craikpark",
+  "dudpatil",
+  "fulertal",
+  "gonirgram",
+  "gossaipur",
+  "indranagar",
+  "islamabad",
+  "jirighat",
+  "kasipur",
+  "lakhipur",
+  "lalpani",
+  "lantugram",
+  "leburbond",
+  "machkhal",
+  "mohankhal",
+  "molong",
+  "nagakhal",
+  "narsingpur",
+  "nizfulbari",
+  "protapipara",
+  "puladahar",
+  "rajnagar",
+  "rakhaltillah",
+  "rammanikpur",
+  "rukhni",
+  "sildubi",
+  "sonabarighat",
+  "srikona"
+ ],
+ "listed_in_may": [
+  false,
+  true,
+  true,
+  false,
+  true,
+  true,
+  false,
+  false,
+  true,
+  true,
+  false,
+  true,
+  true,
+  false,
+  true,
+  true,
+  true,
+  true,
+  false,
+  false,
+  true,
+  false,
+  false,
+  false,
+  false,
+  true,
+  true,
+  true,
+  true,
+  false,
+  false,
+  false,
+  false,
+  true,
+  true,
+  true
+ ],
+ "ours_500m": {
+  "n_listed": 20,
+  "n_later": 16,
+  "auc": 0.656,
+  "ci": [
+   0.47,
+   0.83
+  ],
+  "mean_listed": 0.471,
+  "mean_later": 0.263
+ },
+ "ours_250m": {
+  "n_listed": 20,
+  "n_later": 16,
+  "auc": 0.605,
+  "ci": [
+   0.43,
+   0.78
+  ],
+  "mean_listed": 0.447,
+  "mean_later": 0.273
+ },
+ "ours_1000m": {
+  "n_listed": 20,
+  "n_later": 16,
+  "auc": 0.738,
+  "ci": [
+   0.55,
+   0.9
+  ],
+  "mean_listed": 0.503,
+  "mean_later": 0.26
+ },
+ "copernicus_500m": {
+  "n_listed": 20,
+  "n_later": 15,
+  "auc": 0.657,
+  "ci": [
+   0.48,
+   0.82
+  ],
+  "mean_listed": 0.179,
+  "mean_later": 0.09
+ },
+ "copernicus_250m": {
+  "n_listed": 19,
+  "n_later": 15,
+  "auc": 0.546,
+  "ci": [
+   0.38,
+   0.69
+  ],
+  "mean_listed": 0.132,
+  "mean_later": 0.045
+ },
+ "copernicus_1000m": {
+  "n_listed": 20,
+  "n_later": 16,
+  "auc": 0.7,
+  "ci": [
+   0.52,
+   0.87
+  ],
+  "mean_listed": 0.214,
+  "mean_later": 0.115
+ }
+}

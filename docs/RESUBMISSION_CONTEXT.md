@@ -156,6 +156,9 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   training passes (optical IoU 0.32 -> 0.26 at best); normal monsoon already contains flood in this valley. Next: item 3
   (village-level ASDMA). Routing items: the journal-readiness thread runs route-level reliability and 30/60 cm limits
   (expected depth + margin baseline) on 41 pairs in the cloud; don't duplicate.
+- **Item 3 village-level check: first run 23 Dec, inconclusive** (phase1h/village_check/). Named villages from the
+  Cachar district PDFs (datasets_used/08_ground_truth_asdma/cachar_district_reports), only 36 located with OSM; AUC 0.66
+  [0.47, 0.83] at 500 m. Needs SHRUG census village polygons (Varun must register and download).
 - **Ideas for the five weak results (22 Dec; Varun said start in order):** claude.ai doc "Flood paper: how to fix
   the five weak results". Order: (5) change-from-normal reference: per-pixel June-July median VH of other years, same
   orbit, flag only drops of X dB (fixed on 2022 Cachar); (3) village-level ASDMA test (affected villages vs census

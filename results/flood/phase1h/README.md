@@ -295,3 +295,17 @@ Silchar 2022 +5.0 / -5.0, Cachar May 2022 +5.5 / -4.0, Barak 2025 +4.7 / -5.1, U
 Assam 2024 -0.7 [-4.4, +2.2] / 0.0 (all depth-based routers tie there). Against expected depth: reached -2.0 [-3.1, -1.1],
 stuck -1.8 [-2.7, -1.0]: fewer stuck trips at the price of fewer reached ones, not a clear win.
 Claim to write: better than depth-only pooled and in four of five floods; a tie in Assam 2024.
+
+## Village-level ASDMA check, May 2022 (`village_check/`, `village_check.py`, 23 Dec): inconclusive, too few located villages
+The Cachar district site publishes the affected villages by name (cumulative FRIMS reports; 14-25 May, 18-30 Jun and all
+of 2022: about 460 names once numbered parts are merged). Villages listed in May were compared with villages listed only
+later in 2022, on the flood mapped around them on 23/25 May. Rules were fixed in the script before scoring (500 m main).
+
+- Only 50 names match an OpenStreetMap place inside Cachar, 36 of them unique: 20 listed in May, 16 only later.
+- 500 m: ours AUC 0.66 [0.47, 0.83], land flooded 47% vs 26%; Copernicus 0.66 [0.48, 0.82], 18% vs 9%.
+  250 m: 0.61 / 0.55. 1 km: 0.74 [0.55, 0.90] / 0.70 [0.52, 0.87]. The main radius does not exclude chance, and ours and
+  Copernicus cannot be told apart. Do not quote the 1 km figure alone.
+- Limits: a village is listed for damage to crops, roads or people anywhere in it over 12 days; OSM gives a point, and
+  the matched villages are the bigger, better-known ones.
+- What would settle it: 2011 census village polygons (SHRUG; free, non-commercial, needs a registration), which could
+  place most of the ~460 names. June cannot be tested this way: nearly every village is listed.
