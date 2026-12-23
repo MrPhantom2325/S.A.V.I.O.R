@@ -365,3 +365,20 @@ Each of the first three rows is better in 4 or 5 of 5 floods. The gain is fewer 
 **Must be stated in the paper:** scored on Copernicus maps, the plain SHORTEST route scores best (30 cm: 61.7 vs 42.5 for whole route), because Copernicus
 shows far less water: 17% of shortest routes flooded, against 76% on ours. How much flood-aware routing helps therefore depends on which map
 is right. The Sentinel-2 check says Copernicus misses real water in big floods and ours over-marks in small ones; the hand labels decide.
+
+**Why "ours vs expected depth" is a clear win here and was a tie before: the road limit.** Same router, same uncorrected maps, same 41 pairs, tau fixed at
+the old 0.2, nothing tuned (reached / stuck / score, ours minus expected):
+
+| road limit | reached | stuck | score |
+|---|---|---|---|
+| 250 cm (all earlier runs) | -2.0 [-3.1, -1.1] | -1.8 [-2.7, -1.0] | -0.2 [-1.1, 0.8] |
+| 100 cm | -3.5 | -8.1 | +4.6 [2.6, 6.8] |
+| 60 cm (emergency vehicles) | -3.2 | -11.8 | +8.7 [5.8, 11.7] |
+| 30 cm (cars) | -2.3 | -7.7 | +5.4 [3.6, 7.5] |
+
+The 250 cm row equals the earlier five-flood result exactly; the earlier -0.9 / -1.1 was the same limit on three floods. Tuning tau on the other floods adds
+about 2-3 points at 30 and 60 cm. Calibration plays no part: these are today's uncorrected maps. Likely reason: at 250 cm few roads are near the limit, so
+planners agree; near 30-60 cm the spread of possible depths decides whether a road is open.
+For the paper: main table at 30 and 60 cm (published vehicle limits), tau chosen on the other floods, reached and stuck shown separately beside the
+score; 100 and 250 cm as sensitivity, saying plainly that the gain disappears at 250 cm; the fixed-0.2 row as a check that tuning is not the cause.
+Say also: Assam 2024 goes against us (tuned -1.9 at 30 cm, -16.5 at 60 cm), and the score counts one trip reached the same as one trip stuck.

@@ -43,6 +43,8 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
   (tools/runs/next_pass_route.sh); (3) forecast vs GFM (next_pass_checks.py): running; (4) flood-frequency baseline: next; (5) decide the
   headline after 2, 3 and 4; (6) labels (Varun + 2); (7) score labels; (8) village check: done; town streets in routing: in progress; (9) large
   satellite model baseline (suggested); (10) rerunnable package; (11) write.
+- **Ours vs expected depth:** the earlier "tie" was at the unrealistic 250 cm road limit; at 30 / 60 cm the same router with the same fixed tau 0.2 wins (+5.4 / +8.7).
+  Paper uses 30 and 60 cm as main, 250 cm as sensitivity where the gain vanishes (results/flood/phase1h/README.md, last table).
 - Routing test finished 23 Dec 20:35. Town layers restarted (town_layers.py; log datasets_used/03_flood_maps/town_layers.log). Next: town streets in
   the routing test, on today's map only (no forecast needed now), with p 0.8 and 0.3-1.5 m as fixed.
 - **Papers** Varun downloaded are in `paper/flood/references/` (not in git). Rule (Varun, 23 Dec): always move datasets and similar files from Downloads into the repo.
