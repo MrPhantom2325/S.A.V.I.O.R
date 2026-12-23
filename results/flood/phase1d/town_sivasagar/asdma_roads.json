@@ -1,0 +1,180 @@
+{
+ "source": "ASDMA daily flood report, road table, Sivsagar circle, https://sdrf.assam.gov.in/dfr/download?type=flood",
+ "roads": [
+  {
+   "name": "Phuleswari School Approach",
+   "lon": 94.634333,
+   "lat": 26.987667,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "GNG Road",
+   "lon": 94.637472,
+   "lat": 26.986306,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "Babupatty Dhai Ali",
+   "lon": 94.630167,
+   "lat": 26.986417,
+   "report": "2026-07-25",
+   "osm_same_name": [
+    226015655,
+    1056413043
+   ]
+  },
+  {
+   "name": "East Jamuna Road",
+   "lon": 94.638944,
+   "lat": 26.991833,
+   "report": "2026-07-25",
+   "osm_same_name": [
+    526598543
+   ]
+  },
+  {
+   "name": "Bording Road",
+   "lon": 94.633278,
+   "lat": 26.984,
+   "report": "2026-07-25",
+   "osm_same_name": [
+    1056413016
+   ]
+  },
+  {
+   "name": "ONGC Na Ali",
+   "lon": 94.649444,
+   "lat": 26.984444,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "Lakhmi Nagar 1,2 and 3",
+   "lon": 94.655278,
+   "lat": 26.982639,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "Extension Jamuna Road",
+   "lon": 94.628694,
+   "lat": 26.993444,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "Punjan Road",
+   "lon": 94.629444,
+   "lat": 26.997639,
+   "report": "2026-07-25",
+   "osm_same_name": [
+    990213585
+   ]
+  },
+  {
+   "name": "VIP Road (MI Bora)",
+   "lon": 94.62775,
+   "lat": 26.992917,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "West jamuna road",
+   "lon": 94.629163,
+   "lat": 26.995893,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "Nawjan Ali",
+   "lon": 94.638184,
+   "lat": 26.99821,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "Borpatra Ali",
+   "lon": 94.657044,
+   "lat": 26.985266,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "Julagaon Ali",
+   "lon": 94.63124,
+   "lat": 26.975035,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "BG Road (Steel Bridge to Lakhminagar)",
+   "lon": 94.638295,
+   "lat": 26.989513,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "Temple Road",
+   "lon": 94.632917,
+   "lat": 26.986611,
+   "report": "2026-07-25",
+   "osm_same_name": [
+    1056413005
+   ]
+  },
+  {
+   "name": "Nimaijan Gail colony",
+   "lon": 94.656554,
+   "lat": 26.98501,
+   "report": "2026-07-25",
+   "osm_same_name": []
+  },
+  {
+   "name": "HabiRam bora",
+   "lon": 94.640917,
+   "lat": 26.988139,
+   "report": "2026-07-26",
+   "osm_same_name": []
+  },
+  {
+   "name": "Seuj Nagar",
+   "lon": 94.62625,
+   "lat": 26.992694,
+   "report": "2026-07-26",
+   "osm_same_name": []
+  },
+  {
+   "name": "Bishnu Nagar",
+   "lon": 94.626167,
+   "lat": 26.994028,
+   "report": "2026-07-26",
+   "osm_same_name": []
+  },
+  {
+   "name": "BN Hazarika Road",
+   "lon": 94.632556,
+   "lat": 26.985472,
+   "report": "2026-07-26",
+   "osm_same_name": []
+  },
+  {
+   "name": "Dhai Ali",
+   "lon": 94.635639,
+   "lat": 26.985833,
+   "report": "2026-07-26",
+   "osm_same_name": [
+    226015655,
+    1056413043
+   ]
+  },
+  {
+   "name": "Old Postmortam Road",
+   "lon": 94.644806,
+   "lat": 26.99575,
+   "report": "2026-07-26",
+   "osm_same_name": []
+  }
+ ]
+}
