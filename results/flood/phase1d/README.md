@@ -652,3 +652,30 @@ On this orbit most of the drop happens before the town flooded, so the 6% / 45% 
 partial excuse, not tested: the last "before" scene is 05:17 local time on 19 June, after very heavy rain and hours before the breach water came, so
 streets may already have been waterlogged. It was not in the rule and does not change the verdict. Neither brightness nor coherence is used for towns.
 
+**The repeat above was not a fair test.** ASDMA's reports of 28-30 June say water stood in Silchar "from 18.06.2022"; the last "before" scene is 05:17 local on 19 June. The rule
+still counts as failed, but it cannot show that coherence fires without flooding. A clean control (25 May - 6 June) is ordered; rule in town_coherence_jobs.py, SECOND REPEAT.
+Until it is scored, quote no coherence number.
+
+## Reported closures in Silchar, 28 June 2022 (`town_reported_closures.json`, `town_reported_closures.py`)
+234 town points to the nearest of 13 hospitals. The router plans on our map only; the seven ASDMA-listed roads (5.6 km) are then checked.
+
+| router | routes found, 60 cm | of these, use a listed flooded road | 30 cm: found / use |
+|---|---|---|---|
+| shortest | 234 | 26 (11%) | 234 / 26 (11%) |
+| depth only | 144 | 25 (17%) | 125 / 22 (18%) |
+| expected depth | 145 | 26 (18%) | 124 / 23 (19%) |
+| safety margin | 100 | 23 (23%) | 72 / 17 (24%) |
+| ours | 123 | 23 (19%) | 79 / 21 (27%) |
+
+**No flood-aware router avoids the listed roads: our map does not see that water.** The counts are nearly equal; shares differ because the number of routes found differs.
+Told about the closures, 19 of the 23 (ours, 60 cm) still get a route, for a median 0.12 km more, at most 0.75 km. A wider list with likely spelling
+variants (9.0 km) gives the same counts and 14 of 23 still routed. Limits: one town, one day, incomplete list, the depth of water on these roads is not used, and a
+route that avoids a road it was told about is not evidence of skill.
+
+## Sharp images of the flooded town
+- **Sentinel-2, 27 June 2022, 04:15 UTC, 10 m, free:** town almost cloud-free, brown water visible between houses in the south-west. 22 June, 2 and 7 July: clouded.
+- **FORMOSAT-5, 27 June 2022, 04:30 UTC, 2 m pan-sharpened** (Sentinel Asia, article20220615IN): preview is centred on Silchar and the town is mostly clear. Only the
+  preview is public; full data must be requested from the Taiwan Space Agency (TASA).
+- THEOS-1 25 and 26 June: heavy cloud, not identified as Silchar.
+- **Drone survey of the 2022 Silchar flood by NESAC, ASDMA and DDMA Cachar** ("Flood Management 2022", cachar.assam.gov.in, page 5; page 31 says for a flood map of the
+  town). No public copy found.

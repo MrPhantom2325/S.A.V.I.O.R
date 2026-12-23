@@ -1,0 +1,186 @@
+{
+ "n_starts": 234,
+ "seven_closed_km": 5.61,
+ "seven_30_shortest": {
+  "routed": 234,
+  "use_closed": 26,
+  "share": 0.111,
+  "closed_km": 5.7,
+  "still_routed_when_known": 22,
+  "extra_km_median": 0.12,
+  "extra_km_max": 0.75
+ },
+ "seven_30_depth_only": {
+  "routed": 125,
+  "use_closed": 22,
+  "share": 0.176,
+  "closed_km": 5.1,
+  "still_routed_when_known": 18,
+  "extra_km_median": 0.12,
+  "extra_km_max": 0.75
+ },
+ "seven_30_expected": {
+  "routed": 124,
+  "use_closed": 23,
+  "share": 0.185,
+  "closed_km": 6.4,
+  "still_routed_when_known": 19,
+  "extra_km_median": 0.12,
+  "extra_km_max": 0.75
+ },
+ "seven_30_margin": {
+  "routed": 72,
+  "use_closed": 17,
+  "share": 0.236,
+  "closed_km": 4.6,
+  "still_routed_when_known": 13,
+  "extra_km_median": 0.24,
+  "extra_km_max": 0.75
+ },
+ "seven_30_ours": {
+  "routed": 79,
+  "use_closed": 21,
+  "share": 0.266,
+  "closed_km": 5.8,
+  "still_routed_when_known": 17,
+  "extra_km_median": 0.12,
+  "extra_km_max": 0.75
+ },
+ "seven_60_shortest": {
+  "routed": 234,
+  "use_closed": 26,
+  "share": 0.111,
+  "closed_km": 5.7,
+  "still_routed_when_known": 22,
+  "extra_km_median": 0.12,
+  "extra_km_max": 0.75
+ },
+ "seven_60_depth_only": {
+  "routed": 144,
+  "use_closed": 25,
+  "share": 0.174,
+  "closed_km": 6.0,
+  "still_routed_when_known": 21,
+  "extra_km_median": 0.12,
+  "extra_km_max": 0.75
+ },
+ "seven_60_expected": {
+  "routed": 145,
+  "use_closed": 26,
+  "share": 0.179,
+  "closed_km": 7.3,
+  "still_routed_when_known": 22,
+  "extra_km_median": 0.12,
+  "extra_km_max": 0.75
+ },
+ "seven_60_margin": {
+  "routed": 100,
+  "use_closed": 23,
+  "share": 0.23,
+  "closed_km": 6.4,
+  "still_routed_when_known": 19,
+  "extra_km_median": 0.12,
+  "extra_km_max": 0.75
+ },
+ "seven_60_ours": {
+  "routed": 123,
+  "use_closed": 23,
+  "share": 0.187,
+  "closed_km": 6.4,
+  "still_routed_when_known": 19,
+  "extra_km_median": 0.12,
+  "extra_km_max": 0.75
+ },
+ "wider_closed_km": 8.96,
+ "wider_30_shortest": {
+  "routed": 234,
+  "use_closed": 26,
+  "share": 0.111,
+  "closed_km": 13.7,
+  "still_routed_when_known": 19,
+  "extra_km_median": 0.23,
+  "extra_km_max": 2.99
+ },
+ "wider_30_depth_only": {
+  "routed": 125,
+  "use_closed": 22,
+  "share": 0.176,
+  "closed_km": 10.8,
+  "still_routed_when_known": 13,
+  "extra_km_median": 0.18,
+  "extra_km_max": 1.74
+ },
+ "wider_30_expected": {
+  "routed": 124,
+  "use_closed": 23,
+  "share": 0.185,
+  "closed_km": 12.6,
+  "still_routed_when_known": 14,
+  "extra_km_median": 0.15,
+  "extra_km_max": 1.77
+ },
+ "wider_30_margin": {
+  "routed": 72,
+  "use_closed": 17,
+  "share": 0.236,
+  "closed_km": 6.1,
+  "still_routed_when_known": 11,
+  "extra_km_median": 0.24,
+  "extra_km_max": 1.77
+ },
+ "wider_30_ours": {
+  "routed": 79,
+  "use_closed": 21,
+  "share": 0.266,
+  "closed_km": 11.5,
+  "still_routed_when_known": 12,
+  "extra_km_median": 0.21,
+  "extra_km_max": 1.77
+ },
+ "wider_60_shortest": {
+  "routed": 234,
+  "use_closed": 26,
+  "share": 0.111,
+  "closed_km": 13.7,
+  "still_routed_when_known": 19,
+  "extra_km_median": 0.23,
+  "extra_km_max": 2.99
+ },
+ "wider_60_depth_only": {
+  "routed": 144,
+  "use_closed": 25,
+  "share": 0.174,
+  "closed_km": 15.1,
+  "still_routed_when_known": 16,
+  "extra_km_median": 0.24,
+  "extra_km_max": 1.74
+ },
+ "wider_60_expected": {
+  "routed": 145,
+  "use_closed": 26,
+  "share": 0.179,
+  "closed_km": 16.0,
+  "still_routed_when_known": 19,
+  "extra_km_median": 0.24,
+  "extra_km_max": 3.01
+ },
+ "wider_60_margin": {
+  "routed": 100,
+  "use_closed": 23,
+  "share": 0.23,
+  "closed_km": 12.6,
+  "still_routed_when_known": 14,
+  "extra_km_median": 0.15,
+  "extra_km_max": 1.77
+ },
+ "wider_60_ours": {
+  "routed": 123,
+  "use_closed": 23,
+  "share": 0.187,
+  "closed_km": 12.6,
+  "still_routed_when_known": 14,
+  "extra_km_median": 0.15,
+  "extra_km_max": 1.77
+ },
+ "settings": {}
+}
