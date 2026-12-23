@@ -328,3 +328,40 @@ as the comparison (475): 0.768 vs 0.739 vs 0.601, both differences still above z
   knowing which villages are low. It says which villages were affected; it does not validate depth, people counts or ranking.
 - Limits: one flood, one district; "listed" covers crops, roads or people over 12 days; polygon borders are 0-1 km out.
 - Licence: CC BY-NC-SA 4.0, cite SHRUG (Asher et al. 2021); village rows must be published with SHRUG identifiers.
+
+## Does predicting the next flood map give better routes? No, not by the fixed rule (`next_pass_model/`, 23 Dec)
+41 pairs of passes, 5 floods, 139 zones. Code: next_pass_model.py, next_pass_route.py, next_pass_route_summary.py (rules in the docstring).
+Score = trips reached minus trips stuck, on our own map of the next pass; settings chosen on the other four floods.
+
+**First bar (forecast vs today's map, same router, both limits, >= 2 points, interval above 0, >= 4 of 5 floods): failed by every router.**
+
+| router | 30 cm | 60 cm |
+|---|---|---|
+| depth only | -0.1 [-2.1, 1.8] | +0.2 [-2.0, 2.5] |
+| expected depth | +2.6 [0.1, 5.1], 3 of 5 floods | +1.7 [-1.1, 4.6] |
+| safety margin | -0.6 [-2.0, 0.7] | **+3.8 [1.7, 6.2], passes** |
+| ours (tau) | +0.6 [-0.8, 1.9] | +1.0 [-1.0, 3.1] |
+| whole route | -0.5 [-2.0, 1.0] | +0.6 [-1.2, 2.3] |
+
+**Second bar (full method vs simple methods on today's corrected map): failed.** Beats expected depth (+6.7 [4.4, 9.0]; +15.6 [11.9, 19.7]) but not
+the safety margin (+1.0 [-0.5, 2.5]; +1.7 [-0.4, 4.0]).
+On Copernicus next maps: forecast vs today is not a win at both limits for any router either (ours: +0.7 at 30 cm, +10.0 at 60 cm).
+The forecast MAP is better on our own maps (Brier 0.044 vs 0.063 today, 0.054 corrected), but on GFM its average precision is lower (0.210 vs
+0.228, 0.230) although AUC is higher (0.770 vs 0.722, 0.760). So: a better map of our own next output, mixed against an independent one.
+By gap, the forecast looks best at 4-7 days, but almost all of those pairs are Assam 2024: descriptive only, not a finding.
+
+**What holds, on today's map with no forecast (next_pass_route_fallback.py; checked after the test above, so not pre-registered here):**
+
+| on today's map | 30 cm | 60 cm |
+|---|---|---|
+| ours - depth only | +18.9 [15.3, 22.7] | +15.9 [11.8, 20.2] |
+| ours - expected depth | +7.7 [5.2, 10.3] | +12.1 [8.5, 15.8] |
+| whole route - expected depth | +9.1 [6.5, 11.8] | +13.5 [10.2, 17.0] |
+| whole route - safety margin | +1.3 [0.1, 2.5] | +3.4 [1.5, 5.4] |
+| ours - expected depth, scored on Copernicus | +5.7 [3.8, 7.7] | +3.7 [2.4, 5.1] |
+
+Each of the first three rows is better in 4 or 5 of 5 floods. The gain is fewer trips stuck; slightly fewer are reached (ours vs expected 30 cm: -13.3 stuck,
+-5.6 reached). The simple safety margin does nearly as well as our router.
+**Must be stated in the paper:** scored on Copernicus maps, the plain SHORTEST route scores best (30 cm: 61.7 vs 42.5 for whole route), because Copernicus
+shows far less water: 17% of shortest routes flooded, against 76% on ours. How much flood-aware routing helps therefore depends on which map
+is right. The Sentinel-2 check says Copernicus misses real water in big floods and ours over-marks in small ones; the hand labels decide.

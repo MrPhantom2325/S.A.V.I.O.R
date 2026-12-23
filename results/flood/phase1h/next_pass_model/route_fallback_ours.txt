@@ -1,0 +1,73 @@
+truth ours: 41 pairs, 1211 zone-pairs, 139 zones, floods [np.str_('assam2024'), np.str_('barak_2025'), np.str_('cachar_may2022'), np.str_('silchar2022'), np.str_('upper_assam_2026')]
+== 30 cm
+  today margin - depth_only reach -4.1 stuck -23.1 SCORE +19.0 [+15.4,+22.8] floods -1.3 +24.8 +44.8 +15.3 +15.7  WIN  | new flood [+9.6,+30.9] gap {'1-3d': 14.9, '4-7d': 9.3, '8d+': 25.9}
+  today margin - expected   reach -5.2 stuck -13.1 SCORE +7.8 [+5.3,+10.4] floods -3.5 +7.9 +26.4 +6.5 +6.4  WIN  | new flood [+2.4,+15.9] gap {'1-3d': 5.3, '4-7d': 2.1, '8d+': 12.0}
+  today ours   - depth_only reach -4.5 stuck -23.4 SCORE +18.9 [+15.3,+22.7] floods +0.4 +24.0 +44.0 +16.3 +15.3  WIN  | new flood [+10.2,+30.4] gap {'1-3d': 15.2, '4-7d': 10.6, '8d+': 25.0}
+  today ours   - expected   reach -5.6 stuck -13.3 SCORE +7.7 [+5.2,+10.3] floods -1.9 +7.2 +25.6 +7.5 +5.9  WIN  | new flood [+3.0,+15.6] gap {'1-3d': 5.6, '4-7d': 3.4, '8d+': 11.1}
+  today ours   - margin     reach -0.3 stuck -0.2 SCORE -0.1 [-1.2,+0.9] floods +1.7 -0.7 -0.7 +1.0 -0.4  | new flood [-1.2,+1.3] gap {'1-3d': 0.3, '4-7d': 1.2, '8d+': -0.9}
+  today whole  - depth_only reach -4.4 stuck -24.7 SCORE +20.3 [+16.6,+24.0] floods +3.5 +24.8 +44.8 +16.4 +17.1  WIN  | new flood [+12.1,+31.4] gap {'1-3d': 16.6, '4-7d': 13.4, '8d+': 25.9}
+  today whole  - expected   reach -5.6 stuck -14.7 SCORE +9.1 [+6.5,+11.8] floods +1.3 +8.0 +26.4 +7.5 +7.8  WIN  | new flood [+4.5,+16.6] gap {'1-3d': 7.0, '4-7d': 6.2, '8d+': 12.0}
+  today whole  - margin     reach -0.3 stuck -1.6 SCORE +1.3 [+0.1,+2.5] floods +4.8 +0.0 +0.1 +1.0 +1.4  | new flood [+0.0,+3.3] gap {'1-3d': 1.7, '4-7d': 4.0, '8d+': 0.0}
+  recal margin - depth_only reach -5.8 stuck -28.8 SCORE +22.9 [+18.9,+27.3] floods +2.9 +31.9 +49.6 +24.5 +16.0  WIN  | new flood [+13.2,+37.2] gap {'1-3d': 26.9, '4-7d': 13.2, '8d+': 22.1}
+  recal margin - expected   reach -7.0 stuck -12.7 SCORE +5.7 [+2.9,+8.6] floods -2.1 +4.7 +4.2 +6.1 +8.6  WIN  | new flood [+1.0,+9.3] gap {'1-3d': 5.6, '4-7d': 4.0, '8d+': 6.3}
+  recal ours   - depth_only reach -3.8 stuck -25.9 SCORE +22.1 [+17.8,+26.6] floods +4.6 +32.7 +48.8 +24.5 +13.4  WIN  | new flood [+12.5,+37.3] gap {'1-3d': 26.1, '4-7d': 14.0, '8d+': 20.6}
+  recal ours   - expected   reach -4.9 stuck -9.8 SCORE +4.8 [+2.4,+7.5] floods -0.4 +5.4 +3.5 +6.1 +5.9  WIN  | new flood [+1.5,+7.5] gap {'1-3d': 4.9, '4-7d': 4.9, '8d+': 4.8}
+  recal ours   - margin     reach +2.0 stuck +2.9 SCORE -0.9 [-2.0,+0.2] floods +1.7 +0.7 -0.7 -0.0 -2.6  | new flood [-2.7,+1.2] gap {'1-3d': -0.7, '4-7d': 0.9, '8d+': -1.5}
+  recal whole  - depth_only reach -0.7 stuck -22.7 SCORE +22.0 [+18.0,+26.5] floods +6.2 +32.0 +49.0 +24.4 +13.2  WIN  | new flood [+12.8,+37.0] gap {'1-3d': 28.9, '4-7d': 11.4, '8d+': 18.7}
+  recal whole  - expected   reach -1.9 stuck -6.7 SCORE +4.8 [+2.7,+7.2] floods +1.3 +4.7 +3.6 +6.0 +5.7  WIN  | new flood [+2.2,+7.3] gap {'1-3d': 7.6, '4-7d': 2.3, '8d+': 2.9}
+  recal whole  - margin     reach +5.1 stuck +6.0 SCORE -0.9 [-3.1,+1.0] floods +3.3 +0.0 -0.6 -0.1 -2.8  | new flood [-3.5,+2.0] gap {'1-3d': 2.0, '4-7d': -1.8, '8d+': -3.4}
+  today whole - shortest reach -6.1 stuck -71.5 SCORE +65.4 [+58.2,+72.6] floods +35.0 +81.4 +81.3 +90.5 +53.4  WIN  | new flood [+50.5,+85.1] gap {'1-3d': 63.4, '4-7d': 42.5, '8d+': 74.2}
+== 60 cm
+  today margin - depth_only reach -4.3 stuck -18.3 SCORE +14.0 [+10.0,+18.1] floods -6.3 +23.6 +12.8 +15.8 +14.0  WIN  | new flood [+4.3,+21.2] gap {'1-3d': 7.2, '4-7d': 8.5, '8d+': 22.1}
+  today margin - expected   reach -7.3 stuck -17.4 SCORE +10.1 [+6.7,+13.8] floods -9.5 +24.9 +11.9 +13.7 +6.0  WIN  | new flood [+0.7,+20.8] gap {'1-3d': 5.1, '4-7d': 2.9, '8d+': 17.1}
+  today ours   - depth_only reach -3.7 stuck -19.6 SCORE +15.9 [+11.8,+20.2] floods -13.2 +23.2 +31.6 +17.0 +15.4  WIN  | new flood [+3.7,+25.3] gap {'1-3d': 12.1, '4-7d': 2.9, '8d+': 23.5}
+  today ours   - expected   reach -6.7 stuck -18.7 SCORE +12.1 [+8.5,+15.8] floods -16.5 +24.5 +30.7 +14.9 +7.3  WIN  | new flood [+0.7,+25.0] gap {'1-3d': 10.0, '4-7d': -2.7, '8d+': 18.5}
+  today ours   - margin     reach +0.6 stuck -1.3 SCORE +2.0 [+0.3,+3.7] floods -7.0 -0.4 +18.8 +1.3 +1.3  | new flood [-2.5,+8.7] gap {'1-3d': 4.9, '4-7d': -5.6, '8d+': 1.4}
+  today whole  - depth_only reach -1.1 stuck -18.4 SCORE +17.4 [+13.7,+21.4] floods -4.9 +24.1 +30.4 +17.9 +16.1  WIN  | new flood [+8.0,+25.6] gap {'1-3d': 14.1, '4-7d': 9.3, '8d+': 22.8}
+  today whole  - expected   reach -4.1 stuck -17.6 SCORE +13.5 [+10.2,+17.0] floods -8.1 +25.4 +29.5 +15.9 +8.1  WIN  | new flood [+4.2,+25.4] gap {'1-3d': 12.0, '4-7d': 3.7, '8d+': 17.9}
+  today whole  - margin     reach +3.3 stuck -0.1 SCORE +3.4 [+1.5,+5.4] floods +1.4 +0.5 +17.6 +2.2 +2.1  WIN  | new flood [+0.2,+9.5] gap {'1-3d': 6.9, '4-7d': 0.9, '8d+': 0.8}
+  recal margin - depth_only reach -2.1 stuck -21.4 SCORE +19.2 [+14.7,+24.0] floods -9.8 +28.0 +36.2 +20.8 +17.4  WIN  | new flood [+7.5,+29.7] gap {'1-3d': 24.8, '4-7d': 2.5, '8d+': 19.0}
+  recal margin - expected   reach -7.0 stuck -20.9 SCORE +13.9 [+10.4,+17.9] floods -11.3 +19.9 +37.8 +11.6 +11.8  WIN  | new flood [+3.0,+25.0] gap {'1-3d': 13.1, '4-7d': -3.2, '8d+': 19.8}
+  recal ours   - depth_only reach -2.2 stuck -20.5 SCORE +18.3 [+13.6,+23.2] floods -8.4 +28.5 +30.0 +21.1 +16.2  WIN  | new flood [+7.3,+28.5] gap {'1-3d': 23.5, '4-7d': 4.4, '8d+': 17.6}
+  recal ours   - expected   reach -7.0 stuck -19.9 SCORE +13.0 [+9.7,+16.8] floods -9.9 +20.4 +31.6 +11.9 +10.5  WIN  | new flood [+3.4,+22.9] gap {'1-3d': 11.9, '4-7d': -1.3, '8d+': 18.3}
+  recal ours   - margin     reach -0.0 stuck +0.9 SCORE -0.9 [-2.2,+0.4] floods +1.4 +0.5 -6.3 +0.3 -1.2  | new flood [-3.2,+1.2] gap {'1-3d': -1.2, '4-7d': 1.9, '8d+': -1.5}
+  recal whole  - depth_only reach +1.0 stuck -20.2 SCORE +21.3 [+17.1,+25.5] floods +3.2 +30.6 +37.5 +21.4 +16.8  WIN  | new flood [+12.9,+32.0] gap {'1-3d': 30.0, '4-7d': 16.3, '8d+': 14.4}
+  recal whole  - expected   reach -3.8 stuck -19.7 SCORE +15.9 [+12.4,+19.9] floods +1.8 +22.5 +39.1 +12.3 +11.2  WIN  | new flood [+8.3,+27.2] gap {'1-3d': 18.4, '4-7d': 10.6, '8d+': 15.2}
+  recal whole  - margin     reach +3.2 stuck +1.1 SCORE +2.0 [-0.4,+4.2] floods +13.0 +2.6 +1.3 +0.6 -0.6  | new flood [-1.1,+7.6] gap {'1-3d': 5.3, '4-7d': 13.8, '8d+': -4.6}
+  today whole - shortest reach -2.6 stuck -56.2 SCORE +53.5 [+45.2,+61.9] floods +22.2 +69.0 +61.4 +78.6 +44.1  WIN  | new flood [+38.5,+71.7] gap {'1-3d': 54.0, '4-7d': 34.0, '8d+': 58.9}
+== 100 cm
+  today margin - depth_only reach -7.7 stuck -15.0 SCORE +7.4 [+3.6,+11.2] floods -23.3 +18.2 +16.1 +13.0 +5.8  WIN  | new flood [-5.0,+17.1] gap {'1-3d': 6.3, '4-7d': -7.3, '8d+': 12.8}
+  today margin - expected   reach -12.6 stuck -16.2 SCORE +3.6 [-0.2,+7.7] floods -27.5 +17.0 +18.5 +12.9 -1.9  | new flood [-9.2,+17.5] gap {'1-3d': 5.8, '4-7d': -15.1, '8d+': 7.1}
+  today ours   - depth_only reach -6.7 stuck -19.4 SCORE +12.8 [+9.2,+16.8] floods -6.5 +22.6 +24.0 +14.7 +9.1  WIN  | new flood [+4.2,+22.6] gap {'1-3d': 10.2, '4-7d': 3.2, '8d+': 18.1}
+  today ours   - expected   reach -11.6 stuck -20.6 SCORE +9.0 [+5.2,+13.1] floods -10.6 +21.4 +26.4 +14.6 +1.4  WIN  | new flood [-0.4,+22.6] gap {'1-3d': 9.7, '4-7d': -4.6, '8d+': 12.4}
+  today ours   - margin     reach +1.0 stuck -4.4 SCORE +5.4 [+3.5,+7.4] floods +16.9 +4.5 +7.9 +1.7 +3.3  WIN  | new flood [+2.6,+11.5] gap {'1-3d': 3.9, '4-7d': 10.5, '8d+': 5.3}
+  today whole  - depth_only reach -2.8 stuck -16.5 SCORE +13.7 [+10.2,+17.6] floods -0.5 +21.7 +14.1 +14.9 +12.8  WIN  | new flood [+6.3,+20.4] gap {'1-3d': 9.6, '4-7d': 12.0, '8d+': 18.1}
+  today whole  - expected   reach -7.7 stuck -17.6 SCORE +9.9 [+6.2,+13.8] floods -4.7 +20.5 +16.4 +14.9 +5.0  WIN  | new flood [+2.6,+19.8] gap {'1-3d': 9.1, '4-7d': 4.2, '8d+': 12.4}
+  today whole  - margin     reach +4.9 stuck -1.4 SCORE +6.3 [+4.1,+8.7] floods +22.8 +3.6 -2.0 +1.9 +7.0  WIN  | new flood [+0.9,+13.1] gap {'1-3d': 3.3, '4-7d': 19.3, '8d+': 5.3}
+  recal margin - depth_only reach -4.3 stuck -19.6 SCORE +15.3 [+10.6,+19.9] floods -17.6 +26.8 +20.9 +15.5 +16.3  WIN  | new flood [+1.0,+24.2] gap {'1-3d': 22.7, '4-7d': -5.7, '8d+': 14.5}
+  recal margin - expected   reach -11.1 stuck -27.5 SCORE +16.5 [+11.1,+22.0] floods -19.6 +28.2 +22.4 +21.5 +16.7  WIN  | new flood [+1.1,+26.6] gap {'1-3d': 19.9, '4-7d': -12.6, '8d+': 21.9}
+  recal ours   - depth_only reach -1.7 stuck -17.8 SCORE +16.1 [+11.5,+20.6] floods -10.1 +28.3 +20.8 +17.3 +15.0  WIN  | new flood [+4.7,+25.3] gap {'1-3d': 22.8, '4-7d': -0.2, '8d+': 14.6}
+  recal ours   - expected   reach -8.5 stuck -25.7 SCORE +17.3 [+12.1,+22.6] floods -12.1 +29.7 +22.3 +23.4 +15.4  WIN  | new flood [+4.7,+27.6] gap {'1-3d': 20.1, '4-7d': -7.0, '8d+': 21.9}
+  recal ours   - margin     reach +2.6 stuck +1.8 SCORE +0.8 [-0.2,+2.0] floods +7.5 +1.4 -0.1 +1.9 -1.3  | new flood [-1.1,+4.7] gap {'1-3d': 0.2, '4-7d': 5.6, '8d+': 0.0}
+  recal whole  - depth_only reach +0.3 stuck -16.8 SCORE +17.1 [+12.0,+22.2] floods -0.9 +27.3 +19.5 +18.2 +15.5  WIN  | new flood [+7.8,+25.4] gap {'1-3d': 24.9, '4-7d': 8.1, '8d+': 12.3}
+  recal whole  - expected   reach -6.5 stuck -24.7 SCORE +18.3 [+13.2,+23.4] floods -2.9 +28.8 +21.1 +24.2 +15.9  WIN  | new flood [+8.7,+27.7] gap {'1-3d': 22.2, '4-7d': 1.2, '8d+': 19.7}
+  recal whole  - margin     reach +4.6 stuck +2.8 SCORE +1.8 [-0.5,+3.8] floods +16.7 +0.5 -1.4 +2.7 -0.9  | new flood [-1.5,+8.9] gap {'1-3d': 2.2, '4-7d': 13.8, '8d+': -2.2}
+  today whole - shortest reach -4.5 stuck -44.0 SCORE +39.5 [+30.6,+48.2] floods +19.6 +54.2 +33.8 +59.4 +32.7  WIN  | new flood [+26.5,+55.1] gap {'1-3d': 37.5, '4-7d': 28.0, '8d+': 44.9}
+== 250 cm
+  today margin - depth_only reach +6.9 stuck -1.0 SCORE +7.9 [+5.6,+10.5] floods +0.7 +10.3 +9.5 +8.3 +8.1  WIN  | new flood [+4.3,+11.0] gap {'1-3d': 9.7, '4-7d': 2.5, '8d+': 7.9}
+  today margin - expected   reach -1.0 stuck -0.8 SCORE -0.2 [-0.7,+0.4] floods +0.0 -0.1 +0.4 -1.0 -0.2  | new flood [-0.9,+0.5] gap {'1-3d': -0.1, '4-7d': 0.0, '8d+': -0.3}
+  today ours   - depth_only reach +8.2 stuck -0.7 SCORE +8.9 [+6.3,+11.6] floods +0.7 +11.3 +10.0 +13.6 +8.0  WIN  | new flood [+5.0,+12.9] gap {'1-3d': 11.8, '4-7d': 2.5, '8d+': 8.0}
+  today ours   - expected   reach +0.2 stuck -0.5 SCORE +0.7 [+0.0,+1.6] floods +0.0 +0.9 +0.9 +4.3 -0.2  | new flood [-0.2,+2.7] gap {'1-3d': 2.0, '4-7d': 0.0, '8d+': -0.2}
+  today ours   - margin     reach +1.2 stuck +0.3 SCORE +0.9 [+0.1,+1.8] floods +0.0 +1.0 +0.4 +5.3 -0.0  | new flood [-0.1,+3.2] gap {'1-3d': 2.1, '4-7d': 0.0, '8d+': 0.1}
+  today whole  - depth_only reach +7.6 stuck -1.6 SCORE +9.2 [+6.1,+12.3] floods +1.7 +12.7 +7.8 +6.7 +10.4  WIN  | new flood [+3.9,+12.7] gap {'1-3d': 10.2, '4-7d': 3.3, '8d+': 10.0}
+  today whole  - expected   reach -0.3 stuck -1.4 SCORE +1.1 [-0.7,+2.8] floods +0.9 +2.3 -1.3 -2.6 +2.1  | new flood [-2.2,+3.0] gap {'1-3d': 0.4, '4-7d': 0.8, '8d+': 1.8}
+  today whole  - margin     reach +0.7 stuck -0.6 SCORE +1.2 [-0.5,+3.0] floods +0.9 +2.4 -1.7 -1.6 +2.3  | new flood [-1.9,+3.2] gap {'1-3d': 0.5, '4-7d': 0.8, '8d+': 2.1}
+  recal margin - depth_only reach +4.8 stuck -3.1 SCORE +7.9 [+4.6,+11.4] floods -5.0 +15.8 +13.8 +8.0 +5.6  WIN  | new flood [+1.8,+14.9] gap {'1-3d': 8.8, '4-7d': -2.3, '8d+': 10.1}
+  recal margin - expected   reach -2.0 stuck -4.6 SCORE +2.6 [+0.3,+4.9] floods -7.0 +8.8 +4.4 +7.0 +0.0  | new flood [-1.9,+8.4] gap {'1-3d': 2.0, '4-7d': -5.3, '8d+': 5.5}
+  recal ours   - depth_only reach +4.8 stuck -4.0 SCORE +8.8 [+5.4,+12.2] floods +1.5 +18.4 +17.2 +1.7 +5.6  WIN  | new flood [+2.9,+16.9] gap {'1-3d': 10.8, '4-7d': 2.3, '8d+': 8.8}
+  recal ours   - expected   reach -2.0 stuck -5.5 SCORE +3.4 [+1.0,+6.0] floods -0.5 +11.4 +7.9 +0.6 +0.0  WIN  | new flood [-0.5,+10.2] gap {'1-3d': 3.9, '4-7d': -0.6, '8d+': 4.2}
+  recal ours   - margin     reach -0.0 stuck -0.9 SCORE +0.9 [-0.8,+2.7] floods +6.5 +2.6 +3.5 -6.4 +0.0  | new flood [-2.3,+4.9] gap {'1-3d': 2.0, '4-7d': 4.6, '8d+': -1.2}
+  recal whole  - depth_only reach +1.6 stuck -5.4 SCORE +7.0 [+3.0,+11.0] floods +2.0 +15.7 -4.1 +2.1 +8.1  WIN  | new flood [-1.1,+13.4] gap {'1-3d': 5.9, '4-7d': 2.8, '8d+': 9.4}
+  recal whole  - expected   reach -5.2 stuck -6.9 SCORE +1.7 [-1.5,+4.9] floods +0.0 +8.7 -13.4 +1.1 +2.5  | new flood [-6.2,+7.3] gap {'1-3d': -1.0, '4-7d': -0.2, '8d+': 4.7}
+  recal whole  - margin     reach -3.2 stuck -2.3 SCORE -0.9 [-3.6,+1.8] floods +7.0 -0.1 -17.8 -5.9 +2.5  | new flood [-9.6,+3.6] gap {'1-3d': -3.0, '4-7d': 5.1, '8d+': -0.7}
+  today whole - shortest reach +4.4 stuck -11.5 SCORE +15.9 [+10.1,+21.9] floods +15.8 +32.3 +6.7 +20.5 +8.4  WIN  | new flood [+7.3,+30.1] gap {'1-3d': 13.9, '4-7d': 12.7, '8d+': 18.8}
