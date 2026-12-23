@@ -20,6 +20,10 @@ section. Times are IST. Last updated: 18 Dec 2026, 23:10.
 ## 0.1 Current plan (23 Dec 2026; this replaces the order in FLOOD_IMPROVEMENT_PLAN.md)
 
 Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifact/BA3pgoVproBt21Jm2n1nBq
+- **SECOND PREDICTION ATTEMPT (Varun, 23 Dec 22:07): "i wanna add the prediction ... i want the route to analyze how much water can accumulate so the survivors don't get stuck".**
+  Diagnosis done, nothing trained: results/flood/phase1i/README.md. A perfect build-up forecast gains +2.4 (30 cm) / +4.6 (60 cm) and cuts stuck trips 7.2% -> 1.6% at 60 cm; perfect
+  everywhere +5.1 / +9.0. Most stuck routes cross a road that was open today and is cut later. Design: chance each open road is cut, with rain forecasts as issued (GEFS 2022 files
+  exist), tested once on at least three NEW floods. Pass rule is a draft until training starts. The first result still gets reported. Fallback paper unchanged.
 - **OUTCOME, 23 Dec 20:35: the prediction headline FAILED the fixed rules** (all 41 pairs; results/flood/phase1h/README.md, last section). First bar: no router
   wins at both 30 and 60 cm (only the margin router wins, at 60 cm). Second bar: beats expected depth, not the safety margin. So the FALLBACK applies:
   map, trust, route, for Natural Hazards; the forecast is reported as a better map that did not give better routes. The flood-frequency baseline is no

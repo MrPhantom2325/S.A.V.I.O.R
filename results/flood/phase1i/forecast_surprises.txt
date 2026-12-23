@@ -1,0 +1,11 @@
+all                        pairs 41  cut later   4.7% of open km | GFM also wet: on them   1.7%, on roads that stay open 0.02%, on roads cut both times  2.7% | already cut one pass earlier   22%
+mapped area grew           pairs 19  cut later   7.3% of open km | GFM also wet: on them   2.3%, on roads that stay open 0.03%, on roads cut both times  3.0% | already cut one pass earlier   17%
+mapped area shrank         pairs 17  cut later   2.2% of open km | GFM also wet: on them   0.3%, on roads that stay open 0.01%, on roads cut both times  2.4% | already cut one pass earlier   36%
+gap 1-3 d                  pairs 16  cut later   3.9% of open km | GFM also wet: on them   1.4%, on roads that stay open 0.04%, on roads cut both times  3.7% | already cut one pass earlier   16%
+gap 4-7 d                  pairs  8  cut later   0.7% of open km | GFM also wet: on them   0.0%, on roads that stay open 0.00%, on roads cut both times  0.2% | already cut one pass earlier   16%
+gap 8+ d                   pairs 17  cut later   6.8% of open km | GFM also wet: on them   2.0%, on roads that stay open 0.03%, on roads cut both times  2.3% | already cut one pass earlier   26%
+silchar2022                pairs  7  cut later   6.7% of open km | GFM also wet: on them   2.1%, on roads that stay open 0.03%, on roads cut both times  4.4% | already cut one pass earlier   25%
+cachar_may2022             pairs  5  cut later   7.4% of open km | GFM also wet: on them   3.1%, on roads that stay open 0.11%, on roads cut both times  6.9% | already cut one pass earlier    8%
+barak_2025                 pairs  9  cut later   6.1% of open km | GFM also wet: on them   1.1%, on roads that stay open 0.02%, on roads cut both times  0.7% | already cut one pass earlier   35%
+assam2024                  pairs  8  cut later   0.5% of open km | GFM also wet: on them   0.8%, on roads that stay open 0.00%, on roads cut both times  0.2% | already cut one pass earlier   14%
+upper_assam_2026           pairs 12  cut later   2.2% of open km | GFM also wet: on them   0.0%, on roads that stay open 0.00%, on roads cut both times  0.0% | already cut one pass earlier    8%

@@ -1,0 +1,37 @@
+{
+ "dry": "20220309",
+ "control": "20221109",
+ "clear_share_27jun": 0.453,
+ "ndwi": {
+  "cut": 0.034,
+  "seven": 0.77,
+  "others": 0.631,
+  "seven_visible": 1.0,
+  "control_seven": 0.038,
+  "by_road": {
+   "Public School Road": 0.826,
+   "Vivekananda Road": 0.697,
+   "Asram Road": 0.977,
+   "Church Road": 0.253,
+   "NS Avenue": 0.967,
+   "Ambika Patty": 0.446,
+   "Panchayat Road - Das Colony": 0.841
+  }
+ },
+ "mndwi": {
+  "cut": 0.076,
+  "seven": 0.738,
+  "others": 0.55,
+  "seven_visible": 1.0,
+  "control_seven": 0.017,
+  "by_road": {
+   "Public School Road": 0.298,
+   "Vivekananda Road": 0.787,
+   "Asram Road": 0.989,
+   "Church Road": 0.1,
+   "NS Avenue": 1.0,
+   "Ambika Patty": 0.069,
+   "Panchayat Road - Das Colony": 0.866
+  }
+ }
+}
