@@ -1,0 +1,176 @@
+{
+ "summary": {
+  "ndwi": {
+   "days": 26,
+   "median": 0.229,
+   "max": 0.42,
+   "flood": 0.77,
+   "accepted": false
+  },
+  "mndwi": {
+   "days": 26,
+   "median": 0.066,
+   "max": 0.419,
+   "flood": 0.738,
+   "accepted": true
+  }
+ },
+ "days": {
+  "20180718": {
+   "ndwi_seven": 0.219,
+   "ndwi_others": 0.29,
+   "mndwi_seven": 0.129,
+   "mndwi_others": 0.281
+  },
+  "20180916": {
+   "ndwi_seven": 0.139,
+   "ndwi_others": 0.162,
+   "mndwi_seven": 0.037,
+   "mndwi_others": 0.107
+  },
+  "20190618": {
+   "ndwi_seven": 0.182,
+   "ndwi_others": 0.247,
+   "mndwi_seven": 0.104,
+   "mndwi_others": 0.311
+  },
+  "20190728": {
+   "ndwi_seven": 0.206,
+   "ndwi_others": 0.32,
+   "mndwi_seven": 0.055,
+   "mndwi_others": 0.277
+  },
+  "20190812": {
+   "ndwi_seven": 0.236,
+   "ndwi_others": 0.262,
+   "mndwi_seven": 0.086,
+   "mndwi_others": 0.19
+  },
+  "20190901": {
+   "ndwi_seven": 0.132,
+   "ndwi_others": 0.154,
+   "mndwi_seven": 0.064,
+   "mndwi_others": 0.159
+  },
+  "20190906": {
+   "ndwi_seven": 0.29,
+   "ndwi_others": 0.252,
+   "mndwi_seven": 0.328,
+   "mndwi_others": 0.354
+  },
+  "20190921": {
+   "ndwi_seven": 0.166,
+   "ndwi_others": 0.181,
+   "mndwi_seven": 0.019,
+   "mndwi_others": 0.065
+  },
+  "20190926": {
+   "ndwi_seven": 0.189,
+   "ndwi_others": 0.208,
+   "mndwi_seven": 0.122,
+   "mndwi_others": 0.201
+  },
+  "20200826": {
+   "ndwi_seven": 0.317,
+   "ndwi_others": 0.29,
+   "mndwi_seven": 0.419,
+   "mndwi_others": 0.445
+  },
+  "20210612": {
+   "ndwi_seven": 0.278,
+   "ndwi_others": 0.294,
+   "mndwi_seven": 0.122,
+   "mndwi_others": 0.266
+  },
+  "20210722": {
+   "ndwi_seven": 0.141,
+   "ndwi_others": 0.232,
+   "mndwi_seven": 0.026,
+   "mndwi_others": 0.179
+  },
+  "20210831": {
+   "ndwi_seven": 0.2,
+   "ndwi_others": 0.282,
+   "mndwi_seven": 0.029,
+   "mndwi_others": 0.194
+  },
+  "20210910": {
+   "ndwi_seven": 0.193,
+   "ndwi_others": 0.194,
+   "mndwi_seven": 0.069,
+   "mndwi_others": 0.178
+  },
+  "20210925": {
+   "ndwi_seven": 0.223,
+   "ndwi_others": 0.267,
+   "mndwi_seven": 0.035,
+   "mndwi_others": 0.133
+  },
+  "20210930": {
+   "ndwi_seven": 0.292,
+   "ndwi_others": 0.28,
+   "mndwi_seven": 0.086,
+   "mndwi_others": 0.132
+  },
+  "20220811": {
+   "ndwi_seven": 0.406,
+   "ndwi_others": 0.416,
+   "mndwi_seven": 0.031,
+   "mndwi_others": 0.164
+  },
+  "20230607": {
+   "ndwi_seven": 0.148,
+   "ndwi_others": 0.126,
+   "mndwi_seven": 0.211,
+   "mndwi_others": 0.241
+  },
+  "20230905": {
+   "ndwi_seven": 0.151,
+   "ndwi_others": 0.16,
+   "mndwi_seven": 0.014,
+   "mndwi_others": 0.105
+  },
+  "20240601": {
+   "ndwi_seven": 0.42,
+   "ndwi_others": 0.399,
+   "mndwi_seven": 0.151,
+   "mndwi_others": 0.343
+  },
+  "20240626": {
+   "ndwi_seven": 0.381,
+   "ndwi_others": 0.421,
+   "mndwi_seven": 0.062,
+   "mndwi_others": 0.256
+  },
+  "20240830": {
+   "ndwi_seven": 0.243,
+   "ndwi_others": 0.288,
+   "mndwi_seven": 0.086,
+   "mndwi_others": 0.298
+  },
+  "20240904": {
+   "ndwi_seven": 0.273,
+   "ndwi_others": 0.303,
+   "mndwi_seven": 0.067,
+   "mndwi_others": 0.269
+  },
+  "20250611": {
+   "ndwi_seven": 0.25,
+   "ndwi_others": 0.29,
+   "mndwi_seven": 0.038,
+   "mndwi_others": 0.173
+  },
+  "20250711": {
+   "ndwi_seven": 0.347,
+   "ndwi_others": 0.304,
+   "mndwi_seven": 0.055,
+   "mndwi_others": 0.221
+  },
+  "20250926": {
+   "ndwi_seven": 0.258,
+   "ndwi_others": 0.196,
+   "mndwi_seven": 0.038,
+   "mndwi_others": 0.121
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "path 41": {
+  "pixels": 87739,
+  "radar_flagged": 0.249,
+  "optical_wet": 0.487,
+  "wet_where_flagged": 0.69,
+  "wet_where_not": 0.42,
+  "auc": 0.678,
+  "blocks": 234,
+  "block_corr": 0.45
+ },
+ "path 77": {
+  "pixels": 87255,
+  "radar_flagged": 0.381,
+  "optical_wet": 0.485,
+  "wet_where_flagged": 0.452,
+  "wet_where_not": 0.506,
+  "auc": 0.452,
+  "blocks": 236,
+  "block_corr": -0.155
+ }
+}
