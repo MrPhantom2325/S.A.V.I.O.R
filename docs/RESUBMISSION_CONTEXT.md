@@ -67,6 +67,12 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
   be requested from TASA; NESAC/ASDMA/DDMA drone survey exists, not public. Details: results/flood/phase1d/README.md, end. Requests must be sent by Varun.
 - ASDMA people-count ranking stays unclaimed; the village check is the match with the official documents (Varun wants that match kept).
 - **Rule (Varun, 23 Dec):** check published work before building any new idea.
+- **NEXT, NOT STARTED (Varun, 24 Dec 00:10).** Nothing here begins until every current thread has finished. Numbers follow the technique table (claude.ai/artifact/2U2TPhFeVrYazr28LJ241b).
+  First, together: (1) score our routes on Sen1Floods11 hand labels, only on images the model never trained on (one day each, so it checks the routing idea, not an evacuation);
+  (3) compare our Upper Assam July 2026 map with NISAR (early-release data, one flood, weaker over rice). After those: (2) report the 600 labels with area weights, intervals and labeller
+  agreement (rules and code ready); (5) a table of every rule fixed in advance, including the ones we failed; (6) the near-best rule for choosing road checks, only if road checks pass, tried on the unseen flood.
+- **Second town: Sivasagar, done in its own thread** (results/flood/phase1d/town_sivasagar/). 23 of 57 of our 60 cm hospital routes use an ASDMA-listed flooded road, 19 still route once told.
+  Coherence failed its fixed rule there on both paths (8% of listed road length, 30% needed).
 
 ## 1. Timeline
 
