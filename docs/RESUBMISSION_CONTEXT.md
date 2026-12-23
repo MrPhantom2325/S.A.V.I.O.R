@@ -224,6 +224,7 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   tools/runs/vh_cutoff_next_pass.txt -> phase1h/next_pass_vh_filtfilt, next_pass_vh_filtorig.
 - **Labelling sheet: made 21 Dec** (tools/labelling/, results/flood/labels/README.md). 600 points, 3 people x 400,
   two blind labels per point. Sent to Varun as one HTML file per person (v2, sharper pictures); waiting for the three returned CSVs.
+  Varun, 23 Dec: labels will be back by the weekend (26-27 Dec); don't keep reminding. Scoring rules fixed before any answer (results/flood/labels/SCORING_RULES.md), code ready (tools/labelling/score_labels.py).
 - **Sentinel-2 referee: done 20 Dec** (results/flood/phase1h/s2_referee/, s2_referee.py). 7 passes with a clear
   optical scene. Our extra water (ours only) is open water 15-40% in small/early floods (over-marking wet
   fields) but 58-80% in the big Barak-valley floods (GFM misses real water). GFM's water is 95-99% real.

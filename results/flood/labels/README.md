@@ -9,3 +9,8 @@ Labels: flood, wet_veg (flooded, plants showing), always (river, lake, pond), dr
 Limits: points come only from cloud-free ground; the optical picture is up to 2 days from the radar pass.
 v2 (21 Dec, same points and ids): pictures at native Sentinel-2 pixels over 1 km / 3 km, plus Esri World Imagery
 photos loaded online (not from the flood date; only to show what the place normally is).
+
+**When the CSVs arrive** (rules: `SCORING_RULES.md`, fixed 23 Dec before any answer; code tested on made-up answers only):
+1. Put the three `flood_labels_person*.csv` here, then `score_labels.py settle` lists the points two people disagree on.
+2. `make_page.py --dir datasets_used/03_flood_maps/labelling --out-dir labelling --settle results/flood/labels/settle.json` makes one short page per person (files 11-13).
+3. When those come back, `score_labels.py score` writes `label_scores.json`. `point_layers.csv` (VH, land cover per point) is already made. Labellers must not open it either.

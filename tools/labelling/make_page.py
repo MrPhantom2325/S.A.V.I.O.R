@@ -131,21 +131,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", required=True)
     ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--settle", help="settle.json from score_labels.py: one page per person with only the points they must settle (person number + 10)")
     a = ap.parse_args()
+    todo = json.load(open(a.settle)) if a.settle else None
     pts = []
     for i, r in enumerate(csv.DictReader(open(a.dir + "/points_key.csv"))):
+        if todo is not None and r["id"] not in todo:
+            continue
         f = f"{a.dir}/img2/{r['id']}.webp"
         if not os.path.exists(f):
             print("no picture, left out:", r["id"])
             continue
-        pts.append({"id": r["id"], "d": r["s2_date"], "x": r["lon"], "y": r["lat"], "w": [[1, 2], [2, 3], [1, 3]][i % 3],
+        pts.append({"id": r["id"], "d": r["s2_date"], "x": r["lon"], "y": r["lat"], "w": [[1, 2], [2, 3], [1, 3]][i % 3] if todo is None else [10 + todo[r["id"]]],
                     "i": f})
     with ThreadPoolExecutor(6) as ex:
         for p, b in zip(pts, ex.map(small, [p["i"] for p in pts])):
             p["i"] = b
     mine = [i for i, p in enumerate(pts) if 1 in p["w"]]
     rep = [pts[i]["id"] for i in random.Random(0).sample(mine, min(100, len(mine)))]
-    for me in (1, 2, 3):
+    for me in (1, 2, 3) if todo is None else (11, 12, 13):
         part = [p for p in pts if me in p["w"]]
         html = (HTML.replace("__PTS__", json.dumps(part, separators=(",", ":"))).replace("__ME__", str(me))
                 .replace("__REPEAT__", json.dumps(rep if me == 1 else [])))
