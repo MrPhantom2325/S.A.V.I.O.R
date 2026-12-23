@@ -27,6 +27,10 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
   **PILOT RESULT, 23 Dec 22:55: NO-GO, final.** Needed +1.2 / +2.3; got -4.4 (30 cm) / -0.1 (60 cm). Too many false warnings (25-45% of roads that stayed open). No Kaggle runs.
   **BUG (mine), found 23 Dec 22:42:** next_pass_model.py measured distance to DRY ground, so dist_wet and above_water were 0 on most dry land. Fixed in 6d7e960. Pilot run 1 had it, run 2 did not.
   The FIRST forecast test (outcome below) also had it: corrected rerun is running (scratch log datasets_used/03_flood_maps/rerun1h.log); report both. Today's-map results are not affected.
+  **CORRECTED RERUN DONE, 24 Dec 00:33: same verdict, both bars fail** (ours: -0.5 at 30 cm, +1.1 at 60 cm; full method vs safety margin 0.0 / +0.6). Tables in phase1h/README.md.
+- **COPERNICUS SCORING IS BEING REDONE (24 Dec).** GFM never judged ~50% of road length (both ends; 65-79% at least one end) and next_pass_route.py counted that as dry. Do NOT quote "17% vs 76%", "shortest is
+  best on Copernicus", any router score on GFM, or "GFM wet on 2.7% of cut roads". Not affected: village check, calibration, scores on our own maps. Rule fixed first in gfm_rescore.py (b1575c4): a best-router claim
+  must hold with unjudged = dry AND = nearest judged cell. Running; log datasets_used/03_flood_maps/gfm_rescore.log, output results/flood/phase1h/gfm_rescore.json; if it stopped, rerun `gfm_rescore.py sample` then `score` (resumes).
 - **OUTCOME, 23 Dec 20:35: the prediction headline FAILED the fixed rules** (all 41 pairs; results/flood/phase1h/README.md, last section). First bar: no router
   wins at both 30 and 60 cm (only the margin router wins, at 60 cm). Second bar: beats expected depth, not the safety margin. So the FALLBACK applies:
   map, trust, route, for Natural Hazards; the forecast is reported as a better map that did not give better routes. The flood-frequency baseline is no

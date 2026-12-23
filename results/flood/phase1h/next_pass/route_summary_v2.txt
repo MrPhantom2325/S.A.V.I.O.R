@@ -1,0 +1,145 @@
+truth ours: 41 pairs, 1211 zone-pairs, 139 zones, floods [np.str_('assam2024'), np.str_('barak_2025'), np.str_('cachar_may2022'), np.str_('silchar2022'), np.str_('upper_assam_2026')]
+
+== 30 cm: reached/stuck, score, settings per held-out flood
+  none     shortest    19.6/ 76.2  -56.6  []
+  today    depth_only  17.9/ 29.4  -11.5  [0.0]
+  today    expected    19.0/ 19.4   -0.3  [0.0]
+  today    margin      13.8/  6.3    7.5  [0.4]
+  today    ours        13.4/  6.0    7.4  [0.1]
+  today    whole       13.5/  4.7    8.8  [0.8]
+  recal    depth_only  18.0/ 33.7  -15.6  [0.0]
+  recal    expected    19.2/ 17.6    1.6  [0.0]
+  recal    margin      12.2/  4.9    7.3  [0.6]
+  recal    ours        14.2/  7.8    6.4  [0.2]
+  recal    whole       17.3/ 10.9    6.4  [0.5, 0.5, 0.4, 0.5, 0.3]
+  forecast depth_only  19.8/ 31.4  -11.6  [0.0]
+  forecast expected    19.6/ 16.6    3.0  [0.0]
+  forecast margin      15.1/  8.7    6.3  [0.6, 0.7, 0.7, 0.7, 0.7]
+  forecast ours        14.9/  8.0    6.9  [0.2]
+  forecast whole       12.6/  5.4    7.3  [0.5, 0.6, 0.6, 0.6, 0.7]
+  forecast method      12.6/  5.4    7.3  [('whole', 0.5), ('whole', 0.6), ('whole', 0.6), ('whole', 0.6), ('whole', 0.7)]
+  depth_only forecast - today  reach +1.9 stuck +2.0 SCORE -0.1 [-2.2,+2.0] floods -5.6 +0.3 +3.5 -5.2 +1.8  | new flood [-4.6,+2.7] gap {'1-3d': -4.2, '4-7d': 7.4, '8d+': 1.6}
+  depth_only forecast - recal  reach +1.8 stuck -2.3 SCORE +4.0 [+1.5,+6.4] floods -3.0 +8.8 +8.2 +2.9 +2.7  WIN  | new flood [+0.0,+8.6] gap {'1-3d': 8.2, '4-7d': 10.0, '8d+': -1.7}
+  expected   forecast - today  reach +0.5 stuck -2.8 SCORE +3.3 [+0.8,+5.8] floods -1.8 +6.2 +26.4 +1.9 -2.6  | new flood [-2.2,+14.3] gap {'1-3d': 1.4, '4-7d': 1.8, '8d+': 5.5}
+  expected   forecast - recal  reach +0.4 stuck -1.0 SCORE +1.4 [-0.2,+3.1] floods -1.9 +4.2 +4.3 +0.5 +0.2  | new flood [-1.0,+4.5] gap {'1-3d': 2.1, '4-7d': 2.5, '8d+': 0.3}
+  margin     forecast - today  reach +1.3 stuck +2.5 SCORE -1.2 [-2.7,+0.2] floods +1.7 -0.1 +0.1 +0.4 -3.3  | new flood [-3.4,+1.3] gap {'1-3d': -1.1, '4-7d': 2.6, '8d+': -2.4}
+  margin     forecast - recal  reach +2.9 stuck +3.8 SCORE -1.0 [-2.3,+0.4] floods +0.1 +1.2 +0.1 -0.7 -2.8  | new flood [-2.8,+1.2] gap {'1-3d': -0.6, '4-7d': 1.4, '8d+': -2.0}
+  ours       forecast - today  reach +1.5 stuck +2.0 SCORE -0.5 [-1.9,+0.9] floods +1.8 +0.3 +0.8 -0.6 -1.8  | new flood [-2.2,+1.7] gap {'1-3d': 0.2, '4-7d': 2.4, '8d+': -2.0}
+  ours       forecast - recal  reach +0.7 stuck +0.2 SCORE +0.5 [-0.9,+1.9] floods +0.2 +0.1 +0.8 -0.7 +1.0  | new flood [-1.0,+2.1] gap {'1-3d': 1.7, '4-7d': 1.5, '8d+': -1.0}
+  whole      forecast - today  reach -0.8 stuck +0.7 SCORE -1.5 [-2.9,-0.2] floods -0.7 -0.2 +0.0 +0.0 -3.3  | new flood [-3.4,+0.6] gap {'1-3d': -0.6, '4-7d': -1.7, '8d+': -2.4}
+  whole      forecast - recal  reach -4.7 stuck -5.6 SCORE +0.9 [-1.0,+2.9] floods -0.8 +1.1 +0.7 +0.1 +1.5  | new flood [-0.8,+2.8] gap {'1-3d': -0.4, '4-7d': 2.9, '8d+': 1.5}
+  SECOND BAR method - recal/expected: reach -6.5 stuck -12.2 SCORE +5.7 [+2.8,+8.6] floods +0.4 +5.8 +4.3 +6.1 +7.3  WIN  | new flood [+2.2,+8.7] gap {'1-3d': 7.2, '4-7d': 5.1, '8d+': 4.4}
+  SECOND BAR method - recal/margin: reach +0.4 stuck +0.5 SCORE -0.0 [-1.5,+1.5] floods +2.5 +1.1 +0.1 -0.0 -1.3  | new flood [-1.8,+2.5] gap {'1-3d': 1.6, '4-7d': 1.1, '8d+': -1.9}
+  forecast/ours - forecast/margin: reach -0.1 stuck -0.7 SCORE +0.6 [-0.2,+1.4] floods +1.9 -0.4 +0.0 -0.0 +1.1  | new flood [-0.4,+1.7] gap {'1-3d': 1.6, '4-7d': 1.0, '8d+': -0.5}
+  forecast/whole - forecast/margin: reach -2.4 stuck -3.4 SCORE +1.0 [-0.4,+2.4] floods +2.4 -0.1 +0.0 +0.6 +1.5  | new flood [-0.3,+2.6] gap {'1-3d': 2.2, '4-7d': -0.3, '8d+': 0.1}
+  forecast/whole - today/margin: reach -1.2 stuck -0.9 SCORE -0.2 [-1.8,+1.3] floods +4.1 -0.2 +0.1 +1.0 -1.9  | new flood [-2.2,+3.0] gap {'1-3d': 1.1, '4-7d': 2.3, '8d+': -2.3}
+  forecast/ours - today/margin: reach +1.1 stuck +1.7 SCORE -0.6 [-2.0,+0.8] floods +3.5 -0.5 +0.1 +0.4 -2.2  | new flood [-2.4,+2.3] gap {'1-3d': 0.5, '4-7d': 3.6, '8d+': -2.9}
+  forecast/ours - today/expected: reach -4.1 stuck -11.3 SCORE +7.3 [+4.8,+9.7] floods -0.0 +7.5 +26.4 +6.9 +4.2  WIN  | new flood [+2.8,+15.9] gap {'1-3d': 5.8, '4-7d': 5.7, '8d+': 9.1}
+
+== 60 cm: reached/stuck, score, settings per held-out flood
+  none     shortest    31.6/ 64.1  -32.5  []
+  today    depth_only  30.0/ 26.4    3.7  [0.0]
+  today    expected    33.0/ 25.5    7.5  [0.0]
+  today    margin      25.7/  8.1   17.6  [0.4, 0.4, 0.5, 0.4, 0.4]
+  today    ours        26.4/  6.8   19.6  [0.05, 0.1, 0.1, 0.1, 0.1]
+  today    whole       29.0/  7.9   21.0  [0.9, 0.7, 0.7, 0.7, 0.7]
+  recal    depth_only  29.8/ 29.4    0.4  [0.0]
+  recal    expected    34.6/ 28.8    5.7  [0.0]
+  recal    margin      27.6/  8.0   19.6  [0.4, 0.5, 0.5, 0.5, 0.5]
+  recal    ours        27.6/  8.9   18.7  [0.1, 0.1, 0.2, 0.1, 0.1]
+  recal    whole       30.8/  9.1   21.6  [0.7]
+  forecast depth_only  32.2/ 27.4    4.8  [0.0]
+  forecast expected    34.8/ 26.8    8.0  [0.0]
+  forecast margin      28.9/  7.2   21.7  [0.5]
+  forecast ours        27.8/  7.2   20.7  [0.1]
+  forecast whole       31.6/ 11.3   20.3  [0.6, 0.6, 0.6, 0.7, 0.6]
+  forecast method      30.5/ 10.3   20.2  [('margin', 0.5), ('margin', 0.5), ('margin', 0.5), ('margin', 0.5), ('whole', 0.6)]
+  depth_only forecast - today  reach +2.2 stuck +1.1 SCORE +1.1 [-1.1,+3.2] floods -3.2 +1.8 -0.5 +0.7 +2.4  | new flood [-2.1,+3.4] gap {'1-3d': -5.7, '4-7d': 11.4, '8d+': 4.4}
+  depth_only forecast - recal  reach +2.4 stuck -2.0 SCORE +4.4 [+1.9,+6.8] floods -4.1 +6.6 +4.9 +5.4 +5.1  WIN  | new flood [+0.0,+7.5] gap {'1-3d': 8.5, '4-7d': 12.3, '8d+': -1.9}
+  expected   forecast - today  reach +1.7 stuck +1.3 SCORE +0.4 [-2.4,+3.3] floods -4.6 +7.4 +6.1 +4.7 -4.6  | new flood [-4.6,+7.7] gap {'1-3d': -1.6, '4-7d': 2.6, '8d+': 1.7}
+  expected   forecast - recal  reach +0.2 stuck -2.0 SCORE +2.2 [+0.5,+4.1] floods -3.8 +2.7 +13.9 +2.3 +0.5  WIN  | new flood [-0.9,+7.7] gap {'1-3d': 3.0, '4-7d': 3.4, '8d+': 1.2}
+  margin     forecast - today  reach +3.2 stuck -0.8 SCORE +4.0 [+1.9,+6.3] floods +6.1 +2.5 +20.5 +3.9 +0.0  WIN  | new flood [+0.1,+12.3] gap {'1-3d': 5.1, '4-7d': 5.9, '8d+': 2.5}
+  margin     forecast - recal  reach +1.3 stuck -0.7 SCORE +2.1 [+0.3,+3.9] floods +8.7 +2.9 +2.4 +3.5 -0.6  WIN  | new flood [-0.4,+6.7] gap {'1-3d': 1.6, '4-7d': 12.8, '8d+': -0.8}
+  ours       forecast - today  reach +1.5 stuck +0.4 SCORE +1.1 [-1.0,+3.0] floods +11.4 +2.2 +1.7 +0.8 -2.4  | new flood [-2.3,+6.8] gap {'1-3d': -0.5, '4-7d': 10.2, '8d+': -0.2}
+  ours       forecast - recal  reach +0.2 stuck -1.7 SCORE +2.0 [+0.4,+3.6] floods +5.7 +1.7 +8.7 +1.4 -0.5  | new flood [-0.4,+6.4] gap {'1-3d': 2.2, '4-7d': 9.6, '8d+': -0.5}
+  whole      forecast - today  reach +2.6 stuck +3.4 SCORE -0.8 [-2.9,+1.2] floods +7.0 +2.2 +3.2 -0.8 -5.4  | new flood [-4.6,+5.1] gap {'1-3d': 0.0, '4-7d': 5.1, '8d+': -3.3}
+  whole      forecast - recal  reach +0.8 stuck +2.2 SCORE -1.4 [-3.0,+0.3] floods -2.0 +0.5 +1.5 +0.4 -3.4  | new flood [-3.6,+1.2] gap {'1-3d': -1.7, '4-7d': -0.9, '8d+': -1.1}
+  SECOND BAR method - recal/expected: reach -4.1 stuck -18.6 SCORE +14.5 [+11.0,+18.3] floods -2.6 +22.8 +40.3 +15.2 +7.8  WIN  | new flood [+5.8,+27.9] gap {'1-3d': 16.2, '4-7d': 8.3, '8d+': 14.8}
+  SECOND BAR method - recal/margin: reach +2.9 stuck +2.3 SCORE +0.6 [-1.7,+3.0] floods +8.7 +2.9 +2.4 +3.5 -4.0  | new flood [-3.3,+6.7] gap {'1-3d': 3.1, '4-7d': 11.5, '8d+': -5.0}
+  forecast/ours - forecast/margin: reach -1.1 stuck -0.1 SCORE -1.0 [-2.2,+0.0] floods -1.6 -0.7 +0.0 -1.8 -1.1  | new flood [-2.4,+0.1] gap {'1-3d': -0.7, '4-7d': -1.4, '8d+': -1.2}
+  forecast/whole - forecast/margin: reach +2.6 stuck +4.0 SCORE -1.4 [-3.1,+0.3] floods +2.4 +0.2 +0.3 -2.5 -3.4  | new flood [-3.8,+1.5] gap {'1-3d': 1.9, '4-7d': 0.0, '8d+': -5.0}
+  forecast/whole - today/margin: reach +5.9 stuck +3.2 SCORE +2.6 [+0.0,+5.3] floods +8.4 +2.7 +20.9 +1.4 -3.4  WIN  | new flood [-2.8,+12.4] gap {'1-3d': 7.0, '4-7d': 6.0, '8d+': -2.5}
+  forecast/ours - today/margin: reach +2.1 stuck -0.9 SCORE +3.0 [+0.6,+5.3] floods +4.5 +1.9 +20.5 +2.1 -1.0  WIN  | new flood [-1.1,+11.5] gap {'1-3d': 4.4, '4-7d': 4.6, '8d+': 1.2}
+  forecast/ours - today/expected: reach -5.2 stuck -18.3 SCORE +13.1 [+9.7,+16.9] floods -5.1 +26.8 +32.4 +15.7 +5.0  WIN  | new flood [+3.6,+27.0] gap {'1-3d': 9.5, '4-7d': 7.5, '8d+': 18.3}
+
+== 100 cm: reached/stuck, score, settings per held-out flood
+  none     shortest    43.1/ 52.6   -9.4  []
+  today    depth_only  41.4/ 25.0   16.4  [0.0]
+  today    expected    46.3/ 26.1   20.2  [0.0]
+  today    margin      33.7/ 10.0   23.8  [0.2, 0.4, 0.4, 0.4, 0.4]
+  today    ours        34.7/  5.6   29.2  [0.02, 0.05, 0.05, 0.05, 0.05]
+  today    whole       38.6/  8.5   30.1  [0.9, 0.9, 0.7, 0.8, 0.9]
+  recal    depth_only  41.6/ 27.9   13.7  [0.0]
+  recal    expected    48.4/ 35.8   12.5  [0.0]
+  recal    margin      37.3/  8.3   29.0  [0.3, 0.4, 0.4, 0.4, 0.4]
+  recal    ours        39.9/ 10.1   29.8  [0.05, 0.1, 0.1, 0.1, 0.1]
+  recal    whole       41.9/ 11.1   30.8  [0.9, 0.8, 0.7, 0.8, 0.7]
+  forecast depth_only  43.2/ 23.2   20.0  [0.0]
+  forecast expected    48.9/ 31.1   17.7  [0.0]
+  forecast margin      38.4/  6.8   31.5  [0.4]
+  forecast ours        39.4/  8.9   30.5  [0.05, 0.1, 0.1, 0.1, 0.1]
+  forecast whole       41.9/  8.2   33.7  [0.8, 0.8, 0.7, 0.8, 0.8]
+  forecast method      41.9/  8.2   33.7  [('whole', 0.8), ('whole', 0.8), ('whole', 0.7), ('whole', 0.8), ('whole', 0.8)]
+  depth_only forecast - today  reach +1.8 stuck -1.8 SCORE +3.6 [+1.4,+5.8] floods +0.5 +3.5 +2.8 +6.3 +3.9  WIN  | new flood [+0.8,+6.1] gap {'1-3d': -0.2, '4-7d': 11.7, '8d+': 4.8}
+  depth_only forecast - recal  reach +1.6 stuck -4.7 SCORE +6.3 [+3.5,+9.0] floods -0.8 +8.8 +3.7 +8.4 +6.8  WIN  | new flood [+2.1,+9.6] gap {'1-3d': 11.5, '4-7d': 10.5, '8d+': 0.0}
+  expected   forecast - today  reach +2.6 stuck +5.0 SCORE -2.4 [-5.8,+0.7] floods -3.3 -0.1 +6.1 -3.4 -5.4  | new flood [-6.7,+2.9] gap {'1-3d': -4.1, '4-7d': 1.6, '8d+': -2.1}
+  expected   forecast - recal  reach +0.5 stuck -4.7 SCORE +5.2 [+2.7,+7.6] floods -2.5 +7.9 +6.1 +4.8 +5.7  WIN  | new flood [+1.1,+8.1] gap {'1-3d': 5.3, '4-7d': 1.3, '8d+': 6.3}
+  margin     forecast - today  reach +4.6 stuck -3.1 SCORE +7.8 [+5.4,+10.2] floods +23.2 +5.3 +5.6 +6.3 +6.0  WIN  | new flood [+4.2,+15.0] gap {'1-3d': 7.4, '4-7d': 14.8, '8d+': 6.0}
+  margin     forecast - recal  reach +1.0 stuck -1.5 SCORE +2.6 [+0.7,+4.5] floods +16.1 +2.0 +1.6 +6.0 -1.5  WIN  | new flood [-1.1,+10.4] gap {'1-3d': 2.7, '4-7d': 12.0, '8d+': -0.5}
+  ours       forecast - today  reach +4.6 stuck +3.3 SCORE +1.3 [-0.7,+3.3] floods +2.1 +1.0 -4.8 +4.4 +1.9  | new flood [-1.7,+3.8] gap {'1-3d': 1.2, '4-7d': 2.3, '8d+': 1.1}
+  ours       forecast - recal  reach -0.6 stuck -1.2 SCORE +0.7 [-0.9,+2.2] floods +4.4 +0.8 -0.7 +3.9 -1.0  | new flood [-1.2,+4.0] gap {'1-3d': 0.2, '4-7d': 4.4, '8d+': -0.1}
+  whole      forecast - today  reach +3.3 stuck -0.3 SCORE +3.6 [+1.7,+5.4] floods +6.2 +3.0 +6.4 +3.4 +2.4  WIN  | new flood [+1.8,+6.8] gap {'1-3d': 6.5, '4-7d': 4.6, '8d+': 0.4}
+  whole      forecast - recal  reach -0.0 stuck -2.9 SCORE +2.9 [+0.9,+5.1] floods +5.3 +2.8 +1.8 +2.3 +2.7  WIN  | new flood [+0.9,+5.3] gap {'1-3d': 2.9, '4-7d': 7.3, '8d+': 1.5}
+  SECOND BAR method - recal/expected: reach -6.5 stuck -27.6 SCORE +21.1 [+16.0,+26.2] floods +2.4 +31.5 +22.9 +26.5 +18.6  WIN  | new flood [+12.1,+30.1] gap {'1-3d': 25.1, '4-7d': 8.5, '8d+': 21.2}
+  SECOND BAR method - recal/margin: reach +4.6 stuck -0.1 SCORE +4.7 [+2.6,+7.0] floods +21.9 +3.3 +0.5 +5.0 +1.9  WIN  | new flood [+1.2,+12.9] gap {'1-3d': 5.1, '4-7d': 21.1, '8d+': -0.7}
+  forecast/ours - forecast/margin: reach +1.0 stuck +2.1 SCORE -1.1 [-2.3,+0.1] floods -4.3 +0.2 -2.4 -0.2 -0.7  | new flood [-3.1,+0.3] gap {'1-3d': -2.3, '4-7d': -2.0, '8d+': 0.4}
+  forecast/whole - forecast/margin: reach +3.5 stuck +1.4 SCORE +2.1 [+0.6,+3.6] floods +5.8 +1.3 -1.2 -0.9 +3.4  | new flood [-0.4,+4.3] gap {'1-3d': 2.4, '4-7d': 9.1, '8d+': -0.2}
+  forecast/whole - today/margin: reach +8.2 stuck -1.7 SCORE +9.9 [+7.1,+12.8] floods +29.0 +6.6 +4.4 +5.3 +9.4  WIN  | new flood [+4.9,+18.0] gap {'1-3d': 9.8, '4-7d': 23.9, '8d+': 5.8}
+  forecast/ours - today/margin: reach +5.6 stuck -1.1 SCORE +6.7 [+4.0,+9.5] floods +18.9 +5.5 +3.2 +6.1 +5.3  WIN  | new flood [+3.3,+12.6] gap {'1-3d': 5.1, '4-7d': 12.8, '8d+': 6.4}
+  forecast/ours - today/expected: reach -7.0 stuck -17.2 SCORE +10.3 [+6.6,+14.1] floods -8.6 +22.4 +21.6 +19.0 +3.3  WIN  | new flood [+1.2,+22.8] gap {'1-3d': 10.9, '4-7d': -2.3, '8d+': 13.5}
+
+== 250 cm: reached/stuck, score, settings per held-out flood
+  none     shortest    72.4/ 23.3   49.2  []
+  today    depth_only  69.2/ 13.3   55.9  [0.0]
+  today    expected    77.1/ 13.1   64.0  [0.0]
+  today    margin      76.1/ 12.3   63.8  [0.8, 0.8, 0.8, 0.9, 0.8]
+  today    ours        77.4/ 12.6   64.8  [0.5]
+  today    whole       76.8/ 11.7   65.1  [0.3, 0.3, 0.2, 0.7, 0.2]
+  recal    depth_only  70.7/ 16.2   54.5  [0.0]
+  recal    expected    77.5/ 17.7   59.8  [0.0]
+  recal    margin      75.5/ 13.1   62.4  [0.4, 0.5, 0.5, 0.5, 0.5]
+  recal    ours        75.5/ 12.2   63.3  [0.1]
+  recal    whole       72.3/ 10.8   61.5  [0.8, 0.8, 0.7, 0.9, 0.8]
+  forecast depth_only  71.8/ 11.2   60.6  [0.0]
+  forecast expected    78.8/ 15.5   63.3  [0.0]
+  forecast margin      74.3/ 11.8   62.6  [0.4, 0.7, 0.4, 0.5, 0.4]
+  forecast ours        76.8/ 10.6   66.2  [0.1]
+  forecast whole       76.1/ 10.7   65.4  [0.7]
+  forecast method      76.0/ 10.2   65.8  [('ours', 0.1), ('ours', 0.1), ('margin', 0.4), ('ours', 0.1), ('ours', 0.1)]
+  depth_only forecast - today  reach +2.6 stuck -2.1 SCORE +4.7 [+2.3,+7.2] floods +0.0 +1.8 +13.6 +14.6 +2.2  WIN  | new flood [+1.2,+11.3] gap {'1-3d': 9.0, '4-7d': 0.8, '8d+': 1.7}
+  depth_only forecast - recal  reach +1.1 stuck -5.0 SCORE +6.1 [+3.5,+8.9] floods +0.7 +10.2 +14.6 +8.9 +2.4  WIN  | new flood [+2.1,+12.7] gap {'1-3d': 10.8, '4-7d': 0.6, '8d+': 3.4}
+  expected   forecast - today  reach +1.6 stuck +2.3 SCORE -0.7 [-2.9,+1.4] floods -1.9 -4.5 +4.2 +6.1 -1.7  | new flood [-3.8,+4.0] gap {'1-3d': 0.4, '4-7d': -1.3, '8d+': -1.6}
+  expected   forecast - recal  reach +1.3 stuck -2.2 SCORE +3.5 [+1.7,+5.4] floods -2.5 +7.3 +4.9 +8.6 +1.2  WIN  | new flood [+0.4,+8.1] gap {'1-3d': 5.2, '4-7d': -2.0, '8d+': 3.5}
+  margin     forecast - today  reach -1.8 stuck -0.5 SCORE -1.3 [-3.8,+1.1] floods -3.9 -2.4 +7.9 +4.1 -4.0  | new flood [-4.5,+4.4] gap {'1-3d': 0.0, '4-7d': -5.5, '8d+': -1.2}
+  margin     forecast - recal  reach -1.1 stuck -1.3 SCORE +0.2 [-1.9,+2.2] floods +2.6 +0.5 +4.7 -1.4 -1.3  | new flood [-2.1,+4.1] gap {'1-3d': 2.6, '4-7d': -1.0, '8d+': -1.8}
+  ours       forecast - today  reach -0.6 stuck -2.0 SCORE +1.4 [-0.5,+3.4] floods -1.4 +4.6 +11.6 -0.6 -1.5  | new flood [-1.9,+7.0] gap {'1-3d': 1.4, '4-7d': -0.9, '8d+': 2.2}
+  ours       forecast - recal  reach +1.3 stuck -1.6 SCORE +2.9 [+1.3,+4.7] floods -1.5 +5.9 +5.3 +5.6 +1.2  WIN  | new flood [+0.5,+6.5] gap {'1-3d': 4.2, '4-7d': -1.0, '8d+': 3.0}
+  whole      forecast - today  reach -0.8 stuck -1.1 SCORE +0.3 [-1.7,+2.4] floods -2.7 +3.3 +5.3 +7.1 -3.8  | new flood [-3.2,+6.3] gap {'1-3d': 0.6, '4-7d': -1.8, '8d+': 0.7}
+  whole      forecast - recal  reach +3.8 stuck -0.1 SCORE +3.9 [+2.0,+6.1] floods -2.4 +8.7 +18.1 +5.9 -1.3  | new flood [-0.8,+12.0] gap {'1-3d': 6.7, '4-7d': -1.6, '8d+': 2.9}
+  SECOND BAR method - recal/expected: reach -1.5 stuck -7.5 SCORE +5.9 [+3.2,+8.8] floods -2.0 +17.3 +9.1 +6.2 +1.2  WIN  | new flood [+0.7,+14.8] gap {'1-3d': 6.6, '4-7d': -1.6, '8d+': 7.5}
+  SECOND BAR method - recal/margin: reach +0.5 stuck -2.9 SCORE +3.4 [+1.2,+5.8] floods +5.0 +8.5 +4.7 -0.8 +1.2  WIN  | new flood [+0.1,+8.5] gap {'1-3d': 4.7, '4-7d': 3.6, '8d+': 2.1}
+  forecast/ours - forecast/margin: reach +2.5 stuck -1.2 SCORE +3.6 [+1.9,+5.5] floods +2.4 +8.0 +4.1 +0.6 +2.5  WIN  | new flood [+1.1,+7.3] gap {'1-3d': 3.5, '4-7d': 4.6, '8d+': 3.5}
+  forecast/whole - forecast/margin: reach +1.7 stuck -1.1 SCORE +2.8 [+0.6,+5.0] floods +2.1 +8.2 -4.3 +1.4 +2.5  WIN  | new flood [-1.4,+6.8] gap {'1-3d': 1.1, '4-7d': 4.5, '8d+': 4.0}
+  forecast/whole - today/margin: reach -0.1 stuck -1.6 SCORE +1.6 [-0.8,+3.9] floods -1.7 +5.8 +3.6 +5.5 -1.5  | new flood [-1.8,+6.8] gap {'1-3d': 1.1, '4-7d': -1.1, '8d+': 2.7}
+  forecast/ours - today/margin: reach +0.7 stuck -1.7 SCORE +2.4 [+0.4,+4.3] floods -1.4 +5.6 +12.0 +4.7 -1.6  | new flood [-1.2,+8.2] gap {'1-3d': 3.5, '4-7d': -0.9, '8d+': 2.3}
+  forecast/ours - today/expected: reach -0.3 stuck -2.5 SCORE +2.2 [+0.1,+4.2] floods -1.4 +5.5 +12.4 +3.7 -1.7  | new flood [-1.4,+8.1] gap {'1-3d': 3.4, '4-7d': -0.9, '8d+': 2.0}

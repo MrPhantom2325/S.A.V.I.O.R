@@ -350,6 +350,20 @@ The forecast MAP is better on our own maps (Brier 0.044 vs 0.063 today, 0.054 co
 0.228, 0.230) although AUC is higher (0.770 vs 0.722, 0.760). So: a better map of our own next output, mixed against an independent one.
 By gap, the forecast looks best at 4-7 days, but almost all of those pairs are Assam 2024: descriptive only, not a finding.
 
+**Corrected rerun, 24 Dec 00:33: same verdict, both bars still fail** (`next_pass/route_summary_v2.txt`, `forecast_scores_v2.json`). The run above used two broken inputs (distance to water and height above water
+measured the wrong way round, fixed in 6d7e960). Same rules, 41 pairs. The table above is the old run; this is the corrected one:
+
+| forecast - today's map | 30 cm | 60 cm |
+|---|---|---|
+| depth only | -0.1 [-2.2, 2.0] | +1.1 [-1.1, 3.2] |
+| expected depth | +3.3 [0.8, 5.8], 3 of 5 floods | +0.4 [-2.4, 3.3] |
+| safety margin | -1.2 [-2.7, 0.2] | **+4.0 [1.9, 6.3], passes** |
+| ours (tau) | -0.5 [-1.9, 0.9] | +1.1 [-1.0, 3.0] |
+| whole route | -1.5 [-2.9, -0.2] | -0.8 [-2.9, 1.2] |
+
+Second bar: beats expected depth (+5.7 [2.8, 8.6]; +14.5 [11.0, 18.3]), not the safety margin (0.0 [-1.5, 1.5]; +0.6 [-1.7, 3.0]). Quote the corrected numbers and mention the first run.
+**Everything here scored on Copernicus is being re-scored** (gfm_rescore.py): about half of the road length was never judged by Copernicus and was counted as dry (gfm_unjudged.json).
+
 **What holds, on today's map with no forecast (next_pass_route_fallback.py; checked after the test above, so not pre-registered here):**
 
 | on today's map | 30 cm | 60 cm |
