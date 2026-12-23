@@ -42,4 +42,16 @@ fixed settings, one run of the rule; the model without rain forecast and low spo
 **Run 1 (22:41): NO-GO, but on a broken input.** Our router: -3.7 points at 30 cm, -1.1 at 60 cm (`pilot_run1_bug.txt`). Checking why the "close low roads near water" baseline shut almost every road
 showed a bug in `next_pass_model.py`: distance to water was measured from wet ground to the nearest dry cell, so "distance to water" and "height above water" were 0 on 51-98% of roads. The same
 two columns went into the first forecast (phase 1h), so its failed result also used them. **Run 2 fixes only this; the model, its settings and the go/no-go rule stay the same, and run 2 is final whatever it
-says (written 22:50, before run 2).** Phase 1h is rerun with the fix afterwards and both versions are reported.
+says (committed 6d7e960, before run 2).** Phase 1h is rerun with the fix afterwards and both versions are reported.
+
+**Run 2 (22:55), final: NO-GO** (`pilot.json`, `pilot_run2.txt`). Change in reached minus stuck against today's map, same router and tuning, 41 pairs:
+
+| | 30 cm | needed | 60 cm | needed |
+|---|---|---|---|---|
+| full model | -4.4 [-6.3, -2.6], better in 2 of 5 floods | +1.2, 3 of 5 | -0.1 [-1.7, +1.7], 3 of 5 | +2.3, 3 of 5 |
+| without forecast rain, hollows, height above permanent water (description only) | -2.3 [-4.3, -0.2] | | +1.7 [+0.2, +3.2] | |
+| "close low roads near water" | -1.8 [-3.4, -0.5] | | -6.3 [-8.9, -3.7] | |
+
+The forecast of roads is better than today's map as a forecast (squared error 0.050 against 0.066 at 30 cm, 0.034 against 0.047 at 60 cm), and it warned of 74-80% of the road length cut later.
+But it also warned about 25-45% of the roads that stayed open (at a 10% chance), and closing those costs more trips than it saves. The issued rain forecast did not help: with five floods there are only 41 different
+rain values to learn from. So no new floods are mapped and no Kaggle runs are asked for. The simpler model's +1.7 at 60 cm is below the bar and was never the test.

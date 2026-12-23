@@ -24,6 +24,9 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
   Diagnosis done, nothing trained: results/flood/phase1i/README.md. A perfect build-up forecast gains +2.4 (30 cm) / +4.6 (60 cm) and cuts stuck trips 7.2% -> 1.6% at 60 cm; perfect
   everywhere +5.1 / +9.0. Most stuck routes cross a road that was open today and is cut later. Design: chance each open road is cut, with rain forecasts as issued (GEFS 2022 files
   exist), tested once on at least three NEW floods. Pass rule = the original 2-point bar at both limits. PILOT FIRST (go only if +1.2 at 30 cm and +2.3 at 60 cm, 3 of 5 floods); no Kaggle runs before a go. The first result still gets reported. Fallback paper unchanged.
+  **PILOT RESULT, 23 Dec 22:55: NO-GO, final.** Needed +1.2 / +2.3; got -4.4 (30 cm) / -0.1 (60 cm). Too many false warnings (25-45% of roads that stayed open). No Kaggle runs.
+  **BUG (mine), found 23 Dec 22:42:** next_pass_model.py measured distance to DRY ground, so dist_wet and above_water were 0 on most dry land. Fixed in 6d7e960. Pilot run 1 had it, run 2 did not.
+  The FIRST forecast test (outcome below) also had it: corrected rerun is running (scratch log datasets_used/03_flood_maps/rerun1h.log); report both. Today's-map results are not affected.
 - **OUTCOME, 23 Dec 20:35: the prediction headline FAILED the fixed rules** (all 41 pairs; results/flood/phase1h/README.md, last section). First bar: no router
   wins at both 30 and 60 cm (only the margin router wins, at 60 cm). Second bar: beats expected depth, not the safety margin. So the FALLBACK applies:
   map, trust, route, for Natural Hazards; the forecast is reported as a better map that did not give better routes. The flood-frequency baseline is no
@@ -56,8 +59,9 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
 - **Proposed cut, NOT confirmed by Varun:** lambda as a new idea. **Towns stay in** (Varun, 23 Dec: routing needs town data). Village check (8) worked, so it stays too.
   **TOWN LAYER WITHDRAWN 23 Dec 21:40.** The brightness layer flags 62% of the ASDMA roads on 16 June, before the town flooded, and 63% on 28 June: it reacts to
   wet days. Never quote the 63%. The Phase 1d town routing, hospital test (0.9% vs 5.6%) and the town part of the relief counts are void until redone.
-  **Coherence: UNSETTLED (23 Dec 21:55).** Path 41: 6% before / 45% during. Pre-registered repeat on path 77 failed (60% / 19%) but its control overlapped the
-  waterlogging ASDMA dates from 18 June. Clean control ordered (SECOND REPEAT). Quote no coherence number until scored. Town DEPTH was always an assumption.
+  **Coherence: NOT ADOPTED (23 Dec 22:35).** Path 41: 6% before / 45% during. First repeat on path 77 failed (control overlapped the waterlogging from 18 June); clean second repeat passed
+  (3.8% / 55.0%). But against the free 27 June 2022 Sentinel-2 image it does not mark the same places: AUC 0.68 (path 41) and 0.45 (path 77). Optical image is the stronger evidence: MNDWI marks
+  74% of the listed roads, median 7%, max 42% on 26 other monsoon days (NDWI failed its control). A SECOND TOWN is handled in its own thread, not here. Town DEPTH was always an assumption.
   **Varun, 23 Dec: do BOTH (1) ASDMA road closures case study and (3) sharp images.** (1) done: 23 of 123 of our routes (60 cm) use a listed flooded road, as do all other
   routers; told about closures, 19 of 23 reroute for a median 0.12 km. (3): Sentinel-2 27 June 10 m free and clear over town; FORMOSAT-5 27 June 2 m covers Silchar, full data must
   be requested from TASA; NESAC/ASDMA/DDMA drone survey exists, not public. Details: results/flood/phase1d/README.md, end. Requests must be sent by Varun.

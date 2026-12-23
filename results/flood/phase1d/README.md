@@ -656,6 +656,17 @@ streets may already have been waterlogged. It was not in the rule and does not c
 still counts as failed, but it cannot show that coherence fires without flooding. A clean control (25 May - 6 June) is ordered; rule in town_coherence_jobs.py, SECOND REPEAT.
 Until it is scored, quote no coherence number.
 
+**Clean second repeat (23 Dec, `town_coherence_repeat2.json`): passed**, 3.8% before / 55.0% during at the unchanged cut-off. It is a second attempt after a failed one, so weaker evidence, and heavy rain on
+18 June is a possible other cause.
+
+**Same places as the optical image? Not well (`town_agreement.json`, `town_agreement.py`).** Town core, clear built-up pixels, against the 27 June 2022 Sentinel-2 image: path 41 AUC 0.68 (69% wet where radar
+flags, 42% elsewhere; correlation over 250 m blocks 0.45); path 77 AUC 0.45 (block correlation -0.16). The path 77 pair ends on 19 June, eight days before the image, so the two may show different phases.
+Coherence is therefore still not adopted as a street layer.
+
+## Free optical image of flooded Silchar, 27 June 2022 (`town_optical.py`, `town_optical_control.py`)
+Sentinel-2, 10 m, town almost cloud-free. Share of the ASDMA-listed road length marked wet, against 26 clear days in other monsoon seasons (rule fixed first: median control day at most 15% and 27 June above every
+control day): **MNDWI passes** (74%, against median 7%, maximum 42%); **NDWI fails** (77%, against median 23%). It shows where water stood, not how deep.
+
 ## Reported closures in Silchar, 28 June 2022 (`town_reported_closures.json`, `town_reported_closures.py`)
 234 town points to the nearest of 13 hospitals. The router plans on our map only; the seven ASDMA-listed roads (5.6 km) are then checked.
 
