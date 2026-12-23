@@ -17,6 +17,22 @@ section. Times are IST. Last updated: 18 Dec 2026, 23:10.
 - Phases: **Phase 0** = repo clean-up and reproducibility. **Phase 1** = flood paper only.
   **Phase 2** = not started (landslide; no `results/landslide/` yet).
 
+## 0.1 Current plan (23 Dec 2026; this replaces the order in FLOOD_IMPROVEMENT_PLAN.md)
+
+Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifact/BA3pgoVproBt21Jm2n1nBq
+- **Paper:** map -> predict the next pass's flood map with uncertainty -> route on it. Varun, 23 Dec: prediction is part of
+  the method. Calibrated probabilities and whole-route risk are supporting steps with citations.
+- **Fallback** if the routing test does not win: map, trust, route, for Natural Hazards.
+- **Win rule** (next_pass_route_summary.py, fixed before results): same router, forecast minus today's map, at both 30 and
+  60 cm: score (reached - stuck) >= +2 points, 95% interval above 0, better in >= 4 of 5 floods.
+- **Steps:** (1) forecast model: done; (2) routing on today / recal / forecast maps, 41 pairs, scored on our own and on GFM
+  next-pass maps: running (tools/runs/next_pass_route.sh); (3) forecast vs GFM (next_pass_checks.py): running; (4) add a
+  how-often-does-this-place-flood baseline; (5) decide the headline; (6) labels (Varun + 2); (7) score labels; (8) village
+  check with SHRUG polygons; (9) large satellite model baseline (suggested); (10) rerunnable package; (11) write.
+- **Proposed cuts, NOT confirmed by Varun:** lambda as a new idea, street depth in towns, ASDMA matching unless (8) works.
+  Landslides are a separate paper (Varun decided).
+- **Rule (Varun, 23 Dec):** check published work before building any new idea.
+
 ## 1. Timeline
 
 | Date | What happened |

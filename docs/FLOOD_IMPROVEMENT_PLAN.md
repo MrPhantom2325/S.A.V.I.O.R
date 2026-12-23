@@ -1,5 +1,7 @@
 # Flood paper: plan to resolve every limitation and strengthen what is done
 
+**Superseded 23 Dec 2026 by section 0.1 of `docs/RESUBMISSION_CONTEXT.md`; kept for the reasoning.**
+
 Written 18 Dec 2026, after the Phase 1 runs (see `docs/RESUBMISSION_CONTEXT.md` for what each finding
 is based on). Storage and compute are not a constraint; about a month is set aside for the flood
 paper and we are ahead of plan. Each item gives the problem, the fix, how we would know it worked,
