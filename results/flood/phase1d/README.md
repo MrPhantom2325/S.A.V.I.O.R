@@ -1,5 +1,12 @@
 # Phase 1d, flood: flooded streets in towns (option 4)
 
+> **WITHDRAWN 23 Dec 2026: the brightness town layer (VV rise >= 3 dB) does not detect town flooding.** Compared with the same dry scene (12 Mar 2022) it
+> flags 62% of the seven ASDMA roads on 16 June, before the town flooded (night of 19-20 June), and 63% on 28 June. With other dry scenes the
+> 28 June figure runs from 28% to 65%. It mostly reacts to wet surfaces. Do not quote the 63%. Everything below that uses the layer
+> (`silchar_urban_routing/`, `town_hospitals/`, the "town" part of the relief counts) must be redone or dropped.
+> Radar coherence passes the same control: 6% of the roads before, 45% after. See the last section.
+
+
 `paper/flood/analysis/urban_flood.py`: built-up pixels (ESA WorldCover 2021, class 50) whose
 Sentinel-1 RTC VV backscatter rises by at least T dB from the dry to the flood scene (5x5 mean
 in linear power), and that our map does not already call wet. T = 3 dB was fixed before any
@@ -617,3 +624,18 @@ from 0.65 to 0.47 in Silchar and stayed at 0.88 in Tezpur, so the signal is real
 The last four rows were added after the fixed test. "Either" gains 3-6 points at equal false alarms, but every interval over the seven roads
 includes zero (1.7%: -10 to +11), so the simpler 3 dB layer stays. One town, one flood, seven roads.
 A first scoring run used every named road in the OSM file by mistake; it was corrected to the seven listed roads.
+
+**Correction, same evening: coherence is the better signal, and the test above chose the wrong one.** The table compares detection at equal Tezpur false alarms, but
+Tezpur was not a wet town. The control that matters is Silchar itself before the town flooded (`town_layer_dates.json`, `town_layer_reference.json`,
+`town_coherence_control.json`):
+
+| Share of the seven ASDMA roads flagged | before the town flooded | during |
+|---|---|---|
+| Brightness rise vs 12 Mar dry scene | 62% (16 Jun) | 63% (28 Jun) |
+| Brightness rise vs 24 Mar dry scene | 21% (16 Jun) | 35% (28 Jun) |
+| Brightness rise vs median dry scene | 48% (16 Jun) | 53% (28 Jun) |
+| **Coherence drop** (cut-off 0.29 from Tezpur) | **6%** (dry pair vs 4-16 Jun) | **45%** (vs 16-28 Jun) |
+
+Built-up land in the town core flagged by coherence: 4% before, 23% during; Tezpur 1.7% both times. Coherence still misses three of the seven roads
+(Public School Road, Church Road, Ambika Patty). This control was added after seeing the first test. A repeat from the other orbit, with its rule written beforehand, is
+ordered (town_coherence_jobs.py, REPEAT).

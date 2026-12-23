@@ -1,0 +1,125 @@
+{
+ "silchar 20220628 vs 20220111": {
+  "median_rise": 1.61,
+  "rule": 0.206,
+  "rule_roads": 0.604,
+  "minus_town_median": 0.076,
+  "minus_town_median_roads": 0.302
+ },
+ "silchar 20220628 vs 20220123": {
+  "median_rise": 1.58,
+  "rule": 0.203,
+  "rule_roads": 0.654,
+  "minus_town_median": 0.076,
+  "minus_town_median_roads": 0.338
+ },
+ "silchar 20220628 vs 20220204": {
+  "median_rise": 0.32,
+  "rule": 0.075,
+  "rule_roads": 0.275,
+  "minus_town_median": 0.06,
+  "minus_town_median_roads": 0.223
+ },
+ "silchar 20220628 vs 20220216": {
+  "median_rise": 1.66,
+  "rule": 0.215,
+  "rule_roads": 0.606,
+  "minus_town_median": 0.08,
+  "minus_town_median_roads": 0.311
+ },
+ "silchar 20220628 vs 20220312": {
+  "median_rise": 1.62,
+  "rule": 0.209,
+  "rule_roads": 0.635,
+  "minus_town_median": 0.078,
+  "minus_town_median_roads": 0.307
+ },
+ "silchar 20220628 vs 20220324": {
+  "median_rise": 0.5,
+  "rule": 0.098,
+  "rule_roads": 0.353,
+  "minus_town_median": 0.069,
+  "minus_town_median_roads": 0.277
+ },
+ "silchar 20220628 vs median": {
+  "median_rise": 1.25,
+  "rule": 0.151,
+  "rule_roads": 0.526,
+  "minus_town_median": 0.066,
+  "minus_town_median_roads": 0.294
+ },
+ "silchar 20220616 vs 20220111": {
+  "median_rise": 2.13,
+  "rule": 0.276,
+  "rule_roads": 0.621,
+  "minus_town_median": 0.048,
+  "minus_town_median_roads": 0.161
+ },
+ "silchar 20220616 vs 20220123": {
+  "median_rise": 2.11,
+  "rule": 0.272,
+  "rule_roads": 0.635,
+  "minus_town_median": 0.044,
+  "minus_town_median_roads": 0.177
+ },
+ "silchar 20220616 vs 20220204": {
+  "median_rise": 0.79,
+  "rule": 0.058,
+  "rule_roads": 0.154,
+  "minus_town_median": 0.024,
+  "minus_town_median_roads": 0.042
+ },
+ "silchar 20220616 vs 20220216": {
+  "median_rise": 2.19,
+  "rule": 0.289,
+  "rule_roads": 0.622,
+  "minus_town_median": 0.045,
+  "minus_town_median_roads": 0.154
+ },
+ "silchar 20220616 vs 20220312": {
+  "median_rise": 2.15,
+  "rule": 0.282,
+  "rule_roads": 0.617,
+  "minus_town_median": 0.047,
+  "minus_town_median_roads": 0.166
+ },
+ "silchar 20220616 vs 20220324": {
+  "median_rise": 1.04,
+  "rule": 0.083,
+  "rule_roads": 0.214,
+  "minus_town_median": 0.027,
+  "minus_town_median_roads": 0.091
+ },
+ "silchar 20220616 vs median": {
+  "median_rise": 1.79,
+  "rule": 0.179,
+  "rule_roads": 0.48,
+  "minus_town_median": 0.031,
+  "minus_town_median_roads": 0.129
+ },
+ "tezpur 20240706 vs 20240108": {
+  "median_rise": 0.5,
+  "rule": 0.039,
+  "minus_town_median": 0.021
+ },
+ "tezpur 20240706 vs 20240120": {
+  "median_rise": 0.61,
+  "rule": 0.046,
+  "minus_town_median": 0.021
+ },
+ "tezpur 20240706 vs 20240225": {
+  "median_rise": 0.52,
+  "rule": 0.038,
+  "minus_town_median": 0.02
+ },
+ "tezpur 20240706 vs 20240308": {
+  "median_rise": 0.64,
+  "rule": 0.043,
+  "minus_town_median": 0.018
+ },
+ "tezpur 20240706 vs median": {
+  "median_rise": 0.56,
+  "rule": 0.028,
+  "minus_town_median": 0.013
+ }
+}

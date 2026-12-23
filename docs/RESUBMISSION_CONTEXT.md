@@ -45,15 +45,15 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
   satellite model baseline (suggested); (10) rerunnable package; (11) write.
 - **Ours vs expected depth:** the earlier "tie" was at the unrealistic 250 cm road limit; at 30 / 60 cm the same router with the same fixed tau 0.2 wins (+5.4 / +8.7).
   Paper uses 30 and 60 cm as main, 250 cm as sensitivity where the gain vanishes (results/flood/phase1h/README.md, last table).
-- Routing test finished 23 Dec 20:35. Town layers restarted (town_layers.py; log datasets_used/03_flood_maps/town_layers.log). Next: town streets in
-  the routing test, on today's map only (no forecast needed now), with p 0.8 and 0.3-1.5 m as fixed.
+- Routing test finished 23 Dec 20:35. town_layers.py (brightness, 15 of 46 passes) stopped: that layer is withdrawn.
 - **Papers** Varun downloaded are in `paper/flood/references/` (not in git). Rule (Varun, 23 Dec): always move datasets and similar files from Downloads into the repo.
   Three he could not find: "Routing Optimization Framework for Exploring Time-Varying Urban Road Network Vulnerability under Floods", "Travel Route Planning
   Under Flood Inundation Conditions", "Quantitative flood risk evaluation to improve drivers' route choice decisions during disruptive precipitation".
 - **Proposed cut, NOT confirmed by Varun:** lambda as a new idea. **Towns stay in** (Varun, 23 Dec: routing needs town data). Village check (8) worked, so it stays too.
-  Coherence (HyP3) tried 23 Dec: 45% of the ASDMA roads vs 63% for the 3 dB layer; both together no clear gain. Not adopted.
-  Running: town_layers.py builds the 3 dB layer for every next-pass date (datasets_used/03_flood_maps/town_layers). Next: rerun the
-  next-pass routing with town cells wet at p 0.8 and 0.3-1.5 m deep (fixed beforehand). Town DEPTH values are an assumption, not validated.
+  **TOWN LAYER WITHDRAWN 23 Dec 21:40.** The brightness layer flags 62% of the ASDMA roads on 16 June, before the town flooded, and 63% on 28 June: it reacts to
+  wet days. Never quote the 63%. The Phase 1d town routing, hospital test (0.9% vs 5.6%) and the town part of the relief counts are void until redone.
+  Coherence (HyP3) passes the same control: 6% before, 45% during, Tezpur 1.7%. Repeat from orbit 77 ordered, rule written first
+  (town_coherence_jobs.py). If confirmed, coherence becomes the town layer and goes into the routing test for Silchar. Town DEPTH stays an assumption.
 - ASDMA people-count ranking stays unclaimed; the village check is the match with the official documents (Varun wants that match kept).
 - **Rule (Varun, 23 Dec):** check published work before building any new idea.
 
@@ -111,9 +111,9 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   at the cost of global skill (Bolivia 64 -> 49). Both models are reported.
 
 **Phase 1d checks (all on FABDEM bare-earth terrain unless said)**
-- Town flood layer (backscatter rise in built-up areas, 3 dB fixed in advance): 63% of the ASDMA
+- **[WITHDRAWN 23 Dec, see 0.1]** Town flood layer (backscatter rise in built-up areas, 3 dB fixed in advance): 63% of the ASDMA
   waterlogged Silchar roads flagged, 1.8% false alarms in Tezpur (where no one was affected).
-- Town-to-hospital test (234 starts): with the town layer, ours stuck 0.9% vs 5.6% without.
+- **[VOID, uses the withdrawn layer]** Town-to-hospital test (234 starts): with the town layer, ours stuck 0.9% vs 5.6% without.
 - Error bars: zone bootstrap, and two honest measures (reached / stuck) instead of "fail share".
   Silchar: ours stuck 0.8% vs depth-only 14% vs shortest 61%.
 - Next-pass test (plan on one pass, score on the next real pass, 15 pairs): Silchar ours vs depth-only

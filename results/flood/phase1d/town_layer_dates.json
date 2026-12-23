@@ -1,0 +1,38 @@
+{
+ "28 June, original dry scene (12 Mar)": {
+  "road_share": 0.633,
+  "core_share": 0.209
+ },
+ "20220604": {
+  "road_share": 0.069,
+  "core_share": 0.038
+ },
+ "20220606": {
+  "road_share": 0.016,
+  "core_share": 0.019
+ },
+ "20220616": {
+  "road_share": 0.209,
+  "core_share": 0.083
+ },
+ "20220618": {
+  "road_share": 0.261,
+  "core_share": 0.098
+ },
+ "20220628": {
+  "road_share": 0.357,
+  "core_share": 0.098
+ },
+ "20220630": {
+  "road_share": 0.25,
+  "core_share": 0.079
+ },
+ "20220712": {
+  "road_share": 0.057,
+  "core_share": 0.024
+ },
+ "20220722": {
+  "road_share": 0.03,
+  "core_share": 0.02
+ }
+}

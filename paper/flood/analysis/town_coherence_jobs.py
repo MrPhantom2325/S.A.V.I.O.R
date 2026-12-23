@@ -19,7 +19,13 @@ import hyp3_sdk
 OUT = Path("datasets_used/03_flood_maps/town_coherence")
 PAIRS = {("silchar", "before"): ("086059_IW3", "2022-06-04", "2022-06-16"), ("silchar", "during"): ("086059_IW3", "2022-06-16", "2022-06-28"),
          ("silchar", "dry"): ("086059_IW3", "2022-02-28", "2022-03-12"), ("tezpur", "before"): ("305161_IW1", "2024-06-12", "2024-06-24"),
-         ("tezpur", "during"): ("305161_IW1", "2024-06-24", "2024-07-06"), ("tezpur", "dry"): ("305161_IW1", "2024-02-25", "2024-03-08")}
+         ("tezpur", "during"): ("305161_IW1", "2024-06-24", "2024-07-06"), ("tezpur", "dry"): ("305161_IW1", "2024-02-25", "2024-03-08"),
+         # repeat from the other orbit (path 77), see REPEAT below
+         ("silchar77", "dry"): ("164171_IW1", "2022-03-14", "2022-03-26"), ("silchar77", "before"): ("164171_IW1", "2022-06-06", "2022-06-18"),
+         ("silchar77", "during"): ("164171_IW1", "2022-06-18", "2022-06-30"), ("silchar77", "after"): ("164171_IW1", "2022-06-30", "2022-07-12")}
+# REPEAT, rule written 23 Dec 21:40 before ordering: same built-up mask, same cut-off (0.2916, from Tezpur on another orbit), nothing re-set.
+# The town flooded on the night of 19-20 June 2022. The signal is confirmed if the ASDMA road share for before-during is at least 30% and the
+# control (dry-before) is at most 15%. "after" (before - after) only describes how it fades.
 
 
 def burst(b, day):

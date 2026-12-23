@@ -1,0 +1,35 @@
+{
+ "cut": 0.2915952801704407,
+ "silchar flood": {
+  "built_share": 0.232,
+  "road_share": 0.455,
+  "by_road": {
+   "Ambika Patty": 0.0,
+   "Asram Road": 0.67,
+   "Church Road": 0.0,
+   "NS Avenue": 0.24,
+   "Panchayat Road - Das Colony": 0.35,
+   "Public School Road": 0.0,
+   "Vivekananda Road": 0.76
+  }
+ },
+ "silchar control": {
+  "built_share": 0.043,
+  "road_share": 0.057,
+  "by_road": {
+   "Ambika Patty": 0.04,
+   "Asram Road": 0.05,
+   "Church Road": 0.0,
+   "NS Avenue": 0.0,
+   "Panchayat Road - Das Colony": 0.1,
+   "Public School Road": 0.0,
+   "Vivekananda Road": 0.06
+  }
+ },
+ "tezpur flood": {
+  "built_share": 0.017
+ },
+ "tezpur control": {
+  "built_share": 0.017
+ }
+}

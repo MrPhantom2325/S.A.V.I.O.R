@@ -7,7 +7,7 @@ from a fresh clone. GeoTIFFs are losslessly compressed copies of the Colab outpu
 |---|---|---|
 | silchar2022_ne_prob.tif | flood probability, Silchar 28 June 2022, North-East ensemble (5 models, T, TTA) | notebooks/phase1c_lr_silchar.ipynb cell 6 |
 | silchar2022_ne_disaster_map.tif | 0 dry, 1 flood, 2 permanent water, same scene | same |
-| silchar2022_ne_prob_with_urban.tif | max(prob, 0.8 x town-flood flag) for the town routing runs | Mac, from the two files above and ../phase1d/urban_flood_silchar2022.tif |
+| silchar2022_ne_prob_with_urban.tif | **layer withdrawn 23 Dec 2026, see ../phase1d/README.md** max(prob, 0.8 x town-flood flag) for the town routing runs | Mac, from the two files above and ../phase1d/urban_flood_silchar2022.tif |
 | assam2024_ne_prob.tif | flood probability, Assam 6 July 2024, North-East ensemble | notebooks/phase1b_ne_finetune.ipynb |
 | assam2024_ne_disaster_map.tif | 0 dry, 1 flood, 2 permanent water, same scene | same |
 | alos2_index.json | every ALOS-2 PALSAR-2 ScanSAR image Earth Engine holds over both areas (Jan-Jul) | notebooks/phase1f_alos2_gee.ipynb |
