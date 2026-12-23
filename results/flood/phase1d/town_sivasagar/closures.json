@@ -1,0 +1,288 @@
+{
+ "n_starts": 108,
+ "distinct_start_nodes": 106,
+ "n_hospitals": 7,
+ "matched": [
+  [
+   "Phuleswari School Approach",
+   3.8,
+   "point"
+  ],
+  [
+   "GNG Road",
+   2.1,
+   "point"
+  ],
+  [
+   "Babupatty Dhai Ali",
+   1.2,
+   "name"
+  ],
+  [
+   "East Jamuna Road",
+   1.5,
+   "name"
+  ],
+  [
+   "Bording Road",
+   3.0,
+   "name"
+  ],
+  [
+   "ONGC Na Ali",
+   4.9,
+   "point"
+  ],
+  [
+   "Lakhmi Nagar 1,2 and 3",
+   1.2,
+   "point"
+  ],
+  [
+   "Extension Jamuna Road",
+   1.3,
+   "point"
+  ],
+  [
+   "Punjan Road",
+   4.5,
+   "name"
+  ],
+  [
+   "VIP Road (MI Bora)",
+   1.8,
+   "point"
+  ],
+  [
+   "West jamuna road",
+   3.8,
+   "point"
+  ],
+  [
+   "Nawjan Ali",
+   2.4,
+   "point"
+  ],
+  [
+   "Borpatra Ali",
+   0.5,
+   "point"
+  ],
+  [
+   "Julagaon Ali",
+   48.2,
+   null
+  ],
+  [
+   "BG Road (Steel Bridge to Lakhminagar)",
+   6.9,
+   "point"
+  ],
+  [
+   "Temple Road",
+   5.1,
+   "name"
+  ],
+  [
+   "Nimaijan Gail colony",
+   10.8,
+   "point"
+  ],
+  [
+   "HabiRam bora",
+   4.4,
+   "point"
+  ],
+  [
+   "Seuj Nagar",
+   3.8,
+   "point"
+  ],
+  [
+   "Bishnu Nagar",
+   1.0,
+   "point"
+  ],
+  [
+   "BN Hazarika Road",
+   1.0,
+   "point"
+  ],
+  [
+   "Dhai Ali",
+   2.2,
+   "name"
+  ],
+  [
+   "Old Postmortam Road",
+   4.4,
+   "point"
+  ]
+ ],
+ "point_closed_km": 7.14,
+ "point_closed_median_depth_cm": 0.0,
+ "point_closed_share_seen_wet": 0.452,
+ "point_30_shortest": {
+  "routed": 108,
+  "use_closed": 27,
+  "share": 0.25,
+  "still_routed_when_known": 23,
+  "extra_km_median": 0.62,
+  "extra_km_max": 6.54
+ },
+ "point_30_depth_only": {
+  "routed": 82,
+  "use_closed": 25,
+  "share": 0.305,
+  "still_routed_when_known": 21,
+  "extra_km_median": 0.06,
+  "extra_km_max": 2.17
+ },
+ "point_30_expected": {
+  "routed": 56,
+  "use_closed": 21,
+  "share": 0.375,
+  "still_routed_when_known": 16,
+  "extra_km_median": 1.1,
+  "extra_km_max": 3.79
+ },
+ "point_30_margin": {
+  "routed": 40,
+  "use_closed": 17,
+  "share": 0.425,
+  "still_routed_when_known": 8,
+  "extra_km_median": 0.48,
+  "extra_km_max": 2.17
+ },
+ "point_30_ours": {
+  "routed": 42,
+  "use_closed": 17,
+  "share": 0.405,
+  "still_routed_when_known": 8,
+  "extra_km_median": 0.48,
+  "extra_km_max": 2.17
+ },
+ "point_60_shortest": {
+  "routed": 108,
+  "use_closed": 27,
+  "share": 0.25,
+  "still_routed_when_known": 23,
+  "extra_km_median": 0.62,
+  "extra_km_max": 6.54
+ },
+ "point_60_depth_only": {
+  "routed": 91,
+  "use_closed": 31,
+  "share": 0.341,
+  "still_routed_when_known": 26,
+  "extra_km_median": 0.11,
+  "extra_km_max": 2.17
+ },
+ "point_60_expected": {
+  "routed": 92,
+  "use_closed": 30,
+  "share": 0.326,
+  "still_routed_when_known": 25,
+  "extra_km_median": 0.16,
+  "extra_km_max": 2.17
+ },
+ "point_60_margin": {
+  "routed": 50,
+  "use_closed": 20,
+  "share": 0.4,
+  "still_routed_when_known": 16,
+  "extra_km_median": 1.1,
+  "extra_km_max": 3.79
+ },
+ "point_60_ours": {
+  "routed": 57,
+  "use_closed": 23,
+  "share": 0.404,
+  "still_routed_when_known": 19,
+  "extra_km_median": 1.03,
+  "extra_km_max": 3.79
+ },
+ "way_closed_km": 28.94,
+ "way_closed_median_depth_cm": 0.0,
+ "way_closed_share_seen_wet": 0.584,
+ "way_30_shortest": {
+  "routed": 108,
+  "use_closed": 87,
+  "share": 0.806,
+  "still_routed_when_known": 65,
+  "extra_km_median": 2.09,
+  "extra_km_max": 4.23
+ },
+ "way_30_depth_only": {
+  "routed": 82,
+  "use_closed": 74,
+  "share": 0.902,
+  "still_routed_when_known": 54,
+  "extra_km_median": 2.31,
+  "extra_km_max": 3.69
+ },
+ "way_30_expected": {
+  "routed": 56,
+  "use_closed": 46,
+  "share": 0.821,
+  "still_routed_when_known": 26,
+  "extra_km_median": 1.67,
+  "extra_km_max": 3.69
+ },
+ "way_30_margin": {
+  "routed": 40,
+  "use_closed": 34,
+  "share": 0.85,
+  "still_routed_when_known": 0,
+  "extra_km_median": null,
+  "extra_km_max": null
+ },
+ "way_30_ours": {
+  "routed": 42,
+  "use_closed": 36,
+  "share": 0.857,
+  "still_routed_when_known": 8,
+  "extra_km_median": 0.82,
+  "extra_km_max": 2.77
+ },
+ "way_60_shortest": {
+  "routed": 108,
+  "use_closed": 87,
+  "share": 0.806,
+  "still_routed_when_known": 65,
+  "extra_km_median": 2.09,
+  "extra_km_max": 4.23
+ },
+ "way_60_depth_only": {
+  "routed": 91,
+  "use_closed": 84,
+  "share": 0.923,
+  "still_routed_when_known": 61,
+  "extra_km_median": 2.31,
+  "extra_km_max": 3.69
+ },
+ "way_60_expected": {
+  "routed": 92,
+  "use_closed": 83,
+  "share": 0.902,
+  "still_routed_when_known": 60,
+  "extra_km_median": 2.31,
+  "extra_km_max": 3.69
+ },
+ "way_60_margin": {
+  "routed": 50,
+  "use_closed": 41,
+  "share": 0.82,
+  "still_routed_when_known": 26,
+  "extra_km_median": 1.67,
+  "extra_km_max": 3.69
+ },
+ "way_60_ours": {
+  "routed": 57,
+  "use_closed": 49,
+  "share": 0.86,
+  "still_routed_when_known": 29,
+  "extra_km_median": 1.55,
+  "extra_km_max": 3.69
+ }
+}

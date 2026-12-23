@@ -1,0 +1,38 @@
+{
+ "cut": 0.2915952801704407,
+ "siv70": {
+  "control": {
+   "road_share": 0.03,
+   "built_share": 0.017,
+   "seen_built": 1.0,
+   "median_before": 0.663,
+   "median_after": 0.699
+  },
+  "flood": {
+   "road_share": 0.082,
+   "built_share": 0.028,
+   "seen_built": 1.0,
+   "median_before": 0.699,
+   "median_after": 0.717
+  },
+  "pass": false
+ },
+ "siv143": {
+  "control": {
+   "road_share": 0.007,
+   "built_share": 0.014,
+   "seen_built": 1.0,
+   "median_before": 0.675,
+   "median_after": 0.701
+  },
+  "flood": {
+   "road_share": 0.08,
+   "built_share": 0.04,
+   "seen_built": 1.0,
+   "median_before": 0.701,
+   "median_after": 0.647
+  },
+  "pass": false
+ },
+ "confirmed": false
+}
