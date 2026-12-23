@@ -309,3 +309,22 @@ later in 2022, on the flood mapped around them on 23/25 May. Rules were fixed in
   the matched villages are the bigger, better-known ones.
 - What would settle it: 2011 census village polygons (SHRUG; free, non-commercial, needs a registration), which could
   place most of the ~460 names. June cannot be tested this way: nearly every village is listed.
+
+## Village-level ASDMA check with census polygons, May 2022: our map passes (`village_check/census_may2022.*`, `village_check_census.py`, 23 Dec)
+Replaces the 36-village version above. SHRUG 2.2 census village polygons (Cachar, 1,001 unique names) matched to the
+district's 2022 lists on name and part number: 603 villages, 583 with enough judged pixels. Villages listed in May (422)
+against villages listed only later in 2022 (161); measure = flooded share of the village on 23 or 25 May. Name, class and
+measure rules were fixed before scoring; the interval was widened afterwards from single villages to 5 km blocks (103).
+
+| | AUC [95%] | flooded share, listed in May | listed only later |
+|---|---|---|---|
+| Ours | 0.764 [0.703, 0.816] | 64% | 23% |
+| Copernicus GFM | 0.718 [0.659, 0.772] | 38% | 13% |
+| Village height only (FABDEM) | 0.696 [0.623, 0.762] | | |
+
+Ours - Copernicus +0.046 [0.024, 0.067]; ours - height +0.068 [0.009, 0.140]. With every other matched-or-not census village
+as the comparison (475): 0.768 vs 0.739 vs 0.601, both differences still above zero.
+- Claim to write: against named official lists, our map separates affected villages better than Copernicus does and better than
+  knowing which villages are low. It says which villages were affected; it does not validate depth, people counts or ranking.
+- Limits: one flood, one district; "listed" covers crops, roads or people over 12 days; polygon borders are 0-1 km out.
+- Licence: CC BY-NC-SA 4.0, cite SHRUG (Asher et al. 2021); village rows must be published with SHRUG identifiers.

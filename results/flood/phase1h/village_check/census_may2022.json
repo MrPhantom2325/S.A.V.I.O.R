@@ -1,0 +1,88 @@
+{
+ "official_2022": 839,
+ "census_villages": 1001,
+ "main: later in 2022": {
+  "n_may": 422,
+  "n_other": 161,
+  "n_blocks": 103,
+  "ours": {
+   "auc": 0.764,
+   "ci": [
+    0.703,
+    0.816
+   ],
+   "mean_may": 0.636,
+   "mean_other": 0.225
+  },
+  "copernicus": {
+   "auc": 0.718,
+   "ci": [
+    0.659,
+    0.772
+   ],
+   "mean_may": 0.383,
+   "mean_other": 0.126
+  },
+  "low": {
+   "auc": 0.696,
+   "ci": [
+    0.623,
+    0.762
+   ],
+   "mean_may": -20.896,
+   "mean_other": -26.551
+  },
+  "ours-copernicus": [
+   0.046,
+   0.024,
+   0.067
+  ],
+  "ours-low": [
+   0.068,
+   0.009,
+   0.14
+  ]
+ },
+ "check: all other villages": {
+  "n_may": 422,
+  "n_other": 475,
+  "n_blocks": 126,
+  "ours": {
+   "auc": 0.768,
+   "ci": [
+    0.721,
+    0.809
+   ],
+   "mean_may": 0.636,
+   "mean_other": 0.222
+  },
+  "copernicus": {
+   "auc": 0.739,
+   "ci": [
+    0.694,
+    0.782
+   ],
+   "mean_may": 0.383,
+   "mean_other": 0.12
+  },
+  "low": {
+   "auc": 0.601,
+   "ci": [
+    0.531,
+    0.669
+   ],
+   "mean_may": -20.896,
+   "mean_other": -27.938
+  },
+  "ours-copernicus": [
+   0.029,
+   0.012,
+   0.045
+  ],
+  "ours-low": [
+   0.167,
+   0.1,
+   0.236
+  ]
+ }
+}
