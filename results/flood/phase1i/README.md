@@ -38,3 +38,8 @@ Which map is right decides how far our maps can be the truth here; that is what 
 A road-level model trained on four floods plans routes for the fifth. **GO only if, against today's map with the same tuning, our router gains at least half of the build-up ceiling at both
 limits (+1.2 points at 30 cm and +2.3 at 60 cm) and gains in at least 3 of 5 floods at each limit.** Otherwise NO-GO: no Kaggle runs, no new floods, and Varun is told. One model with
 fixed settings, one run of the rule; the model without rain forecast and low spots is shown only to describe what they add. It is an easy test: the Barak floods share roads, so a pass is no proof.
+
+**Run 1 (22:41): NO-GO, but on a broken input.** Our router: -3.7 points at 30 cm, -1.1 at 60 cm (`pilot_run1_bug.txt`). Checking why the "close low roads near water" baseline shut almost every road
+showed a bug in `next_pass_model.py`: distance to water was measured from wet ground to the nearest dry cell, so "distance to water" and "height above water" were 0 on 51-98% of roads. The same
+two columns went into the first forecast (phase 1h), so its failed result also used them. **Run 2 fixes only this; the model, its settings and the go/no-go rule stay the same, and run 2 is final whatever it
+says (written 22:50, before run 2).** Phase 1h is rerun with the fix afterwards and both versions are reported.

@@ -10,6 +10,8 @@ Inputs   (all known on the day) today's chance of 0/30/60 cm and mean depth on t
 Model    gradient-boosted trees, the fixed settings of next_pass_model.py; each flood has the same weight, roads weighted by length; trained on four floods, used on the fifth.
 Routing  ours: closed if chance > tau, tau from the seven values of the routing test, chosen on the other four floods, for today and model alike. Baselines: tuned margin, and
          "close low roads near water" (today at tau 0.1 plus roads under h metres above water within 500 m, h tuned).
+Bug note, 23 Dec 2026: run 1 (pilot_run1_bug.*) was a NO-GO but used distance to and height above water taken from next_pass_model.py, where the distance was measured the wrong way round
+         (0 on almost all dry land). Found because the "low roads" baseline closed nearly every road. Fixed here; model, settings and go/no-go rule are unchanged; run 2 is final.
 Usage: road_cut_pilot.py feat | run
 """
 import json
@@ -25,7 +27,7 @@ import numpy as np  # noqa: E402
 import next_pass_model as m  # noqa: E402
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
-ND = ROOT / m.R / "next_pass_nd"; FE = ROOT / m.R / "next_pass_features"; OUT = ROOT / m.R / "road_cut_pilot"; OUT.mkdir(exist_ok=True)
+ND = ROOT / m.R / "next_pass_nd"; FE = ROOT / m.R / "next_pass_features"; OUT = ROOT / m.R / "road_cut_pilot_v2"; OUT.mkdir(exist_ok=True)
 FC = json.loads((ROOT / m.R / "gefs_rain.json").read_text()); PAIRS = {e: [(a[0], b[0], a[1]) for a, b in zip(m.passes(e), m.passes(e)[1:])] for e in m.EV if m.KEY[e]}
 TAU = (0, .02, .05, .1, .2, .3, .5); MK = tuple(k / 10 for k in range(1, 11)); LOW = (.5, 1., 2.)
 NEW = ["hollow", "above_perm", "dist_perm", "fc_total", "fc_3d", "fc_max24", "soil"]
@@ -56,6 +58,8 @@ def feat():
                     D = np.where(np.isnan(D), q, D)
                 S = ndi.gaussian_filter(np.where(np.isfinite(D), D, np.nanmedian(D)), 30 / px); seed = S.copy(); seed[1:-1, 1:-1] = S.max(); terrain = (reconstruction(seed, S, method="erosion") - S, S)
             pd, ix = ndi.distance_transform_edt(~z["perm"], return_indices=True); G = {k: z[k].astype(np.float32) for k in ("p_500m", "p_2km", "dist_wet", "above_water", "rel_500m", "rel_2km", "slope", "prev_500m", "d_500m")}
+            wet = (z["p"] >= .5) | z["perm"]; wd, wi = ndi.distance_transform_edt(~wet, return_indices=True)   # the saved features had this inverted, see the bug note above
+            G |= dict(dist_wet=wd * px, above_water=terrain[1] - terrain[1][wi[0], wi[1]])
             G |= dict(hollow=terrain[0], above_perm=terrain[1] - terrain[1][ix[0], ix[1]], dist_perm=pd * px)
             cc, rr = ~t * (c[:, 1], c[:, 0]); rr = np.clip(rr.astype(int), 0, D.shape[0] - 1); cc = np.clip(cc.astype(int), 0, D.shape[1] - 1)
             for k, v in G.items():

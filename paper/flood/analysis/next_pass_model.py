@@ -123,7 +123,7 @@ def one(job):
     def g(a, s):
         return ndi.gaussian_filter(a.astype(np.float32), s / px)
     wet = (p0 >= .5) | perm
-    dist, idx = ndi.distance_transform_edt(wet, return_indices=True)
+    dist, idx = ndi.distance_transform_edt(~wet, return_indices=True)   # 23 Dec 2026 22:50: was (wet), i.e. distance to DRY ground, so 0 on dry land
     S30 = g(D, 30); surf = S30[idx[0], idx[1]]
     X = dict(p=np.where(perm, 1, p0), p_100m=g(p0, 100), p_500m=g(p0, 500), p_2km=g(p0, 2000), dist_wet=dist * px,
              above_water=S30 - surf, rel_500m=S30 - g(D, 500), rel_2km=S30 - g(D, 2000), slope=np.hypot(*np.gradient(S30, px)))

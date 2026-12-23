@@ -1,0 +1,15 @@
+== 30 cm  today ours reached 13.4 stuck 6.0 tau [0.1, 0.1, 0.1, 0.1, 0.1]
+  ours_full   reached   9.1 stuck  5.4  gain -3.71 [-5.5,-2.1] floods +0.0 +0.8 -5.5 -3.1 -5.2  on GFM -6.0  setting [0.2, 0.2, 0.3, 0.2, 0.2]
+  ours_basic  reached  15.7 stuck 10.2  gain -1.95 [-4.0,+0.0] floods -0.8 +0.8 -1.5 -1.5 -3.4  on GFM +5.5  setting [0.3, 0.3, 0.3, 0.2, 0.3]
+  margin      reached  13.8 stuck  6.3  gain +0.11 [-0.9,+1.2] floods -1.0 +0.7 +0.7 -1.7 +0.4  on GFM +0.7  setting [0.4, 0.4, 0.4, 0.4, 0.4]
+  low_roads   reached   0.0 stuck  0.0  gain -7.40 [-10.6,-4.3] floods +0.1 +0.8 +0.4 -10.6 -15.0  on GFM -17.5  setting [0.5, 0.5, 0.5, 0.5, 0.5]
+  roads, full: warned of 0.80 of later-cut length, false warnings 0.451, error 0.0502 (today 0.0659)
+  roads, basic: warned of 0.80 of later-cut length, false warnings 0.377, error 0.0489 (today 0.0659)
+== 60 cm  today ours reached 26.4 stuck 6.8 tau [0.1, 0.1, 0.1, 0.05, 0.1]
+  ours_full   reached  25.9 stuck  7.4  gain -1.09 [-2.7,+0.5] floods +1.9 +1.2 -3.0 +6.4 -3.6  on GFM +0.5  setting [0.2, 0.2, 0.2, 0.2, 0.2]
+  ours_basic  reached  28.1 stuck  7.1  gain +1.39 [-0.1,+3.1] floods +1.0 +1.6 +0.8 +10.4 -0.6  on GFM +2.3  setting [0.2, 0.2, 0.2, 0.2, 0.2]
+  margin      reached  25.7 stuck  8.1  gain -1.96 [-3.4,-0.6] floods -1.3 -18.8 +0.4 +7.0 -1.3  on GFM +0.2  setting [0.4, 0.5, 0.4, 0.4, 0.4]
+  low_roads   reached   0.0 stuck  0.0  gain -19.60 [-23.8,-15.5] floods -1.7 +1.7 +0.4 -27.0 -39.0  on GFM -32.0  setting [0.5, 0.5, 0.5, 0.5, 0.5]
+  roads, full: warned of 0.74 of later-cut length, false warnings 0.248, error 0.0344 (today 0.0466)
+  roads, basic: warned of 0.77 of later-cut length, false warnings 0.226, error 0.0340 (today 0.0466)
+NO-GO [np.False_, np.False_]
