@@ -639,3 +639,16 @@ Tezpur was not a wet town. The control that matters is Silchar itself before the
 Built-up land in the town core flagged by coherence: 4% before, 23% during; Tezpur 1.7% both times. Coherence still misses three of the seven roads
 (Public School Road, Church Road, Ambika Patty). This control was added after seeing the first test. A repeat from the other orbit, with its rule written beforehand, is
 ordered (town_coherence_jobs.py, REPEAT).
+
+**Repeat from the other orbit (path 77): FAILED its fixed rule, so there is no confirmed town flood layer** (`town_coherence_repeat.json`, rule in town_coherence_jobs.py).
+
+| Coherence drop, same cut-off | ASDMA road share | built-up town core |
+|---|---|---|
+| control: dry (14-26 Mar) to before (6-18 Jun); had to be <= 15% | **60%** | 36% |
+| flood: before (6-18 Jun) to during (18-30 Jun); had to be >= 30% | **19%** | 4% |
+| after: before to after (30 Jun - 12 Jul) | 1% | 0.5% |
+
+On this orbit most of the drop happens before the town flooded, so the 6% / 45% result on path 41 does not repeat and must not be quoted alone. A possible
+partial excuse, not tested: the last "before" scene is 05:17 local time on 19 June, after very heavy rain and hours before the breach water came, so
+streets may already have been waterlogged. It was not in the rule and does not change the verdict. Neither brightness nor coherence is used for towns.
+

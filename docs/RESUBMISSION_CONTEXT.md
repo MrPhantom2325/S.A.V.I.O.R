@@ -52,8 +52,8 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
 - **Proposed cut, NOT confirmed by Varun:** lambda as a new idea. **Towns stay in** (Varun, 23 Dec: routing needs town data). Village check (8) worked, so it stays too.
   **TOWN LAYER WITHDRAWN 23 Dec 21:40.** The brightness layer flags 62% of the ASDMA roads on 16 June, before the town flooded, and 63% on 28 June: it reacts to
   wet days. Never quote the 63%. The Phase 1d town routing, hospital test (0.9% vs 5.6%) and the town part of the relief counts are void until redone.
-  Coherence (HyP3) passes the same control: 6% before, 45% during, Tezpur 1.7%. Repeat from orbit 77 ordered, rule written first
-  (town_coherence_jobs.py). If confirmed, coherence becomes the town layer and goes into the routing test for Silchar. Town DEPTH stays an assumption.
+  **Coherence FAILED too (23 Dec 21:45).** Path 41 gave 6% before / 45% during, but the pre-registered repeat on path 77 gave 60% before / 19% during. Not confirmed,
+  not used. So there is NO radar town layer. Options for keeping towns (Varun wants them in) were put to him the same evening. Town DEPTH was always an assumption.
 - ASDMA people-count ranking stays unclaimed; the village check is the match with the official documents (Varun wants that match kept).
 - **Rule (Varun, 23 Dec):** check published work before building any new idea.
 

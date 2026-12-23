@@ -1,0 +1,19 @@
+{
+ "cut": 0.2915952801704407,
+ "control": {
+  "road_share": 0.605,
+  "built_share": 0.363,
+  "seen": 1.0
+ },
+ "flood": {
+  "road_share": 0.193,
+  "built_share": 0.038,
+  "seen": 1.0
+ },
+ "after": {
+  "road_share": 0.011,
+  "built_share": 0.005,
+  "seen": 1.0
+ },
+ "confirmed": false
+}
