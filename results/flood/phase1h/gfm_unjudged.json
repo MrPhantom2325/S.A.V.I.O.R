@@ -1,0 +1,371 @@
+[
+ {
+  "event": "silchar2022",
+  "next_pass": "20220606",
+  "any_end": 0.7601113013148202,
+  "both_ends": 0.5710833874974853,
+  "ours_covers": 0.781780834876147,
+  "ours_wet_where_unjudged": 0.23856113118182917,
+  "ours_wet_where_judged": 0.20291219134093677
+ },
+ {
+  "event": "silchar2022",
+  "next_pass": "20220616",
+  "any_end": 0.7580169580616246,
+  "both_ends": 0.5649406049909086,
+  "ours_covers": 0.7817513414156159,
+  "ours_wet_where_unjudged": 0.19705745059732716,
+  "ours_wet_where_judged": 0.19435988265899154
+ },
+ {
+  "event": "silchar2022",
+  "next_pass": "20220618",
+  "any_end": 0.7587638598319967,
+  "both_ends": 0.5662540142551312,
+  "ours_covers": 0.7810292223201573,
+  "ours_wet_where_unjudged": 0.3013525009983159,
+  "ours_wet_where_judged": 0.3349826818406729
+ },
+ {
+  "event": "silchar2022",
+  "next_pass": "20220628",
+  "any_end": 0.7555409283067466,
+  "both_ends": 0.5618159732447852,
+  "ours_covers": 0.7806276321152017,
+  "ours_wet_where_unjudged": 0.5437506526052,
+  "ours_wet_where_judged": 0.6541505765069975
+ },
+ {
+  "event": "silchar2022",
+  "next_pass": "20220630",
+  "any_end": 0.7588351999420303,
+  "both_ends": 0.569550679348949,
+  "ours_covers": 0.7811449636777621,
+  "ours_wet_where_unjudged": 0.47765285585398015,
+  "ours_wet_where_judged": 0.5387049726189493
+ },
+ {
+  "event": "silchar2022",
+  "next_pass": "20220712",
+  "any_end": 0.7599765936132302,
+  "both_ends": 0.5705159061892873,
+  "ours_covers": 0.7817188893995513,
+  "ours_wet_where_unjudged": 0.3485561127442504,
+  "ours_wet_where_judged": 0.37067367547378616
+ },
+ {
+  "event": "silchar2022",
+  "next_pass": "20220722",
+  "any_end": 0.7581560216882622,
+  "both_ends": 0.5651941633919952,
+  "ours_covers": 0.7817306912492228,
+  "ours_wet_where_unjudged": 0.19815333540823737,
+  "ours_wet_where_judged": 0.18823496859522426
+ },
+ {
+  "event": "cachar_may2022",
+  "next_pass": "20220501",
+  "any_end": 0.6987874310231331,
+  "both_ends": 0.49290791138327134,
+  "ours_covers": 0.8389706480201642,
+  "ours_wet_where_unjudged": 0.07137665358336967,
+  "ours_wet_where_judged": 0.066662619148807
+ },
+ {
+  "event": "cachar_may2022",
+  "next_pass": "20220511",
+  "any_end": 0.7079151810306721,
+  "both_ends": 0.5091062539523472,
+  "ours_covers": 0.8422980451487041,
+  "ours_wet_where_unjudged": 0.17233881641141993,
+  "ours_wet_where_judged": 0.12568956870611836
+ },
+ {
+  "event": "cachar_may2022",
+  "next_pass": "20220513",
+  "any_end": 0.7068344159804907,
+  "both_ends": 0.5080739340716317,
+  "ours_covers": 0.8410226565792378,
+  "ours_wet_where_unjudged": 0.2922045384046386,
+  "ours_wet_where_judged": 0.37710093787724025
+ },
+ {
+  "event": "cachar_may2022",
+  "next_pass": "20220523",
+  "any_end": 0.7054176924537838,
+  "both_ends": 0.5070122146821997,
+  "ours_covers": 0.8417182817182817,
+  "ours_wet_where_unjudged": 0.6453190277250285,
+  "ours_wet_where_judged": 0.7851221640488656
+ },
+ {
+  "event": "cachar_may2022",
+  "next_pass": "20220525",
+  "any_end": 0.7069785756124845,
+  "both_ends": 0.5104345178523015,
+  "ours_covers": 0.8411310538453826,
+  "ours_wet_where_unjudged": 0.5576615883460887,
+  "ours_wet_where_judged": 0.6697549034796889
+ },
+ {
+  "event": "barak_2025",
+  "next_pass": "20250531",
+  "any_end": 0.7101347284219472,
+  "both_ends": 0.526430523169055,
+  "ours_covers": 0.8329926381245086,
+  "ours_wet_where_unjudged": 0.3738673805601318,
+  "ours_wet_where_judged": 0.3946580428793868
+ },
+ {
+  "event": "barak_2025",
+  "next_pass": "20250602",
+  "any_end": 0.6826842621707387,
+  "both_ends": 0.4899111100615648,
+  "ours_covers": 0.8239053432813325,
+  "ours_wet_where_unjudged": 0.48256558486700085,
+  "ours_wet_where_judged": 0.576805203395436
+ },
+ {
+  "event": "barak_2025",
+  "next_pass": "20250612",
+  "any_end": 0.20783772810341458,
+  "both_ends": 0.16304720477859957,
+  "ours_covers": 0.441886017293269,
+  "ours_wet_where_unjudged": 0.9921081081081081,
+  "ours_wet_where_judged": 0.3772185926603281
+ },
+ {
+  "event": "barak_2025",
+  "next_pass": "20250624",
+  "any_end": 0.699753526369647,
+  "both_ends": 0.5129511728297118,
+  "ours_covers": 0.8301099348534202,
+  "ours_wet_where_unjudged": 0.26858193921345364,
+  "ours_wet_where_judged": 0.2596431566197708
+ },
+ {
+  "event": "barak_2025",
+  "next_pass": "20250706",
+  "any_end": 0.7062897158303642,
+  "both_ends": 0.522486710085312,
+  "ours_covers": 0.8319911415341252,
+  "ours_wet_where_unjudged": 0.37256935442053407,
+  "ours_wet_where_judged": 0.40821118542763624
+ },
+ {
+  "event": "barak_2025",
+  "next_pass": "20250708",
+  "any_end": 0.7431900157949227,
+  "both_ends": 0.5227242625176796,
+  "ours_covers": 0.8364618765660213,
+  "ours_wet_where_unjudged": 0.296873954079925,
+  "ours_wet_where_judged": 0.3028240729241698
+ },
+ {
+  "event": "barak_2025",
+  "next_pass": "20250718",
+  "any_end": 0.7062260898122164,
+  "both_ends": 0.5210098830955302,
+  "ours_covers": 0.831703136029041,
+  "ours_wet_where_unjudged": 0.31392891783289456,
+  "ours_wet_where_judged": 0.32955701142357086
+ },
+ {
+  "event": "barak_2025",
+  "next_pass": "20250720",
+  "any_end": 0.6881396572380659,
+  "both_ends": 0.49449241096993685,
+  "ours_covers": 0.8254131922651603,
+  "ours_wet_where_unjudged": 0.21283606408979813,
+  "ours_wet_where_judged": 0.2367022464383011
+ },
+ {
+  "event": "barak_2025",
+  "next_pass": "20250730",
+  "any_end": 0.6981807759398013,
+  "both_ends": 0.5055083472324912,
+  "ours_covers": 0.8288330525236246,
+  "ours_wet_where_unjudged": 0.2087074878031535,
+  "ours_wet_where_judged": 0.1909310622626309
+ },
+ {
+  "event": "assam2024",
+  "next_pass": "20240619",
+  "any_end": 0.7571381941842997,
+  "both_ends": 0.5111019236847889,
+  "ours_covers": 0.8325488631830874,
+  "ours_wet_where_unjudged": 0.03392104254503641,
+  "ours_wet_where_judged": 0.026701570680628273
+ },
+ {
+  "event": "assam2024",
+  "next_pass": "20240624",
+  "any_end": 0.7555411312910396,
+  "both_ends": 0.5076727574799375,
+  "ours_covers": 0.8320934325253979,
+  "ours_wet_where_unjudged": 0.027302441838108055,
+  "ours_wet_where_judged": 0.002215272348188689
+ },
+ {
+  "event": "assam2024",
+  "next_pass": "20240629",
+  "any_end": 0.7558228040933921,
+  "both_ends": 0.506559084896498,
+  "ours_covers": 0.83208,
+  "ours_wet_where_unjudged": 0.03230458609749062,
+  "ours_wet_where_judged": 0.009250814332247557
+ },
+ {
+  "event": "assam2024",
+  "next_pass": "20240706",
+  "any_end": 0.7559426565399697,
+  "both_ends": 0.5086682027968257,
+  "ours_covers": 0.8321471411435426,
+  "ours_wet_where_unjudged": 0.05093215452623486,
+  "ours_wet_where_judged": 0.03102998696219035
+ },
+ {
+  "event": "assam2024",
+  "next_pass": "20240711",
+  "any_end": 0.7555635541292578,
+  "both_ends": 0.5049382636783819,
+  "ours_covers": 0.8320396895254861,
+  "ours_wet_where_unjudged": 0.059530678976726294,
+  "ours_wet_where_judged": 0.03920291742641313
+ },
+ {
+  "event": "assam2024",
+  "next_pass": "20240718",
+  "any_end": 0.7583559834377488,
+  "both_ends": 0.5096041619198658,
+  "ours_covers": 0.8324285486188727,
+  "ours_wet_where_unjudged": 0.03749880118922029,
+  "ours_wet_where_judged": 0.013988756700222251
+ },
+ {
+  "event": "assam2024",
+  "next_pass": "20240723",
+  "any_end": 0.7557165999671749,
+  "both_ends": 0.5052286305490554,
+  "ours_covers": 0.8321202911301288,
+  "ours_wet_where_unjudged": 0.04844290657439446,
+  "ours_wet_where_judged": 0.021897810218978103
+ },
+ {
+  "event": "assam2024",
+  "next_pass": "20240730",
+  "any_end": 0.7563464689228311,
+  "both_ends": 0.5083873642547572,
+  "ours_covers": 0.8322276396770841,
+  "ours_wet_where_unjudged": 0.041202458701498273,
+  "ours_wet_where_judged": 0.007045929018789144
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260614",
+  "any_end": 0.8063250597420368,
+  "both_ends": 0.5141672183880325,
+  "ours_covers": 0.9990722605916916,
+  "ours_wet_where_unjudged": 0.04746182418489476,
+  "ours_wet_where_judged": 0.0119625520110957
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260616",
+  "any_end": 0.8031584154714687,
+  "both_ends": 0.5031383762828961,
+  "ours_covers": 0.9990608368986748,
+  "ours_wet_where_unjudged": 0.04512220597451431,
+  "ours_wet_where_judged": 0.014101257220523276
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260626",
+  "any_end": 0.7906022361401711,
+  "both_ends": 0.4926586346050462,
+  "ours_covers": 0.9990454979319122,
+  "ours_wet_where_unjudged": 0.061040339702760085,
+  "ours_wet_where_judged": 0.027980132450331124
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260628",
+  "any_end": 0.8026845997412716,
+  "both_ends": 0.5028462921075539,
+  "ours_covers": 0.9990642545227698,
+  "ours_wet_where_unjudged": 0.04589447393068998,
+  "ours_wet_where_judged": 0.03230217056913348
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260703",
+  "any_end": 0.7904618551484172,
+  "both_ends": 0.4926322858345162,
+  "ours_covers": 0.9990451941438574,
+  "ours_wet_where_unjudged": 0.06743124137198683,
+  "ours_wet_where_judged": 0.038060565944067516
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260705",
+  "any_end": 0.8064800684860207,
+  "both_ends": 0.5065045829842729,
+  "ours_covers": 0.999066970765084,
+  "ours_wet_where_unjudged": 0.04576112898204836,
+  "ours_wet_where_judged": 0.02730551262235961
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260715",
+  "any_end": 0.7903860470633943,
+  "both_ends": 0.493677576115216,
+  "ours_covers": 0.9990451941438574,
+  "ours_wet_where_unjudged": 0.09684612934055431,
+  "ours_wet_where_judged": 0.09531689558166474
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260717",
+  "any_end": 0.7890798889237188,
+  "both_ends": 0.491077894975212,
+  "ours_covers": 0.9990413293566255,
+  "ours_wet_where_unjudged": 0.06845079432775349,
+  "ours_wet_where_judged": 0.09110343693471469
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260727",
+  "any_end": 0.7901799209692978,
+  "both_ends": 0.4923437031825453,
+  "ours_covers": 0.9990438754913418,
+  "ours_wet_where_unjudged": 0.27413866439812845,
+  "ours_wet_where_judged": 0.36228533685601055
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260729",
+  "any_end": 0.7887531418915358,
+  "both_ends": 0.4905678984142048,
+  "ours_covers": 0.9990408185015454,
+  "ours_wet_where_unjudged": 0.1774055899295925,
+  "ours_wet_where_judged": 0.18830101873151495
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260808",
+  "any_end": 0.7902967566170751,
+  "both_ends": 0.49300340233499423,
+  "ours_covers": 0.9990444845525003,
+  "ours_wet_where_unjudged": 0.1904357066950053,
+  "ours_wet_where_judged": 0.20264462809917355
+ },
+ {
+  "event": "upper_assam_2026",
+  "next_pass": "20260810",
+  "any_end": 0.7889498527564883,
+  "both_ends": 0.4908414507973627,
+  "ours_covers": 0.9990411250799063,
+  "ours_wet_where_unjudged": 0.13725071984643275,
+  "ours_wet_where_judged": 0.14713134966299524
+ }
+]
