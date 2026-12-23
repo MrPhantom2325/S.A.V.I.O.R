@@ -26,3 +26,8 @@ Weighted by road length. Big floods = Cachar 12 Jul 2022 (Barak 12 Jun 2025 has 
 ## Limits known now
 A road is often narrower than a 10 m pixel and may stand on a bank above the water, so a point can be flooded beside a dry road. Water under trees or between houses is hard to see, and that is where Copernicus skips most.
 Only cloud-free places; the picture is up to 2 days from the radar pass; the points say wet or not, never how deep.
+
+## Files and steps
+Pages: `labelling/flood_labelling_roads_person{21,22,23}.html` (person 1, 2, 3; 98 points each; not in git). **Labellers must not open `points_key.csv`.** Returned `flood_labels_person2x.csv` go in this folder, then
+`score_road_points.py settle`, `make_page.py --dir datasets_used/03_flood_maps/labelling_roads --out-dir labelling --roads --settle results/flood/labels_roads/settle.json`, and `score_road_points.py score`.
+Tested on made-up answers only. Size warning: 24 and 18 points in the big flood give wide intervals (about +/- 20 points on a share), so "not decided" is a likely outcome there.

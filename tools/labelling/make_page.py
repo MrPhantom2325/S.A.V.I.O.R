@@ -132,7 +132,8 @@ def main():
     ap.add_argument("--dir", required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--settle", help="settle.json from score_labels.py: one page per person with only the points they must settle (person number + 10)")
-    a = ap.parse_args()
+    ap.add_argument("--roads", action="store_true", help="the extra points on roads (make_road_points.py): persons 21-23, settling round 31-33")
+    a = ap.parse_args(); base = 20 if a.roads else 0
     todo = json.load(open(a.settle)) if a.settle else None
     pts = []
     for i, r in enumerate(csv.DictReader(open(a.dir + "/points_key.csv"))):
@@ -142,18 +143,20 @@ def main():
         if not os.path.exists(f):
             print("no picture, left out:", r["id"])
             continue
-        pts.append({"id": r["id"], "d": r["s2_date"], "x": r["lon"], "y": r["lat"], "w": [[1, 2], [2, 3], [1, 3]][i % 3] if todo is None else [10 + todo[r["id"]]],
+        pts.append({"id": r["id"], "d": r["s2_date"], "x": r["lon"], "y": r["lat"], "w": [base + n for n in ([1, 2], [2, 3], [1, 3])[i % 3]] if todo is None else [base + 10 + todo[r["id"]]],
                     "i": f})
     with ThreadPoolExecutor(6) as ex:
         for p, b in zip(pts, ex.map(small, [p["i"] for p in pts])):
             p["i"] = b
     mine = [i for i, p in enumerate(pts) if 1 in p["w"]]
     rep = [pts[i]["id"] for i in random.Random(0).sample(mine, min(100, len(mine)))]
-    for me in (1, 2, 3) if todo is None else (11, 12, 13):
+    for me in [base + n for n in ((1, 2, 3) if todo is None else (11, 12, 13))]:
         part = [p for p in pts if me in p["w"]]
         html = (HTML.replace("__PTS__", json.dumps(part, separators=(",", ":"))).replace("__ME__", str(me))
                 .replace("__REPEAT__", json.dumps(rep if me == 1 else [])))
-        out = f"{a.out_dir}/flood_labelling_person{me}.html"
+        if me != 1 and me not in (2, 3):   # extra rounds: the real number of points, and the road note
+            html = html.replace("You get 400 points.", f"You get {len(part)} points." + (" These points are on roads. Pick a water answer only if water covers the spot under the cross." if a.roads else ""))
+        out = f"{a.out_dir}/flood_labelling_{'roads_' if a.roads else ''}person{me}.html"
         open(out, "w").write(html)
         print(out, len(part), "points,", round(len(html) / 2**20, 1), "MiB")
 

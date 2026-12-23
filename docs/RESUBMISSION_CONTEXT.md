@@ -31,7 +31,8 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
 - **COPERNICUS SCORING REDONE, 24 Dec 01:37** (phase1h/README.md, last section). GFM never judged ~50% of road length and only ~24% of route length is judged; the old code counted the rest as dry. By the fixed rule
   (must hold with unjudged = dry AND = nearest judged): 60 cm: shortest beats ours (-29.0 / -13.5), ours beats expected depth (+3.7 / +2.0). 30 cm: cannot decide either (shortest -23.3 / -2.4; expected +5.7 / -3.2).
   Do NOT quote "17% vs 76%", "GFM wet on 2.7% of cut roads", or older router scores on GFM. Village check, calibration and own-map scores unaffected.
-  **Label gap:** the 600 points lie only where GFM judged, so they cannot say who is right on the ~3/4 of route length it skips. An extra set of points on unjudged roads would close it: suggested, not agreed.
+  **Label gap:** the 600 points lie only where GFM judged, so they cannot say who is right on the ~3/4 of route length it skips. An extra set of 147 points on skipped roads is PREPARED (24 Dec 02:00, results/flood/labels_roads/RULES.md, pages in labelling/),
+  not agreed: Varun decides whether anyone labels them. The 600-point sheets are unchanged. Also: on Barak 12 Jun 2025 GFM shipped no exclusion mask, so it looks as if it judged everything there.
 - **OUTCOME, 23 Dec 20:35: the prediction headline FAILED the fixed rules** (all 41 pairs; results/flood/phase1h/README.md, last section). First bar: no router
   wins at both 30 and 60 cm (only the margin router wins, at 60 cm). Second bar: beats expected depth, not the safety margin. So the FALLBACK applies:
   map, trust, route, for Natural Hazards; the forecast is reported as a better map that did not give better routes. The flood-frequency baseline is no
