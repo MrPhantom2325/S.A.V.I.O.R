@@ -1,0 +1,2450 @@
+[
+{
+"flood": "assam2024",
+"pair": "20240617_20240619",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.018206730484962463,
+"gfm_share": 0.039524863862126745,
+"gfm_auc": 0.5162638522088957,
+"gfm_ap": 0.09429581677215176
+},
+{
+"flood": "assam2024",
+"pair": "20240619_20240624",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.022559290751814842,
+"gfm_share": 0.0047682908657428105,
+"gfm_auc": 0.9002956093726605,
+"gfm_ap": 0.07175075804606873
+},
+{
+"flood": "assam2024",
+"pair": "20240624_20240629",
+"plan": "today",
+"same_orbit": true,
+"brier_ours": 0.007939842529594898,
+"gfm_share": 0.003996063579160826,
+"gfm_auc": 0.8688993503693246,
+"gfm_ap": 0.28758665472284006
+},
+{
+"flood": "assam2024",
+"pair": "20240629_20240706",
+"plan": "today",
+"same_orbit": true,
+"brier_ours": 0.09058652073144913,
+"gfm_share": 0.08993795364083353,
+"gfm_auc": 0.46313211348006256,
+"gfm_ap": 0.10102168657662765
+},
+{
+"flood": "assam2024",
+"pair": "20240706_20240711",
+"plan": "today",
+"same_orbit": true,
+"brier_ours": 0.028161169961094856,
+"gfm_share": 0.04871549801604541,
+"gfm_auc": 0.871141530798372,
+"gfm_ap": 0.2509282799790017
+},
+{
+"flood": "assam2024",
+"pair": "20240711_20240718",
+"plan": "today",
+"same_orbit": true,
+"brier_ours": 0.041989024728536606,
+"gfm_share": 0.014374629519857735,
+"gfm_auc": 0.9611956344833038,
+"gfm_ap": 0.1951737004423023
+},
+{
+"flood": "assam2024",
+"pair": "20240718_20240723",
+"plan": "today",
+"same_orbit": true,
+"brier_ours": 0.018038179725408554,
+"gfm_share": 0.016307701348690976,
+"gfm_auc": 0.8938337076547243,
+"gfm_ap": 0.23221162004247642
+},
+{
+"flood": "assam2024",
+"pair": "20240723_20240730",
+"plan": "today",
+"same_orbit": true,
+"brier_ours": 0.02081233635544777,
+"gfm_share": 0.008615366520626893,
+"gfm_auc": 0.6647404519663749,
+"gfm_ap": 0.0943946367560824
+},
+{
+"flood": "assam2024",
+"pair": "20240617_20240619",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.01858356454376032,
+"gfm_share": 0.039524863862126745,
+"gfm_auc": 0.6975988753890688,
+"gfm_ap": 0.10929582783778846
+},
+{
+"flood": "assam2024",
+"pair": "20240619_20240624",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.0227821388808758,
+"gfm_share": 0.0047682908657428105,
+"gfm_auc": 0.8999323439137598,
+"gfm_ap": 0.07166311660331853
+},
+{
+"flood": "assam2024",
+"pair": "20240624_20240629",
+"plan": "recal",
+"same_orbit": true,
+"brier_ours": 0.007801539092988719,
+"gfm_share": 0.003996063579160826,
+"gfm_auc": 0.8686387071201078,
+"gfm_ap": 0.269327183581667
+},
+{
+"flood": "assam2024",
+"pair": "20240629_20240706",
+"plan": "recal",
+"same_orbit": true,
+"brier_ours": 0.08158130340691283,
+"gfm_share": 0.08993795364083353,
+"gfm_auc": 0.4653500313720061,
+"gfm_ap": 0.10154395306261954
+},
+{
+"flood": "assam2024",
+"pair": "20240706_20240711",
+"plan": "recal",
+"same_orbit": true,
+"brier_ours": 0.027937447716361637,
+"gfm_share": 0.04871549801604541,
+"gfm_auc": 0.8710379201557276,
+"gfm_ap": 0.24769841101911885
+},
+{
+"flood": "assam2024",
+"pair": "20240711_20240718",
+"plan": "recal",
+"same_orbit": true,
+"brier_ours": 0.04086005457225871,
+"gfm_share": 0.014374629519857735,
+"gfm_auc": 0.9598796553343656,
+"gfm_ap": 0.18432569701284823
+},
+{
+"flood": "assam2024",
+"pair": "20240718_20240723",
+"plan": "recal",
+"same_orbit": true,
+"brier_ours": 0.01808937790165673,
+"gfm_share": 0.016307701348690976,
+"gfm_auc": 0.893590358385149,
+"gfm_ap": 0.23008545746512488
+},
+{
+"flood": "assam2024",
+"pair": "20240723_20240730",
+"plan": "recal",
+"same_orbit": true,
+"brier_ours": 0.020864928875669046,
+"gfm_share": 0.008615366520626893,
+"gfm_auc": 0.6650452464411625,
+"gfm_ap": 0.09033810713610985
+},
+{
+"flood": "assam2024",
+"pair": "20240617_20240619",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.031216588125520108,
+"gfm_share": 0.039524863862126745,
+"gfm_auc": 0.5000273667840722,
+"gfm_ap": 0.038943614232583176
+},
+{
+"flood": "assam2024",
+"pair": "20240619_20240624",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.012551120578601213,
+"gfm_share": 0.0047682908657428105,
+"gfm_auc": 0.8603860982182961,
+"gfm_ap": 0.0736953247757607
+},
+{
+"flood": "assam2024",
+"pair": "20240624_20240629",
+"plan": "forecast",
+"same_orbit": true,
+"brier_ours": 0.012498448467033237,
+"gfm_share": 0.003996063579160826,
+"gfm_auc": 0.8744930695485118,
+"gfm_ap": 0.20167498888062887
+},
+{
+"flood": "assam2024",
+"pair": "20240629_20240706",
+"plan": "forecast",
+"same_orbit": true,
+"brier_ours": 0.07159557594554085,
+"gfm_share": 0.08993795364083353,
+"gfm_auc": 0.6877460750718946,
+"gfm_ap": 0.14431242169540848
+},
+{
+"flood": "assam2024",
+"pair": "20240706_20240711",
+"plan": "forecast",
+"same_orbit": true,
+"brier_ours": 0.04774577708862532,
+"gfm_share": 0.04871549801604541,
+"gfm_auc": 0.7997729308688578,
+"gfm_ap": 0.1255474926131956
+},
+{
+"flood": "assam2024",
+"pair": "20240711_20240718",
+"plan": "forecast",
+"same_orbit": true,
+"brier_ours": 0.02147979131568249,
+"gfm_share": 0.014374629519857735,
+"gfm_auc": 0.9111868457886342,
+"gfm_ap": 0.08174406484173789
+},
+{
+"flood": "assam2024",
+"pair": "20240718_20240723",
+"plan": "forecast",
+"same_orbit": true,
+"brier_ours": 0.021244836839791295,
+"gfm_share": 0.016307701348690976,
+"gfm_auc": 0.9211848953918373,
+"gfm_ap": 0.22398103286681198
+},
+{
+"flood": "assam2024",
+"pair": "20240723_20240730",
+"plan": "forecast",
+"same_orbit": true,
+"brier_ours": 0.01074472653290018,
+"gfm_share": 0.008615366520626893,
+"gfm_auc": 0.728613014066098,
+"gfm_ap": 0.07562157940077324
+},
+{
+"flood": "assam2024",
+"pair": "20240617_20240619",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.03128735344300548,
+"gfm_share": 0.039524863862126745,
+"gfm_auc": 0.5750157863071328,
+"gfm_ap": 0.04728081583995355
+},
+{
+"flood": "assam2024",
+"pair": "20240619_20240624",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.013703208225745276,
+"gfm_share": 0.0047682908657428105,
+"gfm_auc": 0.8711131905973948,
+"gfm_ap": 0.0781232393314808
+},
+{
+"flood": "assam2024",
+"pair": "20240624_20240629",
+"plan": "no gap",
+"same_orbit": true,
+"brier_ours": 0.012141210152052063,
+"gfm_share": 0.003996063579160826,
+"gfm_auc": 0.8825327909987475,
+"gfm_ap": 0.198541136799099
+},
+{
+"flood": "assam2024",
+"pair": "20240629_20240706",
+"plan": "no gap",
+"same_orbit": true,
+"brier_ours": 0.06898939016800948,
+"gfm_share": 0.08993795364083353,
+"gfm_auc": 0.6558056420633848,
+"gfm_ap": 0.13686348859513378
+},
+{
+"flood": "assam2024",
+"pair": "20240706_20240711",
+"plan": "no gap",
+"same_orbit": true,
+"brier_ours": 0.048526975473793116,
+"gfm_share": 0.04871549801604541,
+"gfm_auc": 0.7996505041425251,
+"gfm_ap": 0.12164341562171833
+},
+{
+"flood": "assam2024",
+"pair": "20240711_20240718",
+"plan": "no gap",
+"same_orbit": true,
+"brier_ours": 0.02205695210313638,
+"gfm_share": 0.014374629519857735,
+"gfm_auc": 0.9081443453972505,
+"gfm_ap": 0.07749012400250857
+},
+{
+"flood": "assam2024",
+"pair": "20240718_20240723",
+"plan": "no gap",
+"same_orbit": true,
+"brier_ours": 0.019987143475122506,
+"gfm_share": 0.016307701348690976,
+"gfm_auc": 0.9156221458330306,
+"gfm_ap": 0.24841869456237897
+},
+{
+"flood": "assam2024",
+"pair": "20240723_20240730",
+"plan": "no gap",
+"same_orbit": true,
+"brier_ours": 0.011254421465952758,
+"gfm_share": 0.008615366520626893,
+"gfm_auc": 0.6951413472988792,
+"gfm_ap": 0.07469242120442945
+},
+{
+"flood": "assam2024",
+"pair": "20240617_20240619",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.03455419280114317,
+"gfm_share": 0.039524863862126745,
+"gfm_auc": 0.6103078188989092,
+"gfm_ap": 0.050964451733687716
+},
+{
+"flood": "assam2024",
+"pair": "20240619_20240624",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.026297575438081866,
+"gfm_share": 0.0047682908657428105,
+"gfm_auc": 0.8352371238209313,
+"gfm_ap": 0.03718424168148343
+},
+{
+"flood": "assam2024",
+"pair": "20240624_20240629",
+"plan": "no history",
+"same_orbit": true,
+"brier_ours": 0.013201787043568117,
+"gfm_share": 0.003996063579160826,
+"gfm_auc": 0.9117853872647005,
+"gfm_ap": 0.2775144528140228
+},
+{
+"flood": "assam2024",
+"pair": "20240629_20240706",
+"plan": "no history",
+"same_orbit": true,
+"brier_ours": 0.05952110959498662,
+"gfm_share": 0.08993795364083353,
+"gfm_auc": 0.7081729530766778,
+"gfm_ap": 0.15313831624866575
+},
+{
+"flood": "assam2024",
+"pair": "20240706_20240711",
+"plan": "no history",
+"same_orbit": true,
+"brier_ours": 0.05542570158052706,
+"gfm_share": 0.04871549801604541,
+"gfm_auc": 0.8287805621076475,
+"gfm_ap": 0.13047546011745742
+},
+{
+"flood": "assam2024",
+"pair": "20240711_20240718",
+"plan": "no history",
+"same_orbit": true,
+"brier_ours": 0.039570989489668584,
+"gfm_share": 0.014374629519857735,
+"gfm_auc": 0.8964378040973607,
+"gfm_ap": 0.07676793385959269
+},
+{
+"flood": "assam2024",
+"pair": "20240718_20240723",
+"plan": "no history",
+"same_orbit": true,
+"brier_ours": 0.025093776527431798,
+"gfm_share": 0.016307701348690976,
+"gfm_auc": 0.8869546169623832,
+"gfm_ap": 0.23420368839902717
+},
+{
+"flood": "assam2024",
+"pair": "20240723_20240730",
+"plan": "no history",
+"same_orbit": true,
+"brier_ours": 0.031253695629432934,
+"gfm_share": 0.008615366520626893,
+"gfm_auc": 0.6989526447981271,
+"gfm_ap": 0.0310384697196429
+},
+{
+"flood": "assam2024",
+"pair": "20240617_20240619",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.03974820433570737,
+"gfm_share": 0.039524863862126745,
+"gfm_auc": 0.7021251598940617,
+"gfm_ap": 0.0682964213189088
+},
+{
+"flood": "assam2024",
+"pair": "20240619_20240624",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.012504712067281352,
+"gfm_share": 0.0047682908657428105,
+"gfm_auc": 0.8759460622847732,
+"gfm_ap": 0.08614360605279839
+},
+{
+"flood": "assam2024",
+"pair": "20240624_20240629",
+"plan": "no rain",
+"same_orbit": true,
+"brier_ours": 0.01460218899325773,
+"gfm_share": 0.003996063579160826,
+"gfm_auc": 0.8988103138310066,
+"gfm_ap": 0.2179233796853897
+},
+{
+"flood": "assam2024",
+"pair": "20240629_20240706",
+"plan": "no rain",
+"same_orbit": true,
+"brier_ours": 0.07803304359249358,
+"gfm_share": 0.08993795364083353,
+"gfm_auc": 0.7004574489009908,
+"gfm_ap": 0.16379937232326197
+},
+{
+"flood": "assam2024",
+"pair": "20240706_20240711",
+"plan": "no rain",
+"same_orbit": true,
+"brier_ours": 0.046997752633228695,
+"gfm_share": 0.04871549801604541,
+"gfm_auc": 0.8605112309121737,
+"gfm_ap": 0.16907678555102668
+},
+{
+"flood": "assam2024",
+"pair": "20240711_20240718",
+"plan": "no rain",
+"same_orbit": true,
+"brier_ours": 0.042690487394358816,
+"gfm_share": 0.014374629519857735,
+"gfm_auc": 0.9079379738261203,
+"gfm_ap": 0.07243005327047537
+},
+{
+"flood": "assam2024",
+"pair": "20240718_20240723",
+"plan": "no rain",
+"same_orbit": true,
+"brier_ours": 0.02709826095334304,
+"gfm_share": 0.016307701348690976,
+"gfm_auc": 0.9221327546556055,
+"gfm_ap": 0.23830826356411192
+},
+{
+"flood": "assam2024",
+"pair": "20240723_20240730",
+"plan": "no rain",
+"same_orbit": true,
+"brier_ours": 0.010608839934675216,
+"gfm_share": 0.008615366520626893,
+"gfm_auc": 0.7805447388890216,
+"gfm_ap": 0.10294029392027743
+},
+{
+"flood": "barak2025",
+"pair": "20250521_20250531",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.10013952851295471,
+"gfm_share": 0.19690047996299082,
+"gfm_auc": 0.49235049897819005,
+"gfm_ap": 0.2253638038903788
+},
+{
+"flood": "barak2025",
+"pair": "20250531_20250602",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.09937434643507004,
+"gfm_share": 0.27410196987253765,
+"gfm_auc": 0.6385370847686633,
+"gfm_ap": 0.3775326234548476
+},
+{
+"flood": "barak2025",
+"pair": "20250602_20250612",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.09261852502822876,
+"gfm_share": 0.052050167501868826,
+"gfm_auc": 0.8679432841608392,
+"gfm_ap": 0.1957787977620421
+},
+{
+"flood": "barak2025",
+"pair": "20250612_20250624",
+"plan": "today",
+"same_orbit": true,
+"brier_ours": 0.037278253585100174,
+"gfm_share": 0.03008880579574667,
+"gfm_auc": 0.8095043987875337,
+"gfm_ap": 0.08712771811935227
+},
+{
+"flood": "barak2025",
+"pair": "20250624_20250706",
+"plan": "today",
+"same_orbit": true,
+"brier_ours": 0.030067352578043938,
+"gfm_share": 0.04509375359484643,
+"gfm_auc": 0.6442584600699693,
+"gfm_ap": 0.07225004815556113
+},
+{
+"flood": "barak2025",
+"pair": "20250706_20250708",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.05077478662133217,
+"gfm_share": 0.018541930046354824,
+"gfm_auc": 0.8121509426597449,
+"gfm_ap": 0.09157017693278413
+},
+{
+"flood": "barak2025",
+"pair": "20250708_20250718",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.05229337885975838,
+"gfm_share": 0.020869870220975098,
+"gfm_auc": 0.6120561066984558,
+"gfm_ap": 0.045947534777245086
+},
+{
+"flood": "barak2025",
+"pair": "20250718_20250720",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.04701387882232666,
+"gfm_share": 0.004881282391225744,
+"gfm_auc": 0.7412528699797316,
+"gfm_ap": 0.013952729078571036
+},
+{
+"flood": "barak2025",
+"pair": "20250720_20250730",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.04601288214325905,
+"gfm_share": 0.007776706052568121,
+"gfm_auc": 0.6716039997908828,
+"gfm_ap": 0.014891935224760094
+},
+{
+"flood": "barak2025",
+"pair": "20250521_20250531",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.08151857120977432,
+"gfm_share": 0.19690047996299082,
+"gfm_auc": 0.6369544144217301,
+"gfm_ap": 0.26966096201679784
+},
+{
+"flood": "barak2025",
+"pair": "20250531_20250602",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.08951796708414216,
+"gfm_share": 0.27410196987253765,
+"gfm_auc": 0.6637855554525887,
+"gfm_ap": 0.38524130997694644
+},
+{
+"flood": "barak2025",
+"pair": "20250602_20250612",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.0711933788793844,
+"gfm_share": 0.052050167501868826,
+"gfm_auc": 0.8690368952165411,
+"gfm_ap": 0.19450096838051092
+},
+{
+"flood": "barak2025",
+"pair": "20250612_20250624",
+"plan": "recal",
+"same_orbit": true,
+"brier_ours": 0.022954721853623773,
+"gfm_share": 0.03008880579574667,
+"gfm_auc": 0.8097410203970635,
+"gfm_ap": 0.08731661169427438
+},
+{
+"flood": "barak2025",
+"pair": "20250624_20250706",
+"plan": "recal",
+"same_orbit": true,
+"brier_ours": 0.04332656527956155,
+"gfm_share": 0.04509375359484643,
+"gfm_auc": 0.648895149404178,
+"gfm_ap": 0.07293931757291272
+},
+{
+"flood": "barak2025",
+"pair": "20250706_20250708",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.03572731489928984,
+"gfm_share": 0.018541930046354824,
+"gfm_auc": 0.8415504118037395,
+"gfm_ap": 0.0917198574289943
+},
+{
+"flood": "barak2025",
+"pair": "20250708_20250718",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.04424969616506605,
+"gfm_share": 0.020869870220975098,
+"gfm_auc": 0.7234677499873314,
+"gfm_ap": 0.049225388797603055
+},
+{
+"flood": "barak2025",
+"pair": "20250718_20250720",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.03409054416824813,
+"gfm_share": 0.004881282391225744,
+"gfm_auc": 0.7454497130207176,
+"gfm_ap": 0.013972776616943548
+},
+{
+"flood": "barak2025",
+"pair": "20250720_20250730",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.03838967612283171,
+"gfm_share": 0.007776706052568121,
+"gfm_auc": 0.691927227204456,
+"gfm_ap": 0.015193814091134341
+},
+{
+"flood": "barak2025",
+"pair": "20250521_20250531",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.07828678198420536,
+"gfm_share": 0.19690047996299082,
+"gfm_auc": 0.6658943035790413,
+"gfm_ap": 0.2826940907443451
+},
+{
+"flood": "barak2025",
+"pair": "20250531_20250602",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.060012264509669955,
+"gfm_share": 0.27410196987253765,
+"gfm_auc": 0.715120729672537,
+"gfm_ap": 0.40247795044567886
+},
+{
+"flood": "barak2025",
+"pair": "20250602_20250612",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.06077289376037676,
+"gfm_share": 0.052050167501868826,
+"gfm_auc": 0.8896666377709133,
+"gfm_ap": 0.2127482407719564
+},
+{
+"flood": "barak2025",
+"pair": "20250612_20250624",
+"plan": "forecast",
+"same_orbit": true,
+"brier_ours": 0.028943031514526874,
+"gfm_share": 0.03008880579574667,
+"gfm_auc": 0.8225272427734205,
+"gfm_ap": 0.08169514676829938
+},
+{
+"flood": "barak2025",
+"pair": "20250624_20250706",
+"plan": "forecast",
+"same_orbit": true,
+"brier_ours": 0.0370023085999414,
+"gfm_share": 0.04509375359484643,
+"gfm_auc": 0.6748730866578652,
+"gfm_ap": 0.07263468151991198
+},
+{
+"flood": "barak2025",
+"pair": "20250706_20250708",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.03378506207253362,
+"gfm_share": 0.018541930046354824,
+"gfm_auc": 0.8320434052851399,
+"gfm_ap": 0.07415969754503804
+},
+{
+"flood": "barak2025",
+"pair": "20250708_20250718",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.037653971398777485,
+"gfm_share": 0.020869870220975098,
+"gfm_auc": 0.7340432381681552,
+"gfm_ap": 0.044365888671215145
+},
+{
+"flood": "barak2025",
+"pair": "20250718_20250720",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.020495029662261938,
+"gfm_share": 0.004881282391225744,
+"gfm_auc": 0.7325477943677746,
+"gfm_ap": 0.010385769746721903
+},
+{
+"flood": "barak2025",
+"pair": "20250720_20250730",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.025318712483640652,
+"gfm_share": 0.007776706052568121,
+"gfm_auc": 0.7369550176595732,
+"gfm_ap": 0.016607800551574868
+},
+{
+"flood": "barak2025",
+"pair": "20250521_20250531",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.07914247263571672,
+"gfm_share": 0.19690047996299082,
+"gfm_auc": 0.666730424051104,
+"gfm_ap": 0.2836680369438412
+},
+{
+"flood": "barak2025",
+"pair": "20250531_20250602",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.05929081431241949,
+"gfm_share": 0.27410196987253765,
+"gfm_auc": 0.7176000337007195,
+"gfm_ap": 0.40205900110687776
+},
+{
+"flood": "barak2025",
+"pair": "20250602_20250612",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.05574659498344755,
+"gfm_share": 0.052050167501868826,
+"gfm_auc": 0.8860329268664016,
+"gfm_ap": 0.20424247378414193
+},
+{
+"flood": "barak2025",
+"pair": "20250612_20250624",
+"plan": "no gap",
+"same_orbit": true,
+"brier_ours": 0.027456504346736202,
+"gfm_share": 0.03008880579574667,
+"gfm_auc": 0.8204727987494027,
+"gfm_ap": 0.08100413441814289
+},
+{
+"flood": "barak2025",
+"pair": "20250624_20250706",
+"plan": "no gap",
+"same_orbit": true,
+"brier_ours": 0.02889277168814155,
+"gfm_share": 0.04509375359484643,
+"gfm_auc": 0.6967379990485534,
+"gfm_ap": 0.07567907000934586
+},
+{
+"flood": "barak2025",
+"pair": "20250706_20250708",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.03722426486484955,
+"gfm_share": 0.018541930046354824,
+"gfm_auc": 0.837527811389984,
+"gfm_ap": 0.07232646541147669
+},
+{
+"flood": "barak2025",
+"pair": "20250708_20250718",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.03658030425972011,
+"gfm_share": 0.020869870220975098,
+"gfm_auc": 0.7191483316115866,
+"gfm_ap": 0.043480859592298554
+},
+{
+"flood": "barak2025",
+"pair": "20250718_20250720",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.021189649521156186,
+"gfm_share": 0.004881282391225744,
+"gfm_auc": 0.7308981401110834,
+"gfm_ap": 0.01019538784309195
+},
+{
+"flood": "barak2025",
+"pair": "20250720_20250730",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.025464550430240155,
+"gfm_share": 0.007776706052568121,
+"gfm_auc": 0.7512849641415762,
+"gfm_ap": 0.017438471230344046
+},
+{
+"flood": "barak2025",
+"pair": "20250521_20250531",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.06337268222922918,
+"gfm_share": 0.19690047996299082,
+"gfm_auc": 0.6708628330186701,
+"gfm_ap": 0.28831252589918355
+},
+{
+"flood": "barak2025",
+"pair": "20250531_20250602",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.07344059204968974,
+"gfm_share": 0.27410196987253765,
+"gfm_auc": 0.7108272958079467,
+"gfm_ap": 0.4138606966253904
+},
+{
+"flood": "barak2025",
+"pair": "20250602_20250612",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.07633696760279907,
+"gfm_share": 0.052050167501868826,
+"gfm_auc": 0.8880797793110135,
+"gfm_ap": 0.2268946916932013
+},
+{
+"flood": "barak2025",
+"pair": "20250612_20250624",
+"plan": "no history",
+"same_orbit": true,
+"brier_ours": 0.024522559022103624,
+"gfm_share": 0.03008880579574667,
+"gfm_auc": 0.8149224839069819,
+"gfm_ap": 0.07908993053228308
+},
+{
+"flood": "barak2025",
+"pair": "20250624_20250706",
+"plan": "no history",
+"same_orbit": true,
+"brier_ours": 0.033066593792335716,
+"gfm_share": 0.04509375359484643,
+"gfm_auc": 0.7612315887685035,
+"gfm_ap": 0.08505977677192714
+},
+{
+"flood": "barak2025",
+"pair": "20250706_20250708",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.029610338063577653,
+"gfm_share": 0.018541930046354824,
+"gfm_auc": 0.851188766150123,
+"gfm_ap": 0.0781695277519415
+},
+{
+"flood": "barak2025",
+"pair": "20250708_20250718",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.04039521115162977,
+"gfm_share": 0.020869870220975098,
+"gfm_auc": 0.747219742873566,
+"gfm_ap": 0.06706612956986745
+},
+{
+"flood": "barak2025",
+"pair": "20250718_20250720",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.029925044355198317,
+"gfm_share": 0.004881282391225744,
+"gfm_auc": 0.7880255959950746,
+"gfm_ap": 0.014833212437167434
+},
+{
+"flood": "barak2025",
+"pair": "20250720_20250730",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.03413992146253333,
+"gfm_share": 0.007776706052568121,
+"gfm_auc": 0.7386251295796791,
+"gfm_ap": 0.015646629730393043
+},
+{
+"flood": "barak2025",
+"pair": "20250521_20250531",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.08186888229935287,
+"gfm_share": 0.19690047996299082,
+"gfm_auc": 0.6681717321538534,
+"gfm_ap": 0.2822710066924493
+},
+{
+"flood": "barak2025",
+"pair": "20250531_20250602",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.07746563641333057,
+"gfm_share": 0.27410196987253765,
+"gfm_auc": 0.7041809777895287,
+"gfm_ap": 0.3944438854172272
+},
+{
+"flood": "barak2025",
+"pair": "20250602_20250612",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.09199026334660959,
+"gfm_share": 0.052050167501868826,
+"gfm_auc": 0.8879262434339837,
+"gfm_ap": 0.22122340767271167
+},
+{
+"flood": "barak2025",
+"pair": "20250612_20250624",
+"plan": "no rain",
+"same_orbit": true,
+"brier_ours": 0.02614170309956368,
+"gfm_share": 0.03008880579574667,
+"gfm_auc": 0.8078902136553944,
+"gfm_ap": 0.07862010185154762
+},
+{
+"flood": "barak2025",
+"pair": "20250624_20250706",
+"plan": "no rain",
+"same_orbit": true,
+"brier_ours": 0.04607808593112639,
+"gfm_share": 0.04509375359484643,
+"gfm_auc": 0.6116747521198577,
+"gfm_ap": 0.06447020028031696
+},
+{
+"flood": "barak2025",
+"pair": "20250706_20250708",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.03410278670578787,
+"gfm_share": 0.018541930046354824,
+"gfm_auc": 0.8386027948007339,
+"gfm_ap": 0.08289630588209133
+},
+{
+"flood": "barak2025",
+"pair": "20250708_20250718",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.03077946336778902,
+"gfm_share": 0.020869870220975098,
+"gfm_auc": 0.753859547281806,
+"gfm_ap": 0.05150412006107904
+},
+{
+"flood": "barak2025",
+"pair": "20250718_20250720",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.02060896299955599,
+"gfm_share": 0.004881282391225744,
+"gfm_auc": 0.7325197580955671,
+"gfm_ap": 0.00998283600599034
+},
+{
+"flood": "barak2025",
+"pair": "20250720_20250730",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.01764132608868594,
+"gfm_share": 0.007776706052568121,
+"gfm_auc": 0.7505217333557522,
+"gfm_ap": 0.01677764383359174
+},
+{
+"flood": "jun2022",
+"pair": "20220604_20220606",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.1199788749217987,
+"gfm_share": 0.10772786654607577,
+"gfm_auc": 0.8552410312069193,
+"gfm_ap": 0.33205056156773977
+},
+{
+"flood": "jun2022",
+"pair": "20220606_20220616",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.12261717766523361,
+"gfm_share": 0.08474519520525012,
+"gfm_auc": 0.7846634347950423,
+"gfm_ap": 0.2260103563565781
+},
+{
+"flood": "jun2022",
+"pair": "20220616_20220618",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.1946595013141632,
+"gfm_share": 0.1047033405351504,
+"gfm_auc": 0.6860794151705606,
+"gfm_ap": 0.19559320790088003
+},
+{
+"flood": "jun2022",
+"pair": "20220618_20220628",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.19605286419391632,
+"gfm_share": 0.48753346450343515,
+"gfm_auc": 0.7457246478741866,
+"gfm_ap": 0.6899123597253523
+},
+{
+"flood": "jun2022",
+"pair": "20220628_20220630",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.13724778592586517,
+"gfm_share": 0.44079379681955577,
+"gfm_auc": 0.7532724268758141,
+"gfm_ap": 0.6221651096778885
+},
+{
+"flood": "jun2022",
+"pair": "20220630_20220712",
+"plan": "today",
+"same_orbit": true,
+"brier_ours": 0.10097833722829819,
+"gfm_share": 0.18365348161253633,
+"gfm_auc": 0.7611601180801012,
+"gfm_ap": 0.35265971501223836
+},
+{
+"flood": "jun2022",
+"pair": "20220712_20220722",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.17248134315013885,
+"gfm_share": 0.03480075390414647,
+"gfm_auc": 0.8134510909703325,
+"gfm_ap": 0.10577594614527974
+},
+{
+"flood": "jun2022",
+"pair": "20220604_20220606",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.09851161559992898,
+"gfm_share": 0.10772786654607577,
+"gfm_auc": 0.8487796743373273,
+"gfm_ap": 0.3283952390672632
+},
+{
+"flood": "jun2022",
+"pair": "20220606_20220616",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.09438884503373217,
+"gfm_share": 0.08474519520525012,
+"gfm_auc": 0.7951655119467208,
+"gfm_ap": 0.22642306873478993
+},
+{
+"flood": "jun2022",
+"pair": "20220616_20220618",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.18463435485546392,
+"gfm_share": 0.1047033405351504,
+"gfm_auc": 0.6857370035446887,
+"gfm_ap": 0.1944340382596715
+},
+{
+"flood": "jun2022",
+"pair": "20220618_20220628",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.17073339843359106,
+"gfm_share": 0.48753346450343515,
+"gfm_auc": 0.7427827616670981,
+"gfm_ap": 0.6880661940853583
+},
+{
+"flood": "jun2022",
+"pair": "20220628_20220630",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.11687758020950492,
+"gfm_share": 0.44079379681955577,
+"gfm_auc": 0.751798740581602,
+"gfm_ap": 0.6205685348664338
+},
+{
+"flood": "jun2022",
+"pair": "20220630_20220712",
+"plan": "recal",
+"same_orbit": true,
+"brier_ours": 0.06937169738997473,
+"gfm_share": 0.18365348161253633,
+"gfm_auc": 0.7599914826760719,
+"gfm_ap": 0.3463538145923494
+},
+{
+"flood": "jun2022",
+"pair": "20220712_20220722",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.11775081617143551,
+"gfm_share": 0.03480075390414647,
+"gfm_auc": 0.8123055596435739,
+"gfm_ap": 0.10320632228956476
+},
+{
+"flood": "jun2022",
+"pair": "20220604_20220606",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.08245860861389438,
+"gfm_share": 0.10772786654607577,
+"gfm_auc": 0.8652377927627322,
+"gfm_ap": 0.3237722259828423
+},
+{
+"flood": "jun2022",
+"pair": "20220606_20220616",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.04870004954365295,
+"gfm_share": 0.08474519520525012,
+"gfm_auc": 0.8360998793305792,
+"gfm_ap": 0.23217874203711034
+},
+{
+"flood": "jun2022",
+"pair": "20220616_20220618",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.11773721821065235,
+"gfm_share": 0.1047033405351504,
+"gfm_auc": 0.7134393734475413,
+"gfm_ap": 0.1750068270298893
+},
+{
+"flood": "jun2022",
+"pair": "20220618_20220628",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.12205293912602143,
+"gfm_share": 0.48753346450343515,
+"gfm_auc": 0.7237360560476428,
+"gfm_ap": 0.644404844015177
+},
+{
+"flood": "jun2022",
+"pair": "20220628_20220630",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.058986005776623336,
+"gfm_share": 0.44079379681955577,
+"gfm_auc": 0.7603679258222988,
+"gfm_ap": 0.6135554085891622
+},
+{
+"flood": "jun2022",
+"pair": "20220630_20220712",
+"plan": "forecast",
+"same_orbit": true,
+"brier_ours": 0.05625079932530656,
+"gfm_share": 0.18365348161253633,
+"gfm_auc": 0.7867794025019902,
+"gfm_ap": 0.3607960741388071
+},
+{
+"flood": "jun2022",
+"pair": "20220712_20220722",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.10640664215162549,
+"gfm_share": 0.03480075390414647,
+"gfm_auc": 0.8319178241754002,
+"gfm_ap": 0.13328134985263146
+},
+{
+"flood": "jun2022",
+"pair": "20220604_20220606",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.08269208124220809,
+"gfm_share": 0.10772786654607577,
+"gfm_auc": 0.8682675626354469,
+"gfm_ap": 0.3310011466235022
+},
+{
+"flood": "jun2022",
+"pair": "20220606_20220616",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.05125673459603236,
+"gfm_share": 0.08474519520525012,
+"gfm_auc": 0.8331667458867641,
+"gfm_ap": 0.23593007602408522
+},
+{
+"flood": "jun2022",
+"pair": "20220616_20220618",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.10684469208450637,
+"gfm_share": 0.1047033405351504,
+"gfm_auc": 0.7184798147215077,
+"gfm_ap": 0.1796623417177287
+},
+{
+"flood": "jun2022",
+"pair": "20220618_20220628",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.11978576811679252,
+"gfm_share": 0.48753346450343515,
+"gfm_auc": 0.7223994732895402,
+"gfm_ap": 0.636555695950168
+},
+{
+"flood": "jun2022",
+"pair": "20220628_20220630",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.0592214159093751,
+"gfm_share": 0.44079379681955577,
+"gfm_auc": 0.7580252821753075,
+"gfm_ap": 0.6078453297062392
+},
+{
+"flood": "jun2022",
+"pair": "20220630_20220712",
+"plan": "no gap",
+"same_orbit": true,
+"brier_ours": 0.05813948935100678,
+"gfm_share": 0.18365348161253633,
+"gfm_auc": 0.7832159338483846,
+"gfm_ap": 0.3577644195851578
+},
+{
+"flood": "jun2022",
+"pair": "20220712_20220722",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.10810331944526363,
+"gfm_share": 0.03480075390414647,
+"gfm_auc": 0.8254036717704472,
+"gfm_ap": 0.10716042479978284
+},
+{
+"flood": "jun2022",
+"pair": "20220604_20220606",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.0765139090803675,
+"gfm_share": 0.10772786654607577,
+"gfm_auc": 0.8638151688156058,
+"gfm_ap": 0.3172616230434296
+},
+{
+"flood": "jun2022",
+"pair": "20220606_20220616",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.07799068419532405,
+"gfm_share": 0.08474519520525012,
+"gfm_auc": 0.8344321595678015,
+"gfm_ap": 0.23796235400338983
+},
+{
+"flood": "jun2022",
+"pair": "20220616_20220618",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.1606125064176364,
+"gfm_share": 0.1047033405351504,
+"gfm_auc": 0.7413209873269275,
+"gfm_ap": 0.20399418125216487
+},
+{
+"flood": "jun2022",
+"pair": "20220618_20220628",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.14898055769735896,
+"gfm_share": 0.48753346450343515,
+"gfm_auc": 0.7514945296866354,
+"gfm_ap": 0.681778576853092
+},
+{
+"flood": "jun2022",
+"pair": "20220628_20220630",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.08853860862449735,
+"gfm_share": 0.44079379681955577,
+"gfm_auc": 0.7686660266570531,
+"gfm_ap": 0.6243983714947539
+},
+{
+"flood": "jun2022",
+"pair": "20220630_20220712",
+"plan": "no history",
+"same_orbit": true,
+"brier_ours": 0.06727976042825719,
+"gfm_share": 0.18365348161253633,
+"gfm_auc": 0.7822926578519966,
+"gfm_ap": 0.36583172292288413
+},
+{
+"flood": "jun2022",
+"pair": "20220712_20220722",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.09986673120515766,
+"gfm_share": 0.03480075390414647,
+"gfm_auc": 0.8370776303228417,
+"gfm_ap": 0.15490676985523683
+},
+{
+"flood": "jun2022",
+"pair": "20220604_20220606",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.09007729192230644,
+"gfm_share": 0.10772786654607577,
+"gfm_auc": 0.8603780836310992,
+"gfm_ap": 0.31332023255320324
+},
+{
+"flood": "jun2022",
+"pair": "20220606_20220616",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.055743173900879725,
+"gfm_share": 0.08474519520525012,
+"gfm_auc": 0.831558612838628,
+"gfm_ap": 0.2368998805019466
+},
+{
+"flood": "jun2022",
+"pair": "20220616_20220618",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.166800560649049,
+"gfm_share": 0.1047033405351504,
+"gfm_auc": 0.6952779442573391,
+"gfm_ap": 0.1722916938454353
+},
+{
+"flood": "jun2022",
+"pair": "20220618_20220628",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.09568473879822464,
+"gfm_share": 0.48753346450343515,
+"gfm_auc": 0.7133915638880034,
+"gfm_ap": 0.6271768136350373
+},
+{
+"flood": "jun2022",
+"pair": "20220628_20220630",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.05466424496118043,
+"gfm_share": 0.44079379681955577,
+"gfm_auc": 0.7494694804666999,
+"gfm_ap": 0.6029328204899781
+},
+{
+"flood": "jun2022",
+"pair": "20220630_20220712",
+"plan": "no rain",
+"same_orbit": true,
+"brier_ours": 0.054701044041398805,
+"gfm_share": 0.18365348161253633,
+"gfm_auc": 0.7842066156901513,
+"gfm_ap": 0.35526020509368905
+},
+{
+"flood": "jun2022",
+"pair": "20220712_20220722",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.10022841578198848,
+"gfm_share": 0.03480075390414647,
+"gfm_auc": 0.8292246949824928,
+"gfm_ap": 0.11398315526790354
+},
+{
+"flood": "may2022",
+"pair": "20220429_20220501",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.02675371989607811,
+"gfm_share": 0.011560361189394375,
+"gfm_auc": 0.29159335407218534,
+"gfm_ap": 0.010106533386399327
+},
+{
+"flood": "may2022",
+"pair": "20220501_20220511",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.044211458414793015,
+"gfm_share": 0.037152935821574876,
+"gfm_auc": 0.44662107506307963,
+"gfm_ap": 0.035244753924972
+},
+{
+"flood": "may2022",
+"pair": "20220511_20220513",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.0679987296462059,
+"gfm_share": 0.1019801424805071,
+"gfm_auc": 0.5455626376554827,
+"gfm_ap": 0.1490930599837964
+},
+{
+"flood": "may2022",
+"pair": "20220513_20220523",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.13294129073619843,
+"gfm_share": 0.3434517203107658,
+"gfm_auc": 0.7003977722068699,
+"gfm_ap": 0.5788761328094558
+},
+{
+"flood": "may2022",
+"pair": "20220523_20220525",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.07479553669691086,
+"gfm_share": 0.2673581590432466,
+"gfm_auc": 0.8752153982564636,
+"gfm_ap": 0.6132095376469957
+},
+{
+"flood": "may2022",
+"pair": "20220429_20220501",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.019568693302275172,
+"gfm_share": 0.011560361189394375,
+"gfm_auc": 0.6310211134482366,
+"gfm_ap": 0.019516310632461394
+},
+{
+"flood": "may2022",
+"pair": "20220501_20220511",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.04029944088574778,
+"gfm_share": 0.037152935821574876,
+"gfm_auc": 0.5573876233754563,
+"gfm_ap": 0.04217918901820517
+},
+{
+"flood": "may2022",
+"pair": "20220511_20220513",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.05999275184792512,
+"gfm_share": 0.1019801424805071,
+"gfm_auc": 0.6289674894780377,
+"gfm_ap": 0.16377003925196554
+},
+{
+"flood": "may2022",
+"pair": "20220513_20220523",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.1133878088690051,
+"gfm_share": 0.3434517203107658,
+"gfm_auc": 0.7442226460744569,
+"gfm_ap": 0.593820796116177
+},
+{
+"flood": "may2022",
+"pair": "20220523_20220525",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.05359697647685789,
+"gfm_share": 0.2673581590432466,
+"gfm_auc": 0.8750073599427095,
+"gfm_ap": 0.611081169112715
+},
+{
+"flood": "may2022",
+"pair": "20220429_20220501",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.03191770662724258,
+"gfm_share": 0.011560361189394375,
+"gfm_auc": 0.6990485429248497,
+"gfm_ap": 0.021078000919527697
+},
+{
+"flood": "may2022",
+"pair": "20220501_20220511",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.03804649835350799,
+"gfm_share": 0.037152935821574876,
+"gfm_auc": 0.6094107541780766,
+"gfm_ap": 0.04680476212881175
+},
+{
+"flood": "may2022",
+"pair": "20220511_20220513",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.04350445589754752,
+"gfm_share": 0.1019801424805071,
+"gfm_auc": 0.7298143487907414,
+"gfm_ap": 0.19513782124906826
+},
+{
+"flood": "may2022",
+"pair": "20220513_20220523",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.0737750728732667,
+"gfm_share": 0.3434517203107658,
+"gfm_auc": 0.8055254701318901,
+"gfm_ap": 0.6440986520778321
+},
+{
+"flood": "may2022",
+"pair": "20220523_20220525",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.03652785684283743,
+"gfm_share": 0.2673581590432466,
+"gfm_auc": 0.87279041399075,
+"gfm_ap": 0.6148815961199179
+},
+{
+"flood": "may2022",
+"pair": "20220429_20220501",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.03673970267389107,
+"gfm_share": 0.011560361189394375,
+"gfm_auc": 0.6916980325881357,
+"gfm_ap": 0.02091485535702948
+},
+{
+"flood": "may2022",
+"pair": "20220501_20220511",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.034379530952017685,
+"gfm_share": 0.037152935821574876,
+"gfm_auc": 0.6155057422055524,
+"gfm_ap": 0.046597801763995535
+},
+{
+"flood": "may2022",
+"pair": "20220511_20220513",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.04408186727803395,
+"gfm_share": 0.1019801424805071,
+"gfm_auc": 0.7365889346758401,
+"gfm_ap": 0.20108360491275462
+},
+{
+"flood": "may2022",
+"pair": "20220513_20220523",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.07152068104486968,
+"gfm_share": 0.3434517203107658,
+"gfm_auc": 0.807888658252563,
+"gfm_ap": 0.6438223154314466
+},
+{
+"flood": "may2022",
+"pair": "20220523_20220525",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.03820889463440698,
+"gfm_share": 0.2673581590432466,
+"gfm_auc": 0.8700576816136183,
+"gfm_ap": 0.6071163223638081
+},
+{
+"flood": "may2022",
+"pair": "20220429_20220501",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.027182177872192452,
+"gfm_share": 0.011560361189394375,
+"gfm_auc": 0.721165787494507,
+"gfm_ap": 0.02175686779969435
+},
+{
+"flood": "may2022",
+"pair": "20220501_20220511",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.041699950151575856,
+"gfm_share": 0.037152935821574876,
+"gfm_auc": 0.6933104986200446,
+"gfm_ap": 0.06154181962344874
+},
+{
+"flood": "may2022",
+"pair": "20220511_20220513",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.04708350382396716,
+"gfm_share": 0.1019801424805071,
+"gfm_auc": 0.7390708478680963,
+"gfm_ap": 0.20251023296388493
+},
+{
+"flood": "may2022",
+"pair": "20220513_20220523",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.07119153360026431,
+"gfm_share": 0.3434517203107658,
+"gfm_auc": 0.8235930513781372,
+"gfm_ap": 0.6875918830914476
+},
+{
+"flood": "may2022",
+"pair": "20220523_20220525",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.04345994737395892,
+"gfm_share": 0.2673581590432466,
+"gfm_auc": 0.9075370766442046,
+"gfm_ap": 0.685328735833119
+},
+{
+"flood": "may2022",
+"pair": "20220429_20220501",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.0183468437942298,
+"gfm_share": 0.011560361189394375,
+"gfm_auc": 0.4667153583878582,
+"gfm_ap": 0.012278375786648858
+},
+{
+"flood": "may2022",
+"pair": "20220501_20220511",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.02511204470711826,
+"gfm_share": 0.037152935821574876,
+"gfm_auc": 0.5763803242123884,
+"gfm_ap": 0.042446057278271526
+},
+{
+"flood": "may2022",
+"pair": "20220511_20220513",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.0525108656155875,
+"gfm_share": 0.1019801424805071,
+"gfm_auc": 0.6971938433146208,
+"gfm_ap": 0.1720435140310726
+},
+{
+"flood": "may2022",
+"pair": "20220513_20220523",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.13729087518650884,
+"gfm_share": 0.3434517203107658,
+"gfm_auc": 0.7770712511648984,
+"gfm_ap": 0.5809251669542806
+},
+{
+"flood": "may2022",
+"pair": "20220523_20220525",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.03928229466826411,
+"gfm_share": 0.2673581590432466,
+"gfm_auc": 0.8886536941860897,
+"gfm_ap": 0.6503958404049599
+},
+{
+"flood": "upper2026",
+"pair": "20260604_20260614",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.014592301100492477,
+"gfm_share": 0.0027278418746087114,
+"gfm_auc": 0.571492787576239,
+"gfm_ap": 0.08053436838646437
+},
+{
+"flood": "upper2026",
+"pair": "20260614_20260616",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.011036284267902374,
+"gfm_share": 0.0004872646733111849
+},
+{
+"flood": "upper2026",
+"pair": "20260616_20260626",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.026966867968440056,
+"gfm_share": 0.023047801306319424,
+"gfm_auc": 0.6171152155388235,
+"gfm_ap": 0.05136550823616032
+},
+{
+"flood": "upper2026",
+"pair": "20260626_20260628",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.018572958186268806,
+"gfm_share": 0.0072811059907834106,
+"gfm_auc": 0.8610704846229149,
+"gfm_ap": 0.11965278571844828
+},
+{
+"flood": "upper2026",
+"pair": "20260628_20260703",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.02070896327495575,
+"gfm_share": 0.007940775052731708,
+"gfm_auc": 0.9016142424368756,
+"gfm_ap": 0.09365611875962909
+},
+{
+"flood": "upper2026",
+"pair": "20260703_20260705",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.019543111324310303,
+"gfm_share": 0.009830871732749383,
+"gfm_auc": 0.6557322065255302,
+"gfm_ap": 0.07014482075784162
+},
+{
+"flood": "upper2026",
+"pair": "20260705_20260715",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.06138863041996956,
+"gfm_share": 0.06795144537604805,
+"gfm_auc": 0.44699128884211764,
+"gfm_ap": 0.06795389711081952
+},
+{
+"flood": "upper2026",
+"pair": "20260715_20260717",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.0468277670443058,
+"gfm_share": 0.03607330492698465,
+"gfm_auc": 0.8016265199469725,
+"gfm_ap": 0.15180046149381088
+},
+{
+"flood": "upper2026",
+"pair": "20260717_20260727",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.07699395716190338,
+"gfm_share": 0.1171988238704601,
+"gfm_auc": 0.567283382214066,
+"gfm_ap": 0.27129737246647245
+},
+{
+"flood": "upper2026",
+"pair": "20260727_20260729",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.030639780685305595,
+"gfm_share": 0.09410835964766495,
+"gfm_auc": 0.9277501455690069,
+"gfm_ap": 0.5932375922430786
+},
+{
+"flood": "upper2026",
+"pair": "20260729_20260808",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.029755229130387306,
+"gfm_share": 0.11337569106361911,
+"gfm_auc": 0.8737991520378118,
+"gfm_ap": 0.6632584132976644
+},
+{
+"flood": "upper2026",
+"pair": "20260808_20260810",
+"plan": "today",
+"same_orbit": false,
+"brier_ours": 0.03133147209882736,
+"gfm_share": 0.06414986063289063,
+"gfm_auc": 0.9749288388370556,
+"gfm_ap": 0.6093691435494804
+},
+{
+"flood": "upper2026",
+"pair": "20260604_20260614",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.020481038515512993,
+"gfm_share": 0.0027278418746087114,
+"gfm_auc": 0.5816077497076143,
+"gfm_ap": 0.07989801275464578
+},
+{
+"flood": "upper2026",
+"pair": "20260614_20260616",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.011724469285035233,
+"gfm_share": 0.0004872646733111849
+},
+{
+"flood": "upper2026",
+"pair": "20260616_20260626",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.02919853664893624,
+"gfm_share": 0.023047801306319424,
+"gfm_auc": 0.6278778979985675,
+"gfm_ap": 0.05030634704499689
+},
+{
+"flood": "upper2026",
+"pair": "20260626_20260628",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.014824780020586422,
+"gfm_share": 0.0072811059907834106,
+"gfm_auc": 0.8581437615538207,
+"gfm_ap": 0.11630021605912
+},
+{
+"flood": "upper2026",
+"pair": "20260628_20260703",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.019627084211105223,
+"gfm_share": 0.007940775052731708,
+"gfm_auc": 0.9011200511388113,
+"gfm_ap": 0.09176650474277898
+},
+{
+"flood": "upper2026",
+"pair": "20260703_20260705",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.016848206016080006,
+"gfm_share": 0.009830871732749383,
+"gfm_auc": 0.7447541039906586,
+"gfm_ap": 0.07012766809939695
+},
+{
+"flood": "upper2026",
+"pair": "20260705_20260715",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.05574368053578482,
+"gfm_share": 0.06795144537604805,
+"gfm_auc": 0.5927454565555343,
+"gfm_ap": 0.08584595554054315
+},
+{
+"flood": "upper2026",
+"pair": "20260715_20260717",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.032425467265350456,
+"gfm_share": 0.03607330492698465,
+"gfm_auc": 0.8052531460042862,
+"gfm_ap": 0.1480012903510149
+},
+{
+"flood": "upper2026",
+"pair": "20260717_20260727",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.07032546561193767,
+"gfm_share": 0.1171988238704601,
+"gfm_auc": 0.7193610633759846,
+"gfm_ap": 0.30013312927700087
+},
+{
+"flood": "upper2026",
+"pair": "20260727_20260729",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.024610228853731323,
+"gfm_share": 0.09410835964766495,
+"gfm_auc": 0.9343024872835309,
+"gfm_ap": 0.5801178023582972
+},
+{
+"flood": "upper2026",
+"pair": "20260729_20260808",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.03568568550417369,
+"gfm_share": 0.11337569106361911,
+"gfm_auc": 0.8939772095345115,
+"gfm_ap": 0.6554823076526748
+},
+{
+"flood": "upper2026",
+"pair": "20260808_20260810",
+"plan": "recal",
+"same_orbit": false,
+"brier_ours": 0.023564547528102612,
+"gfm_share": 0.06414986063289063,
+"gfm_auc": 0.9722912893922744,
+"gfm_ap": 0.5862130297791924
+},
+{
+"flood": "upper2026",
+"pair": "20260604_20260614",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.020425199204754423,
+"gfm_share": 0.0027278418746087114,
+"gfm_auc": 0.6151165021637639,
+"gfm_ap": 0.00817591973678989
+},
+{
+"flood": "upper2026",
+"pair": "20260614_20260616",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.0048536658541194965,
+"gfm_share": 0.0004872646733111849
+},
+{
+"flood": "upper2026",
+"pair": "20260616_20260626",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.019400436976312187,
+"gfm_share": 0.023047801306319424,
+"gfm_auc": 0.721220904714694,
+"gfm_ap": 0.05380486512489739
+},
+{
+"flood": "upper2026",
+"pair": "20260626_20260628",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.030058284734578614,
+"gfm_share": 0.0072811059907834106,
+"gfm_auc": 0.8404347585934571,
+"gfm_ap": 0.049490856674578976
+},
+{
+"flood": "upper2026",
+"pair": "20260628_20260703",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.02128870903244641,
+"gfm_share": 0.007940775052731708,
+"gfm_auc": 0.9054230546754493,
+"gfm_ap": 0.07019401812691106
+},
+{
+"flood": "upper2026",
+"pair": "20260703_20260705",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.010341994564553056,
+"gfm_share": 0.009830871732749383,
+"gfm_auc": 0.6561475563381601,
+"gfm_ap": 0.041798163331122296
+},
+{
+"flood": "upper2026",
+"pair": "20260705_20260715",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.046637843976853825,
+"gfm_share": 0.06795144537604805,
+"gfm_auc": 0.6195751563201611,
+"gfm_ap": 0.0931635729735975
+},
+{
+"flood": "upper2026",
+"pair": "20260715_20260717",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.023726383065205792,
+"gfm_share": 0.03607330492698465,
+"gfm_auc": 0.7646736427817996,
+"gfm_ap": 0.07799848730532992
+},
+{
+"flood": "upper2026",
+"pair": "20260717_20260727",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.08736054812476558,
+"gfm_share": 0.1171988238704601,
+"gfm_auc": 0.5970897909745718,
+"gfm_ap": 0.15119933916211564
+},
+{
+"flood": "upper2026",
+"pair": "20260727_20260729",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.037846679613032196,
+"gfm_share": 0.09410835964766495,
+"gfm_auc": 0.8836254180141481,
+"gfm_ap": 0.45112272985540286
+},
+{
+"flood": "upper2026",
+"pair": "20260729_20260808",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.04372155831892404,
+"gfm_share": 0.11337569106361911,
+"gfm_auc": 0.8842415618652052,
+"gfm_ap": 0.4831063671493469
+},
+{
+"flood": "upper2026",
+"pair": "20260808_20260810",
+"plan": "forecast",
+"same_orbit": false,
+"brier_ours": 0.015490406754126829,
+"gfm_share": 0.06414986063289063,
+"gfm_auc": 0.9775295989996227,
+"gfm_ap": 0.752346602177012
+},
+{
+"flood": "upper2026",
+"pair": "20260604_20260614",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.02072815597687092,
+"gfm_share": 0.0027278418746087114,
+"gfm_auc": 0.5975586627373175,
+"gfm_ap": 0.006209749103968772
+},
+{
+"flood": "upper2026",
+"pair": "20260614_20260616",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.004559246740190335,
+"gfm_share": 0.0004872646733111849
+},
+{
+"flood": "upper2026",
+"pair": "20260616_20260626",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.01915966880720219,
+"gfm_share": 0.023047801306319424,
+"gfm_auc": 0.7188377382148021,
+"gfm_ap": 0.05200756822605325
+},
+{
+"flood": "upper2026",
+"pair": "20260626_20260628",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.029856358496640385,
+"gfm_share": 0.0072811059907834106,
+"gfm_auc": 0.8290368006449573,
+"gfm_ap": 0.04363996599033434
+},
+{
+"flood": "upper2026",
+"pair": "20260628_20260703",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.022275128549876132,
+"gfm_share": 0.007940775052731708,
+"gfm_auc": 0.9023251309737219,
+"gfm_ap": 0.06744484431905182
+},
+{
+"flood": "upper2026",
+"pair": "20260703_20260705",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.010741421170365632,
+"gfm_share": 0.009830871732749383,
+"gfm_auc": 0.6298021128538334,
+"gfm_ap": 0.037700844588123165
+},
+{
+"flood": "upper2026",
+"pair": "20260705_20260715",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.04677304995337864,
+"gfm_share": 0.06795144537604805,
+"gfm_auc": 0.6185102186976694,
+"gfm_ap": 0.09201225922611947
+},
+{
+"flood": "upper2026",
+"pair": "20260715_20260717",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.024294888308410367,
+"gfm_share": 0.03607330492698465,
+"gfm_auc": 0.7655420151672823,
+"gfm_ap": 0.0800280768264832
+},
+{
+"flood": "upper2026",
+"pair": "20260717_20260727",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.08476573378217396,
+"gfm_share": 0.1171988238704601,
+"gfm_auc": 0.6196508667496254,
+"gfm_ap": 0.1624557734946022
+},
+{
+"flood": "upper2026",
+"pair": "20260727_20260729",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.03816471085248623,
+"gfm_share": 0.09410835964766495,
+"gfm_auc": 0.8778778240918909,
+"gfm_ap": 0.42589172034942335
+},
+{
+"flood": "upper2026",
+"pair": "20260729_20260808",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.0467515070131598,
+"gfm_share": 0.11337569106361911,
+"gfm_auc": 0.8790255682376217,
+"gfm_ap": 0.4334941088241917
+},
+{
+"flood": "upper2026",
+"pair": "20260808_20260810",
+"plan": "no gap",
+"same_orbit": false,
+"brier_ours": 0.016128487977802693,
+"gfm_share": 0.06414986063289063,
+"gfm_auc": 0.9759648160682821,
+"gfm_ap": 0.7274603436980733
+},
+{
+"flood": "upper2026",
+"pair": "20260604_20260614",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.02730150908475783,
+"gfm_share": 0.0027278418746087114,
+"gfm_auc": 0.6122694637673383,
+"gfm_ap": 0.0038459384213637457
+},
+{
+"flood": "upper2026",
+"pair": "20260614_20260616",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.008126197317382058,
+"gfm_share": 0.0004872646733111849
+},
+{
+"flood": "upper2026",
+"pair": "20260616_20260626",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.03269720923058008,
+"gfm_share": 0.023047801306319424,
+"gfm_auc": 0.7411719684767736,
+"gfm_ap": 0.04746855945143483
+},
+{
+"flood": "upper2026",
+"pair": "20260626_20260628",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.040657376284389354,
+"gfm_share": 0.0072811059907834106,
+"gfm_auc": 0.8434099592318333,
+"gfm_ap": 0.06660024381696705
+},
+{
+"flood": "upper2026",
+"pair": "20260628_20260703",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.0268828813002757,
+"gfm_share": 0.007940775052731708,
+"gfm_auc": 0.8770288767526855,
+"gfm_ap": 0.04427940444513273
+},
+{
+"flood": "upper2026",
+"pair": "20260703_20260705",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.014840822266636376,
+"gfm_share": 0.009830871732749383,
+"gfm_auc": 0.6744691104623105,
+"gfm_ap": 0.03945648761641246
+},
+{
+"flood": "upper2026",
+"pair": "20260705_20260715",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.05623854672787282,
+"gfm_share": 0.06795144537604805,
+"gfm_auc": 0.6408457481729404,
+"gfm_ap": 0.08870394066610204
+},
+{
+"flood": "upper2026",
+"pair": "20260715_20260717",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.0341658281867598,
+"gfm_share": 0.03607330492698465,
+"gfm_auc": 0.7774245277892944,
+"gfm_ap": 0.08636198934467393
+},
+{
+"flood": "upper2026",
+"pair": "20260717_20260727",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.07274914402226806,
+"gfm_share": 0.1171988238704601,
+"gfm_auc": 0.6957843496895508,
+"gfm_ap": 0.2550463747941247
+},
+{
+"flood": "upper2026",
+"pair": "20260727_20260729",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.03365680086983828,
+"gfm_share": 0.09410835964766495,
+"gfm_auc": 0.9146497651709432,
+"gfm_ap": 0.5714741998215601
+},
+{
+"flood": "upper2026",
+"pair": "20260729_20260808",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.05017989489134102,
+"gfm_share": 0.11337569106361911,
+"gfm_auc": 0.8768226377930088,
+"gfm_ap": 0.5378734712016434
+},
+{
+"flood": "upper2026",
+"pair": "20260808_20260810",
+"plan": "no history",
+"same_orbit": false,
+"brier_ours": 0.027191478328564594,
+"gfm_share": 0.06414986063289063,
+"gfm_auc": 0.9651708350691279,
+"gfm_ap": 0.6915497391455178
+},
+{
+"flood": "upper2026",
+"pair": "20260604_20260614",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.03267087653029041,
+"gfm_share": 0.0027278418746087114,
+"gfm_auc": 0.6905483176892016,
+"gfm_ap": 0.010671278747147695
+},
+{
+"flood": "upper2026",
+"pair": "20260614_20260616",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.006967626245408343,
+"gfm_share": 0.0004872646733111849
+},
+{
+"flood": "upper2026",
+"pair": "20260616_20260626",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.017895817793029747,
+"gfm_share": 0.023047801306319424,
+"gfm_auc": 0.7406822909452432,
+"gfm_ap": 0.05663417904794206
+},
+{
+"flood": "upper2026",
+"pair": "20260626_20260628",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.013063954147191536,
+"gfm_share": 0.0072811059907834106,
+"gfm_auc": 0.8434171574163629,
+"gfm_ap": 0.05325422518266876
+},
+{
+"flood": "upper2026",
+"pair": "20260628_20260703",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.014186363731520596,
+"gfm_share": 0.007940775052731708,
+"gfm_auc": 0.9222580199691499,
+"gfm_ap": 0.06327996533138745
+},
+{
+"flood": "upper2026",
+"pair": "20260703_20260705",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.014818040104202118,
+"gfm_share": 0.009830871732749383,
+"gfm_auc": 0.6835222868346709,
+"gfm_ap": 0.04466661303095932
+},
+{
+"flood": "upper2026",
+"pair": "20260705_20260715",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.044684156567444594,
+"gfm_share": 0.06795144537604805,
+"gfm_auc": 0.6289527725083119,
+"gfm_ap": 0.09206801702059256
+},
+{
+"flood": "upper2026",
+"pair": "20260715_20260717",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.04649326616934571,
+"gfm_share": 0.03607330492698465,
+"gfm_auc": 0.7720654633872075,
+"gfm_ap": 0.08663994557954074
+},
+{
+"flood": "upper2026",
+"pair": "20260717_20260727",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.08313953475959754,
+"gfm_share": 0.1171988238704601,
+"gfm_auc": 0.5721601200521622,
+"gfm_ap": 0.15462845027718078
+},
+{
+"flood": "upper2026",
+"pair": "20260727_20260729",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.04439789569502948,
+"gfm_share": 0.09410835964766495,
+"gfm_auc": 0.9017875398194894,
+"gfm_ap": 0.4863727781702057
+},
+{
+"flood": "upper2026",
+"pair": "20260729_20260808",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.02505953108816919,
+"gfm_share": 0.11337569106361911,
+"gfm_auc": 0.9059727858257082,
+"gfm_ap": 0.6839293698425639
+},
+{
+"flood": "upper2026",
+"pair": "20260808_20260810",
+"plan": "no rain",
+"same_orbit": false,
+"brier_ours": 0.02519492067637633,
+"gfm_share": 0.06414986063289063,
+"gfm_auc": 0.9745656058973681,
+"gfm_ap": 0.7089587131436016
+}
+]

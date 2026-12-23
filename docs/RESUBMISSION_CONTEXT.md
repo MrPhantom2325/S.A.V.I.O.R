@@ -38,6 +38,11 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
   (tools/runs/next_pass_route.sh); (3) forecast vs GFM (next_pass_checks.py): running; (4) flood-frequency baseline: next; (5) decide the
   headline after 2, 3 and 4; (6) labels (Varun + 2); (7) score labels; (8) village check: done; town streets in routing: in progress; (9) large
   satellite model baseline (suggested); (10) rerunnable package; (11) write.
+- **Paused 23 Dec 17:26 for a macOS update.** Finished pairs are saved and skipped on restart. To resume, from the repo folder:
+  `nohup caffeinate -i tools/runs/next_pass_route.sh >> datasets_used/03_flood_maps/next_pass_route.log 2>&1 &`; then, once it is done,
+  `uv run --group flood --with planetary-computer --with pystac-client python paper/flood/analysis/town_layers.py` (9 of 46 passes done).
+  next_pass_checks.py is finished (results/flood/phase1h/next_pass_model/checks.json): the forecast has lower error on our own maps, but against GFM
+  its average precision is no better than today's map; still to be written up.
 - **Papers** Varun downloaded are in `paper/flood/references/` (not in git). Rule (Varun, 23 Dec): always move datasets and similar files from Downloads into the repo.
   Three he could not find: "Routing Optimization Framework for Exploring Time-Varying Urban Road Network Vulnerability under Floods", "Travel Route Planning
   Under Flood Inundation Conditions", "Quantitative flood risk evaluation to improve drivers' route choice decisions during disruptive precipitation".
