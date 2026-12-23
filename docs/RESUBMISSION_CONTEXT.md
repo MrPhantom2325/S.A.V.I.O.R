@@ -28,14 +28,15 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
   **BUG (mine), found 23 Dec 22:42:** next_pass_model.py measured distance to DRY ground, so dist_wet and above_water were 0 on most dry land. Fixed in 6d7e960. Pilot run 1 had it, run 2 did not.
   The FIRST forecast test (outcome below) also had it: corrected rerun is running (scratch log datasets_used/03_flood_maps/rerun1h.log); report both. Today's-map results are not affected.
   **CORRECTED RERUN DONE, 24 Dec 00:33: same verdict, both bars fail** (ours: -0.5 at 30 cm, +1.1 at 60 cm; full method vs safety margin 0.0 / +0.6). Tables in phase1h/README.md.
-- **COPERNICUS SCORING IS BEING REDONE (24 Dec).** GFM never judged ~50% of road length (both ends; 65-79% at least one end) and next_pass_route.py counted that as dry. Do NOT quote "17% vs 76%", "shortest is
-  best on Copernicus", any router score on GFM, or "GFM wet on 2.7% of cut roads". Not affected: village check, calibration, scores on our own maps. Rule fixed first in gfm_rescore.py (b1575c4): a best-router claim
-  must hold with unjudged = dry AND = nearest judged cell. Running; log datasets_used/03_flood_maps/gfm_rescore.log, output results/flood/phase1h/gfm_rescore.json; if it stopped, rerun `gfm_rescore.py sample` then `score` (resumes).
+- **COPERNICUS SCORING REDONE, 24 Dec 01:37** (phase1h/README.md, last section). GFM never judged ~50% of road length and only ~24% of route length is judged; the old code counted the rest as dry. By the fixed rule
+  (must hold with unjudged = dry AND = nearest judged): 60 cm: shortest beats ours (-29.0 / -13.5), ours beats expected depth (+3.7 / +2.0). 30 cm: cannot decide either (shortest -23.3 / -2.4; expected +5.7 / -3.2).
+  Do NOT quote "17% vs 76%", "GFM wet on 2.7% of cut roads", or older router scores on GFM. Village check, calibration and own-map scores unaffected.
+  **Label gap:** the 600 points lie only where GFM judged, so they cannot say who is right on the ~3/4 of route length it skips. An extra set of points on unjudged roads would close it: suggested, not agreed.
 - **OUTCOME, 23 Dec 20:35: the prediction headline FAILED the fixed rules** (all 41 pairs; results/flood/phase1h/README.md, last section). First bar: no router
   wins at both 30 and 60 cm (only the margin router wins, at 60 cm). Second bar: beats expected depth, not the safety margin. So the FALLBACK applies:
   map, trust, route, for Natural Hazards; the forecast is reported as a better map that did not give better routes. The flood-frequency baseline is no
   longer needed for the headline. What holds: routing with uncertainty beats depth-only and expected depth on today's map at both limits (+8 to +19
-  points at 30 cm, +12 to +16 at 60 cm). Open weakness: on Copernicus maps the shortest route scores best, as they show far less water; the labels decide.
+  points at 30 cm, +12 to +16 at 60 cm). Open weakness: see COPERNICUS SCORING REDONE above.
 - **Paper:** map -> predict the next pass's flood map with uncertainty -> route on it. Varun, 23 Dec: prediction is part of
   the method. Calibrated probabilities and whole-route risk are supporting steps with citations.
 - **Fallback** if the routing test does not win: map, trust, route, for Natural Hazards.

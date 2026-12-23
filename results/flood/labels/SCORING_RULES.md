@@ -15,10 +15,11 @@ Jeffreys prior, so a class with 0 flooded points still carries uncertainty), the
 **Main question: whose map is closer to the ground?** IoU of ours minus Copernicus, for each group.
 - Ours is better in a group only if the 95% interval is above 0 AND the sign holds with "cannot tell" set both ways. Copernicus is better by the same rule the other way. Otherwise: not decided.
 - Reported next to it: the flooded share of "ours only" and of "Copernicus only". Above 50% means that map is right where the two disagree.
-- If Copernicus is better in the big floods, the paper cannot use our own map as the truth for routing; the Copernicus-scored routing table then becomes the main one.
+- If Copernicus is better in the big floods, the paper cannot use our own map as the only truth for routing. (Changed 24 Dec 01:40, still before any answer: this used to say the Copernicus-scored table then
+  becomes the main one. It can't: Copernicus judges only about 24% of route length. The routing claim would instead be reported as unproven.)
 
 **Field rule (keeps our flood on cropland only where VH is below -16.5 dB).** Removed points = our flood, WorldCover cropland, mean VH over 50 m at or above -16.5 dB. Adopt in a group only if the
 area-weighted flooded share of the removed points is below 20% with at least 20 clear points. With fewer points: not decided, not adopted. It is never used for counting people or in towns. Barak 12 Jun 2025 has no VH scene in the archive used,
 so the big-flood answer for this rule rests on Cachar 12 Jul 2022 alone.
 
-**Limits to state.** Only cloud-free ground; the picture is up to 2 days from the radar pass; the labellers know the project; seven passes, so the intervals do not cover another flood.
+**Limits to state.** The points were drawn only where Copernicus made a judgement, so the labels say nothing about the places it skips, which hold about three quarters of the length of our routes (noted 24 Dec, before any answer). Only cloud-free ground; the picture is up to 2 days from the radar pass; the labellers know the project; seven passes, so the intervals do not cover another flood.

@@ -362,7 +362,7 @@ measured the wrong way round, fixed in 6d7e960). Same rules, 41 pairs. The table
 | whole route | -1.5 [-2.9, -0.2] | -0.8 [-2.9, 1.2] |
 
 Second bar: beats expected depth (+5.7 [2.8, 8.6]; +14.5 [11.0, 18.3]), not the safety margin (0.0 [-1.5, 1.5]; +0.6 [-1.7, 3.0]). Quote the corrected numbers and mention the first run.
-**Everything here scored on Copernicus is being re-scored** (gfm_rescore.py): about half of the road length was never judged by Copernicus and was counted as dry (gfm_unjudged.json).
+**Everything here scored on Copernicus counted unjudged roads as dry. It is replaced by the next section.**
 
 **What holds, on today's map with no forecast (next_pass_route_fallback.py; checked after the test above, so not pre-registered here):**
 
@@ -376,7 +376,7 @@ Second bar: beats expected depth (+5.7 [2.8, 8.6]; +14.5 [11.0, 18.3]), not the 
 
 Each of the first three rows is better in 4 or 5 of 5 floods. The gain is fewer trips stuck; slightly fewer are reached (ours vs expected 30 cm: -13.3 stuck,
 -5.6 reached). The simple safety margin does nearly as well as our router.
-**Must be stated in the paper:** scored on Copernicus maps, the plain SHORTEST route scores best (30 cm: 61.7 vs 42.5 for whole route), because Copernicus
+**REPLACED, see the re-scoring section at the end; do not quote the next paragraph or the Copernicus row above.** Old text: scored on Copernicus maps, the plain SHORTEST route scores best (30 cm: 61.7 vs 42.5 for whole route), because Copernicus
 shows far less water: 17% of shortest routes flooded, against 76% on ours. How much flood-aware routing helps therefore depends on which map
 is right. The Sentinel-2 check says Copernicus misses real water in big floods and ours over-marks in small ones; the hand labels decide.
 
@@ -396,3 +396,22 @@ planners agree; near 30-60 cm the spread of possible depths decides whether a ro
 For the paper: main table at 30 and 60 cm (published vehicle limits), tau chosen on the other floods, reached and stuck shown separately beside the
 score; 100 and 250 cm as sensitivity, saying plainly that the gain disappears at 250 cm; the fixed-0.2 row as a check that tuning is not the cause.
 Say also: Assam 2024 goes against us (tuned -1.9 at 30 cm, -16.5 at 60 cm), and the score counts one trip reached the same as one trip stuck.
+
+## Scoring routes on Copernicus without counting unjudged roads as dry (`gfm_rescore.py`, `.json`, `.txt`, `gfm_unjudged.py`, 24 Dec)
+Copernicus GFM does not judge every cell. 47-57% of the road length (flood averages) has both ends in unjudged cells, 65-79% at least one end. next_pass_route.py set those cells to dry. Rule fixed before any new score
+(b1575c4): a statement about the best router on Copernicus needs a 95% interval clear of 0 both with unjudged = dry (old) and unjudged = nearest judged cell. Today's map, 41 pairs, settings from the other floods.
+
+**First finding: Copernicus can hardly score a route at all.** It judges about 24% of the length of the routes, and for 86-100% of routes it cannot tell whether the whole route was open.
+
+| ours minus | limit | on our own next map | unjudged = dry (old) | unjudged = nearest judged | allowed statement |
+|---|---|---|---|---|---|
+| shortest route | 30 cm | +64.0 [57.9, 70.0] | -23.3 [-28.4, -18.6] | -2.4 [-7.9, 2.8] | cannot decide |
+| shortest route | 60 cm | +52.1 [43.9, 60.0] | -29.0 [-34.1, -23.9] | -13.5 [-18.8, -8.6] | **shortest is better on Copernicus** |
+| expected depth | 30 cm | +7.7 [5.3, 10.1] | +5.7 [4.1, 7.5] | -3.2 [-5.0, -1.4] | cannot decide (the two disagree) |
+| expected depth | 60 cm | +12.1 [9.1, 15.2] | +3.7 [2.5, 5.1] | +2.0 [0.9, 3.3] | **ours is better on Copernicus too** |
+
+Share of the shortest routes that are flooded at 30 cm: 80% on our map; on Copernicus 18% if unjudged is dry, 38% with the nearest judged cell. (80% is a share of routed zones; the older 76% and 17% were shares of all zones.) So "17% against 76%" compared unlike things, but Copernicus still shows clearly less flooding, also where it is filled in.
+With unjudged = our own map (favours us, not evidence) ours loses slightly to expected depth: -2.2 [-3.6, -0.8] and -1.4 [-2.8, 0.0]. So the win over expected depth is clear only when our own map is the truth everywhere.
+Part of the loss to the shortest route is that ours offers no route for about 40-60% of zones, and a zone without a route scores 0.
+Our own map also has cells without data (about 16-22% of the unjudged road ends outside Upper Assam); those count as dry in every version.
+**For the paper:** the routing result holds on our own next map; the independent check supports it against expected depth at 60 cm, not at 30 cm, and goes against it for the shortest route at 60 cm.

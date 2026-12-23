@@ -38,7 +38,7 @@ PAIRS = [(e, i) for e in PASS for i in range(len(PASS[e]) - 1)]
 
 
 def sample():
-    for e, i in PAIRS:
+    for e, i in PAIRS[::-1] if "back" in sys.argv else PAIRS:   # a second worker can start from the other end
         (da, pa, ma), (db, pb, _) = PASS[e][i], PASS[e][i + 1]; f = OUT / f"{e}_{da}_{db}.npz"
         if f.exists():
             continue
@@ -64,7 +64,7 @@ def sample():
             for k in P:
                 r[k].append(ur.node_depth_from_mask(u < P[k], pm, D, tr, px, c))
         cc, rr = ~tr * (c[:, 1], c[:, 0]); rr = np.clip(rr.astype(int), 0, sh[0] - 1); cc = np.clip(cc.astype(int), 0, sh[1] - 1)
-        np.savez_compressed(f, judged=~un[rr, cc], **{k: np.stack(v).astype(np.float16) for k, v in r.items()}); print(f.name, round(time.time() - t0), "s", flush=True)
+        tmp = OUT / f"tmp{os.getpid()}.npz"; np.savez_compressed(tmp, judged=~un[rr, cc], **{k: np.stack(v).astype(np.float16) for k, v in r.items()}); os.replace(tmp, f); print(f.name, round(time.time() - t0), "s", flush=True)
 
 
 def score():
