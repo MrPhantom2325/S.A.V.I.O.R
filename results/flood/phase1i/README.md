@@ -29,6 +29,12 @@ Which map is right decides how far our maps can be the truth here; that is what 
 - **New floods:** the five floods are now all used. Sentinel-1 has 16-31 monsoon pass days a year over each of our three areas for 2017-2026, so unseen years can be mapped with our model
   (GPU, Kaggle). At least three new floods are kept aside, untouched, as the only test.
 - **Baselines:** today's map, corrected map, tuned safety margin, and "close low roads near water".
-- **Pass rule (draft, to be fixed before training):** on the new floods, same router, 60 cm: stuck falls by at least 2 points against today's map AND against the tuned margin, reached
-  falls by at most 1 point, 95% interval of the stuck change below 0, better in every new flood but one; at 30 cm stuck must not rise. On Copernicus maps the change must not be a significant loss.
-- **Order:** labels first (is our map or Copernicus right?), then new floods, then a small model (minutes on the Mac), then one single test.
+- **Pass rule for the real test: the original bar, unchanged.** Same router, forecast beats today's map by at least 2 points at BOTH 30 and 60 cm, 95% interval above 0, better in all new floods
+  but one at most; and the full method beats expected depth and the tuned safety margin on today's corrected map by the same rule. A softer draft (stuck only, 60 cm only) was written here at 22:15 after the
+  ceilings were seen and is withdrawn. Stuck and reached are always shown separately.
+- **Order:** pilot (section 4), then labels and new floods only if it is a go, then one single test.
+
+## 4. Pilot on the five old floods: go / no-go only, never evidence for the paper (rule written 23 Dec 22:25, before the pilot was built)
+A road-level model trained on four floods plans routes for the fifth. **GO only if, against today's map with the same tuning, our router gains at least half of the build-up ceiling at both
+limits (+1.2 points at 30 cm and +2.3 at 60 cm) and gains in at least 3 of 5 floods at each limit.** Otherwise NO-GO: no Kaggle runs, no new floods, and Varun is told. One model with
+fixed settings, one run of the rule; the model without rain forecast and low spots is shown only to describe what they add. It is an easy test: the Barak floods share roads, so a pass is no proof.
