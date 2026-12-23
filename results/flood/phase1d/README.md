@@ -600,3 +600,20 @@ embankment breach, so water in the town bowl need not match the river gauge, and
 are point reports, likely at the lowest spots. Paper: report town street depth as unvalidated, with this
 lidar check as the evidence that the terrain is not the main cause. Limits: few lidar points in the
 densest cells (78), and lidar ground under dense buildings is itself sparse.
+
+## Radar coherence as a town flood signal: not adopted (`town_coherence.json`, `town_coherence.py`, `town_coherence_jobs.py`, 23 Dec)
+HyP3 burst coherence (20 m, 12-day pairs, 5x5 mean). Silchar before 4-16 Jun, during 16-28 Jun 2022; Tezpur 12-24 Jun and
+24 Jun - 6 Jul 2024 as the town with nobody affected. Rules written before the data arrived. Median coherence on built-up land fell
+from 0.65 to 0.47 in Silchar and stayed at 0.88 in Tezpur, so the signal is real. Length share of the seven ASDMA roads flagged:
+
+| Tezpur false alarms | brightness rise (present layer) | coherence drop | either |
+|---|---|---|---|
+| 1.7% (the fixed test) | **63%** (3 dB) | 45% | |
+| 1.0% | 56% | 40% | 59% |
+| 1.7%, thresholds re-set | 62% | 46% | 66% |
+| 3.4% | 71% | 60% | 75% |
+| 5.0% | 75% | 66% | 80% |
+
+The last four rows were added after the fixed test. "Either" gains 3-6 points at equal false alarms, but every interval over the seven roads
+includes zero (1.7%: -10 to +11), so the simpler 3 dB layer stays. One town, one flood, seven roads.
+A first scoring run used every named road in the OSM file by mistake; it was corrected to the seven listed roads.

@@ -30,9 +30,10 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
   how-often-does-this-place-flood baseline; (5) decide the headline; (6) labels (Varun + 2); (7) score labels; (8) village
   check with SHRUG polygons; (9) large satellite model baseline (suggested); (10) rerunnable package; (11) write.
 - **Proposed cut, NOT confirmed by Varun:** lambda as a new idea. **Towns stay in** (Varun, 23 Dec: routing needs town data). Village check (8) worked, so it stays too.
-  Town plan: put the town flood layer (urban_flood.py) into the next-pass routing test; try S1 coherence (HyP3, NASA login
-  is in ~/.netrc) to detect town flooding better. Town DEPTH values stay unvalidated and must be described so.
-  Landslides are a separate paper (Varun decided).
+  Coherence (HyP3) tried 23 Dec: 45% of the ASDMA roads vs 63% for the 3 dB layer; both together no clear gain. Not adopted.
+  Running: town_layers.py builds the 3 dB layer for every next-pass date (datasets_used/03_flood_maps/town_layers). Next: rerun the
+  next-pass routing with town cells wet at p 0.8 and 0.3-1.5 m deep (fixed beforehand). Town DEPTH values are an assumption, not validated.
+- ASDMA people-count ranking stays unclaimed; the village check is the match with the official documents (Varun wants that match kept).
 - **Rule (Varun, 23 Dec):** check published work before building any new idea.
 
 ## 1. Timeline

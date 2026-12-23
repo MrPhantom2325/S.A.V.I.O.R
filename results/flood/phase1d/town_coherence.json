@@ -1,0 +1,63 @@
+{
+ "tezpur_false_alarm_layer": 0.017255167739749236,
+ "cut": 0.2915952801704407,
+ "tezpur_false_alarm_either": 0.0337106065740427,
+ "usable_built": {
+  "silchar": 0.8406905264745814,
+  "tezpur": 0.998820738732633
+ },
+ "usable_road": 0.9209652660834025,
+ "median_coherence": {
+  "silchar": {
+   "before": 0.65,
+   "during": 0.469,
+   "dry": 0.702
+  },
+  "tezpur": {
+   "before": 0.875,
+   "during": 0.875,
+   "dry": 0.858
+  }
+ },
+ "silchar": {
+  "present layer": {
+   "road_share": 0.6328904707955033,
+   "built_share": 0.15436906019007393,
+   "by_road": {
+    "Ambika Patty": 0.3,
+    "Asram Road": 0.72,
+    "Church Road": 0.49,
+    "NS Avenue": 0.49,
+    "Panchayat Road - Das Colony": 0.62,
+    "Public School Road": 0.62,
+    "Vivekananda Road": 0.72
+   }
+  },
+  "coherence": {
+   "road_share": 0.45489788132798126,
+   "built_share": 0.13930268517121738,
+   "by_road": {
+    "Ambika Patty": 0.0,
+    "Asram Road": 0.67,
+    "Church Road": 0.0,
+    "NS Avenue": 0.24,
+    "Panchayat Road - Das Colony": 0.35,
+    "Public School Road": 0.0,
+    "Vivekananda Road": 0.76
+   }
+  },
+  "either": {
+   "road_share": 0.7536576421936703,
+   "built_share": 0.24541314677930307,
+   "by_road": {
+    "Ambika Patty": 0.3,
+    "Asram Road": 0.92,
+    "Church Road": 0.49,
+    "NS Avenue": 0.69,
+    "Panchayat Road - Das Colony": 0.71,
+    "Public School Road": 0.62,
+    "Vivekananda Road": 0.89
+   }
+  }
+ }
+}
