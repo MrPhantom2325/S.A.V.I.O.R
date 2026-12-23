@@ -8,11 +8,15 @@ Status: prepared in case they are wanted. Varun decides whether anyone labels th
 - Per pass 12 points where we say flood and 9 where we say dry: 7 x 21 = 147. If a class has too few usable places, the number falls short and is reported; nothing is moved to another class.
 - `road_km` = length of road in that class and pass, clouds ignored; it is the weight. `nearest` = what the nearest judged Copernicus pixel shows. The key is not shown to labellers.
 
+**Changed 24 Dec 01:45, after the first draw had shown only the road lengths; no picture had been made and nothing labelled.** On Barak 12 Jun 2025 Copernicus shipped no exclusion mask, so almost no road counts as skipped (2 km).
+Passes with under 5 km of skipped road are left out, and their 21 points go to the other big flood, Cachar 12 Jul 2022 (24 flood, 18 dry). So the big-flood result here rests on one flood. The total stays 147.
+The dry-season picture may come from a neighbouring Sentinel-2 tile when the point's own tile has none.
+
 ## Labelling
 As for the 600: three people, two blind answers per point (98 each), the third person settles. Truth as in `../labels/SCORING_RULES.md`: "flood" and "wet_veg" = flooded; "dry" and "always" = not flooded.
 
 ## Scoring (`tools/labelling/score_road_points.py`)
-Weighted by road length. Big floods = Barak 12 Jun 2025 and Cachar 12 Jul 2022; small = the other five; and all. 95% intervals from 4,000 draws (Dirichlet, total prior weight 1 per class and pass).
+Weighted by road length. Big floods = Cachar 12 Jul 2022 (Barak 12 Jun 2025 has no skipped roads to draw from, see above); small = the other five; and all. 95% intervals from 4,000 draws (Dirichlet, total prior weight 1 per class and pass).
 1. **Is our map right there?** Flooded share of the roads we call flooded, and of the roads we call dry. "Our flood on skipped roads is mostly real" may be written for a group only if the first interval is above 50%.
 2. **Which way of filling the gap is closest to the ground?** Share of road length wrong when skipped roads are counted as dry, as the nearest judged pixel, or as our own map. One is called closer than another only if
    the interval of the difference is clear of 0 and the sign holds with every "cannot tell" set to flooded and to not flooded.

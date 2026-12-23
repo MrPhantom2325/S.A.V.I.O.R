@@ -16,10 +16,12 @@ from rasterio.warp import transform, transform_bounds
 from scipy import ndimage
 
 GRAPH = {"cachar_may2022": "sar_cachar_may2022_ne", "cachar_jun2022_district": "sar_silchar_2022_ne", "barak_2025": "sar_barak_2025_ne", "upper_assam_2026": "sar_upper_assam_2026_ne"}
-QUOTA = {"ours_flood": 12, "ours_dry": 9}
+QUOTA = {"ours_flood": 12, "ours_dry": 9}   # doubled for the July 2022 pass, which takes over the share of Barak 12 Jun 2025 (RULES.md)
 ap = argparse.ArgumentParser(); ap.add_argument("--out-dir", required=True); a = ap.parse_args(); os.makedirs(a.out_dir, exist_ok=True)
 cat = pystac_client.Client.open("https://planetarycomputer.microsoft.com/api/stac/v1"); rng, pts = np.random.default_rng(1), []
 for root, ev, date in PASSES:
+    if ev == "barak_2025":
+        continue
     d0 = f"{root}{ev}/{date}/"
     with rasterio.open(glob.glob(d0 + "gfm_agreement_*.tif")[0]) as s:
         agr, tr, bbox = s.read(1), s.transform, transform_bounds(s.crs, "EPSG:4326", *s.bounds)
@@ -40,7 +42,7 @@ for root, ev, date in PASSES:
     for name, val in (("ours_flood", 1), ("ours_dry", 0)):
         ii = np.flatnonzero(un & (v == val)); size = len(ii) * km; got = 0; xy = {str(q): transform("EPSG:4326", q, lo[ii].tolist(), la[ii].tolist()) for q in {x[3] for x in scl}}
         for j, i in enumerate(ii):
-            if got == QUOTA[name]:
+            if got == QUOTA[name] * (2 if ev == "cachar_jun2022_district" else 1):
                 break
             if any(np.hypot((lo[i] - x) * 101000, (la[i] - y) * 111000) < 300 for x, y in taken):
                 continue
@@ -48,8 +50,8 @@ for root, ev, date in PASSES:
                 x, y = ~t * (xy[str(q)][0][j], xy[str(q)][1][j]); x, y = int(x), int(y)
                 if not (16 <= y < clear.shape[0] - 16 and 16 <= x < clear.shape[1] - 16) or not clear[y, x] or clear[y - 16:y + 16, x - 16:x + 16].mean() < .7:
                     continue
-                D = [z.id for z in dry if z.properties["s2:mgrs_tile"] == it.properties["s2:mgrs_tile"]]
-                pts.append(dict(event=ev, sar_date=date, stratum=name, road_km=round(size, 1), nearest=int(near[rr[i], cc[i]]), lon=round(float(lo[i]), 6), lat=round(float(la[i]), 6), s2_id=it.id, s2_date=f"{it.datetime:%Y-%m-%d}", dry=D[:8]))
+                D = [z.id for z in sorted(dry, key=lambda z: z.properties["s2:mgrs_tile"] != it.properties["s2:mgrs_tile"])]
+                pts.append(dict(event=ev, sar_date=date, stratum=name, road_km=round(size, 1), nearest=int(near[rr[i], cc[i]]), lon=round(float(lo[i]), 6), lat=round(float(la[i]), 6), s2_id=it.id, s2_date=f"{it.datetime:%Y-%m-%d}", dry=D))
                 taken.append((lo[i], la[i])); got += 1; break
         print(ev, date, name, f"{size:.0f} km of road, {got} points", flush=True)
 
