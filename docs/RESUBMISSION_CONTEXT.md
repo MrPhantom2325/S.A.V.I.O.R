@@ -25,10 +25,22 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
 - **Fallback** if the routing test does not win: map, trust, route, for Natural Hazards.
 - **Win rule** (next_pass_route_summary.py, fixed before results): same router, forecast minus today's map, at both 30 and
   60 cm: score (reached - stuck) >= +2 points, 95% interval above 0, better in >= 4 of 5 floods.
-- **Steps:** (1) forecast model: done; (2) routing on today / recal / forecast maps, 41 pairs, scored on our own and on GFM
-  next-pass maps: running (tools/runs/next_pass_route.sh); (3) forecast vs GFM (next_pass_checks.py): running; (4) add a
-  how-often-does-this-place-flood baseline; (5) decide the headline; (6) labels (Varun + 2); (7) score labels; (8) village
-  check with SHRUG polygons; (9) large satellite model baseline (suggested); (10) rerunnable package; (11) write.
+- **Added 23 Dec 17:20 at Varun's request, before any summary was run** (9 of 41 pairs finished; only the first 3, Assam 2024, had been
+  glanced at, forecast slightly worse there). All in next_pass_route_summary.py unless noted:
+  (a) second bar: the full method on the forecast (router + setting chosen on the other four floods) must beat expected depth AND the safety
+  margin, both on today's corrected map, by the same conditions; needed to aim above Natural Hazards;
+  (b) the how-often-does-this-place-flood baseline comes BEFORE the headline decision; the forecast needs lower Brier in >= 4 of 5 floods;
+  (c) the run WITHOUT towns decides. The town run is reported beside it; if towns remove the gain at 30 or 60 cm, prediction is not the headline;
+  (d) use = planning routes and shelters for the coming days, not the first hours: gaps are 2-12 days, median 5 (2 d x16, 5 x5, 7 x3, 10 x14,
+  12 x3); results split by gap 1-3 / 4-7 / 8+ days, descriptive;
+  (e) the interval resamples zones within the five floods, so it does not cover a new flood; per-flood gains and a flood-resampling interval shown.
+- **Steps:** (1) forecast model: done; (2) routing on today / recal / forecast maps, 41 pairs, own and GFM next-pass maps: running
+  (tools/runs/next_pass_route.sh); (3) forecast vs GFM (next_pass_checks.py): running; (4) flood-frequency baseline: next; (5) decide the
+  headline after 2, 3 and 4; (6) labels (Varun + 2); (7) score labels; (8) village check: done; town streets in routing: in progress; (9) large
+  satellite model baseline (suggested); (10) rerunnable package; (11) write.
+- **Papers** Varun downloaded are in `paper/flood/references/` (not in git). Rule (Varun, 23 Dec): always move datasets and similar files from Downloads into the repo.
+  Three he could not find: "Routing Optimization Framework for Exploring Time-Varying Urban Road Network Vulnerability under Floods", "Travel Route Planning
+  Under Flood Inundation Conditions", "Quantitative flood risk evaluation to improve drivers' route choice decisions during disruptive precipitation".
 - **Proposed cut, NOT confirmed by Varun:** lambda as a new idea. **Towns stay in** (Varun, 23 Dec: routing needs town data). Village check (8) worked, so it stays too.
   Coherence (HyP3) tried 23 Dec: 45% of the ASDMA roads vs 63% for the 3 dB layer; both together no clear gain. Not adopted.
   Running: town_layers.py builds the 3 dB layer for every next-pass date (datasets_used/03_flood_maps/town_layers). Next: rerun the

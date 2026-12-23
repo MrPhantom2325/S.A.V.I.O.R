@@ -85,3 +85,6 @@ flood-management/data/ne_chips_v1.zip
 
 # 17 MB labelling page, rebuilt by tools/labelling
 /labelling/
+
+# Papers we cite, kept locally only (publisher copyright)
+paper/flood/references/*.pdf
