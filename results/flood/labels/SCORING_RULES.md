@@ -29,3 +29,15 @@ Varun asked whether two people are enough for now, as person 3 answers on 31 Dec
 That is far below the 0.6 set above, so on these answers all label results would be treated as weak. 88 of the 200 shared points would go to settling.
 Checked because of this, totals only: both pages showed the same picture, date and place for all 200 points. Median time per point 5.0 s (person 1) and 2.4 s (person 2; 169 answers under 2 s, 38 under 1 s). Agreement fell from 68% in the
 first quarter to 53% in the last. Also seen: each person's total per answer type and which types were mixed up. Not looked at: which map marked a point, or any map score.
+
+## Added later: second labelling round (24 Dec 2026, before any second-round answer; no map scored on any label so far)
+Why: agreement in the first round was kappa 0.17. All three people answer in round 2: persons 1 and 2 redo their 400 points, person 3 answers theirs for the first time. Same points, pictures, pairs and five answers. Due 31 Dec.
+1. **Round 2 is the first round for every rule above** (truth, settling, agreement, scores). Round 1 answers are kept unchanged and only its agreement is reported. The two rounds are never mixed, and round 2 is used even if round 1 would suit us better.
+2. **What is new on the page:** 8 explained examples; 20 practice points with the answer shown, 16 right needed to open the sheet, repeatable; a new order of points; at least 5 seconds per new point; the seconds spent are saved.
+   Practice answers are never scored. "Flood water" and "flooded, with plants showing" count as the same answer in practice.
+3. **How examples and practice points were chosen** (`make_practice_points.py`, `make_round2.py`): from Sentinel-2 water and plant indices, then by eye by Claude, clear cases only. No flood map was opened. All are at least 2 km from the 747 real points.
+   Their answers are Claude's reading of the pictures, not ground truth. They may move all three people the same way, so higher agreement shows consistency, not proof of correctness. To be stated in the paper.
+4. **No third round.** If kappa is again below 0.6, the labels are reported as weak and decide nothing.
+5. **Person 1's 100-point repeat** compares with round 2, about a week after person 1 finishes round 2, so early January. It feeds only the "person 1 against themself" line and holds up nothing else.
+6. **The 147 road points** come after a person's main sheet, on new pages with the same examples and 5 seconds. Their own rules (`../labels_roads/RULES.md`) stay as they are. Answers on the earlier road pages, if any, are not used.
+7. **Settling** needs all three round 2 main sheets, as before. The final score therefore comes after 31 Dec.
