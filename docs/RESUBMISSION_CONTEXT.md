@@ -30,6 +30,9 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
   **CORRECTED RERUN DONE, 24 Dec 00:33: same verdict, both bars fail** (ours: -0.5 at 30 cm, +1.1 at 60 cm; full method vs safety margin 0.0 / +0.6). Tables in phase1h/README.md.
 - **LINEUP, 24 Dec 17:05 (replaces any older wording):** 1 (Sen1Floods11 hand labels), 3 (NISAR) and the Silchar road-check test were started by Varun, each in its own thread. 2, 5 and 6 start after 1 and 3;
   2 also needs the labels; 6 is guided by the Silchar road-check result.
+- **LABELS, 24 Dec 17:30:** persons 1 and 2 have returned complete main sheets (400 of 400 each, ids checked, answers not looked at or compared). They are in `datasets_used/03_flood_maps/label_answers/`, not in git, until person 3 is done.
+  Missing: person 3 main sheet; all three extra road sheets (flood_labels_person21-23.csv); person 1's 100-point repeat, about a week after 24 Dec. When all three main sheets are in: copy to `results/flood/labels/` and run
+  `score_labels.py settle`. Do not score before that (SCORING_RULES.md).
 - **SEALED FINAL TEST, 24 Dec 17:25:** `datasets_used/final_test/final_test_maps.zip` (Nagaon 2022, Tripura 2024; 36,564,426 bytes, SHA-256 998197385ae6f62fae4f1b6549d490cb7320524b27edc07f5f062fc3a0277376) and its notebook, not in git.
   NEVER unzip, list or preview it until the conditions in the project file final_test/lock_rules.md are met.
 - **COPERNICUS SCORING REDONE, 24 Dec 01:37** (phase1h/README.md, last section). GFM never judged ~50% of road length and only ~24% of route length is judged; the old code counted the rest as dry. By the fixed rule
