@@ -23,3 +23,9 @@ area-weighted flooded share of the removed points is below 20% with at least 20 
 so the big-flood answer for this rule rests on Cachar 12 Jul 2022 alone.
 
 **Limits to state.** The points were drawn only where Copernicus made a judgement, so the labels say nothing about the places it skips, which hold about three quarters of the length of our routes (noted 24 Dec, before any answer). Only cloud-free ground; the picture is up to 2 days from the radar pass; the labellers know the project; seven passes, so the intervals do not cover another flood.
+
+## Added later: 24 Dec 21:30, early look at agreement (no map scored, no rule changed)
+Varun asked whether two people are enough for now, as person 3 answers on 31 Dec. Persons 1 and 2 share 200 points; 190 have two clear answers. Flooded or not: raw agreement 59% [52, 66], Cohen's kappa 0.17 [0.03, 0.31].
+That is far below the 0.6 set above, so on these answers all label results would be treated as weak. 88 of the 200 shared points would go to settling.
+Checked because of this, totals only: both pages showed the same picture, date and place for all 200 points. Median time per point 5.0 s (person 1) and 2.4 s (person 2; 169 answers under 2 s, 38 under 1 s). Agreement fell from 68% in the
+first quarter to 53% in the last. Also seen: each person's total per answer type and which types were mixed up. Not looked at: which map marked a point, or any map score.

@@ -33,6 +33,8 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
 - **LABELS, 24 Dec 17:30:** persons 1 and 2 have returned complete main sheets (400 of 400 each, ids checked, answers not looked at or compared). They are in `datasets_used/03_flood_maps/label_answers/`, not in git, until person 3 is done.
   Missing: person 3 main sheet; all three extra road sheets (flood_labels_person21-23.csv); person 1's 100-point repeat, about a week after 24 Dec. When all three main sheets are in: copy to `results/flood/labels/` and run
   `score_labels.py settle`. Do not score before that (SCORING_RULES.md).
+- **LABEL PROBLEM, 24 Dec 21:30:** persons 1 and 2 agree on only 59% of 190 shared clear points (kappa 0.17 [0.03, 0.31]; our rule calls anything under 0.6 weak). The pages are not at fault. Person 2 took a median 2.4 s per point.
+  Proposed to Varun, not agreed: short guide with clear examples and practice points, then slower fresh rounds. Person 3's sheet is expected 31 Dec. No map has been scored on labels.
 - **SEALED FINAL TEST, 24 Dec 17:25:** `datasets_used/final_test/final_test_maps.zip` (Nagaon 2022, Tripura 2024; 36,564,426 bytes, SHA-256 998197385ae6f62fae4f1b6549d490cb7320524b27edc07f5f062fc3a0277376) and its notebook, not in git.
   NEVER unzip, list or preview it until the conditions in the project file final_test/lock_rules.md are met.
 - **COPERNICUS SCORING REDONE, 24 Dec 01:37** (phase1h/README.md, last section). GFM never judged ~50% of road length and only ~24% of route length is judged; the old code counted the rest as dry. By the fixed rule
