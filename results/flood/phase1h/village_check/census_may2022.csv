@@ -58,8 +58,8 @@ Niz-Borkhola Pt II,"('nizbarkhola', 2)",True,0.24156218038562066,0.0614965835231
 Boro Rampur,"('bororampur', 0)",True,0.9472886411422424,0.5997115264016054,-18.894908570932454
 Bijoypur Grant,"('bijoypurgrant', 0)",True,0.3026886383347788,0.2995633187772926,-53.64056947032507
 Balichara Grant Pt I,"('balicherragrant', 1)",True,0.002340778308787672,0.0,-54.030463992996616
-Durgacherra Grant,"('durgacherragrant', 0)",True,0.0,,-352.7025743118851
-Sabajpur Bagicha,"('sabajpurte', 0)",False,0.0,0.0,-0.0
+Durgacherra Grant,"('durgacherragrant', 0)",True,0.0,,-297.2025231505184
+Sabajpur Bagicha,"('sabajpurte', 0)",False,0.0,0.0,-65.51531390219995
 Tarapur Pt I,"('tarapur', 1)",True,0.0073475385745775165,0.0,-29.688640129417323
 Dudhpatil Pt IV,"('dudpatil', 4)",True,1.0,0.8017877471855631,-18.342812274258012
 Masughat,"('masughat', 0)",True,1.0,0.6726920593931569,-18.593459491000065
@@ -163,7 +163,7 @@ Monipur Pt II,"('monipur', 2)",True,0.19753701949444083,0.066285472257518,-24.89
 Uzan Tarapur,"('uzantarapur', 0)",True,0.10534416943726142,0.02333867806876893,-30.946252325588638
 Monipur Kitta Uttar Sonapur,"('monipurkittauttarsonpur', 0)",False,0.0,0.0,-26.14604254092693
 Narainpur Grant Pt II,"('narainpurgrant', 2)",False,0.0,0.0,-41.22171321395523
-Bandhu Cha Bagicha,"('bandhute', 0)",True,0.0,0.0,-74.61338209850605
+Bandhu Cha Bagicha,"('bandhute', 0)",True,0.0,0.0,-70.76950843528907
 Tarapur Grant,"('tarapurgrant', 0)",True,0.27387802071346373,0.037480063795853266,-38.92173975488091
 Lalang Pt IV,"('lalang', 4)",True,0.27453859060402686,0.10099702188268807,-24.17517681955759
 Sibpur Pt III,"('sibpur', 3)",True,0.4846118511713367,0.3228422475381348,-26.195282391881097
@@ -171,19 +171,19 @@ Niz-Lakhipur Pt III,"('nizlakhipur', 3)",True,0.09850920783396667,0.039756967375
 Narainpur Grant Pt I,"('narainpurgrant', 1)",False,0.19496242392740346,0.19664626800944443,-33.599833746270754
 Lalang Pt III,"('lalang', 3)",False,0.035200293335777795,0.0,-24.748869091488174
 Niz-Lakhipur Pt II,"('nizlakhipur', 2)",True,0.015074286953692659,0.0,-23.688196697510215
-Laboc Grant,"('labocgrant', 0)",False,0.732098191557651,0.5176697445025401,-23.956414241140095
-Lalang Pt II,"('lalang', 2)",False,0.0326530612244898,0.04524548080008557,-25.744204976801147
-Makhan Nagar,"('makhannagar', 0)",False,0.0,0.0,-0.0
-Kharjan Punji,"('kharjanpunjee', 0)",True,0.0,0.0,-0.0
-Jirighat Cha Bagicha Pt I,"('jirighat', 1)",True,0.0197866202166458,0.0,-0.0
-Digligaon,"('digligoan', 0)",True,0.033680639689847344,0.0,-0.0
-Banadurpur Cha Bagicha,"('bahadurpurte', 0)",False,0.0,0.0,-0.0
-Jirighat Cha Bagicha Pt II,"('jirighat', 2)",True,0.018543706927820095,0.0,-0.0
-Lalpani,"('lalpani', 0)",False,0.0,0.0,-0.0
+Laboc Grant,"('labocgrant', 0)",False,0.732098191557651,0.5176697445025401,-29.31826061261617
+Lalang Pt II,"('lalang', 2)",False,0.0326530612244898,0.04524548080008557,-25.46660084356475
+Makhan Nagar,"('makhannagar', 0)",False,0.0,0.0,-35.42729794902094
+Kharjan Punji,"('kharjanpunjee', 0)",True,0.0,0.0,-32.50285408766418
+Jirighat Cha Bagicha Pt I,"('jirighat', 1)",True,0.0197866202166458,0.0,-36.74043264062591
+Digligaon,"('digligoan', 0)",True,0.033680639689847344,0.0,-30.263635220306707
+Banadurpur Cha Bagicha,"('bahadurpurte', 0)",False,0.0,0.0,-34.89452037995612
+Jirighat Cha Bagicha Pt II,"('jirighat', 2)",True,0.018543706927820095,0.0,-35.30360562531323
+Lalpani,"('lalpani', 0)",False,0.0,0.0,-31.263208008484604
 Singer Bond Pt V,"('singarbond', 5)",False,0.25555139136137917,0.021637044522380074,-24.3898105114217
-Binnakandi Pt II,"('binakandi', 2)",True,0.11787487586891758,0.0,-24.96750256706071
-Lakhipur Grant,"('lakhipurgrant', 0)",False,0.015862808145766346,0.00324254215304799,-26.01333030991088
-Kaptanpur Pt VI,"('kaptanpur', 6)",False,0.19122142071157844,0.13811037272464605,-24.927182051580413
+Binnakandi Pt II,"('binakandi', 2)",True,0.11787487586891758,0.0,-24.869207734626173
+Lakhipur Grant,"('lakhipurgrant', 0)",False,0.015862808145766346,0.00324254215304799,-27.722108995724028
+Kaptanpur Pt VI,"('kaptanpur', 6)",False,0.19122142071157844,0.13811037272464605,-24.81151680573812
 Gossaipur Pt III,"('gossaipur', 3)",True,0.9765531541590239,0.40685789647213977,-19.76273910310415
 Gossaipur Pt IV,"('gossaipur', 4)",True,1.0,0.8319276650710432,-19.2128851233382
 Gossaipur Pt II,"('gossaipur', 2)",True,0.782586065878504,0.437739843853381,-20.58361300305989
@@ -210,10 +210,10 @@ Niz-Rupairbali,"('nizrupaibali', 0)",False,0.4881130507065669,0.1008653513326410
 Algapur Pt II,"('algapur', 2)",False,0.4410336455081512,0.0,-24.030271234096727
 Kaptanpur Pt III,"('kaptanpur', 3)",True,0.6988099404970248,0.4305983337541025,-23.75771766118298
 Kaptanpur Pt IV,"('kaptanpur', 4)",True,0.5976444608023556,0.16047733547065635,-25.04794185764033
-Kaptanpur Pt V,"('kaptanpur', 5)",True,0.6343273602567532,0.2672867961804412,-24.233770709596833
+Kaptanpur Pt V,"('kaptanpur', 5)",True,0.6343273602567532,0.2672867961804412,-23.930291823931285
 Chotomanda T.E.,"('chotomamdate', 0)",False,0.9335963968272948,0.7002491886879926,-23.643672781076095
 Kaptanpur Pt X,"('kaptanpur', 10)",True,0.9581770983559273,0.5327919407894737,-25.68247505503292
-Kaptanpur Pt IX,"('kaptanpur', 9)",True,1.0,0.41387248523671305,-21.87109671661548
+Kaptanpur Pt IX,"('kaptanpur', 9)",True,1.0,0.41387248523671305,-22.702108233923873
 Dakshin Mohanpur Pt VII,"('dakshinmohanpur', 7)",True,0.9830902478347269,0.5674084110688415,-23.75967841874064
 Dakshin Mohanpur Pt VIII,"('dakshinmohanpur', 8)",True,1.0,0.9095126775759755,-21.187271739879392
 Dakshin Mohanpur Pt IV,"('dakshinmohanpur', 4)",True,1.0,0.9205880207193405,-20.261146846704854
@@ -244,9 +244,9 @@ Kaptanpur Pt XIII,"('kaptanpur', 13)",True,1.0,0.8796578103150449,-20.2080342591
 Kaptanpur Pt XV,"('kaptanpur', 15)",False,1.0,0.8432649209719273,-21.229883068333255
 Didarkush Grant,"('didarkushgrant', 0)",False,1.0,0.9776353172579587,-18.871680284886615
 Kaptanpur Pt XII,"('kaptanpur', 12)",False,1.0,0.9414349959116926,-19.730115513354495
-Binnakandi Grant,"('binakandigrant', 0)",True,0.5096105895836431,0.389864385250495,-27.71698499267341
-Machkhal Pt II,"('machkhal', 2)",False,0.0,0.0,-36.13308966272256
-Machkhal Pt III,"('machkhal', 3)",False,0.007595599790466213,0.0,-28.505956122215757
+Binnakandi Grant,"('binakandigrant', 0)",True,0.5096105895836431,0.389864385250495,-27.504105881046016
+Machkhal Pt II,"('machkhal', 2)",False,0.0,0.0,-43.309776400653895
+Machkhal Pt III,"('machkhal', 3)",False,0.007595599790466213,0.0,-45.443708800402554
 Sundari Pt I,"('sundari', 1)",True,0.0770294140235005,0.0,-24.56744779256646
 Sundari Pt II,"('sundari', 2)",True,0.0,0.0,-25.058447780020504
 Nutan Kanchanpur,"('nutankanchanpur', 0)",True,1.0,0.7371034825252964,-22.12786056248164
@@ -299,7 +299,7 @@ Ganganagar Pt XI,"('ganganagar', 11)",True,0.0,0.0,-50.49019770764718
 Bhubannagar Pt IV,"('bhubannagar', 4)",False,0.0,0.0,-52.638627215836244
 Panichowki,"('panichowki', 0)",False,0.0,,-47.411246277053166
 Bhubannagar Pt V,"('bhubannagar', 5)",False,0.0,,-56.2949892764769
-Ganganagar Pt XII,"('ganganagar', 12)",False,0.0,0.0,-102.355086501027
+Ganganagar Pt XII,"('ganganagar', 12)",False,0.0,0.0,-119.5439612055713
 Ganganagar Pt XIII,"('ganganagar', 13)",False,0.0,0.0,-65.3216114297622
 Bhubannagar Pt II,"('bhubannagar', 2)",False,0.0,,-65.94203437810727
 Bhubannagar Pt VIII  (Pt VI),"('bhubannagar', 8)",False,0.0,,-71.70183516845242
@@ -307,22 +307,22 @@ Thankimnagar Pt II,"('thangkimnagar', 2)",False,0.09801967866483996,0.0,-29.1129
 Thankimnagar Pt IV,"('thangkimnagar', 4)",False,0.0,0.0,-35.229803536088795
 Bhubannagar Pt VII,"('bhubannagar', 7)",False,0.0,0.0,-36.54973092603414
 Boaligrant,"('boaligrant', 0)",False,0.9562630678578217,0.6325800806512972,-23.57888081495661
-Machkhal Pt I,"('machkhal', 1)",False,0.0,,-48.47294664350683
+Machkhal Pt I,"('machkhal', 1)",False,0.0,,-54.56671889970233
 Tikalpar Basti,"('tikolparbasti', 0)",True,0.0011298274445357436,0.0,-32.3595430932487
 Salganga Grant,"('salgangagrant', 0)",False,0.0,0.0,-59.14781628731003
-Kartul Pahar,"('kartulpahar', 0)",False,0.0,,-0.0
+Kartul Pahar,"('kartulpahar', 0)",False,0.0,,-102.18656311876107
 Purba Salganga,"('purbasalganga', 0)",False,0.0,0.0,-72.46502573574871
-Chirirpar Kachari Punji,"('chirirparkacharipunjee', 0)",False,0.04297078284142443,0.0,-0.0
+Chirirpar Kachari Punji,"('chirirparkacharipunjee', 0)",False,0.04297078284142443,0.0,-67.40215072352254
 Chalita Chara,"('chalitacherra', 0)",False,0.0,0.0,-78.54608486638425
-Salamatpur Pt I,"('salamatpur', 1)",False,0.03882045539380366,0.0,-38.60834850016094
-Salamatpur Pt II,"('salamatpur', 2)",False,0.0,0.0,-0.0
-Lalang Grant,"('lalanggrant', 0)",False,0.00011092315798230776,0.0,-0.0
-Barthal Grant,"('bartholgrant', 0)",True,0.0,0.0,-0.0
-Kamranga Bond Pt II,"('kamrangabond', 2)",True,0.0,0.0,-0.0
-Joypur Pt IV,"('joypur', 4)",False,0.014255949117227766,0.0,-0.0
-Kamranga Bond Pt I,"('kamrangabond', 1)",True,0.0,0.0,-0.0
-Kanakpur Pt V,"('kanakpur', 5)",False,0.06990105330354293,0.0,-0.0
-Kanakpur Pt IV,"('kanakpur', 4)",True,0.04130888837317243,0.0,-0.0
+Salamatpur Pt I,"('salamatpur', 1)",False,0.03882045539380366,0.0,-33.735284273298944
+Salamatpur Pt II,"('salamatpur', 2)",False,0.0,0.0,-42.47155141626494
+Lalang Grant,"('lalanggrant', 0)",False,0.00011092315798230776,0.0,-32.00878664421525
+Barthal Grant,"('bartholgrant', 0)",True,0.0,0.0,-42.281060012835084
+Kamranga Bond Pt II,"('kamrangabond', 2)",True,0.0,0.0,-29.691070963835873
+Joypur Pt IV,"('joypur', 4)",False,0.014255949117227766,0.0,-53.231108511526166
+Kamranga Bond Pt I,"('kamrangabond', 1)",True,0.0,0.0,-30.398294650530737
+Kanakpur Pt V,"('kanakpur', 5)",False,0.06990105330354293,0.0,-63.797956343702694
+Kanakpur Pt IV,"('kanakpur', 4)",True,0.04130888837317243,0.0,-53.03945712495069
 Kaspur Bagerkona,"('khaspurbagerkona', 0)",True,0.0,0.0,-29.631548514764468
 Chandi Ghat Pt II,"('chandighat', 2)",True,0.025606469002695417,0.0,-26.721759964612517
 Larsingpar Basti,"('larsingparbasti', 0)",True,0.0,0.0,-36.5388622769603
@@ -334,16 +334,16 @@ Taligram,"('thaligram', 0)",True,0.02738283307003686,0.0,-31.886093586748935
 Madhurapur Grant,"('madhurapargrant', 0)",True,0.0,0.0,-54.96909216382823
 Nagadung Agustnagar,"('nagadungaugastanagar', 0)",True,0.012177985948477752,0.0,-72.9317799298774
 Nagadung Bhudharbond,"('nagadungbhudarbond', 0)",True,0.029716073147256977,0.0,-53.12943127109069
-Boro Kumbi,"('borokumbi', 0)",True,0.0,0.0,-0.0
-Choto Kumbi,"('chotokumbi', 0)",True,0.0,0.0,-0.0
-Paschim Mutrachara,"('paschimmuracherra', 0)",True,0.0,0.0,-0.0
-Paschim Dikcha,"('paschimdiksha', 0)",True,0.0,0.0,-0.0
-Molong Pt I,"('molong', 1)",False,0.0,0.0,-0.0
-Molong Pt II,"('molong', 2)",False,0.0,0.0,-0.0
-Purba Dakhin Mutrachara,"('purbadakshinmutracherra', 0)",True,0.0,0.0,-0.0
-Purba Kumachara,"('purbakumacherra', 0)",False,0.007760711398544866,,-0.0
-Paschim Kumachara,"('paschimkumacherra', 0)",True,0.0,0.0,-0.0
-Dipuchera,"('dipucherra', 0)",True,0.0,,-0.0
+Boro Kumbi,"('borokumbi', 0)",True,0.0,0.0,-49.52445192930001
+Choto Kumbi,"('chotokumbi', 0)",True,0.0,0.0,-59.361649921150295
+Paschim Mutrachara,"('paschimmuracherra', 0)",True,0.0,0.0,-46.7888109223271
+Paschim Dikcha,"('paschimdiksha', 0)",True,0.0,0.0,-39.479447647509694
+Molong Pt I,"('molong', 1)",False,0.0,0.0,-42.853770204995044
+Molong Pt II,"('molong', 2)",False,0.0,0.0,-39.23732420806822
+Purba Dakhin Mutrachara,"('purbadakshinmutracherra', 0)",True,0.0,0.0,-48.729001898977664
+Purba Kumachara,"('purbakumacherra', 0)",False,0.007760711398544866,,-72.88575698852539
+Paschim Kumachara,"('paschimkumacherra', 0)",True,0.0,0.0,-41.882967097568425
+Dipuchera,"('dipucherra', 0)",True,0.0,,-61.72108740571572
 Badripar Pt III,"('badripar', 3)",True,1.0,0.7092481056926365,-19.951747485009633
 Algapur Pt I,"('algapur', 1)",False,1.0,0.5891951837769328,-21.010257336320965
 Singerbond Pt II,"('singerbond', 2)",False,0.96276428994392,0.4081624004068486,-23.26402749981027
@@ -369,45 +369,45 @@ Chandrapur Pt III,"('chandrapur', 3)",True,0.4571307300509338,0.0058622374206155
 Chandrapur Pt IV,"('chandrapur', 4)",True,0.8516610169491525,0.061938794209272494,-22.522126577938508
 Monipur Pt I,"('monipur', 1)",True,0.49105263157894735,0.22655298416565164,-23.446044869349738
 Chirirpar Pt I,"('chiripar', 1)",True,0.36641363572858937,0.07772852338734332,-23.739899700228392
-Thipunagar,"('thaipunagar', 0)",False,0.001372952829263509,0.0,-0.0
-Dipu,"('dipu', 0)",True,0.0,0.0,-0.0
-Paschim Dipu,"('paschimdipu', 0)",True,0.0,0.0,-0.0
-Uttar Dipu,"('uttardipu', 0)",True,0.0,0.0,-0.0
-Kalam Naga Punji,"('kalamnagapunjee', 0)",True,0.0,0.0,-0.0
-Naraindhar T.E.,"('naraindhar', 0)",False,0.13463600619563923,0.0,-0.0
-Robipur Grant,"('rabipurgrant', 0)",False,0.0,0.0,-0.0
-Alni Grant,"('alnigrant', 0)",False,0.04506079027355623,0.0,-0.0
-Monkhosh Grant,"('monkhusgrant', 0)",False,0.04820041224036785,0.0,-0.0
-Lileanpur,"('lilienpur', 0)",False,0.0,,-0.0
-Dakhin Fulertol,"('dakshinfulertal', 0)",True,0.16666666666666666,,-0.0
-Kaptanpur Pt VIII,"('kaptanpur', 8)",True,1.0,0.3195698353690919,-20.81108231977983
-Dilkhosh Grant,"('dilkhusgrant', 0)",True,0.34200567644276253,0.08115025594700391,-0.0
-Natun Fulertol,"('natunfulertal', 0)",False,0.1430167597765363,0.0,-0.0
-Roberpur,"('roberpur', 0)",False,0.926861009890682,0.6886203423967775,-0.0
-Kaptanpur Pt VII,"('kaptanpur', 7)",True,0.9262957679505468,0.5847216578626575,-0.0
-Binnakandi Pt I,"('binakandi', 1)",True,0.037037037037037035,0.0,-0.0
-Kaptanpur Pt XI,"('kaptanpur', 11)",False,0.0870706106870229,0.00656968559361802,-0.0
-Digor Fulertol Pt II,"('digorfulertal', 2)",True,0.0417337627482555,0.0,-0.0
-Digor Fulertol Pt I,"('digorfulertal', 1)",True,0.012895945837027484,0.0,-0.0
-Digor Fulertol Pt III,"('digorfulertal', 3)",True,0.0,0.0,-0.0
-Roujabad,"('roujhabad', 0)",False,0.0,,-0.0
-Niz-Lakhipur Pt I,"('nizlakhipur', 1)",True,0.0027185278126306985,0.0,-23.675507005626187
-Nurnagar,"('nurnagar', 0)",True,0.0,0.0,-0.0
-Lalang Pt I,"('lalang', 1)",False,0.0,0.0,-0.0
-Chalitartol,"('chalitartal', 0)",True,0.0,0.0,-0.0
-Uttar Lalpani,"('uttarlalpani', 0)",True,0.0,0.0,-0.0
-Lalang Kitta Labocpar Pt IV,"('lalangkittalabocpar', 4)",False,0.0006596306068601583,0.0,-0.0
-Umed Nagar,"('umednagar', 0)",False,0.0,,-0.0
-Lalangkitta Labocpar Pt II,"('lalangkittalabocpar', 2)",False,0.0024381748519679554,0.0,-0.0
-Lalangkitta Labocpar Pt III,"('lalangkittalabocpar', 3)",False,0.0,0.0,-0.0
-Baladhan Grant,"('baladhangrant', 0)",True,0.001662666854893103,0.0,-0.0
-Kanakpur Pt III,"('kanakpur', 3)",True,0.010406861900279726,0.0,-0.0
-Digli Grant,"('digligrant', 0)",True,0.0,0.0,-0.0
-Lalangkitta Labocpar Pt I,"('lalangkittalabocpar', 1)",False,,,-0.0
-Karaballe Grant,"('karballagrant', 0)",True,,,-0.0
-Biswambarpur,"('biswambarpur', 0)",True,,,-0.0
-Digor Mahadevpur,"('digormohadevpur', 0)",True,0.08108277069267317,0.0,-0.0
-Niz-Jalalpur Pt II,"('nizjalalpur', 2)",True,,,-0.0
+Thipunagar,"('thaipunagar', 0)",False,0.001372952829263509,0.0,-39.76143388289041
+Dipu,"('dipu', 0)",True,0.0,0.0,-43.172114519462376
+Paschim Dipu,"('paschimdipu', 0)",True,0.0,0.0,-48.78882757558411
+Uttar Dipu,"('uttardipu', 0)",True,0.0,0.0,-45.26847078041885
+Kalam Naga Punji,"('kalamnagapunjee', 0)",True,0.0,0.0,-34.75553082244266
+Naraindhar T.E.,"('naraindhar', 0)",False,0.13463600619563923,0.0,-55.73487513911944
+Robipur Grant,"('rabipurgrant', 0)",False,0.0,0.0,-43.93434068015229
+Alni Grant,"('alnigrant', 0)",False,0.04506079027355623,0.0,-88.37169903252673
+Monkhosh Grant,"('monkhusgrant', 0)",False,0.04820041224036785,0.0,-50.307271393836324
+Lileanpur,"('lilienpur', 0)",False,0.0,,-46.708130404503365
+Dakhin Fulertol,"('dakshinfulertal', 0)",True,0.16666666666666666,,-68.87959063810735
+Kaptanpur Pt VIII,"('kaptanpur', 8)",True,1.0,0.3195698353690919,-21.072862074689294
+Dilkhosh Grant,"('dilkhusgrant', 0)",True,0.34200567644276253,0.08115025594700391,-30.843859503462156
+Natun Fulertol,"('natunfulertal', 0)",False,0.1430167597765363,0.0,-68.54898673168147
+Roberpur,"('roberpur', 0)",False,0.926861009890682,0.6886203423967775,-25.77235110329505
+Kaptanpur Pt VII,"('kaptanpur', 7)",True,0.9262957679505468,0.5847216578626575,-22.00660212440691
+Binnakandi Pt I,"('binakandi', 1)",True,0.037037037037037035,0.0,-25.09900627927373
+Kaptanpur Pt XI,"('kaptanpur', 11)",False,0.0870706106870229,0.00656968559361802,-28.28463039362172
+Digor Fulertol Pt II,"('digorfulertal', 2)",True,0.0417337627482555,0.0,-29.73012044229629
+Digor Fulertol Pt I,"('digorfulertal', 1)",True,0.012895945837027484,0.0,-30.51547526530941
+Digor Fulertol Pt III,"('digorfulertal', 3)",True,0.0,0.0,-53.68895103655615
+Roujabad,"('roujhabad', 0)",False,0.0,,-101.94985939637998
+Niz-Lakhipur Pt I,"('nizlakhipur', 1)",True,0.0027185278126306985,0.0,-24.882374062691706
+Nurnagar,"('nurnagar', 0)",True,0.0,0.0,-36.26829151873478
+Lalang Pt I,"('lalang', 1)",False,0.0,0.0,-25.00643398360527
+Chalitartol,"('chalitartal', 0)",True,0.0,0.0,-46.85524730879311
+Uttar Lalpani,"('uttarlalpani', 0)",True,0.0,0.0,-34.825288526530365
+Lalang Kitta Labocpar Pt IV,"('lalangkittalabocpar', 4)",False,0.0006596306068601583,0.0,-28.655430027202712
+Umed Nagar,"('umednagar', 0)",False,0.0,,-39.31299534228024
+Lalangkitta Labocpar Pt II,"('lalangkittalabocpar', 2)",False,0.0024381748519679554,0.0,-27.906834107653648
+Lalangkitta Labocpar Pt III,"('lalangkittalabocpar', 3)",False,0.0,0.0,-28.160922063104735
+Baladhan Grant,"('baladhangrant', 0)",True,0.001662666854893103,0.0,-37.1724276573411
+Kanakpur Pt III,"('kanakpur', 3)",True,0.010406861900279726,0.0,-35.87532663647582
+Digli Grant,"('digligrant', 0)",True,0.0,0.0,-38.95201906735467
+Lalangkitta Labocpar Pt I,"('lalangkittalabocpar', 1)",False,,,
+Karaballe Grant,"('karballagrant', 0)",True,,,
+Biswambarpur,"('biswambarpur', 0)",True,,,
+Digor Mahadevpur,"('digormohadevpur', 0)",True,0.08108277069267317,0.0,-22.841407037251006
+Niz-Jalalpur Pt II,"('nizjalalpur', 2)",True,,,
 Niz-Jalalpur Pt I,"('nizjalalpur', 1)",True,1.0,0.7753956100051046,-14.537425761512047
 Niz Leverpute Pt I (Lavarputa I),"('nizleverputa', 1)",True,0.9069377673885238,0.5156684451792289,-14.88411352773244
 Bhatarchak,"('bhatarchak', 0)",True,1.0,0.7161691000217912,-14.409141958813404
@@ -435,10 +435,10 @@ Kaiyajani,"('khayajani', 0)",True,0.9715617158561357,0.8425166080500195,-17.5787
 Bhairabpur Pt III,"('bhairabpur', 3)",True,1.0,0.6249283667621777,-16.79492254643471
 Gobindakupa,"('gobindakupa', 0)",True,0.5546120843761173,0.1815147625160462,-18.77944748457901
 Rajyeswarpur Pt I,"('rajeswarpur', 1)",True,1.0,0.7799847211611918,-15.821062204242832
-Talkar Grant,"('talkargrant', 0)",True,0.6193481868933259,0.6431351733899504,-25.1564998452848
-Kunapara Grant,"('kunaparagrant', 0)",True,0.07247833788118148,0.0,-31.450947251089733
-Kalain Cherra Grant,"('kalaincherragrant', 0)",True,0.2445009474921442,0.04595411016132142,-22.44676350357713
-Kalain Cherra Bagicha,"('kalaincherrate', 0)",True,6.815238874122537e-05,0.0,-19.60924062958683
+Talkar Grant,"('talkargrant', 0)",True,0.6193481868933259,0.6431351733899504,-34.25276726055515
+Kunapara Grant,"('kunaparagrant', 0)",True,0.07247833788118148,0.0,-32.58096654488295
+Kalain Cherra Grant,"('kalaincherragrant', 0)",True,0.2445009474921442,0.04595411016132142,-33.24977467013176
+Kalain Cherra Bagicha,"('kalaincherrate', 0)",True,6.815238874122537e-05,0.0,-25.948649032256007
 Kalibari Grant,"('kalibarigrant', 0)",True,0.0,0.0,-60.86470879336013
 Tuker Gram,"('tukargram', 0)",True,1.0,0.64501679731243,-14.421885750089357
 Madar Pur,"('madarpur', 0)",True,1.0,0.9606986899563319,-15.627656740685934
@@ -477,7 +477,7 @@ Manipur Pt I,"('manipur', 1)",False,1.0,0.5676962676962677,-17.308430194452527
 Burunga Pt III,"('burunga', 3)",True,1.0,0.8562603366086196,-15.054235644569925
 Burunga Pt I,"('burunga', 1)",True,0.93720870015536,0.40785264178381,-19.948782795485407
 Burunga Pt II,"('burunga', 2)",True,0.9937686812908455,0.5150060835473841,-17.27514817121755
-Karkari T.E.,"('korkarite', 0)",True,0.2500559910414334,0.0,-95.65368630616481
+Karkari T.E.,"('korkarite', 0)",True,0.2500559910414334,0.0,-96.2586119357612
 Bichitrapur,"('bichitrapur', 0)",True,0.0603290676416819,,-85.19633200341062
 Daralcherra,"('doralcherra', 0)",True,0.0,,-102.29832895818012
 Dinanathpur Bagicha,"('dinanathpurte', 0)",True,0.0,0.0,-34.834478379213955

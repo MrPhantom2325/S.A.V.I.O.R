@@ -231,7 +231,8 @@ Run logs: `docs/PHASE1_RUNS.md` (1, 1b), `results/flood/phase1c/README.md`, `res
   (village-level ASDMA). Routing items: the journal-readiness thread runs route-level reliability and 30/60 cm limits
   (expected depth + margin baseline) on 41 pairs in the cloud; don't duplicate.
 - **Item 3 village-level check: done 23 Dec, positive** (phase1h/village_check/, village_check_census.py). 583 census villages:
-  ours AUC 0.764 [0.703, 0.816], Copernicus 0.718, height only 0.696; ours - Copernicus +0.046 [0.024, 0.067] (5 km blocks).
+  ours AUC 0.764 [0.703, 0.816], Copernicus 0.718; ours - Copernicus +0.046 [0.024, 0.067] (5 km blocks). **CORRECTED 25 Dec: height only is 0.770, not 0.696; ours - height -0.006 [-0.037, 0.025].
+  Never write that our map beats knowing which villages are low.** Cause: heights past the tile edge (93 E, 25 N) counted as 0.
   One flood, one district. Polygons cut to datasets_used/08_ground_truth_asdma/shrug_villages. Not a check of people or ranking.
 - **Ideas for the five weak results (22 Dec; Varun said start in order):** claude.ai doc "Flood paper: how to fix
   the five weak results". Order: (5) change-from-normal reference: per-pixel June-July median VH of other years, same

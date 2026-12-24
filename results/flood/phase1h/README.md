@@ -310,7 +310,7 @@ later in 2022, on the flood mapped around them on 23/25 May. Rules were fixed in
 - What would settle it: 2011 census village polygons (SHRUG; free, non-commercial, needs a registration), which could
   place most of the ~460 names. June cannot be tested this way: nearly every village is listed.
 
-## Village-level ASDMA check with census polygons, May 2022: our map passes (`village_check/census_may2022.*`, `village_check_census.py`, 23 Dec)
+## Village-level ASDMA check with census polygons, May 2022: better than Copernicus, no better than village height (corrected 25 Dec) (`village_check/census_may2022.*`, `village_check_census.py`, 23 Dec)
 Replaces the 36-village version above. SHRUG 2.2 census village polygons (Cachar, 1,001 unique names) matched to the
 district's 2022 lists on name and part number: 603 villages, 583 with enough judged pixels. Villages listed in May (422)
 against villages listed only later in 2022 (161); measure = flooded share of the village on 23 or 25 May. Name, class and
@@ -320,12 +320,15 @@ measure rules were fixed before scoring; the interval was widened afterwards fro
 |---|---|---|---|
 | Ours | 0.764 [0.703, 0.816] | 64% | 23% |
 | Copernicus GFM | 0.718 [0.659, 0.772] | 38% | 13% |
-| Village height only (FABDEM) | 0.696 [0.623, 0.762] | | |
+| Village height only (FABDEM), corrected | 0.770 [0.712, 0.820] | | |
+| Village height only, as first reported 23 Dec (wrong) | 0.696 [0.623, 0.762] | | |
 
-Ours - Copernicus +0.046 [0.024, 0.067]; ours - height +0.068 [0.009, 0.140]. With every other matched-or-not census village
-as the comparison (475): 0.768 vs 0.739 vs 0.601, both differences still above zero.
-- Claim to write: against named official lists, our map separates affected villages better than Copernicus does and better than
-  knowing which villages are low. It says which villages were affected; it does not validate depth, people counts or ranking.
+Ours - Copernicus +0.046 [0.024, 0.067]; ours - height **-0.006 [-0.037, 0.025]** (first reported as +0.068 [0.009, 0.140]). With every other
+matched-or-not census village as the comparison (475): ours 0.768, Copernicus 0.739, height 0.784 (first reported as 0.601); ours - height -0.016 [-0.039, 0.004].
+**What was wrong:** the script read one height tile (N24E092), which ends at 93 E and 25 N. Villages past it got a mean height of 0 m, so they looked like the lowest. 65 of the 603 matched villages were hit fully, 75 by more than 1 m.
+Fixed with the three neighbouring tiles; the script now stops if a scored village has no height. Scores for our map and Copernicus did not change. Old files: `census_may2022_height_bug_23dec.*`. Found by the human impact thread (their value: 0.769).
+- Claim to write: against named official lists, our map separates affected villages better than Copernicus does. **Withdrawn 25 Dec:
+  "better than knowing which villages are low". Village height alone does as well, and the paper must say so.** It says which villages were affected; it does not validate depth, people counts or ranking.
 - Limits: one flood, one district; "listed" covers crops, roads or people over 12 days; polygon borders are 0-1 km out.
 - Licence: CC BY-NC-SA 4.0, cite SHRUG (Asher et al. 2021); village rows must be published with SHRUG identifiers.
 

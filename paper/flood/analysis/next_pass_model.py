@@ -33,8 +33,9 @@ import numpy as np
 
 R = Path("datasets_used/03_flood_maps")
 FAB = "flood-management/data/fabdem/"
+# 25 Dec 2026: the Barak events had only N24E092; 28% of each pass (past 93 E or 25 N) got the median height. The routing areas lie inside that tile.
 EV = {  # event: (pass folder, DEMs, flood it belongs to, region, rain points lat/lon: the area and upstream)
-    "silchar2022": (R / "phase1e_passes/results_flood_phase1e/silchar2022", ["fabdem_N24E092.tif"], "jun2022", "barak",
+    "silchar2022": (R / "phase1e_passes/results_flood_phase1e/silchar2022", [f"fabdem_{t}.tif" for t in ("N24E092", "N24E093", "N25E092", "N25E093")], "jun2022", "barak",
                     [(24.8, 92.8), (24.9, 93.4), (24.4, 93.3), (25.2, 93.0)]),
     "cachar_jun2022_district": (R / "phase1h_kaggle/results_flood_phase1h/cachar_jun2022_district", None, "jun2022", "barak", None),
     "cachar_may2022": (R / "phase1h_kaggle/results_flood_phase1h/cachar_may2022", None, "may2022", "barak", None),

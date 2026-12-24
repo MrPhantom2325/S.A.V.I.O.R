@@ -29,7 +29,7 @@ from rasterio.warp import Resampling, reproject
 ap = argparse.ArgumentParser()
 ap.add_argument("--reports", type=Path, required=True); ap.add_argument("--villages", type=Path, required=True)
 ap.add_argument("--passes", type=Path, nargs="+", required=True)
-ap.add_argument("--dem", default="flood-management/data/fabdem/fabdem_N24E092.tif"); ap.add_argument("--out", type=Path, required=True)
+ap.add_argument("--dem", nargs="+", default=[f"flood-management/data/fabdem/fabdem_{t}.tif" for t in ("N24E092", "N24E093", "N25E092", "N25E093")]); ap.add_argument("--out", type=Path, required=True)
 a = ap.parse_args()
 ROM = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6, "vii": 7, "viii": 8, "ix": 9, "x": 10, "xi": 11, "xii": 12, "xiii": 13, "xiv": 14, "xv": 15}
 
@@ -86,9 +86,18 @@ for who, val in (("ours", (1,)), ("copernicus", (1, 3))):
     r = [read(f) for f in fs[who]]; ok = np.any([x != 255 for x in r], 0) & ~perm; fl = np.any([np.isin(x, val) for x in r], 0) & ok
     tot = np.bincount(lab[ok], minlength=n)[1:]; v[who] = np.where(tot >= 200, np.bincount(lab[fl], minlength=n)[1:] / np.maximum(tot, 1), np.nan)
 z = np.full(sh, np.nan, np.float32)
-with rasterio.open(a.dem) as d:
-    reproject(rasterio.band(d, 1), z, src_nodata=d.nodata, dst_nodata=np.nan, dst_transform=tr, dst_crs="EPSG:4326", resampling=Resampling.bilinear)
-g = np.isfinite(z); v["low"] = -np.bincount(lab[g], z[g], n)[1:] / np.maximum(np.bincount(lab[g], minlength=n)[1:], 1)
+for f in a.dem:
+    with rasterio.open(f) as d:
+        q = np.full(sh, np.nan, np.float32)
+        reproject(rasterio.band(d, 1), q, src_nodata=d.nodata, dst_nodata=np.nan, dst_transform=tr, dst_crs="EPSG:4326", resampling=Resampling.bilinear)
+    z = np.where(np.isnan(z), q, z)
+# 25 Dec 2026: only the tile N24E092 was read, and villages past 93 E or 25 N got a mean height of 0, the "lowest" of all (0.696 for height, should be ~0.77).
+# Now all four tiles are read, a village needs heights on 95% of its cells, and the run stops if a scored village has none.
+g = np.isfinite(z); cells = np.bincount(lab.ravel(), minlength=n)[1:]; got = np.bincount(lab[g], minlength=n)[1:]
+v["low"] = np.where(got >= .95 * np.maximum(cells, 1), -np.bincount(lab[g], z[g], n)[1:] / np.maximum(got, 1), np.nan)
+bad = v[["ours", "copernicus"]].notna().all(axis=1) & v.low.isna()
+if bad.any():
+    raise SystemExit(f"{int(bad.sum())} scored villages have no height: add the missing --dem tiles")
 
 
 def auc(s, y):
