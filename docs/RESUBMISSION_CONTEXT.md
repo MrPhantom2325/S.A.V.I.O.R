@@ -39,7 +39,8 @@ Readable copy: Claude Doc "Phase 1 plan: flood paper", https://claude.ai/artifac
   `flood_labels_person*.csv` for the scoring scripts (score_labels.py --dir). First-round answers stay in label_answers/, never mixed. Then settling (one more short session), then scores: early January. Person 1's repeat: about a week after their round 2.
 - **HEIGHTS PAST A TILE EDGE, checked everywhere 25 Dec 00:55:** (a) village check: wrong and corrected (see item 3). (b) Depth and routing: NOT affected. All five routing areas lie inside their tiles (0% of cells without height); the depth code
   also never used 0 for a missing height, it uses an estimate from the distance to dry ground. (c) Forecast model (next_pass_model.py): the 21 Barak valley pairs had only tile N24E092, so 28% of each pass got the median height. Fixed with four tiles
-  (v3_features). Predicted flood in the routing areas, 17 of 34 pairs checked: flood/dry flips on 0.5% (Assam 2024) and 1.1% (Barak 2025) of cells. Rest and map scores: running when the Mac is charged. The routes were NOT rerun on these forecasts;
+  (v3_features). All 41 routed pairs compared (01:20): Brier per flood moves by at most 0.0007, flood/dry flips on 0.5-2.4% of cells in the routing areas (most in Cachar May 2022); forecast still beats
+  today's map in 5 of 5 floods. The routes were NOT rerun on these forecasts;
   the "prediction is not the headline" verdict stands on the earlier run and has to be read with that note.
 - **SEALED FINAL TEST, 24 Dec 17:25:** `datasets_used/final_test/final_test_maps.zip` (Nagaon 2022, Tripura 2024; 36,564,426 bytes, SHA-256 998197385ae6f62fae4f1b6549d490cb7320524b27edc07f5f062fc3a0277376) and its notebook, not in git.
   NEVER unzip, list or preview it until the conditions in the project file final_test/lock_rules.md are met.

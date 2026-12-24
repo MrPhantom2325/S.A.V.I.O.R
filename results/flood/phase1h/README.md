@@ -365,6 +365,9 @@ measured the wrong way round, fixed in 6d7e960). Same rules, 41 pairs. The table
 | whole route | -1.5 [-2.9, -0.2] | -0.8 [-2.9, 1.2] |
 
 Second bar: beats expected depth (+5.7 [2.8, 8.6]; +14.5 [11.0, 18.3]), not the safety margin (0.0 [-1.5, 1.5]; +0.6 [-1.7, 3.0]). Quote the corrected numbers and mention the first run.
+**Heights past the tile edge, 25 Dec 01:20** (`next_pass/forecast_scores_v3.json`): the 21 Barak valley pairs had read only tile N24E092, so 28% of each pass got the median height. Rebuilt with four tiles and retrained, all 41 routed pairs compared.
+Forecast Brier per held-out flood moved by at most 0.0007 (0.0287 to 0.0289, 0.0418 to 0.0423, 0.0839 to 0.0843, 0.0447 to 0.0452, 0.0315 to 0.0308); still below today's map in all 5 floods and below the corrected map in 4 of 5.
+In the routing areas 0.5-2.4% of cells switch between flooded and dry (mean over pairs, per event). The routes above were NOT rerun on these maps, so their gains carry this small input fault; say so if they are quoted.
 **Everything here scored on Copernicus counted unjudged roads as dry. It is replaced by the next section.**
 
 **What holds, on today's map with no forecast (next_pass_route_fallback.py; checked after the test above, so not pre-registered here):**
